@@ -57,6 +57,12 @@ def p0():
     return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1), data, overwrite_checks(data), []
 
 
+def annotate_teleport(point):
+    fraction = point["payload_travel_m"] / point["plate_travel_m"]
+    return {**point, "payload_travel_fraction": abs(fraction),
+            "carried_by_teleport": point["payload_carried"] and fraction >= 0.05}
+
+
 def b218():
     points, controls, thresholds = [], [], []
     for mu in (0.2, 0.5, 1.0):
@@ -67,15 +73,12 @@ def b218():
                               + [("teleport", mu, v) for v in (0.6, 1.8)], 1, 5)
         velocity, teleport = lanes[:-2], lanes[-2:]
         points.extend(velocity)
-        controls.extend(teleport)
+        controls.extend(map(annotate_teleport, teleport))
         carried = max((p["commanded_velocity_mps"] for p in velocity if p["payload_carried"]), default=None)
         failed = min((p["commanded_velocity_mps"] for p in velocity if not p["payload_carried"]), default=None)
         bracket = laws.bracket_check(carried, failed, predicted)
         thresholds.append(dict(mu=mu, predicted_v_crit_mps=predicted, carried_max_v=carried,
                                failed_min_v=failed, bracket_contains_prediction_10pct=bracket["pass"]))
-        for p in teleport:
-            verdict = laws.teleport_check(p["payload_travel_m"], p["plate_travel_m"])
-            p["carried_by_teleport"] = not verdict["pass"]
     boundaries = [p["carried_max_v"] for p in thresholds]
     monotonic = all(a is not None and b is not None and a < b for a, b in zip(boundaries, boundaries[1:]))
     return (dict(dt_s=DT, steps=6000, sim_time_s=6, warmup_s=1, half_length_m=1.1),
