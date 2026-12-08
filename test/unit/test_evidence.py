@@ -52,3 +52,15 @@ def test_p0_uses_full_travel():
     point["payload_travel_m"] = 0.06 * point["plate_travel_m"]
     assert any(row["id"].startswith("teleport_") and row["pass"] is False
                for row in laws.grade("P0", record["params"], data, "gazebo"))
+
+
+def test_explicit_carry_marks_large_finite_excursions_unstable():
+    record = json.loads(Path("test/results/isaac-matched/explicit-pd/D2.json").read_text())
+    assert all(point["solver_health"] == "unstable" for point in record["measurements"]["points"])
+
+
+@pytest.mark.parametrize("item", ["C-229", "#209"])
+def test_isaac_adapter_supplies_original_geometry_and_si_gains(item):
+    from tools.isaac_adapter import adapt
+
+    assert adapt(item)["pass"]
