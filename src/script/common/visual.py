@@ -8,7 +8,7 @@ from statistics import mean
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .interaction import SPEED, setup
+from .interaction import SPEED, command_time, setup
 from .l2 import target
 from .probe import ROOT, World, box, link, profile
 
@@ -184,7 +184,7 @@ def viz(isaac_matched=False):
     folder.mkdir(parents=True, exist_ok=True)
     both, frames, quality = [], [], []
     for k in (1e4, 1e6):
-        world, command, _ = setup(k, "push", isaac_matched, ("FF",) if isaac_matched else ("noFF",))
+        world, command, _ = setup(k, "push", isaac_matched, ("noFF",))
         # The unloaded ramp runs first, then the plate reaches the cube.
         world.models = world.models[:3]
         world.joints = world.joints[:1]
@@ -196,7 +196,8 @@ def viz(isaac_matched=False):
         world.model("command_reference", material(marker, ".02 1 .05 1", ".02 .95 .05 1"),
                     ".06 -.515 .52 0 0 0", static=True)
         world.bodies.append(dict(model="command_reference", mode="teleport",
-                                 motion=[{**command, "offset": .06}, profile(-.515), profile(.52), profile(0)]))
+                                 motion=[dict(command, offset=.06, start=command["start"] + (world.dt if isaac_matched else 0)),
+                                         profile(-.515), profile(.52), profile(0)]))
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
             directory = Path(temporary)
@@ -208,11 +209,11 @@ def viz(isaac_matched=False):
             times = [tick / 60 for tick in ticks]
             for index, time in enumerate(times):
                 path = paths[min(round(time * fps), len(paths)-1)]
-                step = min(max(round(time / world.dt) - 1, 0), len(samples)-1)
+                step = min(max(round(time / world.dt) - 1 + int(isaac_matched), 0), len(samples)-1)
                 _, _, bodies = samples[step]
                 plate, cube = bodies[:2]
-                command_x = target(command, samples[step][0]*world.dt)
-                backoff = (command_x-plate[0])*1000
+                command_x = target(command, command_time(samples[step][0], world.dt, isaac_matched))
+                backoff = abs(command_x-plate[0])*1000
                 steady = 1.5 <= time < 3
                 image = Image.open(path).convert("RGB")
                 quality.append(statistics(image))

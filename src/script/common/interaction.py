@@ -12,6 +12,11 @@ ACCELERATION = 0.75
 WARMUP = 1
 
 
+def command_time(step, dt, isaac_matched):
+    """Match the reference's zero-based command to the post-step observation."""
+    return (step - int(isaac_matched)) * dt
+
+
 def triangular(time):
     time = min(max(time, 0), 5)
     if time <= 2.5:
@@ -81,8 +86,10 @@ def push_points(samples, commands, points, k, dt, start):
     return results
 
 
-def carry_points(samples, commands, points, k, dt):
+def carry_points(samples, commands, points, k, dt, isaac_matched):
     results = []
+    baseline = round(WARMUP/dt)-1 if isaac_matched else 0
+    settle = round((WARMUP+5)/dt)
     for joint_index, (lane, _, index) in enumerate(points):
         plate, cube = ([row[2][index + offset] for row in samples] for offset in (0, 1))
         positions = [joints[joint_index][0] for _, joints, _ in samples]
@@ -100,13 +107,14 @@ def carry_points(samples, commands, points, k, dt):
         peak = max((1000 * abs(error) for error in reference), default=None)
         peak_index = max(range(len(errors)), key=errors.__getitem__)
         start, end = round(1.75 / dt), round(3 / dt)
-        travel = positions[-1] - positions[0]
-        delivered = cube[-1][0] - cube[0][0]
+        travel = positions[-1] - positions[baseline]
+        delivered = cube[-1][0] - cube[baseline][0]
         lag = 1000 * (travel - delivered)
         riding = cube[-1][2] > .45
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
                             carrier=dict(travel_m=travel, err_max_mm=max(errors),
-                                         err_plateau_mean_mm=mean(errors[start:end]), err_settle_mm=errors[-1],
+                                         err_plateau_mean_mm=mean(errors[start:end]),
+                                         err_settle_mm=mean(errors[settle:]) if isaac_matched else errors[-1],
                                          err_ref_max_mm=peak, err_peak_time_s=samples[peak_index][0]*dt),
                             payload=dict(travel_m=delivered, lag_mm=lag, final_z_m=cube[-1][2],
                                          riding=riding, delivery_ok=riding and abs(lag) < 1)))
@@ -119,11 +127,11 @@ def measure(mode, isaac_matched=False):
         lanes = ("FF",) if isaac_matched else ("noFF", "FF")
         world, command, points = setup(k, mode, isaac_matched, lanes)
         samples = world.run()
-        commands = [target(command, step * world.dt) for step, _, _ in samples]
+        commands = [target(command, command_time(step, world.dt, isaac_matched)) for step, _, _ in samples]
         if mode == "push":
             all_points.extend(push_points(samples, commands, points, k, world.dt, WARMUP))
         else:
-            all_points.extend(carry_points(samples, commands, points, k, world.dt))
+            all_points.extend(carry_points(samples, commands, points, k, world.dt, isaac_matched))
     data = dict(points=all_points)
     if mode == "push":
         slopes = {}

@@ -197,9 +197,15 @@ def tracking_run(stored, isaac_matched=False):
     sin_component = sum(value * math.sin(math.pi * n * dt) for n, value in enumerate(last_cycle))
     cos_component = sum(value * math.cos(math.pi * n * dt) for n, value in enumerate(last_cycle))
     last_outside = max((n for n, q in enumerate(step) if abs(q - 0.5) > 0.01), default=-1)
+    tail = step[-round(.5/dt):]
+    steady = mean(tail)
+    overshoot = max(step) - .5
     return dict(K_Nm_per_rad=k, D=d, zeta=d/critical(k, inertia), dt_s=dt,
-                step=dict(steady_state_error_rad=0.5 - mean(step[-round(.5/dt):]),
-                          overshoot_frac=max(0, (max(step) - 0.5) / 0.5),
+                step=dict(settled_rad=steady, steady_state_error_rad=.5-steady,
+                          steady_state_error_mrad=1000*(.5-steady),
+                          residual_drift_mrad=1000*(max(tail)-min(tail)),
+                          overshoot_rad=overshoot, overshoot_frac=overshoot/.5 if isaac_matched else max(0, overshoot/.5),
+                          settle_step=last_outside+1,
                           settle_time_s=(last_outside + 2) * dt,
                           has_nan=any(not math.isfinite(q) for q in step)),
                 sine=dict(rms_tracking_error_mrad=rms, max_tracking_error_mrad=peak,

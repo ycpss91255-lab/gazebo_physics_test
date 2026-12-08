@@ -175,6 +175,7 @@ class Probe final : public System, public ISystemConfigure,
       resolved = true;
     }
     const double time = dt * info.iterations;
+    const double commandTime = dt * (info.iterations - 1);
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
       if (joint.mode == "servo") {
@@ -183,11 +184,11 @@ class Probe final : public System, public ISystemConfigure,
       } else {
         const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
         const double targetVelocity = joint.feedForward
-          ? joint.target.Rate(time - dt) : joint.targetVelocity;
+          ? joint.target.Rate(commandTime) : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
                           joint.damping * (targetVelocity - velocity) + joint.load;
         if (joint.implicitMass > 0) {
-          joint.requested = (joint.stiffness * (joint.target.At(time) - position - dt * velocity) +
+          joint.requested = (joint.stiffness * (joint.target.At(commandTime) - position - dt * velocity) +
                              joint.damping * (targetVelocity - velocity) + joint.load) /
                             (1 + dt * (joint.damping + dt * joint.stiffness) / joint.implicitMass);
         }
