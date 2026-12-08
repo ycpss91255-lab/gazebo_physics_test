@@ -1,6 +1,6 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. To use a host static FFmpeg executable, pass its absolute path to `script/ci/record_demo.sh d1`.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
 
 ```bash
 export PHYSICS_IMAGE=cyc/gazebo:test
@@ -87,7 +87,7 @@ The 0.2 m cube matches the Isaac payload. With width equal to height, μ = 1 rea
 
 The trace records the first sample with an absolute centre separation greater than 0.9 m, the first loss of established top contact after that footprint loss, the first sample more than 10 mm below the payload’s resting centre height, and final displacement at the end of the sweep. Gazebo and MuJoCo measure event times from the start of carrier motion after warmup. In the μ = 1 cases, tipping requires an absolute pitch greater than 10° at first footprint loss. If the payload keeps its full footprint on the plate, the classifier uses the peak absolute pitch over the trace. The Isaac recording has no orientation data. The plate trailing edge sits 1.0 m from its centre. The 1.1 m in the predicted slip limit is the specification's effective length. At μ = 0.5 and 0.6 m/s static teleport yields zero horizontal excursion during full-footprint support. The payload later tips, gains backward velocity while touching the plate edge, and lands with a final excursion of −0.249 m. This is 8.3% of plate travel. Only the supported phase contributes to B-218's 5% teleport gate. [Result](../../test/results/B-218.json)
 
-Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The side-by-side video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5.
+Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The 60 fps video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5 in sequence.
 
 ```bash
 bash script/ci/record_demo.sh
@@ -177,10 +177,11 @@ The payload remained on the carrier throughout delivery. Final lag is below 0.00
 
 ```bash
 in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out test/results/D1-viz.json
-bash script/ci/record_demo.sh d1
 ```
 
-The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows in the law lane. The Isaac-matched lane uses the exact physics steps from the pinned Isaac trace, including warmup, for both telemetry and images. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
+For a real-time D1 push clip, run `bash script/ci/record_demo.sh d1` with the [video image](VIDEOS.md#record-locally). To use a standalone FFmpeg binary, pass its path in `PHYSICS_FFMPEG`. The image still supplies ffprobe.
+
+The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows in the law lane. The Isaac-matched lane uses the exact physics steps from the pinned Isaac trace, including warmup, for both telemetry and images. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The real-time D1 push recipe writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
 
 ## Issue 209 visual and metric acceptance
 
