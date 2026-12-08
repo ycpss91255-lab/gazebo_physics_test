@@ -14,12 +14,15 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
+import exp_drive_precision_load as loaded_drive
+import exp_planar_drive as planar
+
 from common import attachments, b220_teleport, drive, interaction, kinematic, modela, visual
 from common.l2 import target
 from common.probe import ROOT, World, box
 
 ITEMS = ("P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
-         "B-220", "B-220-engines", "C-221", "C-229", "D1", "D2", "D1-viz", "209", "94")
+         "B-220", "B-220-engines", "C-221", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive")
 FPS = 60
 SIZE = (864, 486)
 PALETTE = (".08 .44 .95 1", "1 .34 .06 1", ".2 .82 .62 1")
@@ -183,6 +186,15 @@ def interaction_case(mode):
     return {"points": result}
 
 
+def record_load_precision():
+    return {"points": loaded_drive.data(loaded_drive.build_world().run())}
+
+
+def record_planar_drive():
+    world, targets = planar.build_world()
+    return {"cases": planar.summarize(world.run(), targets)}
+
+
 def regular_shot(item):
     choices = {
         "A-212": Shot(lambda: drive.a212()[1], (0, 0, .34), (1.1, -2.2, .8),
@@ -232,6 +244,16 @@ def regular_shot(item):
                     metric("Final lag", "points.0.payload.lag_mm", "mm"),
                     metric("Peak carrier error", "points.0.carrier.err_max_mm", "mm")),
                    body_hud((0, "Carrier", 0), (1, "Payload", 0)), title="10 kN/m · no feed-forward"),
+        "A-212-load": Shot(record_load_precision, (0, .45, .32), (2.1, -1.65, 1.2),
+                           (metric("100 kN/m settled error", "points.0.droop_mm", "mm"),
+                            metric("5 kN/m settled error", "points.1.droop_mm", "mm")),
+                           joint_hud((0, "Stiff lift", "m"), (1, "Soft lift", "m")),
+                           title="10 kg payload on each lift", window=(0, 4), camera_rate=FPS),
+        "planar-drive": Shot(record_planar_drive, (1, 1.5, 0), (2, -3.8, 5),
+                             (metric("Straight error", "cases.0.position_error_m", "m"),
+                              metric("Arc error", "cases.1.position_error_m", "m")),
+                             joint_hud((0, "Straight x", "m"), (3, "Arc x", "m"), (5, "Arc yaw", "rad")),
+                             title="Straight translation and body-frame arc", window=(.05, 4)),
         "94": Shot(lambda: modela.measure()[1], (4.2, .3, .2), (0, -10, 10),
                    (metric("Pallet travel", "pallet_displacement_m", "m"),
                     metric("Chassis tracking error (joints)", "chassis.track_pos_max_m", "m")),
