@@ -1,0 +1,60 @@
+"""Write and validate portable round-one simulation results."""
+
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+
+from .engine_version import gazebo_version
+from .probe import ROOT
+
+SCHEMA = "physics_test.result.v1"
+FIELDS = {"schema", "item", "engine", "engine_version", "driver", "git_sha", "image",
+          "timestamp_utc", "params", "measurements", "laws", "checks", "pass",
+          "expected_engine_differences", "artifacts", "error"}
+
+
+def passes(result):
+    verdicts = result["laws"] + result["checks"]
+    return result["error"] is None and all(
+        check["pass"] is True for check in verdicts if check.get("status") != "N/A"
+    )
+
+
+def validate(result):
+    if not isinstance(result, dict) or FIELDS - result.keys() or result["schema"] != SCHEMA:
+        raise ValueError("incomplete physics_test.result.v1 result")
+    if result["engine"] not in {"gazebo", "mujoco", "isaac"}:
+        raise ValueError("unknown engine")
+    for verdict in result["laws"] + result["checks"]:
+        if verdict.get("status") == "N/A" and verdict.get("pass") is None:
+            continue
+        if not isinstance(verdict.get("pass"), bool):
+            raise ValueError("verdict requires a boolean pass or explicit N/A")
+    if result["pass"] is not passes(result):
+        raise ValueError("result pass disagrees with verdicts")
+    json.dumps(result, allow_nan=False)
+
+
+def write(path, result):
+    validate(result)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")
+
+
+def gazebo_result(item, driver, params, measurements, laws, *, checks=(), differences=()):
+    env = dict(os.environ, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="safe.directory",
+               GIT_CONFIG_VALUE_0=str(ROOT))
+    sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                                  text=True, env=env).strip()
+    result = dict(schema=SCHEMA, item=item, engine="gazebo", engine_version=gazebo_version(),
+                  driver=f"src/script/{driver}.py", git_sha=sha,
+                  image=os.environ.get("PHYSICS_IMAGE", "unspecified"),
+                  timestamp_utc=datetime.now(timezone.utc).isoformat(), params={"gravity": 9.81, **params},
+                  measurements=measurements, laws=list(laws), checks=list(checks),
+                  expected_engine_differences=list(differences),
+                  artifacts={"png": [], "mp4": None, "trace": None}, error=None)
+    result["pass"] = passes(result)
+    return result
