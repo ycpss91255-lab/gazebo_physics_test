@@ -1,0 +1,22 @@
+{
+  "width": 768,
+  "height": 432,
+  "r_frame_rate": "60/1",
+  "avg_frame_rate": "60/1",
+  "duration": "97.666667",
+  "nb_frames": "5860",
+  "unique_pose_sha256_by_route": {
+    "straight": 364,
+    "square": 5496
+  },
+  "pose_sha256_source": "Little-endian float64 x, y, yaw for DART followed by Bullet Featherstone; excludes timestamp",
+  "source_frames": 5860,
+  "unique_rgb_sha256": 5860,
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "mpdecimate_retained_frames": 5860,
+  "sha256_source": "RGB pixel bytes before video encoding, in playback order",
+  "frame_schedule": {
+    "straight": 364,
+    "square": 5496
+  }
+}
