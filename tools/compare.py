@@ -276,6 +276,7 @@ def render(peer=None, peer_sha=None):
     directory = ROOT / "test/results"
     engines = ("Isaac", "Gazebo", "MuJoCo")
     lines = ["# Physics comparison", "",
+             "Simulator differences · [Isaac Sim](https://github.com/ycpss91255-lab/isaac_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [Gazebo](SIM_DIFFERENCES.md) · [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/main/doc/SIM_DIFFERENCES.md)", "",
              f"Isaac recording revision `{(ROOT / 'test/isaac_ref/SHA').read_text().strip()}`.",
              f"MuJoCo peer revision `{peer_sha or 'unavailable'}`.",
              "Gazebo and MuJoCo recording versions, source revisions, images and UTC dates appear below.",
