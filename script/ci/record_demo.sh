@@ -18,7 +18,7 @@ if [[ "$mode" == d1 ]]; then
   chmod a+rwx "$output"
   probe=${PHYSICS_PROBE_BUILD:-$PWD/build}
   docker run --rm --label owner=gazebo-physics-r2 \
-    -v "$PWD:/work" -v "$probe:/probe:ro" -w /work --entrypoint bash "$sim_image" -ec '
+    -e "PHYSICS_IMAGE=$sim_image" -v "$PWD:/work" -v "$probe:/probe:ro" -w /work --entrypoint bash "$sim_image" -ec '
       source /opt/ros/jazzy/setup.bash
       umask 000
       PHYSICS_PROBE_BUILD=/probe LIBGL_ALWAYS_SOFTWARE=1 python3 src/script/exp_l25_dynamic_interaction.py \
