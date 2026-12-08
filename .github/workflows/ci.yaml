@@ -41,6 +41,11 @@ jobs:
         env:
           PYTHONPATH: src/script
 
+      - name: Report the Model A local fixture skip
+        run: python src/script/exp_modela_stability.py --local-model --isaac-matched --out "$RUNNER_TEMP/model-a-local.json"
+        env:
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/no-model-a-fixture
+
       - name: Report the model-dependent pallet experiment skip
         run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_pallet_entry_map.py --out "${{ runner.temp }}/pallet-entry-map.json"
 
