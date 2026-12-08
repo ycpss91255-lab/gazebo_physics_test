@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l2_kinematic_substitution.py",
-  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "git_sha": "705c78d66e0961467beca300a4aac182558ccdd5",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:04:25.592397+00:00",
+  "timestamp_utc": "2026-12-08T01:12:22.153369+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -34,7 +34,7 @@
             "max_angle_error_deg": 4.5870611953734975e-14,
             "contact_frames": 11,
             "pusher_carried": false,
-            "pusher_final_z_m": 0.04202296068203576,
+            "pusher_final_z_m": 0.04651584896886487,
             "zero_error": true
           },
           {
@@ -44,7 +44,7 @@
             "max_angle_error_deg": 4.5870611953734975e-14,
             "contact_frames": 16,
             "pusher_carried": false,
-            "pusher_final_z_m": 0.017933127034966082,
+            "pusher_final_z_m": 0.025700687436082035,
             "zero_error": true
           },
           {
@@ -54,7 +54,7 @@
             "max_angle_error_deg": 4.5870611953734975e-14,
             "contact_frames": 33,
             "pusher_carried": false,
-            "pusher_final_z_m": 0.05934104814804155,
+            "pusher_final_z_m": -0.0045843511686820045,
             "zero_error": true
           },
           {
@@ -64,7 +64,7 @@
             "max_angle_error_deg": 4.5870611953734975e-14,
             "contact_frames": 17,
             "pusher_carried": false,
-            "pusher_final_z_m": 0.05986584240875518,
+            "pusher_final_z_m": 0.05972753725506862,
             "zero_error": true
           }
         ]

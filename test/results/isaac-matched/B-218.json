@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
-  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "git_sha": "705c78d66e0961467beca300a4aac182558ccdd5",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:04:35.243060+00:00",
+  "timestamp_utc": "2026-12-08T01:12:29.733901+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -33,10 +33,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 0.18,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115391566188,
-        "plate_travel_m": 0.8999999998799999,
-        "payload_travel_m": 0.8931749799111258,
-        "lag_m": 0.00682501996887408,
+        "payload_final_z_m": 0.7999115391514939,
+        "plate_travel_m": 0.8999999998774999,
+        "payload_travel_m": 0.8931659329724735,
+        "lag_m": 0.006834066905026415,
         "predicted_slip_m": 0.008256880733944953
       },
       {
@@ -44,10 +44,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 0.6,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115197834278,
-        "plate_travel_m": 2.9999999996,
-        "payload_travel_m": 2.9131922203637353,
-        "lag_m": 0.0868077792362647,
+        "payload_final_z_m": 0.7999115194482813,
+        "plate_travel_m": 2.9999999995916666,
+        "payload_travel_m": 2.912754032549411,
+        "lag_m": 0.08724596704225585,
         "predicted_slip_m": 0.09174311926605504
       },
       {
@@ -55,10 +55,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 1.2,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999112116689389,
-        "plate_travel_m": 5.9999999992,
-        "payload_travel_m": 5.642955179028414,
-        "lag_m": 0.3570448201715859,
+        "payload_final_z_m": 0.7999112038850679,
+        "plate_travel_m": 5.999999999183333,
+        "payload_travel_m": 5.639317578647714,
+        "lag_m": 0.3606824205356194,
         "predicted_slip_m": 0.36697247706422015
       },
       {
@@ -66,10 +66,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 1.8,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999098607769762,
-        "plate_travel_m": 8.9999999988,
-        "payload_travel_m": 8.189263770038469,
-        "lag_m": 0.810736228761531,
+        "payload_final_z_m": 0.799909804977328,
+        "plate_travel_m": 8.999999998775,
+        "payload_travel_m": 8.176645982476641,
+        "lag_m": 0.8233540162983584,
         "predicted_slip_m": 0.8256880733944953
       },
       {
@@ -77,10 +77,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 2.4,
         "payload_carried": false,
-        "payload_final_z_m": 0.07451382687585502,
+        "payload_final_z_m": 0.0788535872810712,
         "plate_travel_m": 11.9999999984,
-        "payload_travel_m": 0.8226988318632336,
-        "lag_m": 11.177301166536767,
+        "payload_travel_m": 0.7960326191919916,
+        "lag_m": 11.203967379208008,
         "predicted_slip_m": 1.4678899082568806
       },
       {
@@ -88,10 +88,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 3,
         "payload_carried": false,
-        "payload_final_z_m": 0.08047563552874246,
+        "payload_final_z_m": 0.07566167262762336,
         "plate_travel_m": 14.999999998,
-        "payload_travel_m": 0.6812796003146913,
-        "lag_m": 14.318720397685308,
+        "payload_travel_m": 0.6694357856529969,
+        "lag_m": 14.330564212347003,
         "predicted_slip_m": 2.2935779816513757
       },
       {
@@ -99,10 +99,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 3.6,
         "payload_carried": false,
-        "payload_final_z_m": 0.07521522400380576,
+        "payload_final_z_m": 0.07923483777575244,
         "plate_travel_m": 17.9999999976,
-        "payload_travel_m": 0.603815549817998,
-        "lag_m": 17.396184447782,
+        "payload_travel_m": 0.5874074263939948,
+        "lag_m": 17.412592571206005,
         "predicted_slip_m": 3.3027522935779814
       },
       {
@@ -110,10 +110,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 4.5,
         "payload_carried": false,
-        "payload_final_z_m": 0.0701954509460215,
+        "payload_final_z_m": 0.06536761138762491,
         "plate_travel_m": 22.499999997,
-        "payload_travel_m": 0.5302007568008301,
-        "lag_m": 21.96979924019917,
+        "payload_travel_m": 0.5135248149915141,
+        "lag_m": 21.986475182008487,
         "predicted_slip_m": 5.160550458715596
       },
       {
@@ -121,10 +121,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 6,
         "payload_carried": false,
-        "payload_final_z_m": 0.0655580843085428,
+        "payload_final_z_m": 0.06995283313376925,
         "plate_travel_m": 29.999999996,
-        "payload_travel_m": 0.38091760782678125,
-        "lag_m": 29.61908238817322,
+        "payload_travel_m": 0.37022394312761386,
+        "lag_m": 29.629776052872387,
         "predicted_slip_m": 9.174311926605503
       },
       {
@@ -132,10 +132,10 @@
         "mu": 0.2,
         "commanded_velocity_mps": 12,
         "payload_carried": false,
-        "payload_final_z_m": 0.052056305709244896,
+        "payload_final_z_m": 0.05661970992834152,
         "plate_travel_m": 59.999999992,
-        "payload_travel_m": 0.0866540506641906,
-        "lag_m": 59.913345941335805,
+        "payload_travel_m": 0.08573612750905078,
+        "lag_m": 59.91426386449095,
         "predicted_slip_m": 36.69724770642201
       },
       {
@@ -143,10 +143,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 0.18,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115392686506,
-        "plate_travel_m": 0.8999999998799999,
-        "payload_travel_m": 0.8980874850114178,
-        "lag_m": 0.001912514868582127,
+        "payload_final_z_m": 0.7999115392661662,
+        "plate_travel_m": 0.8999999998774999,
+        "payload_travel_m": 0.8980863593829858,
+        "lag_m": 0.001913640494514146,
         "predicted_slip_m": 0.0033027522935779813
       },
       {
@@ -154,10 +154,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 0.6,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115366344658,
-        "plate_travel_m": 2.9999999996,
-        "payload_travel_m": 2.968149785436422,
-        "lag_m": 0.03185021416357792,
+        "payload_final_z_m": 0.7999115365720485,
+        "plate_travel_m": 2.9999999995916666,
+        "payload_travel_m": 2.9680864263344455,
+        "lag_m": 0.031913573257221106,
         "predicted_slip_m": 0.03669724770642201
       },
       {
@@ -165,10 +165,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 1.2,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999114906808134,
-        "plate_travel_m": 5.9999999992,
-        "payload_travel_m": 5.86305908752031,
-        "lag_m": 0.13694091167969002,
+        "payload_final_z_m": 0.7999114898819087,
+        "plate_travel_m": 5.999999999183333,
+        "payload_travel_m": 5.862544416231015,
+        "lag_m": 0.13745558295231852,
         "predicted_slip_m": 0.14678899082568805
       },
       {
@@ -176,10 +176,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 1.8,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999112824688875,
-        "plate_travel_m": 8.9999999988,
-        "payload_travel_m": 8.684700854707899,
-        "lag_m": 0.31529914409210136,
+        "payload_final_z_m": 0.7999112777203168,
+        "plate_travel_m": 8.999999998775,
+        "payload_travel_m": 8.68270002029858,
+        "lag_m": 0.3172999784764201,
         "predicted_slip_m": 0.3302752293577982
       },
       {
@@ -187,10 +187,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 2.4,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999107100314801,
-        "plate_travel_m": 11.9999999984,
-        "payload_travel_m": 11.432664849220618,
-        "lag_m": 0.5673351491793817,
+        "payload_final_z_m": 0.7999106930871966,
+        "plate_travel_m": 11.999999998366667,
+        "payload_travel_m": 11.42808372430012,
+        "lag_m": 0.5719162740665471,
         "predicted_slip_m": 0.5871559633027522
       },
       {
@@ -198,10 +198,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 3,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999094917199219,
-        "plate_travel_m": 14.999999998,
-        "payload_travel_m": 14.10738810059112,
-        "lag_m": 0.8926118974088801,
+        "payload_final_z_m": 0.7999094590243432,
+        "plate_travel_m": 14.999999997958334,
+        "payload_travel_m": 14.098294081450101,
+        "lag_m": 0.9017059165082326,
         "predicted_slip_m": 0.9174311926605504
       },
       {
@@ -209,10 +209,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 3.6,
         "payload_carried": false,
-        "payload_final_z_m": 0.09509432065570918,
+        "payload_final_z_m": 0.08875440716397894,
         "plate_travel_m": 17.9999999976,
-        "payload_travel_m": 1.3015714803163492,
-        "lag_m": 16.698428517283652,
+        "payload_travel_m": 1.2793501904176314,
+        "lag_m": 16.72064980718237,
         "predicted_slip_m": 1.3211009174311927
       },
       {
@@ -220,10 +220,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 4.5,
         "payload_carried": false,
-        "payload_final_z_m": 0.08514777053805904,
+        "payload_final_z_m": 0.08483708340054784,
         "plate_travel_m": 22.499999997,
-        "payload_travel_m": 0.924548482958836,
-        "lag_m": 21.575451514041163,
+        "payload_travel_m": 0.9218512016166472,
+        "lag_m": 21.578148795383353,
         "predicted_slip_m": 2.0642201834862384
       },
       {
@@ -231,10 +231,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 6,
         "payload_carried": false,
-        "payload_final_z_m": 0.08563350172524838,
+        "payload_final_z_m": 0.0896482249743129,
         "plate_travel_m": 29.999999996,
-        "payload_travel_m": 0.629581376895495,
-        "lag_m": 29.370418619104505,
+        "payload_travel_m": 0.6156956196896488,
+        "lag_m": 29.38430437631035,
         "predicted_slip_m": 3.6697247706422016
       },
       {
@@ -242,10 +242,10 @@
         "mu": 0.5,
         "commanded_velocity_mps": 12,
         "payload_carried": false,
-        "payload_final_z_m": 0.08929653473564132,
+        "payload_final_z_m": 0.08548672736201575,
         "plate_travel_m": 59.999999992,
-        "payload_travel_m": 0.4490670885051062,
-        "lag_m": 59.550932903494896,
+        "payload_travel_m": 0.4076304356308659,
+        "lag_m": 59.592369556369135,
         "predicted_slip_m": 14.678899082568806
       },
       {
@@ -253,10 +253,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 0.18,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115392782015,
-        "plate_travel_m": 0.8999999998799999,
-        "payload_travel_m": 0.8997249867416701,
-        "lag_m": 0.0002750131383297827,
+        "payload_final_z_m": 0.7999115392765053,
+        "plate_travel_m": 0.8999999998774999,
+        "payload_travel_m": 0.8997249893634974,
+        "lag_m": 0.0002750105140024717,
         "predicted_slip_m": 0.0016513761467889907
       },
       {
@@ -264,10 +264,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 0.6,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115388711207,
-        "plate_travel_m": 2.9999999996,
-        "payload_travel_m": 2.986349924192608,
-        "lag_m": 0.013650075407392048,
+        "payload_final_z_m": 0.7999115388473238,
+        "plate_travel_m": 2.9999999995916666,
+        "payload_travel_m": 2.9863408900334387,
+        "lag_m": 0.013659109558227911,
         "predicted_slip_m": 0.018348623853211007
       },
       {
@@ -275,10 +275,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 1.2,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999115295226958,
-        "plate_travel_m": 5.9999999992,
-        "payload_travel_m": 5.93629956402301,
-        "lag_m": 0.06370043517699031,
+        "payload_final_z_m": 0.7999115292777598,
+        "plate_travel_m": 5.999999999183333,
+        "payload_travel_m": 5.936172845852513,
+        "lag_m": 0.0638271533308199,
         "predicted_slip_m": 0.07339449541284403
       },
       {
@@ -286,10 +286,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 1.8,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999114831900366,
-        "plate_travel_m": 8.9999999988,
-        "payload_travel_m": 8.849846852651458,
-        "lag_m": 0.1501531461485417,
+        "payload_final_z_m": 0.7999114820617141,
+        "plate_travel_m": 8.999999998775,
+        "payload_travel_m": 8.849349013162389,
+        "lag_m": 0.1506509856126108,
         "predicted_slip_m": 0.1651376146788991
       },
       {
@@ -297,10 +297,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 2.4,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999113494123756,
-        "plate_travel_m": 11.9999999984,
-        "payload_travel_m": 11.72611796413701,
-        "lag_m": 0.2738820342629893,
+        "payload_final_z_m": 0.7999113462222671,
+        "plate_travel_m": 11.999999998366667,
+        "payload_travel_m": 11.725088622348926,
+        "lag_m": 0.27491137601774085,
         "predicted_slip_m": 0.2935779816513761
       },
       {
@@ -308,10 +308,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 3,
         "payload_carried": true,
-        "payload_final_z_m": 0.7999110603942371,
-        "plate_travel_m": 14.999999998,
-        "payload_travel_m": 14.565960567898037,
-        "lag_m": 0.4340394301019632,
+        "payload_final_z_m": 0.7999110520175351,
+        "plate_travel_m": 14.999999997958334,
+        "payload_travel_m": 14.563769637713477,
+        "lag_m": 0.4362303602448563,
         "predicted_slip_m": 0.4587155963302752
       },
       {
@@ -319,10 +319,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 3.6,
         "payload_carried": true,
-        "payload_final_z_m": 0.799910526301512,
-        "plate_travel_m": 17.9999999976,
-        "payload_travel_m": 17.36940051564114,
-        "lag_m": 0.6305994819588605,
+        "payload_final_z_m": 0.7999105073182776,
+        "plate_travel_m": 17.99999999755,
+        "payload_travel_m": 17.365398852721057,
+        "lag_m": 0.6346011448289417,
         "predicted_slip_m": 0.6605504587155964
       },
       {
@@ -330,10 +330,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 4.5,
         "payload_carried": false,
-        "payload_final_z_m": 0.07406729009848456,
+        "payload_final_z_m": 0.06541316494618264,
         "plate_travel_m": 22.499999997,
-        "payload_travel_m": 3.0503613033790966,
-        "lag_m": 19.449638693620905,
+        "payload_travel_m": 2.9561689503892756,
+        "lag_m": 19.543831046610723,
         "predicted_slip_m": 1.0321100917431192
       },
       {
@@ -341,10 +341,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 6,
         "payload_carried": false,
-        "payload_final_z_m": 0.09021645656757392,
+        "payload_final_z_m": 0.09513456503468176,
         "plate_travel_m": 29.999999996,
-        "payload_travel_m": 1.410631524575446,
-        "lag_m": 28.589368471424553,
+        "payload_travel_m": 1.350259907406145,
+        "lag_m": 28.649740088593855,
         "predicted_slip_m": 1.8348623853211008
       },
       {
@@ -352,10 +352,10 @@
         "mu": 1.0,
         "commanded_velocity_mps": 12,
         "payload_carried": false,
-        "payload_final_z_m": 0.08960984986660425,
+        "payload_final_z_m": 0.09089219967552087,
         "plate_travel_m": 59.999999992,
-        "payload_travel_m": 0.6751542273768807,
-        "lag_m": 59.32484576462312,
+        "payload_travel_m": 0.6581769540332667,
+        "lag_m": 59.34182303796673,
         "predicted_slip_m": 7.339449541284403
       }
     ],

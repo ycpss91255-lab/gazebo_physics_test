@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "af856fa2cab3745efc3b0ed5e81f78a4b3713fa6",
+  "git_sha": "705c78d66e0961467beca300a4aac182558ccdd5",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:08:48.556290+00:00",
+  "timestamp_utc": "2026-12-08T01:12:41.586114+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -38,16 +38,16 @@
           "predicted_lag_mm": 0
         },
         "cube": {
-          "steady_lag_mm": 3.488004217128201,
-          "max_lag_mm": 6.92941536820757,
-          "max_contact_lag_mm": 6.92941536820757,
-          "settle_lag_mm": 0.5864799028072502,
-          "contact_backoff_mm": 3.488003630461475,
+          "steady_lag_mm": 3.545042667359814,
+          "max_lag_mm": 6.943009499822295,
+          "max_contact_lag_mm": 6.943009499822295,
+          "settle_lag_mm": 0.7119781052769466,
+          "contact_backoff_mm": 3.5450420806930882,
           "predicted_backoff_mm": 0.4905,
           "contact_frames": 298,
-          "displacement_m": 1.1993306582063146,
-          "peak_speed_mps": 0.45558786901234805,
-          "final_z_m": 0.14997104376147793
+          "displacement_m": 1.1990664998216598,
+          "peak_speed_mps": 0.4548434636346112,
+          "final_z_m": 0.14997103136805148
         }
       },
       {
@@ -61,16 +61,16 @@
           "predicted_lag_mm": 0
         },
         "cube": {
-          "steady_lag_mm": 1.9285750452570187,
-          "max_lag_mm": 5.345681508879596,
-          "max_contact_lag_mm": 5.345681508879596,
-          "settle_lag_mm": 0.03075001011137261,
-          "contact_backoff_mm": 1.9285746773974877,
+          "steady_lag_mm": 1.9601132599828766,
+          "max_lag_mm": 5.3501247237895955,
+          "max_contact_lag_mm": 5.3501247237895955,
+          "settle_lag_mm": 0.031113177423543654,
+          "contact_backoff_mm": 1.9601128921233455,
           "predicted_backoff_mm": 0.04905,
           "contact_frames": 181,
-          "displacement_m": 1.2030247594364445,
-          "peak_speed_mps": 0.47848206189811326,
-          "final_z_m": 0.14997107960220107
+          "displacement_m": 1.2028461583873287,
+          "peak_speed_mps": 0.4777635047107184,
+          "final_z_m": 0.1499710767726724
         }
       },
       {
@@ -84,16 +84,16 @@
           "predicted_lag_mm": 0
         },
         "cube": {
-          "steady_lag_mm": 1.5308956325990564,
-          "max_lag_mm": 4.931828934214066,
-          "max_contact_lag_mm": 4.931828934214066,
-          "settle_lag_mm": 0.01749629302451039,
-          "contact_backoff_mm": 1.5308953339324094,
+          "steady_lag_mm": 1.5559307982270878,
+          "max_lag_mm": 4.936271705606399,
+          "max_contact_lag_mm": 4.936271705606399,
+          "settle_lag_mm": 0.017731108943341845,
+          "contact_backoff_mm": 1.5559304995604408,
           "predicted_backoff_mm": 0.004905,
           "contact_frames": 181,
-          "displacement_m": 1.2061105858317211,
-          "peak_speed_mps": 0.49539449915764255,
-          "final_z_m": 0.14997107908952864
+          "displacement_m": 1.2059206256301516,
+          "peak_speed_mps": 0.4947062457328853,
+          "final_z_m": 0.14997107623400116
         }
       },
       {
@@ -107,22 +107,22 @@
           "predicted_lag_mm": 0
         },
         "cube": {
-          "steady_lag_mm": 1.414685463312943,
-          "max_lag_mm": 4.779025352872335,
-          "max_contact_lag_mm": 4.779025352872335,
-          "settle_lag_mm": 0.013306096598357057,
-          "contact_backoff_mm": 1.4146851865270156,
+          "steady_lag_mm": 1.4378201720568817,
+          "max_lag_mm": 4.783467960508103,
+          "max_contact_lag_mm": 4.783467960508103,
+          "settle_lag_mm": 0.013506753644578392,
+          "contact_backoff_mm": 1.4378198952709542,
           "predicted_backoff_mm": 0.0004905,
-          "contact_frames": 180,
-          "displacement_m": 1.2073976622487734,
-          "peak_speed_mps": 0.49959251007415295,
-          "final_z_m": 0.14997107870761797
+          "contact_frames": 181,
+          "displacement_m": 1.207201822056092,
+          "peak_speed_mps": 0.49891795950668705,
+          "final_z_m": 0.14997107585204505
         }
       }
     ],
     "backoff_loglog_slope": {
       "noFF": null,
-      "FF": -0.12760423277205027
+      "FF": -0.1276041609323497
     }
   },
   "laws": [

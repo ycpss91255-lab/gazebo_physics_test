@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
-  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "git_sha": "705c78d66e0961467beca300a4aac182558ccdd5",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:04:37.798566+00:00",
+  "timestamp_utc": "2026-12-08T01:12:32.012123+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -33,11 +33,11 @@
         "contact_frames": 61,
         "cube": {
           "start_x_m": 1,
-          "final_x_m": 1.000016518742774,
-          "displacement_m": 1.6518742774085382e-05,
+          "final_x_m": 1.000016518740721,
+          "displacement_m": 1.6518740721060965e-05,
           "geometric_expected_m": 1.2000000000000002,
           "peak_speed_mps": 0.16349999346000002,
-          "final_z_m": 0.14991094349194806
+          "final_z_m": 0.14991094348268003
         }
       }
     ]
