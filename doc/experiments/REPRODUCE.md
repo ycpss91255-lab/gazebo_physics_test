@@ -179,6 +179,10 @@ The payload remained on the carrier throughout delivery. Final lag is below 0.00
 in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out test/results/D1-viz.json
 ```
 
+D1 visual acceptance encodes an H.264 MP4 by default. It fails before simulation if the executable in `PHYSICS_FFMPEG` or, when unset, `ffmpeg` on `PATH` is unavailable.
+
+Use `--mode viz --no-video` to run D1 visual acceptance without encoding the MP4. The JSON records `measurements.video_requested: false` and a null MP4 path. The sampled PNGs, GIF, and visual checks are still produced. The default MP4 plays the 32 sampled panels at 8 fps.
+
 For a real-time D1 push clip, run `bash script/ci/record_demo.sh d1` with the [video image](VIDEOS.md#record-locally). To use a standalone FFmpeg binary, pass its path in `PHYSICS_FFMPEG`. The image still supplies ffprobe.
 
 The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows in the law lane. The Isaac-matched lane uses the exact physics steps from the pinned Isaac trace, including warmup, for both telemetry and images. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The real-time D1 push recipe writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
