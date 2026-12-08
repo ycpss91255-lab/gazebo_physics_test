@@ -33,9 +33,10 @@ def motion(push):
                                 acceleration=-ACCELERATION, duration=2.5))
 
 
-def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF"), matched_drive=None):
+def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF"), matched_drive=None, *, dt=None):
     push = mode == "push"
-    dt = 1/60 if isaac_matched else round(min(.001, .1 / math.sqrt(k)), 9)
+    if dt is None:
+        dt = 1/60 if isaac_matched else round(min(.001, .1 / math.sqrt(k)), 9)
     world = World(dt, 8, matched_drive=matched_drive)
     ground(world)
     command = motion(push)
