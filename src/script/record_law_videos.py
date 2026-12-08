@@ -153,6 +153,18 @@ def teleport_case(configuration, ref):
     return b220_teleport.summarize(world, world.run(), isaac_displacement=ref)[0]
 
 
+def interaction_case(mode):
+    stiffness = 10000
+    world, command, points = interaction.setup(stiffness, mode, lanes=("noFF",))
+    samples = world.run()
+    commands = [target(command, step * world.dt) for step, _, _ in samples]
+    if mode == "push":
+        result = interaction.push_points(samples, commands, points, stiffness, world.dt, interaction.WARMUP)
+    else:
+        result = interaction.carry_points(samples, commands, points, stiffness, world.dt, False)
+    return {"points": result}
+
+
 def regular_shot(item):
     choices = {
         "A-212": Shot(lambda: drive.a212()[1], (0, 0, .34), (1.1, -2.2, .8),
@@ -193,11 +205,11 @@ def regular_shot(item):
                        metric("Base / arm follow ratio", "revolute.1.follow_ratio", "")),
                       joint_hud((2, "Base travel", "m"), (3, "Hinge angle", "rad")),
                       title="5 m/s² accelerating base  |  1000 N m/rad hinge"),
-        "D1": Shot(lambda: interaction.measure("push")[1], (1.2, .1, .35), (0, -4.4, 1.7),
+        "D1": Shot(partial(interaction_case, "push"), (1.2, .1, .35), (0, -4.4, 1.7),
                    (metric("Contact back-off", "points.0.cube.contact_backoff_mm", "mm"),
                     metric("Cube travel", "points.0.cube.displacement_m", "m")),
                    body_hud((0, "Loaded pusher", 0), (1, "Cube", 1)), title="10 kN/m · no feed-forward"),
-        "D2": Shot(lambda: interaction.measure("carry")[1], (2.3, 0, .45), (0, -7.6, 3.2),
+        "D2": Shot(partial(interaction_case, "carry"), (2.3, 0, .45), (0, -7.6, 3.2),
                    (metric("Final payload travel", "points.0.payload.travel_m", "m"),
                     metric("Final payload lag", "points.0.payload.lag_mm", "mm"),
                     metric("Peak carrier error", "points.0.carrier.err_max_mm", "mm")),
