@@ -136,7 +136,7 @@ def adapt(item):
     params.update(dt_s=raw.get("physics_dt"), gravity=raw.get("gravity", laws.G),
                   source_json=str(source.relative_to(ROOT)))
     result = dict(schema=SCHEMA, item=item, engine="isaac", engine_version={"isaac_sim": raw["isaac_variant"]},
-                  driver=f"src/script/{driver}.py", git_sha=(REF / "SHA").read_text().strip(),
+                  driver=f"src/script/{driver}.py", git_sha=(REF / "SHA").read_text().splitlines()[0],
                   image=None, timestamp_utc=None, params=params, measurements=data,
                   laws=laws.grade(item, params, data, "isaac"), checks=[], expected_engine_differences=[],
                   artifacts=dict(png=[], mp4=None, trace=None), error=raw.get("error"))

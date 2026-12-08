@@ -1,0 +1,143 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "analytic-collision-import",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_collision_import.py",
+  "git_sha": "f17d38d0b5a49189261a4a41a5c4a85c74f5a2b8",
+  "image": "yunchien/gazebo-fe914c27:stream",
+  "timestamp_utc": "2026-12-08T16:51:53.026784+00:00",
+  "params": {
+    "gravity": 9.81,
+    "authored_boxes": [
+      {
+        "name": "cb_a",
+        "size_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "local_xyz_m": [
+          0.3,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "cb_b",
+        "size_m": [
+          0.1,
+          0.4,
+          0.1
+        ],
+        "local_xyz_m": [
+          -0.3,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "cb_c",
+        "size_m": [
+          0.15,
+          0.15,
+          0.3
+        ],
+        "local_xyz_m": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    ]
+  },
+  "measurements": {
+    "colliders": [
+      {
+        "name": "base_link_collision",
+        "parent_link": "base_link",
+        "geometry": "box",
+        "size_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "local_xyz_m": [
+          0.3,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "base_link_collision_1",
+        "parent_link": "base_link",
+        "geometry": "box",
+        "size_m": [
+          0.1,
+          0.4,
+          0.1
+        ],
+        "local_xyz_m": [
+          -0.3,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "base_link_collision_2",
+        "parent_link": "base_link",
+        "geometry": "box",
+        "size_m": [
+          0.15,
+          0.15,
+          0.3
+        ],
+        "local_xyz_m": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      }
+    ],
+    "collider_count": 3
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "three_colliders_retained",
+      "value": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "id": "all_analytic_link_boxes",
+      "value": [
+        "box",
+        "box",
+        "box"
+      ],
+      "pass": true
+    },
+    {
+      "id": "dimensions_and_offsets_retained",
+      "pass": true
+    },
+    {
+      "id": "matches_isaac_analytic_colliders",
+      "reference": "test/isaac_ref/analytic-collision-import.json",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}
