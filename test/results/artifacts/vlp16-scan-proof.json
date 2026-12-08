@@ -1,0 +1,25 @@
+{
+  "ros_domain_id": 218,
+  "gz_partition": "vlp16-545dfb03ebf84aa1a8518064d0742f27",
+  "discovery": "LOCALHOST",
+  "capture": "X11 screen pixels from the live scan window",
+  "software_requested": false,
+  "fps": 60,
+  "frames": 360,
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "6.000000",
+    "nb_read_frames": "360"
+  },
+  "mpdecimate": {
+    "filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "frames_retained": 360
+  },
+  "source_sha256_unique": 360,
+  "source_timestamp_span_seconds": 5.990462649,
+  "average_source_fps": 59.92859333826721,
+  "median_source_frame_spacing_ms": 16.636046,
+  "distinct_live_scan_stamps": 61,
+  "video_sha256": "7c997c8239df77e3f5b2294c19eea5a23d7c387f49abe08359e9831a74f07fbf"
+}
