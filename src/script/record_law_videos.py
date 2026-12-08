@@ -5,6 +5,7 @@ from bisect import bisect_left
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import partial
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -127,6 +128,12 @@ def joint_hud(*labels):
 def body_hud(*entries):
     return lambda _, joints, bodies: bodies_x([(i, label) for i, label, _ in entries],
                                             [origin for _, _, origin in entries], bodies)
+
+
+def planar_contact_hud(_, joints, bodies):
+    x, y, z = bodies[0][:3]
+    contact = "contact" if bodies[0][8] else "airborne"
+    return f"x={x:+.3f} m   y={y:+.3f} m   center z={z * 1000:.1f} mm   |   {contact}"
 
 
 def carry_hud(warmup, time, joints, bodies):
@@ -279,7 +286,8 @@ def capture(shot, directory):
         visual.camera(world, directory, eye, shot.aim, SIZE, .85,
                       0 if world.dt >= 1 / FPS else shot.camera_rate, stamped=True)
         world.camera_output = directory
-        rows = run(world, headless_rendering=True, timeout=900)
+        kwargs.update(headless_rendering=True, timeout=900)
+        rows = run(world, **kwargs)
         recorded.append((world.dt, rows))
         return rows
 
@@ -288,6 +296,8 @@ def capture(shot, directory):
     (dt, rows), = recorded
     paths = sorted(directory.glob("*.ppm"), key=lambda path: int(path.stem))
     start, end = shot.window or (0, len(rows) * dt)
+    if "command_start_sim_s" in record:
+        end = record["command_start_sim_s"] + planar_cmd_vel.DURATION
     end = min(end, len(rows) * dt)
     frames = []
     for path, time in camera_frames(paths, start, end):
@@ -317,6 +327,12 @@ def footage(item, shots, temp, movie):
     for (shot, reference), folder in zip(shots, capture_dirs):
         actual, frames = capture(shot, folder)
         caption, metrics = result_hud(shot.metrics, actual, reference)
+        if item == "planar-cmd-vel":
+            metrics.update(ros_domain_id=actual["ros_domain_id"], gz_partition=actual["gz_partition"],
+                           command_start_sim_s=actual["command_start_sim_s"],
+                           command_contact_samples=actual["command_contact_samples"],
+                           source_frames=[dict(stamp_ns=int(path.stem), sha256=sha256(path.read_bytes()).hexdigest())
+                                          for path, _, _ in frames])
         comparisons[shot.title] = metrics
         tracks.append((shot, caption, frames))
     index = 0
@@ -430,11 +446,11 @@ def selected_shots(item, reference, event_clock=False):
     if item == "planar-cmd-vel":
         return [
             (Shot(lambda command=command: planar_cmd_vel.run_case(command),
-                  (1, .75, .1), (2, -3.5, 4),
+                  (1, .75, .1), (.5, -4, 2),
                   (metric("Position error", "position_error_m", "m"),
                    metric("Heading error", "heading_error_rad", "rad")),
-                  body_hud((0, "Chassis", 0)), title=f"{name} via ROS 2 /cmd_vel",
-                  window=(.05, 4.55)), reference["cases"][index])
+                  planar_contact_hud, title=f"{name} via ROS 2 /cmd_vel",
+                  window=(.05, 5)), reference["cases"][index])
             for index, (name, command) in enumerate(planar_cmd_vel.CASES)
         ]
     if item == "C-221":
@@ -477,7 +493,18 @@ def record_item(item, output, event_clock=False):
     for number, time in enumerate(frame_review_times(item, duration, event_clock), 1):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(time), "-i", str(movie), "-frames:v", "1",
                         str(output / f"{movie.stem}-{number}.png")], check=True)
-    (output / f"{movie.stem}.json").write_text(json.dumps(dict(duration_s=duration, checks=checks), indent=2) + "\n")
+    proof = dict(duration_s=duration, checks=checks)
+    if item == "planar-cmd-vel":
+        progress = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-nostats", "-progress", "pipe:1", "-i", str(movie),
+            "-vf", "mpdecimate=hi=0:lo=0:frac=0", "-fps_mode", "passthrough", "-f", "null", "-",
+        ], text=True)
+        kept = int([line.partition("=")[2] for line in progress.splitlines() if line.startswith("frame=")][-1])
+        if kept != int(stream["nb_frames"]):
+            raise RuntimeError(f"duplicate encoded frames in {movie}")
+        proof.update(ffprobe=probe, mpdecimate=dict(filter="hi=0:lo=0:frac=0", frames_kept=kept),
+                     video_sha256=sha256(movie.read_bytes()).hexdigest())
+    (output / f"{movie.stem}.json").write_text(json.dumps(proof, indent=2) + "\n")
 
 
 def main():

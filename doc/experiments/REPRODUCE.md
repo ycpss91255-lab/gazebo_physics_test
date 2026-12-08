@@ -5,7 +5,7 @@ Run from the repository root with the Jazzy Gazebo test image. The results were 
 ```bash
 export PHYSICS_IMAGE=cyc/gazebo:test
 in_gazebo() {
-  docker run --rm --label owner=gazebo-physics-r3 \
+  docker run --rm --label "owner=${PHYSICS_OWNER:-gazebo-physics-r3}" \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
@@ -222,6 +222,18 @@ The native variant authors the spring reference, stiffness and damping with SDF 
 For a fixed spring reference `r`, DART supplies `k(r − q) − d qdot` implicitly. The probe adds only `k(q_target − r) + d qdot_target`. Adding the terms yields the commanded spring and damper equation for uncapped drives, including A-227's changing target, while leaving the feedback in DART's coupled implicit solve. No joint state is reset. A-219's two held cases compare equilibrium droop. Passive forces bypass the commanded-force cap, so capped transients and the 49.05 N stall have no native effort-clamp verdict. The comparison preserves the explicit PD results and records solver aborts where no numeric measurement exists.
 
 The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulative sag for A-227. These are +159.07% and −2.24% from the Isaac recordings, respectively. At 5 kN/m A-212 agrees within 1%. The high-gain A-212 discrepancy remains even when the drive is implicit because DART's static equilibrium follows mg/k. The native A-227 coupling peak for the middle joint is about 36.0 mm versus 45.2 mm in Isaac, so agreement on equilibrium does not imply agreement on the transient. [Comparison](../COMPARISON.md)
+
+## Planar chassis via ROS 2
+
+```bash
+export PHYSICS_OWNER=gazebo_physics_test-106
+in_gazebo python3 src/script/exp_planar_cmd_vel.py --out test/results/planar-cmd-vel.json
+in_gazebo python3 src/script/record_law_videos.py --out .demo-artifacts/planar --item planar-cmd-vel
+```
+
+Use a Jazzy image with Gazebo Harmonic, `ros-jazzy-ros-gz-bridge`, and the probe built as above. The recording also requires ogre2 headless rendering, FFmpeg, Pillow and DejaVu Sans. Each trial allocates a nonzero ROS domain, uses localhost discovery, and assigns a unique Gazebo partition. Its result records both identifiers and the publisher timestamps.
+
+The 0.15 m tall box drops under gravity from a center height of 0.100 m onto the floor. The external publisher waits at least one simulated second and sends the trial twist at 10 Hz. Both surfaces use `mu=mu2=0.5`. The probe checks ground contact and center height in the final 0.25 s before the command and throughout the four-second command interval. [Results and chart](charts/planar-cmd-vel.md)
 
 ## Verification and comparison
 

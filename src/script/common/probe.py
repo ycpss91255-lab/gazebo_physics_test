@@ -119,12 +119,13 @@ class World:
           {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
-    def run(self, *, headless_rendering=False, timeout=300):
+    def run(self, *, headless_rendering=False, timeout=300, env=None):
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
-            env = dict(os.environ, GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
-                       GZ_SIM_SYSTEM_PLUGIN_PATH=os.environ.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
+            env = dict(os.environ if env is None else env)
+            env.update(GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
+                       GZ_SIM_SYSTEM_PLUGIN_PATH=env.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps), *self.sim_options]
             if headless_rendering:
                 command.append("--headless-rendering")
