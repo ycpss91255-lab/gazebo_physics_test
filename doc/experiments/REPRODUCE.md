@@ -35,6 +35,14 @@ The 2 s motion phase samples while the plate is moving. The velocity-bearing lan
 in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
 ```
 
+Set a nonzero, unused `ROS_DOMAIN_ID`, set `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`, and pass both variables through Docker for a NUC run. The driver records the domain and assigns a separate Gazebo partition to each world. Each case's `trace` records `time_s` and `position_m` after every step.
+
+Generate the chart from the recorded result with Python and Matplotlib.
+
+```bash
+python3 tools/plot_a212.py test/results/A-212.json doc/experiments/charts/A-212-sag-time.png
+```
+
 The five stiffnesses give approximately 19.62, 9.81, 0.981, 0.1962, and 0.0981 mm of sag. The slope is −1, compared with −1.156 in the pinned Isaac sweep. At 1 MN/m, the numerical spread across four damping factors is far below 0.001 mm. The pinned Isaac recording gives 0.0379 mm at the highest stiffness and about 0.072 mm spread across its damping control. [Gazebo result](../../test/results/A-212.json) · [Isaac recording](../../test/isaac_ref/A-212-sag.json)
 
 ## A-227
