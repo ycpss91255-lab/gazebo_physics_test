@@ -1,11 +1,11 @@
-# Reproduce round-one experiments
+# Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `cyc/gazebo:test`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `cyc/gazebo:test`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. The optional MP4 encoder is selected by `PHYSICS_FFMPEG` or found on `PATH`.
 
 ```bash
 export PHYSICS_IMAGE=cyc/gazebo:test
 in_gazebo() {
-  docker run --rm --label owner=gazebo-physics-r1 \
+  docker run --rm --label owner=gazebo-physics-r2 \
     -e PHYSICS_IMAGE -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
@@ -83,7 +83,7 @@ The velocity-bearing free link and static teleport track the six-second translat
 in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --out test/results/B-218.json
 ```
 
-The measured state-overwrite thresholds bracket the predicted boundary within 10% at μ = 0.2, 0.5, and 1.0. The carried lag matches the Coulomb prediction. At 0.6 m/s the teleport payload falls after moving about 0.249 m backward at μ = 0.5 and 1.0. The full-window movement is 8.3% of the 3 m plate travel, above the 5% control limit. The payload shows no measurable tangential motion before its footprint reaches the trailing edge. The JSON records plate velocity and the support, descent and landing checkpoints. [Result](../../test/results/B-218.json)
+The measured state-overwrite thresholds bracket the predicted boundary within 10% at μ = 0.2, 0.5, and 1.0. The carried lag matches the Coulomb prediction. The teleport control grades maximum horizontal payload excursion while its nominal footprint is fully supported, divided by total plate travel. The limit is strictly below 5%. Both ports use the same footprint boundary. Gazebo measures zero excursion in this phase. At μ = 0.5 and 0.6 m/s the moving trailing edge passes the payload centre, the payload tips and gains backward velocity while still touching the plate, then rotates and lands. The final excursion is −0.249 m, or 8.3% of plate travel. The full-sweep fraction is reported for context. The signed velocity, pitch and contact checkpoints in the JSON identify the change of phase. [Result](../../test/results/B-218.json)
 
 Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The side-by-side video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5.
 
@@ -91,7 +91,7 @@ Record the two velocity-bearing lanes from the ogre2 camera after building the p
 bash script/ci/record_demo.sh
 ```
 
-The output is `.demo-artifacts/demo.mp4`. Attach it inline in the pull request.
+The carry video is written to `.demo-artifacts/demo.mp4`.
 
 ## B-220
 
@@ -101,13 +101,79 @@ in_gazebo python3 src/script/exp_l2_push_dynamic.py --out test/results/B-220.jso
 
 The state-overwrite lane keeps the peak plate error to 4.05 × 10⁻¹⁰ m, moves the cube 1.216 m, and peaks at 0.400 m/s. The teleport tracks exactly and the cube remains on the ground with negligible displacement. The comparison records the native SDF flag, overwrite and heavy-servo trials and explains the original servo speed spike. [Result](../../test/results/B-220.json)
 
+## C-221
+
+```bash
+in_gazebo python3 src/script/exp_l2_loop_joint_boundary.py --out test/results/C-221.json
+```
+
+DART’s fixed-link tree and detachable loop weld held the 0.6 m offset to recorded precision across 1, 10, 100 and 1000 kg. The spring seam gave 0.981, 9.809 and 98.097 mm for 1, 10 and 100 kg at 10 kN/m. The impulse and smooth ramp runs use the same static and motion measurements. [Result](../../test/results/C-221.json)
+
+## C-229
+
+```bash
+in_gazebo python3 src/script/exp_l2_base_carries_arm.py --out test/results/C-229.json
+```
+
+The jointed arm followed its pivot. At 5 m/s² the acceleration peaks were 0.003969 and 0.0003997 rad for 1 and 10 kN·m/rad. The independently simulated nested arm travelled 0 m under the world-prismatic servo and 2.5 m when the parent model was teleported. [Result](../../test/results/C-229.json)
+
+## D1
+
+```bash
+in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode push --out test/results/D1.json
+```
+
+The unloaded noFF lag is 8.000, 2.530, 0.800 and 0.253 mm at 10 kN/m through 10 MN/m. Loaded minus unloaded lag gives a back-off slope of approximately −1 in both lanes. The DART law scene uses zero additional velocity damping on the cube, so the measured resistance is ground friction. Isaac’s coarse implicit-drive result reports maxima, and its feed-forward target was ineffective. [Gazebo result](../../test/results/D1.json) · [Isaac recording](../../test/isaac_ref/D1-l25-push.json)
+
+## D2
+
+```bash
+in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode carry --out test/results/D2.json
+```
+
+The payload remained on the carrier throughout delivery. Final lag is below 0.001 mm across gains and drive modes. The maximum noFF carrier error at 10 kN/m is about 37.42 mm. The solver joint position resolves the small FF errors without the micrometre-scale granularity of the published link transform. The ODE integrates the loading in error coordinates with a 2 kg effective mass. Isaac’s coarse run instead shows 154–204 mm delivery lag from 100 kN/m through 10 MN/m. [Gazebo result](../../test/results/D2.json) · [Isaac recording](../../test/isaac_ref/D2-l25-carry.json)
+
+## D1 visualization
+
+```bash
+in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out test/results/D1-viz.json
+bash script/ci/record_demo.sh d1
+```
+
+The ogre2 renderer captures 32 views per gain at the Isaac trace’s sampling times. The green marker’s left face follows the commanded front face. The two lanes use 10 kN/m and 1 MN/m. Each panel includes the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
+
+## Issue 209 visual and metric acceptance
+
+```bash
+in_gazebo python3 src/script/exp_visual_metric_acceptance.py --out test/results/209.json
+```
+
+The probe inventories 148 boxes, 5 diffuse materials and one camera from the ECM. The scene ambient substitutes for the dome and the directional key contributes the second light. The four forklift pieces match the authored bounding boxes and positions, and all four project into the camera frame. [Result](../../test/results/209.json) · [Frame](../../test/results/artifacts/209-frame.png)
+
+## Issue 94 Model A
+
+```bash
+in_gazebo python3 src/script/exp_modela_stability.py --out test/results/94.json
+```
+
+The Gazebo primitive uses the specified rigid chassis links, world x/y/yaw joints and a 15 kg pallet. Chassis tracking from solver joint coordinates is below 10⁻⁶ m. The link-pose publication error is also recorded. The pallet moves approximately 4.69 m and every dynamic body settles below 0.05 m/s. [Result](../../test/results/94.json)
+
+## Isaac-matched lane
+
+```bash
+in_gazebo python3 src/script/run_all.py --isaac-matched
+in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --isaac-matched --out test/results/isaac-matched/B-218.json
+```
+
+The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, force-driven Gazebo tests use a backward-Euler force update to keep the configured k and d stable. The resulting response remains specific to DART and its force and joint-limit implementation. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
+
 ## Verification and comparison
 
 ```bash
 PYTHONPATH=src/script python3 -m pytest -q test/unit
 in_gazebo env PYTHONPATH=src/script python3 -m pytest -q test/integration
 sha256sum --check test/laws.sha256
-python3 tools/compare.py
+python3 tools/compare.py --peer /path/to/mujoco_physics_test/test/results
 python3 tools/isaac_adapter.py A-212 --out /tmp/isaac-A-212.json
 ```
 

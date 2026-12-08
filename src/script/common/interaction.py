@@ -69,9 +69,11 @@ def push_points(samples, commands, points, k, dt, start):
         free_lag = [1000 * (cmd - row[2][control[2]][0]) for cmd, row in zip(commands, samples)]
         loaded, free = mean(load_lag[window]), mean(free_lag[window])
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
-                            control=dict(steady_lag_mm=free, max_lag_mm=max(free_lag),
+                            control=dict(steady_lag_mm=free, max_lag_mm=max(map(abs, free_lag)),
                                          predicted_lag_mm=2000 * SPEED / math.sqrt(k) if lane == "noFF" else 0),
-                            cube=dict(steady_lag_mm=loaded, max_lag_mm=max(load_lag),
+                            cube=dict(steady_lag_mm=loaded, max_lag_mm=max(map(abs, load_lag)),
+                                      max_contact_lag_mm=max((abs(load_lag[i]) for i in contacts), default=0),
+                                      settle_lag_mm=mean(map(abs, load_lag[end:])) if end < len(load_lag) else None,
                                       contact_backoff_mm=loaded-free, predicted_backoff_mm=500 * laws.G / k,
                                       contact_frames=len(contacts), displacement_m=cube[-1][0]-1,
                                       peak_speed_mps=max(body[7] for body in cube), final_z_m=cube[-1][2])))

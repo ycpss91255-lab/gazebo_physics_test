@@ -102,7 +102,7 @@ def statistics(image):
     low, high = luminance.getextrema()
     return dict(mean_lum=ImageStat.Stat(luminance).mean[0],
                 nonblack_frac=sum(luminance.histogram()[12:]) / (rgb.width * rgb.height),
-                channel_std=mean(ImageStat.Stat(rgb).stddev), lum_span=high-low)
+                channel_std=min(ImageStat.Stat(rgb).stddev), lum_span=high-low)
 
 
 def artifact_directory():
@@ -147,7 +147,7 @@ def visual_metric(isaac_matched=False):
     with Image.open(png) as image:
         frame = statistics(image)
     # The scene ambient light replaces the Isaac dome. Ogre materials are inline.
-    inventory = dict(cubes=len(boxes), lights=manifest["lights"]+1, cameras=manifest["cameras"], materials=5)
+    inventory = dict(cubes=len(boxes), lights=manifest["lights"]+1, cameras=manifest["cameras"], materials=manifest["materials"])
     return (dict(dt_s=world.dt, steps=world.steps, isaac_matched=isaac_matched),
             dict(inventory=inventory, parts=parts, frame=frame, png=relative(png),
                  artifacts=dict(png=[relative(png)])), [], [])

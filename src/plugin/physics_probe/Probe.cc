@@ -4,6 +4,8 @@
 #include <functional>
 #include <iomanip>
 #include <memory>
+#include <set>
+#include <tuple>
 #include <string>
 #include <vector>
 
@@ -20,6 +22,7 @@
 #include <gz/sim/components/Camera.hh>
 #include <gz/sim/components/Geometry.hh>
 #include <gz/sim/components/Light.hh>
+#include <gz/sim/components/Material.hh>
 #include <gz/sim/components/Visual.hh>
 #include <gz/sim/components/Pose.hh>
 #include <gz/sim/components/ContactSensorData.hh>
@@ -255,7 +258,15 @@ class Probe final : public System, public ISystemConfigure,
     std::size_t lights = 0;
     ecm.Each<c::Camera>([&](const Entity &, const c::Camera *) { ++cameras; return true; });
     ecm.Each<c::Light>([&](const Entity &, const c::Light *) { ++lights; return true; });
+    std::set<std::tuple<float, float, float, float>> colors;
+    ecm.Each<c::Visual, c::Material>(
+      [&](const Entity &, const c::Visual *, const c::Material *material) {
+        const auto color = material->Data().Diffuse();
+        colors.emplace(color.R(), color.G(), color.B(), color.A());
+        return true;
+      });
     manifest << "{\"cameras\":" << cameras << ",\"lights\":" << lights
+             << ",\"materials\":" << colors.size()
              << ",\"boxes\":[";
     const char *separator = "";
     ecm.Each<c::Visual, c::Geometry, c::ParentEntity>(
