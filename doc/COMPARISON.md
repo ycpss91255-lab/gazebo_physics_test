@@ -1,73 +1,62 @@
-# Physics comparison
+# Three-engine physics comparison
 
-Isaac recording revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-MuJoCo peer revision `bea1736495c3f454a5ad199a2149b3cc6e3cb8e0`.
-Gazebo and MuJoCo recording versions, source revisions, images and UTC dates appear below.
-Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.
+- Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
+- Gazebo (dartsim) · d746657d94ce840acbf51f64fa313ef565a82581 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
+- MuJoCo 3.12 · bea1736495c3f454a5ad199a2149b3cc6e3cb8e0 · mujoco-physics-r3:065da2adb311
+- MuJoCo hardware AMD Ryzen 9 5950X, x86-64 Linux · run date 2026-12-08
 
-## P0 · Velocity semantics
+Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.
 
-Travel = plate travel − v²/(2μg), within 10%. Teleport travel < 5%.
+## P0 — Velocity semantics
 
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `03b3b69357510de28f8d5d2fe1d85ab5e3b75503`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T03:38:59.367346+00:00.
-MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:46:11.098745+00:00.
+Payload travel = plate travel − v²/(2μg). Teleport travel < 5%.
 
-[Gazebo result](../test/results/P0.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/P0.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| payload_travel_mu_0.2_v_0.5 | 0.9362895 · rel 0.1 | — | 0.9365394 (Δ +0.02669%) ✓ | 0.9355871 (Δ -0.07502%) ✓ |
-| payload_travel_mu_0.2_v_1.8 | 2.774312 · rel 0.1 | — | 2.775212 (Δ +0.03244%) ✓ | 2.773329 (Δ -0.03544%) ✓ |
-| payload_travel_mu_0.5_v_0.5 | 0.9745158 · rel 0.1 | — | 0.9747657 (Δ +0.02564%) ✓ | 0.9743191 (Δ -0.02018%) ✓ |
-| payload_travel_mu_0.5_v_1.8 | 3.269725 · rel 0.1 | — | 3.270625 (Δ +0.02752%) ✓ | 3.270293 (Δ +0.01738%) ✓ |
-| teleport_mu_0.2_v_0.5 | 0.05 · strict upper bound | — | 0 (Δ -0.05) ✓ | 2.694401e-06 (Δ -0.05) ✓ |
-| teleport_mu_0.2_v_1.8 | 0.05 · strict upper bound | — | 0.008357338 (Δ -0.04164) ✓ | 0.02537554 (Δ -0.02462) ✓ |
-| teleport_mu_0.5_v_0.5 | 0.05 · strict upper bound | — | 0 (Δ -0.05) ✓ | 2.019701e-05 (Δ -0.04998) ✓ |
-| teleport_mu_0.5_v_1.8 | 0.05 · strict upper bound | — | 0.01030475 (Δ -0.0397) ✓ | 0.02147867 (Δ -0.02852) ✓ |
+| payload_travel_mu_0.2_v_0.5 | Gazebo 0.93629 / MuJoCo 0.93629 | — | 0.936539 (+0.0%) ✔ | 0.935587 (-0.1%) ✔ |
+| payload_travel_mu_0.2_v_1.8 | Gazebo 2.77431 / MuJoCo 2.77431 | — | 2.77521 (+0.0%) ✔ | 2.77333 (-0.0%) ✔ |
+| payload_travel_mu_0.5_v_0.5 | Gazebo 0.974516 / MuJoCo 0.974516 | — | 0.974766 (+0.0%) ✔ | 0.974319 (-0.0%) ✔ |
+| payload_travel_mu_0.5_v_1.8 | Gazebo 3.26972 / MuJoCo 3.26972 | — | 3.27062 (+0.0%) ✔ | 3.27029 (+0.0%) ✔ |
+| teleport_mu_0.2_v_0.5 | 0.05 | — | 0 (-100.0%) ✔ | 2.6944e-06 (-100.0%) ✔ |
+| teleport_mu_0.2_v_1.8 | 0.05 | — | 0.00835734 (-83.3%) ✔ | 0.0253755 (-49.2%) ✔ |
+| teleport_mu_0.5_v_0.5 | 0.05 | — | 0 (-100.0%) ✔ | 2.0197e-05 (-100.0%) ✔ |
+| teleport_mu_0.5_v_1.8 | 0.05 | — | 0.0103047 (-79.4%) ✔ | 0.0214787 (-57.0%) ✔ |
 | **Law pass** | | **N/A** | **PASS** | **PASS** |
 
-Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and velocity overwrite as B-215, B-218, and B-220.
+A mocap plate gives zero solver velocity.
 
-## A-212 · Single-joint sag
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/P0.json)
 
-Sag = mg/k within 2%, log slope −1 ±0.02, drift ≤0.001 mm, damping spread ≤1%.
+[MuJoCo measurements](../test/results/P0.json)
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `52dbe5c32697b58313f6fe753094adf3e97b12b2`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:04:09.134964+00:00.
-MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:46:35.004539+00:00.
+## A-212 — Single-joint sag
 
-[Gazebo result](../test/results/A-212.json)
-[Isaac recording](../test/isaac_ref/A-212-sag.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/A-212.json)
+Droop = mg/k within 2%. Log-log slope −1 ± 0.02. Damping spread ≤ 1%.
 
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| droop_5000.0 | 19.62 · rel 0.02 | 19.43232 (Δ -0.9566%) ✓ | — | — |
-| drift_5000.0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | — | — |
-| droop_10000.0 | 9.81 · rel 0.02 | 9.630191 (Δ -1.833%) ✓ | — | — |
-| drift_10000.0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | — | — |
-| droop_100000.0 | 0.981 · rel 0.02 | 0.8564472 (Δ -12.7%) ✗ | — | — |
-| drift_100000.0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | — | — |
-| droop_500000.0 | 0.1962 · rel 0.02 | 0.1175284 (Δ -40.1%) ✗ | — | — |
-| drift_500000.0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | — | — |
-| droop_1000000.0 | 0.0981 · rel 0.02 | 0.03786683 (Δ -61.4%) ✗ | — | — |
-| drift_1000000.0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | — | — |
-| slope | [-1.02, -0.98] · inclusive interval | -1.155924 (Δ to band -0.1359) ✗ | -1 (Δ to band +0) ✓ | -1 (Δ to band +0) ✓ |
-| damping_independence | 0.000981 · upper bound and verdict | 0.07161498 (Δ +0.07063) ✗ | 9.436896e-13 (Δ -0.000981) ✓ | 1.165734e-12 (Δ -0.000981) ✓ |
-| droop_5000 | 19.62 · rel 0.02 | — | 19.62 (Δ +5.507e-12%) ✓ | 19.62 (Δ -4.396e-12%) ✓ |
-| drift_5000 | [0, 0.001] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| droop_10000 | 9.81 · rel 0.02 | — | 9.81 (Δ +8.327e-12%) ✓ | 9.81 (Δ -1.843e-12%) ✓ |
-| drift_10000 | [0, 0.001] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| droop_100000 | 0.981 · rel 0.02 | — | 0.981 (Δ +2.929e-11%) ✓ | 0.981 (Δ -2.165e-11%) ✓ |
-| drift_100000 | [0, 0.001] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| droop_500000 | 0.1962 · rel 0.02 | — | 0.1962 (Δ +1.594e-10%) ✓ | 0.1962 (Δ -9.522e-11%) ✓ |
-| drift_500000 | [0, 0.001] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| droop_1000000 | 0.0981 · rel 0.02 | — | 0.0981 (Δ +2.726e-10%) ✓ | 0.0981 (Δ -2.367e-10%) ✓ |
-| drift_1000000 | [0, 0.001] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
+| droop_5000 | 19.62 | 19.4323 (-1.0%) ✔ | 19.62 (+0.0%) ✔ | 19.62 (-0.0%) ✔ |
+| drift_5000 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| droop_10000 | 9.81 | 9.63019 (-1.8%) ✔ | 9.81 (+0.0%) ✔ | 9.81 (-0.0%) ✔ |
+| drift_10000 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| droop_100000 | 0.981 | 0.856447 (-12.7%) ✘ | 0.981 (+0.0%) ✔ | 0.981 (-0.0%) ✔ |
+| drift_100000 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| droop_500000 | 0.1962 | 0.117528 (-40.1%) ✘ | 0.1962 (+0.0%) ✔ | 0.1962 (-0.0%) ✔ |
+| drift_500000 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| droop_1000000 | 0.0981 | 0.0378668 (-61.4%) ✘ | 0.0981 (+0.0%) ✔ | 0.0981 (-0.0%) ✔ |
+| drift_1000000 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| slope | [-1.02, -0.98] | -1.15592 (Δ from band -0.136) ✘ | -1 (Δ from band +0) ✔ | -1 (Δ from band +0) ✔ |
+| damping_independence | 0.000981 | 0.071615 (+7200.2%) ✘ | 9.4369e-13 (-100.0%) ✔ | 1.16573e-12 (-100.0%) ✔ |
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-Isaac’s fit is −1.156. DART’s implicit spring at 1/60 s still gives mg/k. The PhysX-specific high-gain deviation has an unresolved cause.
+Isaac high-stiffness sag and damping dependence deviate. Hypothesis: PhysX-specific drive handling.
+At the law-test step size the explicit proportional drive reproduces mg/k across the damping sweep.
+
+[Isaac measurements](../test/isaac_ref/A-212-sag.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-212.json)
+
+[MuJoCo measurements](../test/results/A-212.json)
 
 ### Isaac-matched measurements
 
@@ -125,45 +114,33 @@ At Isaac’s 1/60 s step, MuJoCo’s explicit drive is unstable at k = 1e6 for d
 
 MuJoCo reported solver instability at gains 1e+06. Those resets leave no comparable measurement.
 
-## A-212 load lane (#184)
+## A-227 — Serial sag and coupling
 
-A 10 kg payload transmits its weight through contact to a 0.1 kg lift. The predicted droop is the total weight divided by stiffness, with a 2% band.
+Joint sag = supported weight/k within 5%. Held joints deviate and recover.
 
-| Quantity | Isaac | Gazebo (DART) | MuJoCo | Law prediction | Verdict |
-|---|---:|---:|---:|---:|---|
-| L2.5 droop at 100,000 N/m (mm) | 0.992 | 0.99081 | 0.99081 | 0.99081 ±2% | All pass |
-| L3 droop at 5,000 N/m (mm) | 19.72 | 19.81620 | 19.81620 | 19.81620 ±2% | All pass |
-| Mean payload contact force (N) | no record | 98.1 | 98.1 | 98.1 ±2% | Gazebo and MuJoCo pass |
-
-Isaac droop values are the #184 revalidation values in the R8 handoff.
-
-## A-227 · Serial-joint sag
-
-Sag = supported weight / k within 5%. Held joints move >1 mm and return within 0.05 mm.
-
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `a138d9f5ce5590b372ae367f71dcc4c271f501a5`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:45:35.381339+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:43.337684+00:00.
-
-[Gazebo result](../test/results/A-227.json)
-[Isaac recording](../test/isaac_ref/A-227-multijoint.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/A-227.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| accumulation_ratio | 1 · rel 0.05 | 1.022879 (Δ +2.288%) ✓ | 1 (Δ +1.998e-13%) ✓ | 1 (Δ -1.11e-14%) ✓ |
-| moved_joint_shortfall | 29.43 · rel 0.05 | 30.37122 (Δ +3.198%) ✓ | 29.43 (Δ -6.573e-12%) ✓ | 29.43 (Δ -6.75e-12%) ✓ |
-| sag_joint_0 | 29.43 · rel 0.05 | 30.35053 (Δ +3.128%) ✓ | 29.43 (Δ +2.22e-13%) ✓ | 29.43 (Δ +4.441e-14%) ✓ |
-| drift_joint_0 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| sag_joint_1 | 19.62 · rel 0.05 | 20.04693 (Δ +2.176%) ✓ | 19.62 (Δ +2.442e-13%) ✓ | 19.62 (Δ +6.661e-14%) ✓ |
-| drift_joint_1 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| sag_joint_2 | 9.81 · rel 0.05 | 9.809218 (Δ -0.007968%) ✓ | 9.81 (Δ +4.441e-14%) ✓ | 9.81 (Δ -3.442e-13%) ✓ |
-| drift_joint_2 | [0, 0.001] · inclusive interval | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| transient_joint_1 | 1 · strict lower bound | 45.23207 (Δ +44.23) ✓ | 44.34551 (Δ +43.35) ✓ | 44.21755 (Δ +43.22) ✓ |
-| residual_joint_1 | 0.05 · strict upper bound | 0.002250075 (Δ -0.04775) ✓ | 4.510281e-14 (Δ -0.05) ✓ | 8.326673e-14 (Δ -0.05) ✓ |
-| transient_joint_2 | 1 · strict lower bound | 29.09824 (Δ +28.1) ✓ | 29.33269 (Δ +28.33) ✓ | 29.1318 (Δ +28.13) ✓ |
-| residual_joint_2 | 0.05 · strict upper bound | 0.001909211 (Δ -0.04809) ✓ | 5.030698e-14 (Δ -0.05) ✓ | 8.84709e-14 (Δ -0.05) ✓ |
+| accumulation_ratio | 1 | 1.02288 (+2.3%) ✔ | 1 (+0.0%) ✔ | 1 (-0.0%) ✔ |
+| moved_joint_shortfall | 29.43 | 30.3712 (+3.2%) ✔ | 29.43 (-0.0%) ✔ | 29.43 (-0.0%) ✔ |
+| sag_joint_0 | 29.43 | 30.3505 (+3.1%) ✔ | 29.43 (+0.0%) ✔ | 29.43 (+0.0%) ✔ |
+| drift_joint_0 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| sag_joint_1 | 19.62 | 20.0469 (+2.2%) ✔ | 19.62 (+0.0%) ✔ | 19.62 (+0.0%) ✔ |
+| drift_joint_1 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| sag_joint_2 | 9.81 | 9.80922 (-0.0%) ✔ | 9.81 (+0.0%) ✔ | 9.81 (-0.0%) ✔ |
+| drift_joint_2 | [0, 0.001] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| transient_joint_1 | 1 | 45.2321 (+4423.2%) ✔ | 44.3455 (+4334.6%) ✔ | 44.2175 (+4321.8%) ✔ |
+| residual_joint_1 | 0.05 | 0.00225008 (-95.5%) ✔ | 4.51028e-14 (-100.0%) ✔ | 8.32667e-14 (-100.0%) ✔ |
+| transient_joint_2 | 1 | 29.0982 (+2809.8%) ✔ | 29.3327 (+2833.3%) ✔ | 29.1318 (+2813.2%) ✔ |
+| residual_joint_2 | 0.05 | 0.00190921 (-96.2%) ✔ | 5.0307e-14 (-100.0%) ✔ | 8.84709e-14 (-100.0%) ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
+
+Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
+
+[Isaac measurements](../test/isaac_ref/A-227-multijoint.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-227.json)
+
+[MuJoCo measurements](../test/results/A-227.json)
 
 ### Isaac-matched measurements
 
@@ -208,38 +185,38 @@ Gazebo native spring uses DART’s implicit spring and damper with a target-forc
 
 Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
 
-## A-216 · Trajectory tracking
+## A-216 — Trajectory tracking
 
-Sine RMS matches the linear ODE within 10%, with decade slope −0.5 ±0.1.
+RMS within 10% of the zero-order-hold ODE reference. Decade slopes −0.5 ± 0.1.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `cf16203b95eb43143bbb2e470ad7182ff08d9f9c`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:15.881085+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:45.554710+00:00.
-
-[Gazebo result](../test/results/A-216.json)
-[Isaac recording](../test/isaac_ref/A-216-tracking.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/A-216.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| steady_state_28647.88975654116 | 1e-06 · strict upper bound | 5.364418e-07 (Δ -4.636e-07) ✓ | — | — |
-| steady_state_286478.89756541164 | 1e-06 · strict upper bound | 2.086163e-07 (Δ -7.914e-07) ✓ | — | — |
-| steady_state_2864788.9756541164 | 1e-06 · strict upper bound | 1.192093e-07 (Δ -8.808e-07) ✓ | — | — |
-| rms_decreases | True · strictly decreasing | [22.92845, 3.571548, 0.07503053] ✓ | [31.00767, 9.797464, 3.028036] ✓ | [31.0101, 9.798006, 3.028183] ✓ |
-| repeat_rms_spread_mrad | 1e-12 · strict upper bound | 0 (Δ -1e-12) ✓ | 0 (Δ -1e-12) ✓ | 0 (Δ -1e-12) ✓ |
-| repeat_ss_spread_mrad | 1e-12 · strict upper bound | 0 (Δ -1e-12) ✓ | 0 (Δ -1e-12) ✓ | 0 (Δ -1e-12) ✓ |
-| ode_and_scaling | None · Isaac uses overdamping and dt = 1/60 s | N/A (Isaac uses overdamping and dt = 1/60 s) | — | — |
-| steady_state_500 | 1e-06 · strict upper bound | — | 3.275158e-15 (Δ -1e-06) ✓ | 1.998401e-15 (Δ -1e-06) ✓ |
-| steady_state_5000 | 1e-06 · strict upper bound | — | 1.110223e-15 (Δ -1e-06) ✓ | 1.665335e-15 (Δ -1e-06) ✓ |
-| steady_state_50000 | 1e-06 · strict upper bound | — | 3.885781e-16 (Δ -1e-06) ✓ | 0 (Δ -1e-06) ✓ |
-| ode_rms_500 | 31.06375 · rel 0.1 | — | 31.00767 (Δ -0.1805%) ✓ | 31.0101 (Δ -0.1727%) ✓ |
-| ode_rms_5000 | 9.853084 · rel 0.1 | — | 9.797464 (Δ -0.5645%) ✓ | 9.798006 (Δ -0.559%) ✓ |
-| ode_rms_50000 | 3.08359 · rel 0.1 | — | 3.028036 (Δ -1.802%) ✓ | 3.028183 (Δ -1.797%) ✓ |
-| slope_0 | [-0.6, -0.4] · inclusive interval | — | -0.5003554 (Δ to band +0) ✓ | -0.5003655 (Δ to band +0) ✓ |
-| slope_1 | [-0.6, -0.4] · inclusive interval | — | -0.5099527 (Δ to band +0) ✓ | -0.5099556 (Δ to band +0) ✓ |
+| steady_state_28647.88975654116 | 1e-06 | 5.36442e-07 (-46.4%) ✔ | — | — |
+| steady_state_286478.89756541164 | 1e-06 | 2.08616e-07 (-79.1%) ✔ | — | — |
+| steady_state_2864788.9756541164 | 1e-06 | 1.19209e-07 (-88.1%) ✔ | — | — |
+| rms_decreases | true | [22.9285, 3.57155, 0.0750305] ✔ | [31.0077, 9.79746, 3.02804] ✔ | [31.0101, 9.79801, 3.02818] ✔ |
+| repeat_rms_spread_mrad | 1e-12 | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ |
+| repeat_ss_spread_mrad | 1e-12 | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ |
+| ode_and_scaling | — | N/A (Isaac uses overdamping and dt = 1/60 s) | — | — |
+| steady_state_500 | 1e-06 | — | 3.27516e-15 (-100.0%) ✔ | 1.9984e-15 (-100.0%) ✔ |
+| steady_state_5000 | 1e-06 | — | 1.11022e-15 (-100.0%) ✔ | 1.66533e-15 (-100.0%) ✔ |
+| steady_state_50000 | 1e-06 | — | 3.88578e-16 (-100.0%) ✔ | 0 (-100.0%) ✔ |
+| ode_rms_500 | Gazebo 31.0637 / MuJoCo 31.0637 | — | 31.0077 (-0.2%) ✔ | 31.0101 (-0.2%) ✔ |
+| ode_rms_5000 | Gazebo 9.85308 / MuJoCo 9.85308 | — | 9.79746 (-0.6%) ✔ | 9.79801 (-0.6%) ✔ |
+| ode_rms_50000 | Gazebo 3.08359 / MuJoCo 3.08359 | — | 3.02804 (-1.8%) ✔ | 3.02818 (-1.8%) ✔ |
+| slope_0 | [-0.6, -0.4] | — | -0.500355 (Δ from band +0) ✔ | -0.500365 (Δ from band +0) ✔ |
+| slope_1 | [-0.6, -0.4] | — | -0.509953 (Δ from band +0) ✔ | -0.509956 (Δ from band +0) ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-Isaac's damping ratio is 7.57 at dt = 1/60 s. Its slope describes the discretization regime.
+Discretization regime. Coarse steps and overdamping preclude the primary ODE and scaling checks.
+Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step.
+Isaac's overdamped, coarse-step tracking slope is a discretization regime.
+
+[Isaac measurements](../test/isaac_ref/A-216-tracking.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-216.json)
+
+[MuJoCo measurements](../test/results/A-216.json)
 
 ### Isaac-matched measurements
 
@@ -313,40 +290,40 @@ Uses Isaac's stored angular gains converted to SI and the recorded overdamping.
 
 MuJoCo reported solver instability at gains 2.86479e+06. Those resets leave no comparable measurement.
 
-## A-219 · Drive limits
+## A-219 — Drive limits
 
-Drive force = min(mg, Fmax) within 1%. Position settles and peaks within 2 mm of the upper limit.
+Hold at mg/k or stall under the force cap. Position overshoot ≤ 2 mm.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `a138d9f5ce5590b372ae367f71dcc4c271f501a5`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:45:40.755886+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:46.105401+00:00.
-
-[Gazebo result](../test/results/A-219.json)
-[Isaac recording](../test/isaac_ref/A-219-limits.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/A-219.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| held_0 | True · must hold | True ✓ | True ✓ | True ✓ |
-| hold_droop_0 | 0.981 · rel 0.02 | 0.8564889 (Δ -12.69%) ✗ | 0.981 (Δ +2.929e-11%) ✓ | 0.981 (Δ -1.599e-11%) ✓ |
-| drive_force_0 | 98.1 · rel 0.01 | N/A (Isaac measured the joint reaction) | 98.1 (Δ +0%) ✓ | 98.1 (Δ +0%) ✓ |
-| held_1 | True · must hold | True ✓ | True ✓ | True ✓ |
-| hold_droop_1 | 0.981 · rel 0.02 | 0.8564889 (Δ -12.69%) ✗ | 0.981 (Δ +2.929e-11%) ✓ | 0.981 (Δ -3.296e-11%) ✓ |
-| drive_force_1 | 98.1 · rel 0.01 | N/A (Isaac measured the joint reaction) | 98.1 (Δ +0%) ✓ | 98.1 (Δ +0%) ✓ |
-| lower_limit | [-2.005, -1.995] · inclusive interval | -1.999998 (Δ to band +0) ✓ | -2 (Δ to band +0) ✓ | -2.000207 (Δ to band +0) ✓ |
-| drive_force_2 | 49.05 · rel 0.01 | N/A (Isaac measured the joint reaction) | 49.05 (Δ +8.882e-13%) ✓ | 49.05 (Δ -3.331e-14%) ✓ |
-| settled_limit | [0.498, 0.502] · inclusive interval | 0.5013219 (Δ to band +0) ✓ | 0.5 (Δ to band +0) ✓ | 0.5000061 (Δ to band +0) ✓ |
-| peak_limit | [0, 2] · inclusive interval | 1.328588 (Δ to band +0) ✓ | 6.194689e-08 (Δ to band +0) ✓ | 0.2838488 (Δ to band +0) ✓ |
-| low_velocity_limit | [0, 0.315] · inclusive interval | 0.3267208 (Δ to band +0.01172) ✗ | 0.3 (Δ to band +0) ✓ | — |
-| high_velocity_limit | 3.15 · strict lower bound | 69.06216 (Δ +65.91) ✓ | 76.28431 (Δ +73.13) ✓ | — |
-| iteration_independence | None · DART Dantzig is a direct solver | 0.09807944 (Δ to band +0) ✓ | N/A (DART Dantzig is a direct solver) | 0 (Δ to band +0) ✓ |
-| effort_source_0 | True · required | — | True ✓ | True ✓ |
-| effort_source_1 | True · required | — | True ✓ | True ✓ |
-| effort_source_2 | True · required | — | True ✓ | True ✓ |
-| velocity_limit | None · MuJoCo has no joint velocity limit | — | — | N/A (MuJoCo has no joint velocity limit) |
+| held_0 | true | true ✔ | true ✔ | true ✔ |
+| hold_droop_0 | 0.981 | 0.856489 (-12.7%) ✘ | 0.981 (+0.0%) ✔ | 0.981 (-0.0%) ✔ |
+| drive_force_0 | 98.1 | N/A (Isaac measured the joint reaction) | 98.1 (+0.0%) ✔ | 98.1 (+0.0%) ✔ |
+| held_1 | true | true ✔ | true ✔ | true ✔ |
+| hold_droop_1 | 0.981 | 0.856489 (-12.7%) ✘ | 0.981 (+0.0%) ✔ | 0.981 (-0.0%) ✔ |
+| drive_force_1 | 98.1 | N/A (Isaac measured the joint reaction) | 98.1 (+0.0%) ✔ | 98.1 (+0.0%) ✔ |
+| lower_limit | [-2.005, -1.995] | -2 (Δ from band +0) ✔ | -2 (Δ from band +0) ✔ | -2.00021 (Δ from band +0) ✔ |
+| drive_force_2 | Gazebo 49.05 / MuJoCo 49.05 | N/A (Isaac measured the joint reaction) | 49.05 (+0.0%) ✔ | 49.05 (-0.0%) ✔ |
+| settled_limit | [0.498, 0.502] | 0.501322 (Δ from band +0) ✔ | 0.5 (Δ from band +0) ✔ | 0.500006 (Δ from band +0) ✔ |
+| peak_limit | [0, 2] | 1.32859 (Δ from band +0) ✔ | 6.19469e-08 (Δ from band +0) ✔ | 0.283849 (Δ from band +0) ✔ |
+| low_velocity_limit | [0, 0.315] | 0.326721 (Δ from band +0.0117) ✘ | 0.3 (Δ from band +0) ✔ | — |
+| high_velocity_limit | 3.15 | 69.0622 (+2092.4%) ✔ | 76.2843 (+2321.7%) ✔ | — |
+| iteration_independence | Isaac [0, 0.5] / MuJoCo [0, 0.01962] | 0.0980794 (Δ from band +0) ✔ | N/A (DART Dantzig is a direct solver) | 0 (Δ from band +0) ✔ |
+| effort_source_0 | true | — | true ✔ | true ✔ |
+| effort_source_1 | true | — | true ✔ | true ✔ |
+| effort_source_2 | true | — | true ✔ | true ✔ |
+| velocity_limit | — | — | — | N/A (MuJoCo has no joint velocity limit) |
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-Isaac deviates on hold droop. PhysX drive behavior is a hypothesis. Its reported force includes the limit reaction.
+Isaac held droop undershoots. Reaction-force read-back includes constraint force.
+MuJoCo position constraints are soft. A tuned lane and a default lane are reported.
+MuJoCo has no native joint velocity limit.
+
+[Isaac measurements](../test/isaac_ref/A-219-limits.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-219.json)
+
+[MuJoCo measurements](../test/results/A-219.json)
 
 ### Isaac-matched measurements
 
@@ -389,57 +366,53 @@ The passive spring tests equilibrium droop without an actuator effort cap.
 
 MuJoCo has no native velocity clamp. Joint-stop and constraint-solver semantics differ.
 
-## A-189 · Gain units
+## A-189 — Angular gain units
 
-SI read-back equals config within 10⁻⁶ relative. Load / deflection equals stiffness within 1%.
+SI storage ratio = 1 ± 10⁻⁶. Effective gain = load/deflection within 1%.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `cf16203b95eb43143bbb2e470ad7182ff08d9f9c`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:25.389479+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:43.448058+00:00.
-
-[Gazebo result](../test/results/A-189.json)
-[Isaac recording](../test/isaac_ref/A-189-gain.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/A-189.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| revolute 800 · gain K · import | 800 · rel 0.0001 | 800 (Δ +5.06e-07%) ✓ | — | — |
-| revolute 800 · gain D · import | 40 · rel 0.0001 | 40 (Δ -2.909e-06%) ✓ | — | — |
-| revolute 800 · gain K | 800 · rel 1e-06 | 800 (Δ +5.06e-07%) ✓ | 800 (Δ +0%) ✓ | 800 (Δ +0%) ✓ |
-| revolute 800 · gain D | 40 · rel 1e-06 | 40 (Δ -2.909e-06%) ✓ | 40 (Δ +0%) ✓ | 40 (Δ +0%) ✓ |
-| revolute 180 · gain K · import | 180 · rel 0.0001 | 180 (Δ +2.783e-06%) ✓ | — | — |
-| revolute 180 · gain D · import | 90 · rel 0.0001 | 90 (Δ +2.783e-06%) ✓ | — | — |
-| revolute 180 · gain K | 180 · rel 1e-06 | 180 (Δ +2.783e-06%) ✓ | 180 (Δ +0%) ✓ | 180 (Δ +0%) ✓ |
-| revolute 180 · gain D | 90 · rel 1e-06 | 90 (Δ +2.783e-06%) ✓ | 90 (Δ +0%) ✓ | 90 (Δ +0%) ✓ |
-| prismatic 800 · gain K | 800 · rel 1e-06 | 800 (Δ +0%) ✓ | 800 (Δ +0%) ✓ | — |
-| effective_gain | None · Isaac benchmark was stage-only | N/A (Isaac benchmark was stage-only) | — | — |
-| prismatic 800 · gain D | 40 · rel 1e-06 | — | 40 (Δ +0%) ✓ | — |
-| prismatic 180 · gain K | 180 · rel 1e-06 | — | 180 (Δ +0%) ✓ | — |
-| prismatic 180 · gain D | 90 · rel 1e-06 | — | 90 (Δ +0%) ✓ | — |
-| effective_gain_0 | 800 · rel 0.01 | — | 800 (Δ +3.997e-13%) ✓ | 800 (Δ +3.775e-13%) ✓ |
-| effective_gain_1 | 180 · rel 0.01 | — | 180 (Δ +2.012e-07%) ✓ | 180 (Δ +9.059e-12%) ✓ |
-| effective_gain_2 | 800 · rel 0.01 | — | 800 (Δ +6.661e-14%) ✓ | 800 (Δ -1.554e-13%) ✓ |
-| effective_gain_3 | 180 · rel 0.01 | — | 180 (Δ +1.351e-07%) ✓ | 180 (Δ +4.818e-12%) ✓ |
-| bias_K_0 | 800 · rel 1e-06 | — | — | 800 (Δ +0%) ✓ |
-| bias_K_1 | 180 · rel 1e-06 | — | — | 180 (Δ +0%) ✓ |
-| slide 800 · gain K | 800 · rel 1e-06 | — | — | 800 (Δ +0%) ✓ |
-| slide 800 · gain D | 40 · rel 1e-06 | — | — | 40 (Δ +0%) ✓ |
-| bias_K_2 | 800 · rel 1e-06 | — | — | 800 (Δ +0%) ✓ |
-| slide 180 · gain K | 180 · rel 1e-06 | — | — | 180 (Δ +0%) ✓ |
-| slide 180 · gain D | 90 · rel 1e-06 | — | — | 90 (Δ +0%) ✓ |
-| bias_K_3 | 180 · rel 1e-06 | — | — | 180 (Δ +0%) ✓ |
-| range_0 | [-3.141593, -3.141593] · inclusive interval | — | — | -3.141593 (Δ to band +0) ✓ |
-| range_1 | [3.141593, 3.141593] · inclusive interval | — | — | 3.141593 (Δ to band +0) ✓ |
+| stored_K_hinge_800 | 800 | 800 (+0.0%) ✔ | — | 800 (+0.0%) ✔ |
+| stored_D_hinge_800 | 40 | 40 (-0.0%) ✔ | — | 40 (+0.0%) ✔ |
+| stored_K_hinge_800_runtime | 800 | 800 (+0.0%) ✔ | — | — |
+| stored_D_hinge_800_runtime | 40 | 40 (-0.0%) ✔ | — | — |
+| stored_K_hinge_180 | 180 | 180 (+0.0%) ✔ | — | 180 (+0.0%) ✔ |
+| stored_D_hinge_180 | 90 | 90 (+0.0%) ✔ | — | 90 (+0.0%) ✔ |
+| stored_K_hinge_180_runtime | 180 | 180 (+0.0%) ✔ | — | — |
+| stored_D_hinge_180_runtime | 90 | 90 (+0.0%) ✔ | — | — |
+| stored_K_slide_800 | 800 | 800 (+0.0%) ✔ | — | 800 (+0.0%) ✔ |
+| effective_gain | — | N/A (Isaac benchmark was stage-only) | — | — |
+| stored_K_revolute_800 | 800 | — | 800 (+0.0%) ✔ | — |
+| stored_D_revolute_800 | 40 | — | 40 (+0.0%) ✔ | — |
+| stored_K_revolute_180 | 180 | — | 180 (+0.0%) ✔ | — |
+| stored_D_revolute_180 | 90 | — | 90 (+0.0%) ✔ | — |
+| stored_K_prismatic_800 | 800 | — | 800 (+0.0%) ✔ | — |
+| stored_D_prismatic_800 | 40 | — | 40 (+0.0%) ✔ | — |
+| stored_K_prismatic_180 | 180 | — | 180 (+0.0%) ✔ | — |
+| stored_D_prismatic_180 | 90 | — | 90 (+0.0%) ✔ | — |
+| effective_gain_0 | 800 | — | 800 (+0.0%) ✔ | 800 (+0.0%) ✔ |
+| effective_gain_1 | 180 | — | 180 (+0.0%) ✔ | 180 (+0.0%) ✔ |
+| effective_gain_2 | 800 | — | 800 (+0.0%) ✔ | 800 (-0.0%) ✔ |
+| effective_gain_3 | 180 | — | 180 (+0.0%) ✔ | 180 (+0.0%) ✔ |
+| bias_K_hinge_800 | 800 | — | — | 800 (+0.0%) ✔ |
+| bias_K_hinge_180 | 180 | — | — | 180 (+0.0%) ✔ |
+| stored_D_slide_800 | 40 | — | — | 40 (+0.0%) ✔ |
+| bias_K_slide_800 | 800 | — | — | 800 (+0.0%) ✔ |
+| stored_K_slide_180 | 180 | — | — | 180 (+0.0%) ✔ |
+| stored_D_slide_180 | 90 | — | — | 90 (+0.0%) ✔ |
+| bias_K_slide_180 | 180 | — | — | 180 (+0.0%) ✔ |
+| range_0 | [-3.14159, -3.14159] | — | — | -3.14159 (Δ from band +0) ✔ |
+| range_1 | [3.14159, 3.14159] | — | — | 3.14159 (Δ from band +0) ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-| Gain | Configured stiffness | Isaac stored, converted to SI | Gazebo measured effective stiffness |
-|---|---|---|---|
-| revolute | 800 N·m/rad | 800 (+5.06e-07%) | 800 (+4e-13%) |
-| revolute | 180 N·m/rad | 180 (+2.78e-06%) | 180 (+2.01e-07%) |
-| prismatic | 800 N/m | 800 (+0%) | 800 (+6.66e-14%) |
-| prismatic | 180 N/m | — | 180 (+1.35e-07%) |
+Gazebo's drive spec stores angular gains per radian.
+Angular gains stay per radian when MJCF joint limits are authored in degrees.
 
-Isaac stores angular gains per degree. The table shows SI values after one conversion. The Isaac benchmark was stage-only.
+[Isaac measurements](../test/isaac_ref/A-189-gain.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-189.json)
+
+[MuJoCo measurements](../test/results/A-189.json)
 
 ### Isaac-matched measurements
 
@@ -457,45 +430,45 @@ Isaac stores angular gains per degree. The table shows SI values after one conve
 
 MuJoCo stages expose SI gains. Isaac angular readback is converted to SI before computing deviation.
 
-## B-215 · L2 pose tracking
+## B-215 — L2 pose tracking
 
-Position <10⁻⁶ m, angle <10⁻⁴°, with contact on all shapes.
+Position error < 1 μm and angle error < 0.0001° with contact.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `cf16203b95eb43143bbb2e470ad7182ff08d9f9c`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:35.831428+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:47.973507+00:00.
-
-[Gazebo result](../test/results/B-215.json)
-[Isaac recording](../test/isaac_ref/B-215-hold.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/B-215.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| teleport_leaf_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | [6.101031e-08, 4.517745e-06, 16] ✓ | — | — |
-| teleport_leaf_finite | True · finite | True ✓ | — | — |
-| teleport_internal_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | [1.276894e-07, 4.517745e-06, 18] ✓ | — | — |
-| teleport_internal_finite | True · finite | True ✓ | — | — |
-| teleport_base_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | [2.403942e-07, 4.517745e-06, 40] ✓ | — | — |
-| teleport_base_finite | True · finite | True ✓ | — | — |
-| teleport_odd_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | [4.610062e-07, 4.517745e-06, 25] ✓ | — | — |
-| teleport_odd_finite | True · finite | True ✓ | — | — |
-| velocity_leaf_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.408809e-10, 5.169769e-09, 5999] ✓ | [3.63486e-11, 7.81869e-08, 5959] ✓ |
-| velocity_leaf_link_finite | True · finite | — | True ✓ | True ✓ |
-| velocity_internal_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.40881e-10, 5.169767e-09, 5999] ✓ | [3.646921e-11, 6.329519e-08, 5979] ✓ |
-| velocity_internal_link_finite | True · finite | — | True ✓ | True ✓ |
-| velocity_base_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.408804e-10, 7.499909e-09, 5999] ✓ | [3.665831e-11, 5.822187e-09, 5959] ✓ |
-| velocity_base_link_finite | True · finite | — | True ✓ | True ✓ |
-| velocity_odd_shape_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.342608e-10, 9.326744e-09, 6000] ✓ | [3.701638e-11, 1.961018e-08, 5957] ✓ |
-| velocity_odd_shape_finite | True · finite | — | True ✓ | True ✓ |
-| teleport_leaf_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.831027e-15, 9.174122e-14, 195] ✓ | [0, 0, 190] ✓ |
-| teleport_leaf_link_finite | True · finite | — | True ✓ | True ✓ |
-| teleport_internal_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.986027e-15, 9.174122e-14, 277] ✓ | [0, 0, 265] ✓ |
-| teleport_internal_link_finite | True · finite | — | True ✓ | True ✓ |
-| teleport_base_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [2.701289e-15, 9.174122e-14, 559] ✓ | [0, 0, 557] ✓ |
-| teleport_base_link_finite | True · finite | — | True ✓ | True ✓ |
-| teleport_odd_shape_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [5.402578e-15, 9.174122e-14, 299] ✓ | [0, 0, 298] ✓ |
-| teleport_odd_shape_finite | True · finite | — | True ✓ | True ✓ |
+| teleport_leaf_pose | [1e-06, 0.0001, 0] | [6.10103e-08, 4.51775e-06, 16] ✔ | — | — |
+| teleport_leaf_finite | true | true ✔ | — | — |
+| teleport_internal_pose | [1e-06, 0.0001, 0] | [1.27689e-07, 4.51775e-06, 18] ✔ | — | — |
+| teleport_internal_finite | true | true ✔ | — | — |
+| teleport_base_pose | [1e-06, 0.0001, 0] | [2.40394e-07, 4.51775e-06, 40] ✔ | — | — |
+| teleport_base_finite | true | true ✔ | — | — |
+| teleport_odd_pose | [1e-06, 0.0001, 0] | [4.61006e-07, 4.51775e-06, 25] ✔ | — | — |
+| teleport_odd_finite | true | true ✔ | — | — |
+| velocity_leaf_link_pose | [1e-06, 0.0001, 0] | — | [1.40881e-10, 5.16977e-09, 5999] ✔ | [3.63486e-11, 7.81869e-08, 5959] ✔ |
+| velocity_leaf_link_finite | true | — | true ✔ | true ✔ |
+| velocity_internal_link_pose | [1e-06, 0.0001, 0] | — | [1.40881e-10, 5.16977e-09, 5999] ✔ | [3.64692e-11, 6.32952e-08, 5979] ✔ |
+| velocity_internal_link_finite | true | — | true ✔ | true ✔ |
+| velocity_base_link_pose | [1e-06, 0.0001, 0] | — | [1.4088e-10, 7.49991e-09, 5999] ✔ | [3.66583e-11, 5.82219e-09, 5959] ✔ |
+| velocity_base_link_finite | true | — | true ✔ | true ✔ |
+| velocity_odd_shape_pose | [1e-06, 0.0001, 0] | — | [1.34261e-10, 9.32674e-09, 6000] ✔ | [3.70164e-11, 1.96102e-08, 5957] ✔ |
+| velocity_odd_shape_finite | true | — | true ✔ | true ✔ |
+| teleport_leaf_link_pose | [1e-06, 0.0001, 0] | — | [1.83103e-15, 9.17412e-14, 195] ✔ | [0, 0, 190] ✔ |
+| teleport_leaf_link_finite | true | — | true ✔ | true ✔ |
+| teleport_internal_link_pose | [1e-06, 0.0001, 0] | — | [1.98603e-15, 9.17412e-14, 277] ✔ | [0, 0, 265] ✔ |
+| teleport_internal_link_finite | true | — | true ✔ | true ✔ |
+| teleport_base_link_pose | [1e-06, 0.0001, 0] | — | [2.70129e-15, 9.17412e-14, 559] ✔ | [0, 0, 557] ✔ |
+| teleport_base_link_finite | true | — | true ✔ | true ✔ |
+| teleport_odd_shape_pose | [1e-06, 0.0001, 0] | — | [5.40258e-15, 9.17412e-14, 299] ✔ | [0, 0, 298] ✔ |
+| teleport_odd_shape_finite | true | — | true ✔ | true ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
+
+Frictional transport depends on solver velocity and geometry.
+
+[Isaac measurements](../test/isaac_ref/B-215-hold.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-215.json)
+
+[MuJoCo measurements](../test/results/B-215.json)
 
 ### Isaac-matched measurements
 
@@ -520,95 +493,89 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 Uses the recorded zero-velocity pose setter and the same height proxy for contact frames.
 
-## B-218 · L2 carry speed
+## B-218 — L2 carry-speed limit
 
-Critical speed = √(2μgL), L = 1.1 m. Carried lag = v²/(2μg), both within 10%.
+vcrit = √(2μgL), L = 1.1 m. Slip = v²/(2μg) within 10%. Supported teleport displacement < 5% of plate travel.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `03b3b69357510de28f8d5d2fe1d85ab5e3b75503`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T03:38:43.998467+00:00.
-MuJoCo mujoco 3.12.0, revision `e53ed69fb720b31709f4446338eb3b816ff422e3`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T03:37:19.285603+00:00.
-
-[Gazebo result](../test/results/B-218.json)
-[Isaac recording](../test/isaac_ref/B-218-carry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/B-218.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| critical_speed_mu_0.2 | 2.077595 · bracket within 10% | [1.8, 2.4] ✓ | [1.973715, 2.025655] ✓ | [1.921775, 1.973715] ✓ |
-| slip_mu_0.2_v_0.6 | 0.09174312 · rel 0.1 | 0.08731968 (Δ -4.822%) ✓ | 0.09144327 (Δ -0.3268%) ✓ | 0.09307056 (Δ +1.447%) ✓ |
-| slip_mu_0.2_v_1.2 | 0.3669725 · rel 0.1 | 0.3609512 (Δ -1.641%) ✓ | 0.3663727 (Δ -0.1634%) ✓ | 0.3716902 (Δ +1.286%) ✓ |
-| slip_mu_0.2_v_1.8 | 0.8256881 · rel 0.1 | 0.8239892 (Δ -0.2058%) ✓ | 0.8247882 (Δ -0.109%) ✓ | 0.8389313 (Δ +1.604%) ✓ |
-| critical_speed_mu_0.5 | 3.284966 · bracket within 10% | [3, 3.6] ✓ | [3.038593, 3.120717] ✓ | [3.038593, 3.120717] ✓ |
-| slip_mu_0.5_v_1.2 | 0.146789 · rel 0.1 | 0.1376059 (Δ -6.256%) ✓ | 0.1461895 (Δ -0.4084%) ✓ | 0.1473432 (Δ +0.3775%) ✓ |
-| slip_mu_0.5_v_1.8 | 0.3302752 · rel 0.1 | 0.3176215 (Δ -3.831%) ✓ | 0.3293753 (Δ -0.2725%) ✓ | 0.3322924 (Δ +0.6108%) ✓ |
-| slip_mu_0.5_v_2.4 | 0.587156 · rel 0.1 | 0.5723536 (Δ -2.521%) ✓ | 0.5859563 (Δ -0.2043%) ✓ | 0.5913997 (Δ +0.7228%) ✓ |
-| slip_mu_0.5_v_3 | 0.9174312 · rel 0.1 | 0.9024356 (Δ -1.635%) ✓ | 0.9159314 (Δ -0.1635%) ✓ | 0.9259024 (Δ +0.9234%) ✓ |
-| critical_speed_mu_1.0 | None · Coulomb law outside sliding regime | N/A (Coulomb law outside sliding regime) | N/A (Coulomb law outside sliding regime) | N/A (Coulomb law outside sliding regime) |
-| regime_mu_1.0_v_0.18 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_0.6 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_1.2 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_1.8 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_2.4 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_3 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_3.6 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.5 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_6 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_12 | slide or tip · pitch threshold 10° | N/A (pinned Isaac trace has no orientation) | slide ✓ | slide ✓ |
-| friction_monotonic | True · required | True ✓ | True ✓ | True ✓ |
-| teleport_control | None · Isaac result contains no teleport lane | N/A (Isaac result contains no teleport lane) | — | — |
-| bracket_width_mu_0.2 | 0.1038797 · at most 5% of critical speed | — | 0.05193987 (Δ -0.05194) ✓ | 0.05193987 (Δ -0.05194) ✓ |
-| slip_mu_0.2_v_1.7659555 | 0.79475 · rel 0.1 | — | 0.793867 (Δ -0.1111%) ✓ | 0.8076598 (Δ +1.624%) ✓ |
-| slip_mu_0.2_v_1.8178954 | 0.8421875 · rel 0.1 | — | 0.8412787 (Δ -0.1079%) ✓ | 0.8552879 (Δ +1.556%) ✓ |
-| slip_mu_0.2_v_1.8698353 | 0.891 · rel 0.1 | — | 0.890065 (Δ -0.1049%) ✓ | 0.9067582 (Δ +1.769%) ✓ |
-| slip_mu_0.2_v_1.9217752 | 0.9411875 · rel 0.1 | — | 0.9402267 (Δ -0.1021%) ✓ | 0.9570161 (Δ +1.682%) ✓ |
-| slip_mu_0.2_v_1.973715 | 0.99275 · rel 0.1 | — | 0.9878448 (Δ -0.4941%) ✓ | — |
-| bracket_width_mu_0.5 | 0.1642483 · at most 5% of critical speed | — | 0.08212414 (Δ -0.08212) ✓ | 0.08212414 (Δ -0.08212) ✓ |
-| slip_mu_0.5_v_2.7922209 | 0.79475 · rel 0.1 | — | 0.7933541 (Δ -0.1756%) ✓ | 0.8016781 (Δ +0.8717%) ✓ |
-| slip_mu_0.5_v_2.874345 | 0.8421875 · rel 0.1 | — | 0.84075 (Δ -0.1707%) ✓ | 0.8497421 (Δ +0.897%) ✓ |
-| slip_mu_0.5_v_2.9564692 | 0.891 · rel 0.1 | — | 0.8895219 (Δ -0.1659%) ✓ | 0.8990631 (Δ +0.905%) ✓ |
-| slip_mu_0.5_v_3.0385933 | 0.9411875 · rel 0.1 | — | 0.9396684 (Δ -0.1614%) ✓ | 0.9508996 (Δ +1.032%) ✓ |
-| regime_mu_1.0_v_3.9487967 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.0649377 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.1810788 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.2972199 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.413361 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.529502 | slide or tip · pitch threshold 10° | — | slide ✓ | tip ✓ |
-| regime_mu_1.0_v_4.6456431 | slide or tip · pitch threshold 10° | — | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_4.7617842 | slide or tip · pitch threshold 10° | — | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_4.8779253 | slide or tip · pitch threshold 10° | — | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_4.9940664 | slide or tip · pitch threshold 10° | — | slide ✓ | slide ✓ |
-| regime_mu_1.0_v_5.1102074 | slide or tip · pitch threshold 10° | — | slide ✓ | slide ✓ |
-| teleport_mu_0.2_v_0.6 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 2.84%) ✓ | 2.919259e-11 (Δ -0.05) (full sweep 0.323%) ✓ |
-| teleport_mu_0.2_v_1.8 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 0.329%) ✓ | 2.300682e-12 (Δ -0.05) (full sweep 0.0398%) ✓ |
-| teleport_mu_0.5_v_0.6 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 8.29%) ✓ | 1.931901e-11 (Δ -0.05) (full sweep 0.577%) ✓ |
-| teleport_mu_0.5_v_1.8 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 0.416%) ✓ | 2.128439e-12 (Δ -0.05) (full sweep 0.27%) ✓ |
-| teleport_mu_1.0_v_0.6 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 8.29%) ✓ | 3.562161e-13 (Δ -0.05) (full sweep 1.22%) ✓ |
-| teleport_mu_1.0_v_1.8 | 0.05 · strict upper bound | — | 0 (Δ -0.05) (full sweep 0.385%) ✓ | 3.955179e-14 (Δ -0.05) (full sweep 0.277%) ✓ |
+| critical_speed_mu_0.2 | 2.07759 | [1.8, 2.4] (-13.4%, +15.5%) ✔ | [1.97372, 2.02565] (-5.0%, -2.5%) ✔ | [1.92178, 1.97372] (-7.5%, -5.0%) ✔ |
+| slip_mu_0.2_v_0.6 | 0.0917431 | 0.0873197 (-4.8%) ✔ | 0.0914433 (-0.3%) ✔ | 0.0930706 (+1.4%) ✔ |
+| slip_mu_0.2_v_1.2 | 0.366972 | 0.360951 (-1.6%) ✔ | 0.366373 (-0.2%) ✔ | 0.37169 (+1.3%) ✔ |
+| slip_mu_0.2_v_1.8 | 0.825688 | 0.823989 (-0.2%) ✔ | 0.824788 (-0.1%) ✔ | 0.838931 (+1.6%) ✔ |
+| critical_speed_mu_0.5 | 3.28497 | [3, 3.6] (-8.7%, +9.6%) ✔ | [3.03859, 3.12072] (-7.5%, -5.0%) ✔ | [3.03859, 3.12072] (-7.5%, -5.0%) ✔ |
+| slip_mu_0.5_v_1.2 | 0.146789 | 0.137606 (-6.3%) ✔ | 0.14619 (-0.4%) ✔ | 0.147343 (+0.4%) ✔ |
+| slip_mu_0.5_v_1.8 | 0.330275 | 0.317621 (-3.8%) ✔ | 0.329375 (-0.3%) ✔ | 0.332292 (+0.6%) ✔ |
+| slip_mu_0.5_v_2.4 | 0.587156 | 0.572354 (-2.5%) ✔ | 0.585956 (-0.2%) ✔ | 0.5914 (+0.7%) ✔ |
+| slip_mu_0.5_v_3 | 0.917431 | 0.902436 (-1.6%) ✔ | 0.915931 (-0.2%) ✔ | 0.925902 (+0.9%) ✔ |
+| critical_speed_mu_1.0 | — | N/A (Coulomb law outside sliding regime) | N/A (Coulomb law outside sliding regime) | N/A (Coulomb law outside sliding regime) |
+| regime_mu_1.0_v_0.18 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_0.6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_1.2 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_1.8 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_2.4 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_3 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_3.6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.5 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_12 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
+| friction_monotonic | true | true ✔ | true ✔ | true ✔ |
+| teleport_control | — | N/A (Isaac result contains no teleport lane) | — | — |
+| bracket_width_mu_0.2 | 0.10388 | — | 0.0519399 (-50.0%) ✔ | 0.0519399 (-50.0%) ✔ |
+| slip_mu_0.2_v_1.7659555 | 0.79475 | — | 0.793867 (-0.1%) ✔ | 0.80766 (+1.6%) ✔ |
+| slip_mu_0.2_v_1.8178954 | 0.842187 | — | 0.841279 (-0.1%) ✔ | 0.855288 (+1.6%) ✔ |
+| slip_mu_0.2_v_1.8698353 | 0.891 | — | 0.890065 (-0.1%) ✔ | 0.906758 (+1.8%) ✔ |
+| slip_mu_0.2_v_1.9217752 | 0.941187 | — | 0.940227 (-0.1%) ✔ | 0.957016 (+1.7%) ✔ |
+| slip_mu_0.2_v_1.973715 | 0.99275 | — | 0.987845 (-0.5%) ✔ | — |
+| bracket_width_mu_0.5 | 0.164248 | — | 0.0821241 (-50.0%) ✔ | 0.0821241 (-50.0%) ✔ |
+| slip_mu_0.5_v_2.7922209 | 0.79475 | — | 0.793354 (-0.2%) ✔ | 0.801678 (+0.9%) ✔ |
+| slip_mu_0.5_v_2.874345 | 0.842188 | — | 0.84075 (-0.2%) ✔ | 0.849742 (+0.9%) ✔ |
+| slip_mu_0.5_v_2.9564692 | 0.891 | — | 0.889522 (-0.2%) ✔ | 0.899063 (+0.9%) ✔ |
+| slip_mu_0.5_v_3.0385933 | 0.941188 | — | 0.939668 (-0.2%) ✔ | 0.9509 (+1.0%) ✔ |
+| regime_mu_1.0_v_3.9487967 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.0649377 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.1810788 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.2972199 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.413361 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.529502 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.6456431 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.7617842 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.8779253 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.9940664 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_5.1102074 | slide or tip | — | slide ✔ | slide ✔ |
+| teleport_mu_0.2_v_0.6 | 0.05 | — | 0 (-100.0%) ✔ (full travel 2.84%) | 2.91926e-11 (-100.0%) ✔ (full travel 0.32%) |
+| teleport_mu_0.2_v_1.8 | 0.05 | — | 0 (-100.0%) ✔ (full travel 0.33%) | 2.30068e-12 (-100.0%) ✔ (full travel 0.04%) |
+| teleport_mu_0.5_v_0.6 | 0.05 | — | 0 (-100.0%) ✔ (full travel 8.29%) | 1.9319e-11 (-100.0%) ✔ (full travel 0.58%) |
+| teleport_mu_0.5_v_1.8 | 0.05 | — | 0 (-100.0%) ✔ (full travel 0.42%) | 2.12844e-12 (-100.0%) ✔ (full travel 0.27%) |
+| teleport_mu_1.0_v_0.6 | 0.05 | — | 0 (-100.0%) ✔ (full travel 8.29%) | 3.56216e-13 (-100.0%) ✔ (full travel 1.22%) |
+| teleport_mu_1.0_v_1.8 | 0.05 | — | 0 (-100.0%) ✔ (full travel 0.39%) | 3.95518e-14 (-100.0%) ✔ (full travel 0.28%) |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-| μ | Predicted critical speed (m/s) | Isaac bracket (m/s) | Gazebo bracket (m/s) |
+The μ=1 sweep sits at the tipping threshold. The pinned Isaac trace lacks orientation and a teleport control.
+The pyramidal contact cone and contact softness can perturb slip near the edge.
+Teleport acceptance uses peak horizontal excursion before trailing-edge overhang.
+
+[Isaac measurements](../test/isaac_ref/B-218-carry.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-218.json)
+
+[MuJoCo measurements](../test/results/B-218.json)
+
+Gazebo teleport trace, μ = 0.5 and plate speed = 0.6 m/s.
+
+| Event | Time since motion start (s) | Payload Δx (m) | Payload z (m) |
 |---|---|---|---|
-| 0.2 | 2.07759 | [1.8, 2.4] (-13.4%, +15.5%) | [1.973715, 2.025655] (-5.0%, -2.5%) |
-| 0.5 | 3.28497 | [3, 3.6] (-8.7%, +9.6%) | [3.038593, 3.120717] (-7.5%, -5.0%) |
-| 1.0 | N/A (tipping regime) | N/A (orientation unavailable) | See pitch cases above |
+| full footprint loss | 1.501 | +0.000000 | 0.799999 |
+| top contact loss | 1.672 | -0.000001 | 0.799990 |
+| first fall | 1.800 | -0.011759 | 0.789732 |
+| final excursion | 5.000 | -0.248846 | 0.100000 |
+| last top contact | 1.813 | -0.014733 | 0.785207 |
+| first backward velocity | 1.690 | -0.000085 | 0.799983 |
+| first near ground | 2.178 | -0.146230 | 0.104312 |
 
-### B-218 teleport phase trace
+The plate reports zero solver speed. The cube is stationary under full support. Once the trailing edge passes under the footprint, the cube tips and loses support. Edge contact and the subsequent landing account for the backward excursion. The trace shows motion has already begun before ground contact. Full-travel displacement is reported for context and excluded from the supported-phase check. A separate no-floor run reproduced the initial drift and −7° pitch at support loss.
 
-The static control sends a pose command at every step. Gazebo applies it as a free-group pose update. The plate reports zero speed in each control, and the payload stays at its starting x while the nominal footprint is fully supported. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2450)
-
-The 0.6 m/s, μ = 0.5 run records the following checkpoints.
-
-| Event | Time since motion start (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Nominal footprint reaches trailing edge | 1.501 | 0.9006 | +0.000000 | 0.80000 | 4.142467e-19 | 7.321085e-18 | True |
-| First vx below −0.01 m/s | 1.690 | 1.0140 | -0.000085 | 0.79998 | -0.01000167 | -0.04865339 | True |
-| Payload drops below support height | 1.800 | 1.0800 | -0.011759 | 0.78973 | -0.225139 | -6.994899 | False |
-| Payload approaches the ground | 2.178 | 1.3068 | -0.146230 | 0.10431 | -1.30419 | -87.91081 | False |
-| Last constant-speed sample | 5.000 | 3.0000 | -0.248846 | 0.10000 | 1.106973e-06 | -90.00006 | False |
-
-Backward motion develops as the payload tips over the moving edge, then continues through the fall and landing. The formal check uses maximum horizontal excursion during top support divided by plate travel. The complete-sweep excursion is informational.
-
-At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.
+[Gazebo control trace with and without the floor](../test/results/artifacts/gazebo-teleport-trace.json)
 
 ### Isaac-matched measurements
 
@@ -778,86 +745,35 @@ At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording 
 The pyramidal contact cone and contact softness can perturb slip near the edge.
 Teleport acceptance uses peak horizontal excursion before trailing-edge overhang.
 
-## B-220 · L2 push
+## B-220 — L2 push
 
-Geometric push 1.2 ±0.02 m, peak speed 0.36–0.48 m/s, final height 0.15 ±0.005 m.
+Plate tracking < 1 μm. Cube displacement 1.20 ± 0.02 m at 0.36–0.48 m/s.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `cf16203b95eb43143bbb2e470ad7182ff08d9f9c`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:42.204631+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:09:48.479584+00:00.
-
-[Gazebo result](../test/results/B-220.json)
-[Isaac recording](../test/isaac_ref/B-220-push.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/B-220.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| teleport_plate_error | 1e-06 · strict upper bound | 6.000596e-08 (Δ -9.4e-07) ✓ | 0 (Δ -1e-06) ✓ | 0 (Δ -1e-06) ✓ |
-| teleport_contact_frames | 0 · strict lower bound | 182 (Δ +182) ✓ | 1001 (Δ +1001) ✓ | 3034 (Δ +3034) ✓ |
-| teleport_cube_height | [0.145, 0.155] · inclusive interval | 0.1500006 (Δ to band +0) ✓ | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| teleport_displacement | [1.18, 1.22] · inclusive interval | 1.193331 (Δ to band +0) ✓ | — | — |
-| teleport_peak_speed | [0.36, 0.48] · inclusive interval | 0.4000802 (Δ to band +0) ✓ | — | — |
-| velocity_plate_error | 1e-06 · strict upper bound | — | 4.049185e-10 (Δ -9.996e-07) ✓ | 4.518441e-10 (Δ -9.995e-07) ✓ |
-| velocity_contact_frames | 0 · strict lower bound | — | 3001 (Δ +3001) ✓ | 1542 (Δ +1542) ✓ |
-| velocity_cube_height | [0.145, 0.155] · inclusive interval | — | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| velocity_displacement | [1.18, 1.22] · inclusive interval | — | 1.21611 (Δ to band +0) ✓ | 1.215916 (Δ to band +0) ✓ |
-| velocity_peak_speed | [0.36, 0.48] · inclusive interval | — | 0.4 (Δ to band +0) ✓ | 0.4580709 (Δ to band +0) ✓ |
-| velocity_fixed_axes | 1e-06 · strict upper bound | — | 3.825495e-12 (Δ -1e-06) ✓ | 0 (Δ +0) ✓ |
-| velocity_fixed_angle | 0.0001 · strict upper bound | — | 3.4349e-08 (Δ -9.997e-05) ✓ | — |
-| teleport_fixed_axes | 1e-06 · strict upper bound | — | 0 (Δ -1e-06) ✓ | 0 (Δ +0) ✓ |
-| teleport_fixed_angle | 0.0001 · strict upper bound | — | 0 (Δ -0.0001) ✓ | — |
-| plate_lock_error | 1e-06 · strict upper bound | — | 3.825495e-12 (Δ -1e-06) ✓ | — |
-| plate_angle_error | 0.0001 · strict upper bound | — | 3.4349e-08 (Δ -9.997e-05) ✓ | — |
+| teleport_plate_error | 1e-06 | 6.0006e-08 (-94.0%) ✔ | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ |
+| teleport_contact_frames | 0 | 182 (Δ 182) ✔ | 1001 (Δ 1e+03) ✔ | 3034 (Δ 3.03e+03) ✔ |
+| teleport_cube_height | [0.145, 0.155] | 0.150001 (Δ from band +0) ✔ | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| teleport_displacement | [1.18, 1.22] | 1.19333 (Δ from band +0) ✔ | — | — |
+| teleport_peak_speed | [0.36, 0.48] | 0.40008 (Δ from band +0) ✔ | — | — |
+| velocity_plate_error | 1e-06 | — | 4.04919e-10 (-100.0%) ✔ | 4.51844e-10 (-100.0%) ✔ |
+| velocity_contact_frames | 0 | — | 3001 (Δ 3e+03) ✔ | 1542 (Δ 1.54e+03) ✔ |
+| velocity_cube_height | [0.145, 0.155] | — | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| velocity_displacement | [1.18, 1.22] | — | 1.21611 (Δ from band +0) ✔ | 1.21592 (Δ from band +0) ✔ |
+| velocity_peak_speed | [0.36, 0.48] | — | 0.4 (Δ from band +0) ✔ | 0.458071 (Δ from band +0) ✔ |
+| velocity_fixed_axes | Gazebo 1e-06 / MuJoCo 0 | — | 3.8255e-12 (-100.0%) ✔ | 0 (Δ 0) ✔ |
+| velocity_fixed_angle | 0.0001 | — | 3.4349e-08 (-100.0%) ✔ | — |
+| teleport_fixed_axes | Gazebo 1e-06 / MuJoCo 0 | — | 0 (-100.0%) ✔ | 0 (Δ 0) ✔ |
+| teleport_fixed_angle | 0.0001 | — | 0 (-100.0%) ✔ | — |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-### B-220 recipe investigation
+The mocap lane moves the cube by penetration recovery.
 
-All trials used the same plate, cube, friction, sweep and settle phases. The flag trial used SDF 1.11. Errors use the actual post-physics plate pose.
+[Isaac measurements](../test/isaac_ref/B-220-push.json)
 
-| Trial | Step (ms) | Plate error (m) | Cube travel (m) | Cube peak (m/s) | Outcome |
-|---|---:|---:|---:|---:|---|
-| Original 1 kg joint servo | 1 | 2.02451e-4 | 1.216110 | 0.602446 | Plate error and cube peak fail |
-| (a) 1 kg free link with `<kinematic>true</kinematic>` | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Same measured motion as the unflagged control |
-| (a) Matched free-link control without the flag | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Plate error fails |
-| (b) Pose and velocity overwrite, 10⁶ kg, original inertia | 1 | 1.95818e-8 | 1.216110 | 0.400023 | B-220 tracked within its bands. B-215 exposed inertia and velocity-frame errors. |
-| (c) Dead-beat servo, 10⁶ kg, quarter timestep | 0.25 | 3.75e-5 | 1.216259 | 0.400000 | Plate error still fails |
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-220.json)
 
-The A/B flag trial used identical `WorldPoseCmd`, `LinearVelocityCmd` and `AngularVelocityCmd` commands. DART gave identical measured error, displacement and peak speed with and without the flag. Its SDF construction sets mobility from model-level `Static()`. [gz-physics 7.6.0 source](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc)
-
-At 3.002 s in the original servo run, the plate moved at 0.602451 m/s and the cube at 0.602446 m/s. The previous tracking lag of 0.202451 mm adds 0.202451 m/s to the 0.4 m/s target in the dead-beat update at 1 ms. The spike came from servo catch-up at contact. The prescribed constant sweep and the existing speed band agree with the overwrite run.
-
-The selected recipe resets the gravity-free link to the start-of-step pose and finite-difference velocity at each step. It uses 10⁶ kg with 10⁵ kg·m² diagonal inertia. An initial B-215 trial still showed 1.636 mm position error at half rotation because Gazebo rotates link-frame velocity commands into world coordinates. The probe now transforms the world target velocity into the current link frame before sending the command. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2741)
-
-
-| Gazebo recipe | Payload damping (1/s) | Cube travel (m) | Contact-normal impulse magnitude (N·s) | Peak x overlap (m) |
-|---|---:|---:|---:|---:|
-| velocity | 0 | 1.21611 | 15.11521 | 5.554299e-09 |
-| teleport | 0 | 2.969904e-06 | 4.90703 | 0.1 |
-| velocity | 0.2 | 1.215933 | 15.35511 | 5.643258e-09 |
-| teleport | 0.2 | 2.969904e-06 | 4.907228 | 0.1 |
-| nonstatic_teleport | 0.2 | 2.969307e-06 | 4.907105 | 0.1 |
-| servo | 0.2 | 1.215933 | 15.35492 | 1.480705e-06 |
-
-### B-220 pose-only teleport attempts
-
-Isaac's reference displacement is 1.193331 m. Both carriers receive only pose commands.
-The non-static carrier has a mass of 10⁶ kg. Cube travel is measured from its settled position.
-[Gazebo measurements](../test/results/B-220-teleport.json)
-
-| Configuration | Step (ms) | Static carrier: cube travel (m) | Non-static carrier: cube travel (m) |
-|---|---:|---:|---:|
-| bullet-featherstone-1ms | 1 | 1.1804 | 1.67925 |
-| bullet-featherstone-60hz | 16.6667 | 0.0903165 | 0.0219347 |
-| dart-60hz | 16.6667 | 1.65187e-05 | 1.49566e-05 |
-| dart-240hz | 4.16667 | 4.16586e-06 | 9.00606e-08 |
-| dart-1ms | 1 | 2.9699e-06 | 2.58653e-06 |
-| dart-025ms | 0.25 | 2.72247e-06 | 2.10418e-06 |
-| dart-fcl-dantzig | 1 | -0.000324138 | 0.000105624 |
-| dart-bullet-pgs | 1 | 0.000923518 | 0.000413974 |
-| dart-ode-dantzig-surface | 1 | 2.9699e-06 | 2.58653e-06 |
-| dart-dart-pgs-surface | 1 | 5.43152e-06 | 3.72482e-06 |
-
-Gazebo Bullet Featherstone static pose-only teleport matches Isaac displacement within 5% at 1 ms. The default DART pose-only lane moves the cube ~3 µm (engine/solver dependent). The 60 Hz trials do not agree.
+[MuJoCo measurements](../test/results/B-220.json)
 
 ### Isaac-matched measurements
 
@@ -875,153 +791,193 @@ Gazebo Bullet Featherstone static pose-only teleport matches Isaac displacement 
 
 The mocap lane moves the cube by penetration recovery.
 
-## C-221 · L2 weld
+## C-221 — Weld give
 
-Rigid tree and loop attachment, with spring give mg/k as a control.
+Tree give < 1 μm. Loop give < 1 mm and mass ratio ≤ 2. Spring give = mg/k ±5%.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `a433af4742eda5b0be17ee53ae029a3dd9f1c2e8`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:48.756217+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:10:00.312411+00:00.
-
-[Gazebo result](../test/results/C-221.json)
-[Isaac recording](../test/isaac_ref/C-221-seam.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/C-221.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| stable_0 | True · required | True ✓ | True ✓ | True ✓ |
-| loop_static_0 | 0.001 · strict upper bound | 2.384186e-08 (Δ -0.001) ✓ | < 1e-6 m (readback floor) ✓ | — |
-| loop_follow_0 | [0.999, 1.001] · inclusive interval | 0.9999999 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | — |
-| stable_1 | True · required | True ✓ | True ✓ | True ✓ |
-| loop_static_1 | 0.001 · strict upper bound | 2.384186e-08 (Δ -0.001) ✓ | < 1e-6 m (readback floor) ✓ | — |
-| loop_follow_1 | [0.999, 1.001] · inclusive interval | 0.9999999 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | — |
-| stable_2 | True · required | True ✓ | True ✓ | True ✓ |
-| loop_static_2 | 0.001 · strict upper bound | 2.384186e-08 (Δ -0.001) ✓ | < 1e-6 m (readback floor) ✓ | — |
-| loop_follow_2 | [0.999, 1.001] · inclusive interval | 0.9999999 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | — |
-| stable_3 | True · required | True ✓ | True ✓ | True ✓ |
-| loop_static_3 | 0.001 · strict upper bound | 2.384186e-08 (Δ -0.001) ✓ | < 1e-6 m (readback floor) ✓ | — |
-| loop_follow_3 | [0.999, 1.001] · inclusive interval | 0.9999999 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | — |
-| loop_mass_independence_default | 2 · upper bound | 2.384186e-08 (Δ -9.762e-07) ✓ | — | 1.006876 (Δ -0.9931) ✓ |
-| tree | None · Articulation variant failed in the backend | N/A (Articulation variant failed in the backend) | — | — |
-| spring_control | None · No spring control recorded | N/A (No spring control recorded) | — | — |
-| stable_4 | True · required | — | True ✓ | True ✓ |
-| tree_static_4 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_4 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_4 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_5 | True · required | — | True ✓ | True ✓ |
-| tree_static_5 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_5 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_5 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_6 | True · required | — | True ✓ | True ✓ |
-| tree_static_6 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_6 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_6 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_7 | True · required | — | True ✓ | True ✓ |
-| tree_static_7 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_7 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_7 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_8 | True · required | — | True ✓ | True ✓ |
-| spring_8 | 0.000981 · rel 0.05 | — | 0.0009807643 (Δ -0.02403%) ✓ | — |
-| stable_9 | True · required | — | True ✓ | True ✓ |
-| spring_9 | 0.00981 · rel 0.05 | — | 0.009809209 (Δ -0.008062%) ✓ | — |
-| stable_10 | True · required | — | True ✓ | True ✓ |
-| spring_10 | 0.0981 · rel 0.05 | — | 0.09809718 (Δ -0.002874%) ✓ | — |
-| stable_11 | True · required | — | True ✓ | True ✓ |
-| loop_static_11 | 0.001 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 0.0003682573 (Δ -0.0006317) ✓ |
-| loop_follow_11 | [0.999, 1.001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_12 | True · required | — | True ✓ | True ✓ |
-| loop_static_12 | 0.001 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 0.0003697498 (Δ -0.0006303) ✓ |
-| loop_follow_12 | [0.999, 1.001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1.000001 (Δ to band +0) ✓ |
-| stable_13 | True · required | — | True ✓ | True ✓ |
-| loop_static_13 | 0.001 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 0.0003679867 (Δ -0.000632) ✓ |
-| loop_follow_13 | [0.999, 1.001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_14 | True · required | — | True ✓ | True ✓ |
-| loop_static_14 | 0.001 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | 0.000368011 (Δ -0.000632) ✓ |
-| loop_follow_14 | [0.999, 1.001] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| stable_15 | True · required | — | True ✓ | True ✓ |
-| tree_static_15 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_motion_15 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_follow_15 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | — |
-| stable_16 | True · required | — | True ✓ | True ✓ |
-| tree_static_16 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_motion_16 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_follow_16 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | — |
-| stable_17 | True · required | — | True ✓ | True ✓ |
-| tree_static_17 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_motion_17 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_follow_17 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | — |
-| stable_18 | True · required | — | True ✓ | True ✓ |
-| tree_static_18 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_motion_18 | 1e-06 · strict upper bound | — | < 1e-6 m (readback floor) ✓ | — |
-| tree_follow_18 | [0.9999, 1.0001] · inclusive interval | — | 1 (Δ to band +0) ✓ | — |
-| stable_19 | True · required | — | True ✓ | True ✓ |
-| spring_19 | 0.000981 · rel 0.05 | — | 0.0009807643 (Δ -0.02403%) ✓ | — |
-| stable_20 | True · required | — | True ✓ | True ✓ |
-| spring_20 | 0.00981 · rel 0.05 | — | 0.009809209 (Δ -0.008062%) ✓ | — |
-| stable_21 | True · required | — | True ✓ | True ✓ |
-| spring_21 | 0.0981 · rel 0.05 | — | 0.09809718 (Δ -0.002874%) ✓ | — |
-| loop_mass_independence_impulse | 1e-06 · strict upper bound | — | 0 (Δ -1e-06) ✓ | — |
-| loop_mass_independence_ramp | 1e-06 · strict upper bound | — | 0 (Δ -1e-06) ✓ | — |
-| spring_monotonic_impulse | True · required | — | True ✓ | — |
-| spring_monotonic_ramp | True · required | — | True ✓ | — |
-| tree_static_0 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_0 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_0 | [0.9999, 1.0001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| tree_static_1 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_1 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_1 | [0.9999, 1.0001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| tree_static_2 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_2 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_2 | [0.9999, 1.0001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| tree_static_3 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_motion_3 | 1e-06 · strict upper bound | — | — | 1.110223e-16 (Δ -1e-06) ✓ |
-| tree_follow_3 | [0.9999, 1.0001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_8 | 0.001 · strict upper bound | — | — | 0.0003697498 (Δ -0.0006303) ✓ |
-| loop_follow_8 | [0.999, 1.001] · inclusive interval | — | — | 1.000001 (Δ to band +0) ✓ |
-| loop_static_9 | 0.001 · strict upper bound | — | — | 0.0003679867 (Δ -0.000632) ✓ |
-| loop_follow_9 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_10 | 0.001 · strict upper bound | — | — | 0.000368011 (Δ -0.000632) ✓ |
-| loop_follow_10 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_15 | 0.001 · strict upper bound | — | — | 0.0003682573 (Δ -0.0006317) ✓ |
-| loop_follow_15 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_16 | 0.001 · strict upper bound | — | — | 4.052512e-07 (Δ -0.0009996) ✓ |
-| loop_follow_16 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_17 | 0.001 · strict upper bound | — | — | 4.007875e-07 (Δ -0.0009996) ✓ |
-| loop_follow_17 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_18 | 0.001 · strict upper bound | — | — | 4.003768e-07 (Δ -0.0009996) ✓ |
-| loop_follow_18 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_19 | 0.001 · strict upper bound | — | — | 4.006924e-07 (Δ -0.0009996) ✓ |
-| loop_follow_19 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_20 | 0.001 · strict upper bound | — | — | 4.052512e-07 (Δ -0.0009996) ✓ |
-| loop_follow_20 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| loop_static_21 | 0.001 · strict upper bound | — | — | 4.007875e-07 (Δ -0.0009996) ✓ |
-| loop_follow_21 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| stable_22 | True · required | — | — | True ✓ |
-| loop_static_22 | 0.001 · strict upper bound | — | — | 4.003768e-07 (Δ -0.0009996) ✓ |
-| loop_follow_22 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| stable_23 | True · required | — | — | True ✓ |
-| loop_static_23 | 0.001 · strict upper bound | — | — | 4.006924e-07 (Δ -0.0009996) ✓ |
-| loop_follow_23 | [0.999, 1.001] · inclusive interval | — | — | 1 (Δ to band +0) ✓ |
-| stable_24 | True · required | — | — | True ✓ |
-| spring_24 | 0.000981 · rel 0.05 | — | — | 0.000981 (Δ +9.77e-13%) ✓ |
-| stable_25 | True · required | — | — | True ✓ |
-| spring_25 | 0.00981 · rel 0.05 | — | — | 0.00981 (Δ +2.753e-12%) ✓ |
-| stable_26 | True · required | — | — | True ✓ |
-| spring_26 | 0.0981 · rel 0.05 | — | — | 0.09809093 (Δ -0.009241%) ✓ |
-| stable_27 | True · required | — | — | True ✓ |
-| spring_27 | 0.000981 · rel 0.05 | — | — | 0.000981 (Δ +9.77e-13%) ✓ |
-| stable_28 | True · required | — | — | True ✓ |
-| spring_28 | 0.00981 · rel 0.05 | — | — | 0.00981 (Δ +2.753e-12%) ✓ |
-| stable_29 | True · required | — | — | True ✓ |
-| spring_29 | 0.0981 · rel 0.05 | — | — | 0.09809093 (Δ -0.009241%) ✓ |
-| loop_mass_independence_default_ramp | 2 · upper bound | — | — | 1.006876 (Δ -0.9931) ✓ |
-| loop_mass_independence_stiff | 1e-06 · strict upper bound | — | — | 4.05078e-07 (Δ -5.949e-07) ✓ |
-| loop_mass_independence_stiff_ramp | 1e-06 · strict upper bound | — | — | 4.05078e-07 (Δ -5.949e-07) ✓ |
-| spring_monotonic_default | True · required | — | — | True ✓ |
-| spring_monotonic_default_ramp | True · required | — | — | True ✓ |
+| stable_loop_default_1kg | true | true ✔ | — | true ✔ |
+| loop_static_loop_default_1kg | 0.001 | 2.38419e-08 (-100.0%) ✔ | — | 0.00036975 (-63.0%) ✔ |
+| loop_follow_loop_default_1kg | [0.999, 1.001] | 1 (Δ from band +0) ✔ | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_10kg | true | true ✔ | — | true ✔ |
+| loop_static_loop_default_10kg | 0.001 | 2.38419e-08 (-100.0%) ✔ | — | 0.000367987 (-63.2%) ✔ |
+| loop_follow_loop_default_10kg | [0.999, 1.001] | 1 (Δ from band +0) ✔ | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_100kg | true | true ✔ | — | true ✔ |
+| loop_static_loop_default_100kg | 0.001 | 2.38419e-08 (-100.0%) ✔ | — | 0.000368011 (-63.2%) ✔ |
+| loop_follow_loop_default_100kg | [0.999, 1.001] | 1 (Δ from band +0) ✔ | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_1000kg | true | true ✔ | — | true ✔ |
+| loop_static_loop_default_1000kg | 0.001 | 2.38419e-08 (-100.0%) ✔ | — | 0.000368257 (-63.2%) ✔ |
+| loop_follow_loop_default_1000kg | [0.999, 1.001] | 1 (Δ from band +0) ✔ | — | 1 (Δ from band +0) ✔ |
+| loop_mass_independence_default | Isaac 1e-06 / MuJoCo 2 | 2.38419e-08 (-97.6%) ✔ | — | 1.00688 (-49.7%) ✔ |
+| tree | — | N/A (Articulation variant failed in the backend) | — | — |
+| spring_control | — | N/A (No spring control recorded) | — | — |
+| stable_loop_impulse_1kg | true | — | true ✔ | — |
+| loop_static_loop_impulse_1kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_impulse_1kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_impulse_10kg | true | — | true ✔ | — |
+| loop_static_loop_impulse_10kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_impulse_10kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_impulse_100kg | true | — | true ✔ | — |
+| loop_static_loop_impulse_100kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_impulse_100kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_impulse_1000kg | true | — | true ✔ | — |
+| loop_static_loop_impulse_1000kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_impulse_1000kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_impulse_1kg | true | — | true ✔ | — |
+| tree_static_tree_impulse_1kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_impulse_1kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_impulse_1kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_impulse_10kg | true | — | true ✔ | — |
+| tree_static_tree_impulse_10kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_impulse_10kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_impulse_10kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_impulse_100kg | true | — | true ✔ | — |
+| tree_static_tree_impulse_100kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_impulse_100kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_impulse_100kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_impulse_1000kg | true | — | true ✔ | — |
+| tree_static_tree_impulse_1000kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_impulse_1000kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_impulse_1000kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_spring_control_impulse_1kg | true | — | true ✔ | — |
+| spring_spring_control_impulse_1kg | 0.000981 | — | 0.000980764 (-0.0%) ✔ | — |
+| stable_spring_control_impulse_10kg | true | — | true ✔ | — |
+| spring_spring_control_impulse_10kg | 0.00981 | — | 0.00980921 (-0.0%) ✔ | — |
+| stable_spring_control_impulse_100kg | true | — | true ✔ | — |
+| spring_spring_control_impulse_100kg | 0.0981 | — | 0.0980972 (-0.0%) ✔ | — |
+| stable_loop_ramp_1kg | true | — | true ✔ | — |
+| loop_static_loop_ramp_1kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_ramp_1kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_ramp_10kg | true | — | true ✔ | — |
+| loop_static_loop_ramp_10kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_ramp_10kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_ramp_100kg | true | — | true ✔ | — |
+| loop_static_loop_ramp_100kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_ramp_100kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_loop_ramp_1000kg | true | — | true ✔ | — |
+| loop_static_loop_ramp_1000kg | 0.001 | — | 0 (-100.0%) ✔ | — |
+| loop_follow_loop_ramp_1000kg | [0.999, 1.001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_ramp_1kg | true | — | true ✔ | — |
+| tree_static_tree_ramp_1kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_ramp_1kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_ramp_1kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_ramp_10kg | true | — | true ✔ | — |
+| tree_static_tree_ramp_10kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_ramp_10kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_ramp_10kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_ramp_100kg | true | — | true ✔ | — |
+| tree_static_tree_ramp_100kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_ramp_100kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_ramp_100kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_tree_ramp_1000kg | true | — | true ✔ | — |
+| tree_static_tree_ramp_1000kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_motion_tree_ramp_1000kg | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| tree_follow_tree_ramp_1000kg | [0.9999, 1.0001] | — | 1 (Δ from band +0) ✔ | — |
+| stable_spring_control_ramp_1kg | true | — | true ✔ | — |
+| spring_spring_control_ramp_1kg | 0.000981 | — | 0.000980764 (-0.0%) ✔ | — |
+| stable_spring_control_ramp_10kg | true | — | true ✔ | — |
+| spring_spring_control_ramp_10kg | 0.00981 | — | 0.00980921 (-0.0%) ✔ | — |
+| stable_spring_control_ramp_100kg | true | — | true ✔ | — |
+| spring_spring_control_ramp_100kg | 0.0981 | — | 0.0980972 (-0.0%) ✔ | — |
+| loop_mass_independence_impulse | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| loop_mass_independence_ramp | 1e-06 | — | 0 (-100.0%) ✔ | — |
+| spring_monotonic_impulse | true | — | true ✔ | — |
+| spring_monotonic_ramp | true | — | true ✔ | — |
+| stable_tree_default_1kg | true | — | — | true ✔ |
+| tree_static_tree_default_1kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_1kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_1kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_10kg | true | — | — | true ✔ |
+| tree_static_tree_default_10kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_10kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_10kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_100kg | true | — | — | true ✔ |
+| tree_static_tree_default_100kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_100kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_100kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_1000kg | true | — | — | true ✔ |
+| tree_static_tree_default_1000kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_1000kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_1000kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_ramp_1kg | true | — | — | true ✔ |
+| tree_static_tree_default_ramp_1kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_ramp_1kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_ramp_1kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_ramp_10kg | true | — | — | true ✔ |
+| tree_static_tree_default_ramp_10kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_ramp_10kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_ramp_10kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_ramp_100kg | true | — | — | true ✔ |
+| tree_static_tree_default_ramp_100kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_ramp_100kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_ramp_100kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_tree_default_ramp_1000kg | true | — | — | true ✔ |
+| tree_static_tree_default_ramp_1000kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_motion_tree_default_ramp_1000kg | 1e-06 | — | — | 1.11022e-16 (-100.0%) ✔ |
+| tree_follow_tree_default_ramp_1000kg | [0.9999, 1.0001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_ramp_1kg | true | — | — | true ✔ |
+| loop_static_loop_default_ramp_1kg | 0.001 | — | — | 0.00036975 (-63.0%) ✔ |
+| loop_follow_loop_default_ramp_1kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_ramp_10kg | true | — | — | true ✔ |
+| loop_static_loop_default_ramp_10kg | 0.001 | — | — | 0.000367987 (-63.2%) ✔ |
+| loop_follow_loop_default_ramp_10kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_ramp_100kg | true | — | — | true ✔ |
+| loop_static_loop_default_ramp_100kg | 0.001 | — | — | 0.000368011 (-63.2%) ✔ |
+| loop_follow_loop_default_ramp_100kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_default_ramp_1000kg | true | — | — | true ✔ |
+| loop_static_loop_default_ramp_1000kg | 0.001 | — | — | 0.000368257 (-63.2%) ✔ |
+| loop_follow_loop_default_ramp_1000kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_1kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_1kg | 0.001 | — | — | 4.05251e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_1kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_10kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_10kg | 0.001 | — | — | 4.00787e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_10kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_100kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_100kg | 0.001 | — | — | 4.00377e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_100kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_1000kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_1000kg | 0.001 | — | — | 4.00692e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_1000kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_ramp_1kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_ramp_1kg | 0.001 | — | — | 4.05251e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_ramp_1kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_ramp_10kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_ramp_10kg | 0.001 | — | — | 4.00787e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_ramp_10kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_ramp_100kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_ramp_100kg | 0.001 | — | — | 4.00377e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_ramp_100kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_loop_stiff_ramp_1000kg | true | — | — | true ✔ |
+| loop_static_loop_stiff_ramp_1000kg | 0.001 | — | — | 4.00692e-07 (-100.0%) ✔ |
+| loop_follow_loop_stiff_ramp_1000kg | [0.999, 1.001] | — | — | 1 (Δ from band +0) ✔ |
+| stable_spring_control_default_1kg | true | — | — | true ✔ |
+| spring_spring_control_default_1kg | 0.000981 | — | — | 0.000981 (+0.0%) ✔ |
+| stable_spring_control_default_10kg | true | — | — | true ✔ |
+| spring_spring_control_default_10kg | 0.00981 | — | — | 0.00981 (+0.0%) ✔ |
+| stable_spring_control_default_100kg | true | — | — | true ✔ |
+| spring_spring_control_default_100kg | 0.0981 | — | — | 0.0980909 (-0.0%) ✔ |
+| stable_spring_control_default_ramp_1kg | true | — | — | true ✔ |
+| spring_spring_control_default_ramp_1kg | 0.000981 | — | — | 0.000981 (+0.0%) ✔ |
+| stable_spring_control_default_ramp_10kg | true | — | — | true ✔ |
+| spring_spring_control_default_ramp_10kg | 0.00981 | — | — | 0.00981 (+0.0%) ✔ |
+| stable_spring_control_default_ramp_100kg | true | — | — | true ✔ |
+| spring_spring_control_default_ramp_100kg | 0.0981 | — | — | 0.0980909 (-0.0%) ✔ |
+| loop_mass_independence_default_ramp | 2 | — | — | 1.00688 (-49.7%) ✔ |
+| loop_mass_independence_stiff | 1e-06 | — | — | 4.05078e-07 (-59.5%) ✔ |
+| loop_mass_independence_stiff_ramp | 1e-06 | — | — | 4.05078e-07 (-59.5%) ✔ |
+| spring_monotonic_default | true | — | — | true ✔ |
+| spring_monotonic_default_ramp | true | — | — | true ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.
+The reduced tree is exact. Equality-weld compliance is solver impedance.
+
+[Isaac measurements](../test/isaac_ref/C-221-seam.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/C-221.json)
+
+[MuJoCo measurements](../test/results/C-221.json)
 
 ### Isaac-matched measurements
 
@@ -1058,47 +1014,45 @@ Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed
 
 MuJoCo weld impedance allows deflection at finite compliance. Isaac's static value is near its readback floor.
 
-## C-229 · L2 base and arm
+## C-229 — L2 base carries a jointed arm
 
-Jointed arm follows and matches the driven-pendulum ODE. The unjointed arm stays.
+Jointed follow ≈ 1. Pendulum peaks match the driven ODE within 10%. Unjointed follow < 1%.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `a433af4742eda5b0be17ee53ae029a3dd9f1c2e8`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:07:51.780423+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:10:00.464593+00:00.
-
-[Gazebo result](../test/results/C-229.json)
-[Isaac recording](../test/isaac_ref/C-229-basecarry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/C-229.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| follow_0 | [0.9999, 1.0001] · inclusive interval | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| ride_0 | 1e-05 · strict upper bound | 7.292039e-07 (Δ -9.271e-06) ✓ | 7.989588e-07 (Δ -9.201e-06) ✓ | 0 (Δ -1e-05) ✓ |
-| residual_0 | 0.0001 · strict upper bound | 2.060003e-06 (Δ -9.794e-05) ✓ | 9.552226e-23 (Δ -0.0001) ✓ | 5.255572e-26 (Δ -0.0001) ✓ |
-| stable_0 | True · required | True ✓ | True ✓ | True ✓ |
-| peak_0 | 0.001587541 · rel 0.1 | N/A (Absolute Isaac peak unexplained) | 0.001587539 (Δ -0.0001257%) ✓ | 0.001587544 (Δ +0.0002178%) ✓ |
-| follow_1 | [0.9999, 1.0001] · inclusive interval | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| ride_1 | 1e-05 · strict upper bound | 1.432436e-06 (Δ -8.568e-06) ✓ | 7.929789e-07 (Δ -9.207e-06) ✓ | 0 (Δ -1e-05) ✓ |
-| residual_1 | 0.0001 · strict upper bound | 4.769853e-06 (Δ -9.523e-05) ✓ | 2.388041e-22 (Δ -0.0001) ✓ | 1.357221e-25 (Δ -0.0001) ✓ |
-| stable_1 | True · required | True ✓ | True ✓ | True ✓ |
-| peak_1 | 0.003968852 · rel 0.1 | N/A (Absolute Isaac peak unexplained) | 0.003968821 (Δ -0.0007856%) ✓ | 0.003968835 (Δ -0.0004416%) ✓ |
-| follow_2 | [0.9999, 1.0001] · inclusive interval | 1 (Δ to band +0) ✓ | 1.000001 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| ride_2 | 1e-05 · strict upper bound | 7.884736e-07 (Δ -9.212e-06) ✓ | 7.656703e-07 (Δ -9.234e-06) ✓ | 0 (Δ -1e-05) ✓ |
-| residual_2 | 0.0001 · strict upper bound | 6.162441e-07 (Δ -9.938e-05) ✓ | 3.236986e-57 (Δ -0.0001) ✓ | 1.012059e-68 (Δ -0.0001) ✓ |
-| stable_2 | True · required | True ✓ | True ✓ | True ✓ |
-| peak_2 | 0.0001598745 · rel 0.1 | N/A (Absolute Isaac peak unexplained) | 0.0001598745 (Δ -1.278e-06%) ✓ | 0.0001599499 (Δ +0.04712%) ✓ |
-| follow_3 | [0.9999, 1.0001] · inclusive interval | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| ride_3 | 1e-05 · strict upper bound | 1.819067e-06 (Δ -8.181e-06) ✓ | 7.924921e-07 (Δ -9.208e-06) ✓ | 0 (Δ -1e-05) ✓ |
-| residual_3 | 0.0001 · strict upper bound | 2.198674e-06 (Δ -9.78e-05) ✓ | 8.092465e-57 (Δ -0.0001) ✓ | 2.528695e-68 (Δ -0.0001) ✓ |
-| stable_3 | True · required | True ✓ | True ✓ | True ✓ |
-| peak_3 | 0.0003996863 · rel 0.1 | N/A (Absolute Isaac peak unexplained) | 0.0003996863 (Δ -7.985e-06%) ✓ | 0.0003998746 (Δ +0.04711%) ✓ |
-| acceleration_ratio_0 | [2.4, 2.6] · inclusive interval | 2.499714 (Δ to band +0) ✓ | 2.499984 (Δ to band +0) ✓ | 2.499984 (Δ to band +0) ✓ |
-| acceleration_ratio_1 | [2.4, 2.6] · inclusive interval | 2.499962 (Δ to band +0) ✓ | 2.5 (Δ to band +0) ✓ | 2.5 (Δ to band +0) ✓ |
-| independent_follow | 0.01 · strict upper bound | 7.754818e-25 (Δ -0.01) ✓ | 0 (Δ -0.01) ✓ | 0 (Δ -0.01) ✓ |
-| nested_freejoint_rejected | True · required | — | — | True ✓ |
+| follow_0 | [0.9999, 1.0001] | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| ride_0 | 1e-05 | 7.29204e-07 (-92.7%) ✔ | 7.98959e-07 (-92.0%) ✔ | 0 (-100.0%) ✔ |
+| residual_0 | 0.0001 | 2.06e-06 (-97.9%) ✔ | 9.55223e-23 (-100.0%) ✔ | 5.25557e-26 (-100.0%) ✔ |
+| stable_0 | true | true ✔ | true ✔ | true ✔ |
+| peak_0 | 0.00158754 | N/A (Absolute Isaac peak unexplained) | 0.00158754 (-0.0%) ✔ | 0.00158754 (+0.0%) ✔ |
+| follow_1 | [0.9999, 1.0001] | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| ride_1 | 1e-05 | 1.43244e-06 (-85.7%) ✔ | 7.92979e-07 (-92.1%) ✔ | 0 (-100.0%) ✔ |
+| residual_1 | 0.0001 | 4.76985e-06 (-95.2%) ✔ | 2.38804e-22 (-100.0%) ✔ | 1.35722e-25 (-100.0%) ✔ |
+| stable_1 | true | true ✔ | true ✔ | true ✔ |
+| peak_1 | 0.00396885 | N/A (Absolute Isaac peak unexplained) | 0.00396882 (-0.0%) ✔ | 0.00396883 (-0.0%) ✔ |
+| follow_2 | [0.9999, 1.0001] | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| ride_2 | 1e-05 | 7.88474e-07 (-92.1%) ✔ | 7.6567e-07 (-92.3%) ✔ | 0 (-100.0%) ✔ |
+| residual_2 | 0.0001 | 6.16244e-07 (-99.4%) ✔ | 3.23699e-57 (-100.0%) ✔ | 1.01206e-68 (-100.0%) ✔ |
+| stable_2 | true | true ✔ | true ✔ | true ✔ |
+| peak_2 | 0.000159875 | N/A (Absolute Isaac peak unexplained) | 0.000159875 (-0.0%) ✔ | 0.00015995 (+0.0%) ✔ |
+| follow_3 | [0.9999, 1.0001] | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| ride_3 | 1e-05 | 1.81907e-06 (-81.8%) ✔ | 7.92492e-07 (-92.1%) ✔ | 0 (-100.0%) ✔ |
+| residual_3 | 0.0001 | 2.19867e-06 (-97.8%) ✔ | 8.09246e-57 (-100.0%) ✔ | 2.5287e-68 (-100.0%) ✔ |
+| stable_3 | true | true ✔ | true ✔ | true ✔ |
+| peak_3 | 0.000399686 | N/A (Absolute Isaac peak unexplained) | 0.000399686 (-0.0%) ✔ | 0.000399875 (+0.0%) ✔ |
+| acceleration_ratio_0 | [2.4, 2.6] | 2.49971 (Δ from band +0) ✔ | 2.49998 (Δ from band +0) ✔ | 2.49998 (Δ from band +0) ✔ |
+| acceleration_ratio_1 | [2.4, 2.6] | 2.49996 (Δ from band +0) ✔ | 2.5 (Δ from band +0) ✔ | 2.5 (Δ from band +0) ✔ |
+| independent_follow | 0.01 | 7.75482e-25 (-100.0%) ✔ | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ |
+| nested_freejoint_rejected | true | — | — | true ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-Isaac's absolute joint-angle peaks are unexplained. The [6.0.1 unjointed trace](../test/isaac_ref/C-229-hierarchy-6.0.1.json) provides the hierarchy reference.
+The solver sees the base acceleration via the applied generalized force.
+
+[Isaac measurements](../test/isaac_ref/C-229-basecarry.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/C-229.json)
+
+[MuJoCo measurements](../test/results/C-229.json)
 
 ### Isaac-matched measurements
 
@@ -1149,65 +1103,64 @@ Maximal-coordinate pendulum uses Isaac drive gains and the authored box inertia.
 
 Gazebo explicit PD diverged (DART/ODE collision AABB overflow (aabbBound assertion)).
 
-## D1 · L2.5 push
+## D1 — Finite-stiffness push
 
-Following lag 2v√(m/k), contact back-off F/k, cube travel 1.2 m.
+Ramp lag = 2v√(m/k) ±3%. Contact back-off = (μmg+cv)/k ±15%.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `76b2dc6ce2fdd703a7eecc40899f9fe1eb8133ab`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:09:58.868043+00:00.
-MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:46:33.424479+00:00.
-
-[Gazebo result](../test/results/D1.json)
-[Isaac recording](../test/isaac_ref/D1-l25-push.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/D1.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| control_lag_0 | 8 · rel 0.03 | 3.887446 (Δ -51.41%) ✗ | 8 (Δ +1.756e-11%) ✓ | 8 (Δ +1.599e-11%) ✓ |
-| cube_travel_0 | [1.18, 1.22] · inclusive interval | 1.207127 (Δ to band +0) ✓ | 1.208346 (Δ to band +0) ✓ | 1.209037 (Δ to band +0) ✓ |
-| cube_height_0 | [0.145, 0.155] · inclusive interval | 0.15 (Δ to band +0) ✓ | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_0 | [0.416925, 0.564075] · inclusive interval | N/A (No steady-window contact back-off) | 0.4904934 (Δ to band +0) ✓ | 0.5456279 (Δ to band +0) ✓ |
-| control_lag_1 | 0.08 · strict upper bound | 2.397858 (Δ -5.216%) ✗ | 1.391266e-12 (Δ -0.08) ✓ | 2.529822 (Δ +7.425e-11%) ✓ |
-| cube_travel_1 | [1.18, 1.22] · inclusive interval | 1.200133 (Δ to band +0) ✓ | 1.21562 (Δ to band +0) ✓ | 1.214115 (Δ to band +0) ✓ |
-| cube_height_1 | [0.145, 0.155] · inclusive interval | 0.15 (Δ to band +0) ✓ | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_1 | [0.416925, 0.564075] · inclusive interval | N/A (No steady-window contact back-off) | 0.4904751 (Δ to band +0) ✓ | 0.05309409 (Δ to band +0) ✓ |
-| control_lag_2 | 2.529822 · rel 0.03 | 0.7999196 (Δ -0.01005%) ✓ | 2.529817 (Δ -0.0002207%) ✓ | 0.8 (Δ -1.719e-10%) ✓ |
-| cube_travel_2 | [1.18, 1.22] · inclusive interval | 1.199998 (Δ to band +0) ✓ | 1.213781 (Δ to band +0) ✓ | 1.2151 (Δ to band +0) ✓ |
-| cube_height_2 | [0.145, 0.155] · inclusive interval | 0.1499999 (Δ to band +0) ✓ | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_2 | [0.0416925, 0.0564075] · inclusive interval | N/A (No steady-window contact back-off) | 0.04904826 (Δ to band +0) ✓ | 0.005245314 (Δ to band +0) ✓ |
-| control_lag_3 | 0.02529822 · strict upper bound | 0.2531401 (Δ +0.06242%) ✓ | 5.569037e-06 (Δ -0.02529) ✓ | 0.2529822 (Δ -6.697e-10%) ✓ |
-| cube_travel_3 | [1.18, 1.22] · inclusive interval | 1.2004 (Δ to band +0) ✓ | 1.216242 (Δ to band +0) ✓ | 1.217293 (Δ to band +0) ✓ |
-| cube_height_3 | [0.145, 0.155] · inclusive interval | 0.1499996 (Δ to band +0) ✓ | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_3 | [0.0416925, 0.0564075] · inclusive interval | N/A (No steady-window contact back-off) | 0.04904826 (Δ to band +0) ✓ | 0.0006074156 (Δ to band +0) ✓ |
-| stable_0 | True · required | — | True ✓ | True ✓ |
-| stable_1 | True · required | — | True ✓ | True ✓ |
-| stable_2 | True · required | — | True ✓ | True ✓ |
-| stable_3 | True · required | — | True ✓ | True ✓ |
-| stable_4 | True · required | — | True ✓ | True ✓ |
-| control_lag_4 | 0.8 · rel 0.03 | — | 0.8 (Δ -1.782e-10%) ✓ | 1.280377e-12 (Δ -0.08) ✓ |
-| cube_travel_4 | [1.18, 1.22] · inclusive interval | — | 1.215525 (Δ to band +0) ✓ | 1.215706 (Δ to band +0) ✓ |
-| cube_height_4 | [0.145, 0.155] · inclusive interval | — | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_4 | [0.00416925, 0.00564075] · inclusive interval | — | 0.004904835 (Δ to band +0) ✓ | 0.5456358 (Δ to band +0) ✓ |
-| stable_5 | True · required | — | True ✓ | True ✓ |
-| control_lag_5 | 0.008 · strict upper bound | — | 1.435607e-12 (Δ -0.008) ✓ | 1.871017e-12 (Δ -0.0253) ✓ |
-| cube_travel_5 | [1.18, 1.22] · inclusive interval | — | 1.216285 (Δ to band +0) ✓ | 1.216102 (Δ to band +0) ✓ |
-| cube_height_5 | [0.145, 0.155] · inclusive interval | — | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_5 | [0.00416925, 0.00564075] · inclusive interval | — | 0.004904835 (Δ to band +0) ✓ | 0.05309185 (Δ to band +0) ✓ |
-| stable_6 | True · required | — | True ✓ | True ✓ |
-| control_lag_6 | 0.2529822 · rel 0.03 | — | 0.2529822 (Δ -6.833e-11%) ✓ | 1.363906e-12 (Δ -0.008) ✓ |
-| cube_travel_6 | [1.18, 1.22] · inclusive interval | — | 1.216058 (Δ to band +0) ✓ | 1.215342 (Δ to band +0) ✓ |
-| cube_height_6 | [0.145, 0.155] · inclusive interval | — | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_6 | [0.0002905, 0.0006905] · inclusive interval | — | 0.0004904838 (Δ to band +0) ✓ | 0.005242429 (Δ to band +0) ✓ |
-| stable_7 | True · required | — | True ✓ | True ✓ |
-| control_lag_7 | 0.002529822 · strict upper bound | — | 1.708195e-13 (Δ -0.00253) ✓ | 1.696464e-12 (Δ -0.00253) ✓ |
-| cube_travel_7 | [1.18, 1.22] · inclusive interval | — | 1.216311 (Δ to band +0) ✓ | 1.217547 (Δ to band +0) ✓ |
-| cube_height_7 | [0.145, 0.155] · inclusive interval | — | 0.15 (Δ to band +0) ✓ | 0.1499829 (Δ to band +0) ✓ |
-| backoff_7 | [0.0002905, 0.0006905] · inclusive interval | — | 0.0004904838 (Δ to band +0) ✓ | 0.0006073647 (Δ to band +0) ✓ |
-| slope_noFF | [-1.1, -0.9] · inclusive interval | — | -1.000002 (Δ to band +0) ✓ | -0.9865506 (Δ to band +0) ✓ |
-| slope_FF | [-1.1, -0.9] · inclusive interval | — | -0.9999976 (Δ to band +0) ✓ | -0.9865855 (Δ to band +0) ✓ |
+| control_lag_0 | 8 | 3.88745 (-51.4%) ✘ | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| cube_travel_0 | [1.18, 1.22] | 1.20713 (Δ from band +0) ✔ | 1.20835 (Δ from band +0) ✔ | 1.20904 (Δ from band +0) ✔ |
+| cube_height_0 | [0.145, 0.155] | 0.15 (Δ from band +0) ✔ | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_0 | Gazebo [0.416925, 0.564075] / MuJoCo [0.423725, 0.573275] | N/A (No steady-window contact back-off) | 0.490493 (Δ from band +0) ✔ | 0.545628 (Δ from band +0) ✔ |
+| control_lag_1 | Isaac 2.52982 / Gazebo 0.08 / MuJoCo 2.52982 | 2.39786 (-5.2%) ✘ | 1.39127e-12 (-100.0%) ✔ | 2.52982 (+0.0%) ✔ |
+| cube_travel_1 | [1.18, 1.22] | 1.20013 (Δ from band +0) ✔ | 1.21562 (Δ from band +0) ✔ | 1.21411 (Δ from band +0) ✔ |
+| cube_height_1 | [0.145, 0.155] | 0.15 (Δ from band +0) ✔ | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_1 | Gazebo [0.416925, 0.564075] / MuJoCo [0.0423725, 0.0573275] | N/A (No steady-window contact back-off) | 0.490475 (Δ from band +0) ✔ | 0.0530941 (Δ from band +0) ✔ |
+| control_lag_2 | Isaac 0.8 / Gazebo 2.52982 / MuJoCo 0.8 | 0.79992 (-0.0%) ✔ | 2.52982 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| cube_travel_2 | [1.18, 1.22] | 1.2 (Δ from band +0) ✔ | 1.21378 (Δ from band +0) ✔ | 1.2151 (Δ from band +0) ✔ |
+| cube_height_2 | [0.145, 0.155] | 0.15 (Δ from band +0) ✔ | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_2 | Gazebo [0.0416925, 0.0564075] / MuJoCo [0.00423725, 0.00573275] | N/A (No steady-window contact back-off) | 0.0490483 (Δ from band +0) ✔ | 0.00524531 (Δ from band +0) ✔ |
+| control_lag_3 | Isaac 0.252982 / Gazebo 0.0252982 / MuJoCo 0.252982 | 0.25314 (+0.1%) ✔ | 5.56904e-06 (-100.0%) ✔ | 0.252982 (-0.0%) ✔ |
+| cube_travel_3 | [1.18, 1.22] | 1.2004 (Δ from band +0) ✔ | 1.21624 (Δ from band +0) ✔ | 1.21729 (Δ from band +0) ✔ |
+| cube_height_3 | [0.145, 0.155] | 0.15 (Δ from band +0) ✔ | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_3 | Gazebo [0.0416925, 0.0564075] / MuJoCo [0.0002985, 0.0006985] | N/A (No steady-window contact back-off) | 0.0490483 (Δ from band +0) ✔ | 0.000607416 (Δ from band +0) ✔ |
+| stable_0 | true | — | true ✔ | true ✔ |
+| stable_1 | true | — | true ✔ | true ✔ |
+| stable_2 | true | — | true ✔ | true ✔ |
+| stable_3 | true | — | true ✔ | true ✔ |
+| stable_4 | true | — | true ✔ | true ✔ |
+| control_lag_4 | Gazebo 0.8 / MuJoCo 0.08 | — | 0.8 (-0.0%) ✔ | 1.28038e-12 (-100.0%) ✔ |
+| cube_travel_4 | [1.18, 1.22] | — | 1.21552 (Δ from band +0) ✔ | 1.21571 (Δ from band +0) ✔ |
+| cube_height_4 | [0.145, 0.155] | — | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_4 | Gazebo [0.00416925, 0.00564075] / MuJoCo [0.423725, 0.573275] | — | 0.00490484 (Δ from band +0) ✔ | 0.545636 (Δ from band +0) ✔ |
+| stable_5 | true | — | true ✔ | true ✔ |
+| control_lag_5 | Gazebo 0.008 / MuJoCo 0.0252982 | — | 1.43561e-12 (-100.0%) ✔ | 1.87102e-12 (-100.0%) ✔ |
+| cube_travel_5 | [1.18, 1.22] | — | 1.21628 (Δ from band +0) ✔ | 1.2161 (Δ from band +0) ✔ |
+| cube_height_5 | [0.145, 0.155] | — | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_5 | Gazebo [0.00416925, 0.00564075] / MuJoCo [0.0423725, 0.0573275] | — | 0.00490484 (Δ from band +0) ✔ | 0.0530918 (Δ from band +0) ✔ |
+| stable_6 | true | — | true ✔ | true ✔ |
+| control_lag_6 | Gazebo 0.252982 / MuJoCo 0.008 | — | 0.252982 (-0.0%) ✔ | 1.36391e-12 (-100.0%) ✔ |
+| cube_travel_6 | [1.18, 1.22] | — | 1.21606 (Δ from band +0) ✔ | 1.21534 (Δ from band +0) ✔ |
+| cube_height_6 | [0.145, 0.155] | — | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_6 | Gazebo [0.0002905, 0.0006905] / MuJoCo [0.00423725, 0.00573275] | — | 0.000490484 (Δ from band +0) ✔ | 0.00524243 (Δ from band +0) ✔ |
+| stable_7 | true | — | true ✔ | true ✔ |
+| control_lag_7 | 0.00252982 | — | 1.7082e-13 (-100.0%) ✔ | 1.69646e-12 (-100.0%) ✔ |
+| cube_travel_7 | [1.18, 1.22] | — | 1.21631 (Δ from band +0) ✔ | 1.21755 (Δ from band +0) ✔ |
+| cube_height_7 | [0.145, 0.155] | — | 0.15 (Δ from band +0) ✔ | 0.149983 (Δ from band +0) ✔ |
+| backoff_7 | Gazebo [0.0002905, 0.0006905] / MuJoCo [0.0002985, 0.0006985] | — | 0.000490484 (Δ from band +0) ✔ | 0.000607365 (Δ from band +0) ✔ |
+| slope_noFF | [-1.1, -0.9] | — | -1 (Δ from band +0) ✔ | -0.986551 (Δ from band +0) ✔ |
+| slope_FF | [-1.1, -0.9] | — | -0.999998 (Δ from band +0) ✔ | -0.986586 (Δ from band +0) ✔ |
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-Isaac’s low-gain lag differs and its maxima cannot establish the steady contact increment.
+Isaac maxima include transients. The pinned trace lacks steady contact-only back-off.
+Matched steady windows isolate cube reaction from command following.
+
+[Isaac measurements](../test/isaac_ref/D1-l25-push.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D1.json)
+
+[MuJoCo measurements](../test/results/D1.json)
 
 ### Isaac-matched measurements
 
@@ -1262,65 +1215,64 @@ Gazebo explicit PD reported solver instability at gains 10000, 10000, 100000, 10
 
 MuJoCo reported solver instability at gains 100000, 1e+06, 1e+07. Those resets leave no comparable measurement.
 
-## D2 · L2.5 delivery
+## D2 — Finite-stiffness delivery
 
-Payload lag <1 mm. Carrier follows the loaded ODE.
+Payload lag < 1 mm. ODE carrier error within 10% and decreasing with stiffness.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `3208793aca8e1a5ae3ebd366f16de7c53a0a4b63`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:48:10.101939+00:00.
-MuJoCo mujoco 3.12.0, revision `3ff24633f9c16a3a7ca7499314bd8b78ab6f4074`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:11:14.346868+00:00.
-
-[Gazebo result](../test/results/D2.json)
-[Isaac recording](../test/isaac_ref/D2-l25-carry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/D2.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| payload_lag_0 | 1 · strict upper bound | 0.02711036 (Δ -0.9729) ✓ | 0.0001136173 (Δ -0.9999) ✓ | 2.031264e-09 (Δ -1) ✓ |
-| riding_0 | 0.45 · strict lower bound | 0.8000018 (Δ +0.35) ✓ | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_0 | 0.001 · strict upper bound | 0.002761682 (Δ +0.001762) ✗ | 7.993606e-12 (Δ -0.001) ✓ | 1.687539e-10 (Δ -0.001) ✓ |
-| carrier_0 | 37.42783 · rel 0.1 | N/A (ODE reference was not measured) | 37.42053 (Δ -0.01952%) ✓ | 37.43512 (Δ +0.03123%) ✓ |
-| payload_lag_1 | 1 · strict upper bound | 153.8777 (Δ +152.9) ✗ | 0.0001375451 (Δ -0.9999) ✓ | 5.096013e-08 (Δ -1) ✓ |
-| riding_1 | 0.45 · strict lower bound | 0.8000068 (Δ +0.35) ✓ | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_1 | 0.001 · strict upper bound | 0.001629194 (Δ +0.0006292) ✗ | 7.993606e-12 (Δ -0.001) ✓ | 1.776357e-12 (Δ -0.001) ✓ |
-| carrier_1 | 0.1629633 · rel 0.1 | N/A (ODE reference was not measured) | 0.1528732 (Δ -6.192%) ✓ | 11.85204 (Δ +0.007491%) ✓ |
-| payload_lag_2 | 1 · strict upper bound | 203.5892 (Δ +202.6) ✗ | 0.0005487696 (Δ -0.9995) ✓ | 4.493383e-08 (Δ -1) ✓ |
-| riding_2 | 0.45 · strict lower bound | 0.8000069 (Δ +0.35) ✓ | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_2 | 0.001 · strict upper bound | 0.0006278356 (Δ -0.0003722) ✓ | 7.993606e-12 (Δ -0.001) ✓ | 7.105427e-12 (Δ -0.001) ✓ |
-| carrier_2 | 11.85136 · rel 0.1 | N/A (ODE reference was not measured) | 11.85059 (Δ -0.006443%) ✓ | 3.74935 (Δ +0.003091%) ✓ |
-| payload_lag_3 | 1 · strict upper bound | 198.1573 (Δ +197.2) ✗ | 0.0002222961 (Δ -0.9998) ✓ | 5.159784e-08 (Δ -1) ✓ |
-| riding_3 | 0.45 · strict lower bound | 0.8000018 (Δ +0.35) ✓ | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_3 | 0.001 · strict upper bound | 0.0002503395 (Δ -0.0007497) ✓ | 7.993606e-12 (Δ -0.001) ✓ | 7.993606e-12 (Δ -0.001) ✓ |
-| carrier_3 | 0.01629633 · rel 0.1 | N/A (ODE reference was not measured) | 0.01528729 (Δ -6.192%) ✓ | 1.185789 (Δ +0.0009307%) ✓ |
-| monotonic_noFF | True · required | True ✓ | True ✓ | True ✓ |
-| payload_lag_4 | 1 · strict upper bound | — | 0.0002887719 (Δ -0.9997) ✓ | 1.706191e-09 (Δ -1) ✓ |
-| riding_4 | 0.45 · strict lower bound | — | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_4 | 0.001 · strict upper bound | — | 6.217249e-12 (Δ -0.001) ✓ | 2.069456e-10 (Δ -0.001) ✓ |
-| carrier_4 | 3.749278 · rel 0.1 | — | 3.749205 (Δ -0.001949%) ✓ | 0.1568501 (Δ -3.751%) ✓ |
-| payload_lag_5 | 1 · strict upper bound | — | 0.0002179384 (Δ -0.9998) ✓ | 1.815987e-07 (Δ -1) ✓ |
-| riding_5 | 0.45 · strict lower bound | — | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_5 | 0.001 · strict upper bound | — | 0 (Δ -0.001) ✓ | 8.881784e-13 (Δ -0.001) ✓ |
-| carrier_5 | 0.001629633 · rel 0.1 | — | 0.001528732 (Δ -6.192%) ✓ | 0.01580201 (Δ -3.033%) ✓ |
-| payload_lag_6 | 1 · strict upper bound | — | 0.0002292843 (Δ -0.9998) ✓ | 4.511413e-08 (Δ -1) ✓ |
-| riding_6 | 0.45 · strict lower bound | — | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_6 | 0.001 · strict upper bound | — | 0 (Δ -0.001) ✓ | 7.105427e-12 (Δ -0.001) ✓ |
-| carrier_6 | 1.185783 · rel 0.1 | — | 1.185775 (Δ -0.0006649%) ✓ | 0.001659228 (Δ +1.816%) ✓ |
-| payload_lag_7 | 1 · strict upper bound | — | 7.928689e-05 (Δ -0.9999) ✓ | 5.173195e-08 (Δ -1) ✓ |
-| riding_7 | 0.45 · strict lower bound | — | 0.8 (Δ +0.35) ✓ | 0.7999999 (Δ +0.35) ✓ |
-| settle_7 | 0.001 · strict upper bound | — | 7.993606e-12 (Δ -0.001) ✓ | 7.993606e-12 (Δ -0.001) ✓ |
-| carrier_7 | 0.0001629633 · rel 0.1 | — | 0.0001528726 (Δ -6.192%) ✓ | 0.0001783377 (Δ +9.434%) ✓ |
-| monotonic_FF | True · required | — | True ✓ | True ✓ |
-| stable_0 | True · required | — | — | True ✓ |
-| stable_1 | True · required | — | — | True ✓ |
-| stable_2 | True · required | — | — | True ✓ |
-| stable_3 | True · required | — | — | True ✓ |
-| stable_4 | True · required | — | — | True ✓ |
-| stable_5 | True · required | — | — | True ✓ |
-| stable_6 | True · required | — | — | True ✓ |
-| stable_7 | True · required | — | — | True ✓ |
+| payload_lag_0 | 1 | 0.0271104 (-97.3%) ✔ | 0.000113617 (-100.0%) ✔ | 2.03126e-09 (-100.0%) ✔ |
+| riding_0 | 0.45 | 0.800002 (+77.8%) ✔ | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_0 | 0.001 | 0.00276168 (+176.2%) ✘ | 7.99361e-12 (-100.0%) ✔ | 1.68754e-10 (-100.0%) ✔ |
+| carrier_0 | Gazebo 37.4278 / MuJoCo 37.4234 | N/A (ODE reference was not measured) | 37.4205 (-0.0%) ✔ | 37.4351 (+0.0%) ✔ |
+| payload_lag_1 | 1 | 153.878 (+15287.8%) ✘ | 0.000137545 (-100.0%) ✔ | 5.09601e-08 (-100.0%) ✔ |
+| riding_1 | 0.45 | 0.800007 (+77.8%) ✔ | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_1 | 0.001 | 0.00162919 (+62.9%) ✘ | 7.99361e-12 (-100.0%) ✔ | 1.77636e-12 (-100.0%) ✔ |
+| carrier_1 | Gazebo 0.162963 / MuJoCo 11.8512 | N/A (ODE reference was not measured) | 0.152873 (-6.2%) ✔ | 11.852 (+0.0%) ✔ |
+| payload_lag_2 | 1 | 203.589 (+20258.9%) ✘ | 0.00054877 (-99.9%) ✔ | 4.49338e-08 (-100.0%) ✔ |
+| riding_2 | 0.45 | 0.800007 (+77.8%) ✔ | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_2 | 0.001 | 0.000627836 (-37.2%) ✔ | 7.99361e-12 (-100.0%) ✔ | 7.10543e-12 (-100.0%) ✔ |
+| carrier_2 | Gazebo 11.8514 / MuJoCo 3.74923 | N/A (ODE reference was not measured) | 11.8506 (-0.0%) ✔ | 3.74935 (+0.0%) ✔ |
+| payload_lag_3 | 1 | 198.157 (+19715.7%) ✘ | 0.000222296 (-100.0%) ✔ | 5.15978e-08 (-100.0%) ✔ |
+| riding_3 | 0.45 | 0.800002 (+77.8%) ✔ | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_3 | 0.001 | 0.00025034 (-75.0%) ✔ | 7.99361e-12 (-100.0%) ✔ | 7.99361e-12 (-100.0%) ✔ |
+| carrier_3 | Gazebo 0.0162963 / MuJoCo 1.18578 | N/A (ODE reference was not measured) | 0.0152873 (-6.2%) ✔ | 1.18579 (+0.0%) ✔ |
+| monotonic_noFF | true | true ✔ | true ✔ | true ✔ |
+| payload_lag_4 | 1 | — | 0.000288772 (-100.0%) ✔ | 1.70619e-09 (-100.0%) ✔ |
+| riding_4 | 0.45 | — | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_4 | 0.001 | — | 6.21725e-12 (-100.0%) ✔ | 2.06946e-10 (-100.0%) ✔ |
+| carrier_4 | Gazebo 3.74928 / MuJoCo 0.162963 | — | 3.74921 (-0.0%) ✔ | 0.15685 (-3.8%) ✔ |
+| payload_lag_5 | 1 | — | 0.000217938 (-100.0%) ✔ | 1.81599e-07 (-100.0%) ✔ |
+| riding_5 | 0.45 | — | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_5 | 0.001 | — | 0 (-100.0%) ✔ | 8.88178e-13 (-100.0%) ✔ |
+| carrier_5 | Gazebo 0.00162963 / MuJoCo 0.0162963 | — | 0.00152873 (-6.2%) ✔ | 0.015802 (-3.0%) ✔ |
+| payload_lag_6 | 1 | — | 0.000229284 (-100.0%) ✔ | 4.51141e-08 (-100.0%) ✔ |
+| riding_6 | 0.45 | — | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_6 | 0.001 | — | 0 (-100.0%) ✔ | 7.10543e-12 (-100.0%) ✔ |
+| carrier_6 | Gazebo 1.18578 / MuJoCo 0.00162963 | — | 1.18577 (-0.0%) ✔ | 0.00165923 (+1.8%) ✔ |
+| payload_lag_7 | 1 | — | 7.92869e-05 (-100.0%) ✔ | 5.1732e-08 (-100.0%) ✔ |
+| riding_7 | 0.45 | — | 0.8 (+77.8%) ✔ | 0.8 (+77.8%) ✔ |
+| settle_7 | 0.001 | — | 7.99361e-12 (-100.0%) ✔ | 7.99361e-12 (-100.0%) ✔ |
+| carrier_7 | Gazebo 0.000162963 / MuJoCo 0.000162963 | — | 0.000152873 (-6.2%) ✔ | 0.000178338 (+9.4%) ✔ |
+| monotonic_FF | true | — | true ✔ | true ✔ |
+| stable_0 | true | — | — | true ✔ |
+| stable_1 | true | — | — | true ✔ |
+| stable_2 | true | — | — | true ✔ |
+| stable_3 | true | — | — | true ✔ |
+| stable_4 | true | — | — | true ✔ |
+| stable_5 | true | — | — | true ✔ |
+| stable_6 | true | — | — | true ✔ |
+| stable_7 | true | — | — | true ✔ |
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-Isaac’s fine-step control reduces payload lag at 1e5 and 1e6 N/m, while lag grows at 1e7 N/m. [Fine-step evidence](../test/isaac_ref/D2-fine-dt-6.0.1.json).
+The Isaac payload slips at high gain. Its finer step reduces slip at k = 1e5, with substantial slip at higher gains.
+The carry reference uses the combined slider and payload inertia.
+
+[Isaac measurements](../test/isaac_ref/D2-l25-carry.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D2.json)
+
+[MuJoCo measurements](../test/results/D2.json)
 
 ### Isaac-matched measurements
 
@@ -1365,481 +1317,479 @@ Uses the post-step absolute tracking error and Isaac's coarse step. Coarse steps
 
 MuJoCo reported solver instability at gains 1e+06, 1e+07. Those resets leave no comparable measurement.
 
-## D1-viz · D1 visualization
+## D1-viz — Push visualization
 
-Frame statistics, steady following lag and visible reference gap.
+Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 
-Isaac isaac_sim 6.0.1, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `7ff1922345e68ab7caf6c6dc1bd418b8531d4a00`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:11:04.287548+00:00.
-MuJoCo mujoco 3.12.0, revision `3ff24633f9c16a3a7ca7499314bd8b78ab6f4074`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:11:24.527037+00:00.
-
-[Gazebo result](../test/results/D1-viz.json)
-[Isaac recording](../test/isaac_ref/D1-viz-6.0.1.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/D1-viz.json)
-[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/artifacts/D1-frames/D1-1e+04-00.png)
-[MuJoCo video](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/artifacts/D1-viz.mp4)
-[Gazebo frame](../test/results/artifacts/D1-10000-08.png)
-[Gazebo frame](../test/results/artifacts/D1-1000000-08.png)
-[Gazebo video](../test/results/artifacts/D1-side-by-side.mp4)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| gap | None · Historical Isaac trace has no calibrated pixel edges | N/A (Historical Isaac trace has no calibrated pixel edges) | — | — |
-| frame_checks | None · Historical Isaac trace has no full image statistics | N/A (Historical Isaac trace has no full image statistics) | — | — |
-| contact_lag | None · Historical Isaac trace has no synchronized contact measurement | N/A (Historical Isaac trace has no synchronized contact measurement) | — | — |
-| sample_time_0 | 0.009 · rel 1e-08 | 1 (Δ +0%) ✓ | 0.009 (Δ +0%) ✓ | 0 (Δ +0) ✓ |
-| sample_time_1 | 0.153 · rel 1e-08 | 1.233333 (Δ +0%) ✓ | 0.153 (Δ +0%) ✓ | 0.161 (Δ +0%) ✓ |
-| sample_time_2 | 0.329 · rel 1e-08 | 1.45 (Δ +0%) ✓ | 0.329 (Δ +0%) ✓ | 0.321 (Δ +0%) ✓ |
-| sample_time_3 | 0.489 · rel 1e-08 | 1.683333 (Δ +0%) ✓ | 0.489 (Δ +0%) ✓ | 0.482 (Δ +0%) ✓ |
-| lag_3 | 8 · rel 0.03 | 4.977934 (Δ -37.78%) ✗ | — | — |
-| sample_time_4 | 0.649 · rel 1e-08 | 1.9 (Δ +0%) ✓ | 0.649 (Δ +0%) ✓ | 0.643 (Δ +0%) ✓ |
-| lag_4 | 8 · rel 0.03 | 4.977927 (Δ -37.78%) ✗ | 8 (Δ -1.998e-12%) ✓ | 8 (Δ -5.995e-13%) ✓ |
-| sample_time_5 | 0.809 · rel 1e-08 | 2.133333 (Δ +0%) ✓ | 0.809 (Δ +0%) ✓ | 0.803 (Δ +0%) ✓ |
-| lag_5 | 8 · rel 0.03 | 4.977927 (Δ -37.78%) ✗ | 8 (Δ -4.075e-12%) ✓ | 8 (Δ -3.375e-12%) ✓ |
-| sample_time_6 | 0.969 · rel 1e-08 | 2.35 (Δ +0%) ✓ | 0.969 (Δ +0%) ✓ | 0.964 (Δ +0%) ✓ |
-| lag_6 | 8 · rel 0.03 | 4.978158 (Δ -37.77%) ✗ | 8 (Δ -4.075e-12%) ✓ | 8 (Δ -4.075e-12%) ✓ |
-| sample_time_7 | 1.129 · rel 1e-08 | 2.583333 (Δ +0%) ✓ | 1.129 (Δ +0%) ✓ | 1.125 (Δ +0%) ✓ |
-| lag_7 | 8 · rel 0.03 | 4.978247 (Δ -37.77%) ✗ | 8 (Δ -4.774e-12%) ✓ | 8 (Δ -3.375e-12%) ✓ |
-| sample_time_8 | 1.289 · rel 1e-08 | 2.8 (Δ +0%) ✓ | 1.289 (Δ +0%) ✓ | 1.285 (Δ +0%) ✓ |
-| lag_8 | 8 · rel 0.03 | 4.978211 (Δ -37.77%) ✗ | 8 (Δ +2.864e-12%) ✓ | 8 (Δ +4.263e-12%) ✓ |
-| sample_time_9 | 1.449 · rel 1e-08 | 3.033333 (Δ +0%) ✓ | 1.449 (Δ +0%) ✓ | 1.446 (Δ +0%) ✓ |
-| sample_time_10 | 1.609 · rel 1e-08 | 3.25 (Δ +0%) ✓ | 1.609 (Δ +0%) ✓ | 1.606 (Δ +0%) ✓ |
-| sample_time_11 | 1.769 · rel 1e-08 | 3.483333 (Δ +0%) ✓ | 1.769 (Δ +0%) ✓ | 1.767 (Δ +0%) ✓ |
-| sample_time_12 | 1.929 · rel 1e-08 | 3.7 (Δ +0%) ✓ | 1.929 (Δ +0%) ✓ | 1.928 (Δ +0%) ✓ |
-| sample_time_13 | 2.089 · rel 1e-08 | 3.933333 (Δ +0%) ✓ | 2.089 (Δ +0%) ✓ | 2.088 (Δ +0%) ✓ |
-| sample_time_14 | 2.249 · rel 1e-08 | 4.15 (Δ +0%) ✓ | 2.249 (Δ +0%) ✓ | 2.249 (Δ +0%) ✓ |
-| sample_time_15 | 2.409 · rel 1e-08 | 4.383333 (Δ +0%) ✓ | 2.409 (Δ +0%) ✓ | 2.41 (Δ +0%) ✓ |
-| sample_time_16 | 2.569 · rel 1e-08 | 4.6 (Δ +0%) ✓ | 2.569 (Δ +0%) ✓ | 2.57 (Δ +0%) ✓ |
-| sample_time_17 | 2.729 · rel 1e-08 | 4.833333 (Δ +0%) ✓ | 2.729 (Δ +0%) ✓ | 2.731 (Δ +0%) ✓ |
-| sample_time_18 | 2.889 · rel 1e-08 | 5.05 (Δ +0%) ✓ | 2.889 (Δ +0%) ✓ | 2.892 (Δ +0%) ✓ |
-| sample_time_19 | 3.049 · rel 1e-08 | 5.283333 (Δ +0%) ✓ | 3.049 (Δ +0%) ✓ | 3.052 (Δ +0%) ✓ |
-| sample_time_20 | 3.209 · rel 1e-08 | 5.5 (Δ +0%) ✓ | 3.209 (Δ +0%) ✓ | 3.213 (Δ +0%) ✓ |
-| sample_time_21 | 3.369 · rel 1e-08 | 5.733333 (Δ +0%) ✓ | 3.369 (Δ +0%) ✓ | 3.374 (Δ +0%) ✓ |
-| sample_time_22 | 3.529 · rel 1e-08 | 5.95 (Δ +0%) ✓ | 3.529 (Δ +0%) ✓ | 3.534 (Δ +0%) ✓ |
-| sample_time_23 | 3.689 · rel 1e-08 | 6.183333 (Δ +0%) ✓ | 3.689 (Δ +0%) ✓ | 3.695 (Δ +0%) ✓ |
-| sample_time_24 | 3.849 · rel 1e-08 | 6.4 (Δ +0%) ✓ | 3.849 (Δ +0%) ✓ | 3.855 (Δ +0%) ✓ |
-| sample_time_25 | 4.009 · rel 1e-08 | 6.633333 (Δ +0%) ✓ | 4.009 (Δ +0%) ✓ | 4.016 (Δ +0%) ✓ |
-| sample_time_26 | 4.169 · rel 1e-08 | 6.85 (Δ +0%) ✓ | 4.169 (Δ +0%) ✓ | 4.177 (Δ +0%) ✓ |
-| sample_time_27 | 4.345 · rel 1e-08 | 7.083333 (Δ +0%) ✓ | 4.345 (Δ +0%) ✓ | 4.337 (Δ +0%) ✓ |
-| sample_time_28 | 4.505 · rel 1e-08 | 7.3 (Δ +0%) ✓ | 4.505 (Δ +0%) ✓ | 4.498 (Δ +0%) ✓ |
-| sample_time_29 | 4.665 · rel 1e-08 | 7.533333 (Δ +0%) ✓ | 4.665 (Δ +0%) ✓ | 4.659 (Δ +0%) ✓ |
-| sample_time_30 | 4.825 · rel 1e-08 | 7.75 (Δ +0%) ✓ | 4.825 (Δ +0%) ✓ | 4.819 (Δ +0%) ✓ |
-| sample_time_31 | 4.985 · rel 1e-08 | 7.983333 (Δ +0%) ✓ | 4.985 (Δ +0%) ✓ | 4.98 (Δ +0%) ✓ |
-| sample_time_32 | 0.0087 · rel 1e-08 | 1 (Δ +0%) ✓ | 0.0087 (Δ +0%) ✓ | 0 (Δ +0) ✓ |
-| sample_time_33 | 0.1527 · rel 1e-08 | 1.233333 (Δ +0%) ✓ | 0.1527 (Δ +0%) ✓ | 0.1606 (Δ +0%) ✓ |
-| sample_time_34 | 0.3287 · rel 1e-08 | 1.45 (Δ +0%) ✓ | 0.3287 (Δ +0%) ✓ | 0.3213 (Δ +0%) ✓ |
-| sample_time_35 | 0.4887 · rel 1e-08 | 1.683333 (Δ +0%) ✓ | 0.4887 (Δ +0%) ✓ | 0.4819 (Δ +0%) ✓ |
-| lag_35 | 0.8 · rel 0.03 | 0.0006779035 (Δ -99.92%) ✗ | — | — |
-| sample_time_36 | 0.6487 · rel 1e-08 | 1.9 (Δ +0%) ✓ | 0.6487 (Δ +0%) ✓ | 0.6426 (Δ +0%) ✓ |
-| lag_36 | 0.8 · rel 0.03 | 0.0006711483 (Δ -99.92%) ✗ | 0.8 (Δ +3.062e-11%) ✓ | 0.8 (Δ +3.062e-11%) ✓ |
-| sample_time_37 | 0.8087 · rel 1e-08 | 2.133333 (Δ +0%) ✓ | 0.8087 (Δ +0%) ✓ | 0.8032 (Δ +0%) ✓ |
-| lag_37 | 0.8 · rel 0.03 | 0.0006707509 (Δ -99.92%) ✗ | 0.8 (Δ +3.062e-11%) ✓ | 0.8 (Δ +2.367e-11%) ✓ |
-| sample_time_38 | 0.9687 · rel 1e-08 | 2.35 (Δ +0%) ✓ | 0.9687 (Δ +0%) ✓ | 0.9639 (Δ +0%) ✓ |
-| lag_38 | 0.8 · rel 0.03 | 0.0006937981 (Δ -99.91%) ✗ | 0.8 (Δ +3.062e-11%) ✓ | 0.8 (Δ +3.062e-11%) ✓ |
-| sample_time_39 | 1.1287 · rel 1e-08 | 2.583333 (Δ +0%) ✓ | 1.1287 (Δ +0%) ✓ | 1.1245 (Δ +0%) ✓ |
-| lag_39 | 0.8 · rel 0.03 | 0.0006635984 (Δ -99.92%) ✗ | 0.8 (Δ +3.062e-11%) ✓ | 0.8 (Δ +2.367e-11%) ✓ |
-| sample_time_40 | 1.2887 · rel 1e-08 | 2.8 (Δ +0%) ✓ | 1.2887 (Δ +0%) ✓ | 1.2852 (Δ +0%) ✓ |
-| lag_40 | 0.8 · rel 0.03 | 0.0006866455 (Δ -99.91%) ✗ | 0.8 (Δ -2.489e-11%) ✓ | 0.8 (Δ -3.877e-11%) ✓ |
-| sample_time_41 | 1.4487 · rel 1e-08 | 3.033333 (Δ +0%) ✓ | 1.4487 (Δ +0%) ✓ | 1.4458 (Δ +0%) ✓ |
-| sample_time_42 | 1.6087 · rel 1e-08 | 3.25 (Δ +0%) ✓ | 1.6087 (Δ +0%) ✓ | 1.6065 (Δ +0%) ✓ |
-| sample_time_43 | 1.7687 · rel 1e-08 | 3.483333 (Δ +0%) ✓ | 1.7687 (Δ +0%) ✓ | 1.7671 (Δ +0%) ✓ |
-| sample_time_44 | 1.9287 · rel 1e-08 | 3.7 (Δ +0%) ✓ | 1.9287 (Δ +0%) ✓ | 1.9277 (Δ +0%) ✓ |
-| sample_time_45 | 2.0887 · rel 1e-08 | 3.933333 (Δ +0%) ✓ | 2.0887 (Δ +0%) ✓ | 2.0884 (Δ +0%) ✓ |
-| sample_time_46 | 2.2487 · rel 1e-08 | 4.15 (Δ +0%) ✓ | 2.2487 (Δ +0%) ✓ | 2.249 (Δ +0%) ✓ |
-| sample_time_47 | 2.4087 · rel 1e-08 | 4.383333 (Δ +0%) ✓ | 2.4087 (Δ +0%) ✓ | 2.4097 (Δ +0%) ✓ |
-| sample_time_48 | 2.5687 · rel 1e-08 | 4.6 (Δ +0%) ✓ | 2.5687 (Δ +0%) ✓ | 2.5703 (Δ +0%) ✓ |
-| sample_time_49 | 2.7287 · rel 1e-08 | 4.833333 (Δ +0%) ✓ | 2.7287 (Δ +0%) ✓ | 2.731 (Δ +0%) ✓ |
-| sample_time_50 | 2.8887 · rel 1e-08 | 5.05 (Δ +0%) ✓ | 2.8887 (Δ +0%) ✓ | 2.8916 (Δ +0%) ✓ |
-| sample_time_51 | 3.0487 · rel 1e-08 | 5.283333 (Δ +0%) ✓ | 3.0487 (Δ +0%) ✓ | 3.0523 (Δ +0%) ✓ |
-| sample_time_52 | 3.2087 · rel 1e-08 | 5.5 (Δ +0%) ✓ | 3.2087 (Δ +0%) ✓ | 3.2129 (Δ +0%) ✓ |
-| sample_time_53 | 3.3687 · rel 1e-08 | 5.733333 (Δ +0%) ✓ | 3.3687 (Δ +0%) ✓ | 3.3735 (Δ +0%) ✓ |
-| sample_time_54 | 3.5287 · rel 1e-08 | 5.95 (Δ +0%) ✓ | 3.5287 (Δ +0%) ✓ | 3.5342 (Δ +0%) ✓ |
-| sample_time_55 | 3.6887 · rel 1e-08 | 6.183333 (Δ +0%) ✓ | 3.6887 (Δ +0%) ✓ | 3.6948 (Δ +0%) ✓ |
-| sample_time_56 | 3.8487 · rel 1e-08 | 6.4 (Δ +0%) ✓ | 3.8487 (Δ +0%) ✓ | 3.8555 (Δ +0%) ✓ |
-| sample_time_57 | 4.0087 · rel 1e-08 | 6.633333 (Δ +0%) ✓ | 4.0087 (Δ +0%) ✓ | 4.0161 (Δ +0%) ✓ |
-| sample_time_58 | 4.1847 · rel 1e-08 | 6.85 (Δ +0%) ✓ | 4.1847 (Δ +0%) ✓ | 4.1768 (Δ +0%) ✓ |
-| sample_time_59 | 4.3447 · rel 1e-08 | 7.083333 (Δ +0%) ✓ | 4.3447 (Δ +0%) ✓ | 4.3374 (Δ +0%) ✓ |
-| sample_time_60 | 4.5047 · rel 1e-08 | 7.3 (Δ +0%) ✓ | 4.5047 (Δ +0%) ✓ | 4.4981 (Δ +0%) ✓ |
-| sample_time_61 | 4.6647 · rel 1e-08 | 7.533333 (Δ +0%) ✓ | 4.6647 (Δ +0%) ✓ | 4.6587 (Δ +0%) ✓ |
-| sample_time_62 | 4.8247 · rel 1e-08 | 7.75 (Δ +0%) ✓ | 4.8247 (Δ +0%) ✓ | 4.8194 (Δ +0%) ✓ |
-| sample_time_63 | 4.9847 · rel 1e-08 | 7.983333 (Δ +0%) ✓ | 4.9847 (Δ +0%) ✓ | 4.98 (Δ +0%) ✓ |
-| mean_lum_0 | [12, 245] · inclusive interval | — | 150.2264 (Δ to band +0) ✓ | 128.5975 (Δ to band +0) ✓ |
-| nonblack_frac_0 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_0 | 10 · inclusive interval | — | 23.9365 (Δ +13.94) ✓ | 56.25159 (Δ +46.25) ✓ |
-| lum_span_0 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_1 | [12, 245] · inclusive interval | — | 149.8874 (Δ to band +0) ✓ | 128.5716 (Δ to band +0) ✓ |
-| nonblack_frac_1 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_1 | 10 · inclusive interval | — | 24.72325 (Δ +14.72) ✓ | 56.24117 (Δ +46.24) ✓ |
-| lum_span_1 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_2 | [12, 245] · inclusive interval | — | 149.8849 (Δ to band +0) ✓ | 128.5595 (Δ to band +0) ✓ |
-| nonblack_frac_2 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_2 | 10 · inclusive interval | — | 24.7265 (Δ +14.73) ✓ | 56.23985 (Δ +46.24) ✓ |
-| lum_span_2 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_3 | [12, 245] · inclusive interval | — | 149.8856 (Δ to band +0) ✓ | 128.5478 (Δ to band +0) ✓ |
-| nonblack_frac_3 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_3 | 10 · inclusive interval | — | 24.72576 (Δ +14.73) ✓ | 56.23676 (Δ +46.24) ✓ |
-| lum_span_3 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_4 | [12, 245] · inclusive interval | — | 149.886 (Δ to band +0) ✓ | 128.5353 (Δ to band +0) ✓ |
-| nonblack_frac_4 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_4 | 10 · inclusive interval | — | 24.72511 (Δ +14.73) ✓ | 56.23496 (Δ +46.23) ✓ |
-| lum_span_4 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_4 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_5 | [12, 245] · inclusive interval | — | 148.3486 (Δ to band +0) ✓ | 128.524 (Δ to band +0) ✓ |
-| nonblack_frac_5 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_5 | 10 · inclusive interval | — | 31.82643 (Δ +21.83) ✓ | 56.23324 (Δ +46.23) ✓ |
-| lum_span_5 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_5 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_6 | [12, 245] · inclusive interval | — | 145.8582 (Δ to band +0) ✓ | 128.5126 (Δ to band +0) ✓ |
-| nonblack_frac_6 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_6 | 10 · inclusive interval | — | 40.50413 (Δ +30.5) ✓ | 56.23221 (Δ +46.23) ✓ |
-| lum_span_6 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_6 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_7 | [12, 245] · inclusive interval | — | 144.0325 (Δ to band +0) ✓ | 128.5001 (Δ to band +0) ✓ |
-| nonblack_frac_7 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_7 | 10 · inclusive interval | — | 46.23923 (Δ +36.24) ✓ | 56.23137 (Δ +46.23) ✓ |
-| lum_span_7 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_7 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_8 | [12, 245] · inclusive interval | — | 142.1832 (Δ to band +0) ✓ | 128.4888 (Δ to band +0) ✓ |
-| nonblack_frac_8 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_8 | 10 · inclusive interval | — | 51.04224 (Δ +41.04) ✓ | 56.2301 (Δ +46.23) ✓ |
-| lum_span_8 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_8 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_9 | [12, 245] · inclusive interval | — | 140.3474 (Δ to band +0) ✓ | 128.47 (Δ to band +0) ✓ |
-| nonblack_frac_9 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_9 | 10 · inclusive interval | — | 52.07789 (Δ +42.08) ✓ | 56.23713 (Δ +46.24) ✓ |
-| lum_span_9 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_9 | 8 · rel 0.03 | — | 8 (Δ +1.465e-12%) ✓ | 8 (Δ +2.864e-12%) ✓ |
-| gap_9 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_10 | [12, 245] · inclusive interval | — | 138.4948 (Δ to band +0) ✓ | 128.4386 (Δ to band +0) ✓ |
-| nonblack_frac_10 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_10 | 10 · inclusive interval | — | 52.09002 (Δ +42.09) ✓ | 56.23661 (Δ +46.24) ✓ |
-| lum_span_10 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_10 | 8 · rel 0.03 | — | 8 (Δ +1.465e-12%) ✓ | 8 (Δ +4.263e-12%) ✓ |
-| gap_10 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_11 | [12, 245] · inclusive interval | — | 137.4952 (Δ to band +0) ✓ | 128.441 (Δ to band +0) ✓ |
-| nonblack_frac_11 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_11 | 10 · inclusive interval | — | 52.09495 (Δ +42.09) ✓ | 56.24382 (Δ +46.24) ✓ |
-| lum_span_11 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_11 | 8 · rel 0.03 | — | 8 (Δ +2.864e-12%) ✓ | 8 (Δ +2.864e-12%) ✓ |
-| gap_11 | [10.95048, 14.95048] · inclusive interval | — | 13 (Δ to band +0) ✓ | 13 (Δ to band +0) ✓ |
-| mean_lum_12 | [12, 245] · inclusive interval | — | 138.3277 (Δ to band +0) ✓ | 128.4003 (Δ to band +0) ✓ |
-| nonblack_frac_12 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_12 | 10 · inclusive interval | — | 52.14058 (Δ +42.14) ✓ | 56.26895 (Δ +46.27) ✓ |
-| lum_span_12 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_13 | [12, 245] · inclusive interval | — | 139.5251 (Δ to band +0) ✓ | 128.3805 (Δ to band +0) ✓ |
-| nonblack_frac_13 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_13 | 10 · inclusive interval | — | 52.09472 (Δ +42.09) ✓ | 56.28483 (Δ +46.28) ✓ |
-| lum_span_13 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_14 | [12, 245] · inclusive interval | — | 139.5132 (Δ to band +0) ✓ | 128.4072 (Δ to band +0) ✓ |
-| nonblack_frac_14 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_14 | 10 · inclusive interval | — | 52.09748 (Δ +42.1) ✓ | 56.28492 (Δ +46.28) ✓ |
-| lum_span_14 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 153 (Δ to band +0) ✓ |
-| mean_lum_15 | [12, 245] · inclusive interval | — | 139.514 (Δ to band +0) ✓ | 128.4328 (Δ to band +0) ✓ |
-| nonblack_frac_15 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_15 | 10 · inclusive interval | — | 52.09752 (Δ +42.1) ✓ | 56.28661 (Δ +46.29) ✓ |
-| lum_span_15 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| mean_lum_16 | [12, 245] · inclusive interval | — | 139.5162 (Δ to band +0) ✓ | 128.4403 (Δ to band +0) ✓ |
-| nonblack_frac_16 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_16 | 10 · inclusive interval | — | 52.09689 (Δ +42.1) ✓ | 56.28713 (Δ +46.29) ✓ |
-| lum_span_16 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_16 | True · required | — | True ✓ | True ✓ |
-| lag_16 | 8.4905 · rel 0.03 | — | 8.490398 (Δ -0.001203%) ✓ | 8.511431 (Δ +0.1522%) ✓ |
-| gap_16 | [11.74434, 15.74434] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_17 | [12, 245] · inclusive interval | — | 139.5161 (Δ to band +0) ✓ | 128.4309 (Δ to band +0) ✓ |
-| nonblack_frac_17 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_17 | 10 · inclusive interval | — | 52.09688 (Δ +42.1) ✓ | 56.28314 (Δ +46.28) ✓ |
-| lum_span_17 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_17 | True · required | — | True ✓ | True ✓ |
-| lag_17 | 8.4905 · rel 0.03 | — | 8.49048 (Δ -0.0002408%) ✓ | 8.571312 (Δ +0.8568%) ✓ |
-| gap_17 | [11.74448, 15.74448] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_18 | [12, 245] · inclusive interval | — | 139.5175 (Δ to band +0) ✓ | 128.4184 (Δ to band +0) ✓ |
-| nonblack_frac_18 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_18 | 10 · inclusive interval | — | 52.09657 (Δ +42.1) ✓ | 56.28437 (Δ +46.28) ✓ |
-| lum_span_18 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_18 | True · required | — | True ✓ | True ✓ |
-| lag_18 | 8.4905 · rel 0.03 | — | 8.490496 (Δ -4.821e-05%) ✓ | 8.536373 (Δ +0.4456%) ✓ |
-| gap_18 | [11.7445, 15.7445] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_19 | [12, 245] · inclusive interval | — | 139.5166 (Δ to band +0) ✓ | 128.4055 (Δ to band +0) ✓ |
-| nonblack_frac_19 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_19 | 10 · inclusive interval | — | 52.09679 (Δ +42.1) ✓ | 56.28625 (Δ +46.29) ✓ |
-| lum_span_19 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_19 | True · required | — | True ✓ | True ✓ |
-| lag_19 | 8.4905 · rel 0.03 | — | 8.490499 (Δ -9.629e-06%) ✓ | 8.556657 (Δ +0.6843%) ✓ |
-| gap_19 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_20 | [12, 245] · inclusive interval | — | 139.5154 (Δ to band +0) ✓ | 128.3892 (Δ to band +0) ✓ |
-| nonblack_frac_20 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_20 | 10 · inclusive interval | — | 52.09714 (Δ +42.1) ✓ | 56.29011 (Δ +46.29) ✓ |
-| lum_span_20 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_20 | True · required | — | True ✓ | True ✓ |
-| lag_20 | 8.4905 · rel 0.03 | — | 8.4905 (Δ -1.904e-06%) ✓ | 8.565455 (Δ +0.7878%) ✓ |
-| gap_20 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_21 | [12, 245] · inclusive interval | — | 139.5134 (Δ to band +0) ✓ | 128.376 (Δ to band +0) ✓ |
-| nonblack_frac_21 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_21 | 10 · inclusive interval | — | 52.0976 (Δ +42.1) ✓ | 56.29895 (Δ +46.3) ✓ |
-| lum_span_21 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_21 | True · required | — | True ✓ | True ✓ |
-| lag_21 | 8.4905 · rel 0.03 | — | 8.4905 (Δ -3.579e-07%) ✓ | 8.534201 (Δ +0.4201%) ✓ |
-| gap_21 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_22 | [12, 245] · inclusive interval | — | 139.5152 (Δ to band +0) ✓ | 128.3467 (Δ to band +0) ✓ |
-| nonblack_frac_22 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_22 | 10 · inclusive interval | — | 52.09716 (Δ +42.1) ✓ | 56.30281 (Δ +46.3) ✓ |
-| lum_span_22 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_22 | True · required | — | True ✓ | True ✓ |
-| lag_22 | 8.4905 · rel 0.03 | — | 8.4905 (Δ -4.863e-08%) ✓ | 8.53075 (Δ +0.3795%) ✓ |
-| gap_22 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_23 | [12, 245] · inclusive interval | — | 139.5172 (Δ to band +0) ✓ | 128.3162 (Δ to band +0) ✓ |
-| nonblack_frac_23 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_23 | 10 · inclusive interval | — | 52.09659 (Δ +42.1) ✓ | 56.30415 (Δ +46.3) ✓ |
-| lum_span_23 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_23 | True · required | — | True ✓ | True ✓ |
-| lag_23 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +1.31e-08%) ✓ | 8.532915 (Δ +0.405%) ✓ |
-| gap_23 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_24 | [12, 245] · inclusive interval | — | 139.5169 (Δ to band +0) ✓ | 128.2907 (Δ to band +0) ✓ |
-| nonblack_frac_24 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_24 | 10 · inclusive interval | — | 52.09665 (Δ +42.1) ✓ | 56.30654 (Δ +46.31) ✓ |
-| lum_span_24 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_24 | True · required | — | True ✓ | True ✓ |
-| lag_24 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.534e-08%) ✓ | 8.549744 (Δ +0.603%) ✓ |
-| gap_24 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_25 | [12, 245] · inclusive interval | — | 139.5162 (Δ to band +0) ✓ | 128.2672 (Δ to band +0) ✓ |
-| nonblack_frac_25 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_25 | 10 · inclusive interval | — | 52.09693 (Δ +42.1) ✓ | 56.30771 (Δ +46.31) ✓ |
-| lum_span_25 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_25 | True · required | — | True ✓ | True ✓ |
-| lag_25 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.772e-08%) ✓ | 8.500053 (Δ +0.01828%) ✓ |
-| gap_25 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_26 | [12, 245] · inclusive interval | — | 139.5153 (Δ to band +0) ✓ | 128.2407 (Δ to band +0) ✓ |
-| nonblack_frac_26 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_26 | 10 · inclusive interval | — | 52.09712 (Δ +42.1) ✓ | 56.30962 (Δ +46.31) ✓ |
-| lum_span_26 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_26 | True · required | — | True ✓ | True ✓ |
-| lag_26 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.815e-08%) ✓ | 8.525202 (Δ +0.3142%) ✓ |
-| gap_26 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_27 | [12, 245] · inclusive interval | — | 139.5154 (Δ to band +0) ✓ | 128.2047 (Δ to band +0) ✓ |
-| nonblack_frac_27 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_27 | 10 · inclusive interval | — | 52.09715 (Δ +42.1) ✓ | 56.30987 (Δ +46.31) ✓ |
-| lum_span_27 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_27 | True · required | — | True ✓ | True ✓ |
-| lag_27 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.825e-08%) ✓ | 8.545122 (Δ +0.5486%) ✓ |
-| gap_27 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_28 | [12, 245] · inclusive interval | — | 139.5153 (Δ to band +0) ✓ | 128.1524 (Δ to band +0) ✓ |
-| nonblack_frac_28 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_28 | 10 · inclusive interval | — | 52.09712 (Δ +42.1) ✓ | 56.30819 (Δ +46.31) ✓ |
-| lum_span_28 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_28 | True · required | — | True ✓ | True ✓ |
-| lag_28 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.826e-08%) ✓ | 8.579123 (Δ +0.9487%) ✓ |
-| gap_28 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_29 | [12, 245] · inclusive interval | — | 139.5177 (Δ to band +0) ✓ | 128.0927 (Δ to band +0) ✓ |
-| nonblack_frac_29 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_29 | 10 · inclusive interval | — | 52.0965 (Δ +42.1) ✓ | 56.30784 (Δ +46.31) ✓ |
-| lum_span_29 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_29 | True · required | — | True ✓ | True ✓ |
-| lag_29 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.826e-08%) ✓ | 8.573997 (Δ +0.8884%) ✓ |
-| gap_29 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_30 | [12, 245] · inclusive interval | — | 139.5177 (Δ to band +0) ✓ | 128.0431 (Δ to band +0) ✓ |
-| nonblack_frac_30 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_30 | 10 · inclusive interval | — | 52.09648 (Δ +42.1) ✓ | 56.31026 (Δ +46.31) ✓ |
-| lum_span_30 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_30 | True · required | — | True ✓ | True ✓ |
-| lag_30 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.826e-08%) ✓ | 8.583345 (Δ +0.9983%) ✓ |
-| gap_30 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_31 | [12, 245] · inclusive interval | — | 139.5139 (Δ to band +0) ✓ | 128.0206 (Δ to band +0) ✓ |
-| nonblack_frac_31 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_31 | 10 · inclusive interval | — | 52.09737 (Δ +42.1) ✓ | 56.31163 (Δ +46.31) ✓ |
-| lum_span_31 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_31 | True · required | — | True ✓ | True ✓ |
-| lag_31 | 8.4905 · rel 0.03 | — | 8.4905 (Δ +2.826e-08%) ✓ | 8.52011 (Δ +0.2543%) ✓ |
-| gap_31 | [11.74451, 15.74451] · inclusive interval | — | 13 (Δ to band +0) ✓ | 14 (Δ to band +0) ✓ |
-| mean_lum_32 | [12, 245] · inclusive interval | — | 150.3871 (Δ to band +0) ✓ | 128.5975 (Δ to band +0) ✓ |
-| nonblack_frac_32 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_32 | 10 · inclusive interval | — | 23.63242 (Δ +13.63) ✓ | 56.25159 (Δ +46.25) ✓ |
-| lum_span_32 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_33 | [12, 245] · inclusive interval | — | 150.3878 (Δ to band +0) ✓ | 128.5702 (Δ to band +0) ✓ |
-| nonblack_frac_33 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_33 | 10 · inclusive interval | — | 23.63156 (Δ +13.63) ✓ | 56.24064 (Δ +46.24) ✓ |
-| lum_span_33 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_34 | [12, 245] · inclusive interval | — | 150.3895 (Δ to band +0) ✓ | 128.5582 (Δ to band +0) ✓ |
-| nonblack_frac_34 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_34 | 10 · inclusive interval | — | 23.62923 (Δ +13.63) ✓ | 56.23919 (Δ +46.24) ✓ |
-| lum_span_34 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_35 | [12, 245] · inclusive interval | — | 150.3896 (Δ to band +0) ✓ | 128.5464 (Δ to band +0) ✓ |
-| nonblack_frac_35 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_35 | 10 · inclusive interval | — | 23.62885 (Δ +13.63) ✓ | 56.23638 (Δ +46.24) ✓ |
-| lum_span_35 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_36 | [12, 245] · inclusive interval | — | 150.3911 (Δ to band +0) ✓ | 128.5343 (Δ to band +0) ✓ |
-| nonblack_frac_36 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_36 | 10 · inclusive interval | — | 23.62659 (Δ +13.63) ✓ | 56.2346 (Δ +46.23) ✓ |
-| lum_span_36 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_36 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_37 | [12, 245] · inclusive interval | — | 148.8595 (Δ to band +0) ✓ | 128.5221 (Δ to band +0) ✓ |
-| nonblack_frac_37 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_37 | 10 · inclusive interval | — | 31.02992 (Δ +21.03) ✓ | 56.23251 (Δ +46.23) ✓ |
-| lum_span_37 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_37 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_38 | [12, 245] · inclusive interval | — | 146.3589 (Δ to band +0) ✓ | 128.5106 (Δ to band +0) ✓ |
-| nonblack_frac_38 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_38 | 10 · inclusive interval | — | 39.96187 (Δ +29.96) ✓ | 56.23257 (Δ +46.23) ✓ |
-| lum_span_38 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_38 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_39 | [12, 245] · inclusive interval | — | 144.5318 (Δ to band +0) ✓ | 128.4989 (Δ to band +0) ✓ |
-| nonblack_frac_39 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_39 | 10 · inclusive interval | — | 45.82599 (Δ +35.83) ✓ | 56.23068 (Δ +46.23) ✓ |
-| lum_span_39 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_39 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_40 | [12, 245] · inclusive interval | — | 142.6946 (Δ to band +0) ✓ | 128.4873 (Δ to band +0) ✓ |
-| nonblack_frac_40 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_40 | 10 · inclusive interval | — | 50.72096 (Δ +40.72) ✓ | 56.2304 (Δ +46.23) ✓ |
-| lum_span_40 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| gap_40 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_41 | [12, 245] · inclusive interval | — | 140.8501 (Δ to band +0) ✓ | 128.4677 (Δ to band +0) ✓ |
-| nonblack_frac_41 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_41 | 10 · inclusive interval | — | 51.9746 (Δ +41.97) ✓ | 56.23658 (Δ +46.24) ✓ |
-| lum_span_41 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_41 | 0.8 · rel 0.03 | — | 0.8 (Δ -2.489e-11%) ✓ | 0.8 (Δ -2.489e-11%) ✓ |
-| gap_41 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_42 | [12, 245] · inclusive interval | — | 139.0083 (Δ to band +0) ✓ | 128.4344 (Δ to band +0) ✓ |
-| nonblack_frac_42 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_42 | 10 · inclusive interval | — | 51.98663 (Δ +41.99) ✓ | 56.23603 (Δ +46.24) ✓ |
-| lum_span_42 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_42 | 0.8 · rel 0.03 | — | 0.8 (Δ -1.101e-11%) ✓ | 0.8 (Δ -5.265e-11%) ✓ |
-| gap_42 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_43 | [12, 245] · inclusive interval | — | 138.0121 (Δ to band +0) ✓ | 128.4411 (Δ to band +0) ✓ |
-| nonblack_frac_43 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_43 | 10 · inclusive interval | — | 51.98895 (Δ +41.99) ✓ | 56.2446 (Δ +46.24) ✓ |
-| lum_span_43 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| lag_43 | 0.8 · rel 0.03 | — | 0.8 (Δ -3.877e-11%) ✓ | 0.8 (Δ -3.877e-11%) ✓ |
-| gap_43 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_44 | [12, 245] · inclusive interval | — | 138.8352 (Δ to band +0) ✓ | 128.3948 (Δ to band +0) ✓ |
-| nonblack_frac_44 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_44 | 10 · inclusive interval | — | 52.01886 (Δ +42.02) ✓ | 56.27165 (Δ +46.27) ✓ |
-| lum_span_44 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_45 | [12, 245] · inclusive interval | — | 139.9418 (Δ to band +0) ✓ | 128.3823 (Δ to band +0) ✓ |
-| nonblack_frac_45 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_45 | 10 · inclusive interval | — | 52.01813 (Δ +42.02) ✓ | 56.28459 (Δ +46.28) ✓ |
-| lum_span_45 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 152 (Δ to band +0) ✓ |
-| mean_lum_46 | [12, 245] · inclusive interval | — | 139.9414 (Δ to band +0) ✓ | 128.4114 (Δ to band +0) ✓ |
-| nonblack_frac_46 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_46 | 10 · inclusive interval | — | 52.01814 (Δ +42.02) ✓ | 56.28447 (Δ +46.28) ✓ |
-| lum_span_46 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 173 (Δ to band +0) ✓ |
-| mean_lum_47 | [12, 245] · inclusive interval | — | 139.9439 (Δ to band +0) ✓ | 128.435 (Δ to band +0) ✓ |
-| nonblack_frac_47 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_47 | 10 · inclusive interval | — | 52.01749 (Δ +42.02) ✓ | 56.28565 (Δ +46.29) ✓ |
-| lum_span_47 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| mean_lum_48 | [12, 245] · inclusive interval | — | 139.9462 (Δ to band +0) ✓ | 128.4377 (Δ to band +0) ✓ |
-| nonblack_frac_48 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_48 | 10 · inclusive interval | — | 52.01688 (Δ +42.02) ✓ | 56.2875 (Δ +46.29) ✓ |
-| lum_span_48 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_48 | True · required | — | True ✓ | True ✓ |
-| lag_48 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -1.834e-10%) ✓ | 0.8023361 (Δ -0.3291%) ✓ |
-| gap_48 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_49 | [12, 245] · inclusive interval | — | 139.9423 (Δ to band +0) ✓ | 128.4289 (Δ to band +0) ✓ |
-| nonblack_frac_49 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_49 | 10 · inclusive interval | — | 52.0179 (Δ +42.02) ✓ | 56.28229 (Δ +46.28) ✓ |
-| lum_span_49 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_49 | True · required | — | True ✓ | True ✓ |
-| lag_49 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.662e-10%) ✓ | 0.8031471 (Δ -0.2283%) ✓ |
-| gap_49 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_50 | [12, 245] · inclusive interval | — | 139.9419 (Δ to band +0) ✓ | 128.4164 (Δ to band +0) ✓ |
-| nonblack_frac_50 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_50 | 10 · inclusive interval | — | 52.018 (Δ +42.02) ✓ | 56.28321 (Δ +46.28) ✓ |
-| lum_span_50 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_50 | True · required | — | True ✓ | True ✓ |
-| lag_50 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -1.834e-10%) ✓ | 0.8021758 (Δ -0.349%) ✓ |
-| gap_50 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_51 | [12, 245] · inclusive interval | — | 139.942 (Δ to band +0) ✓ | 128.4036 (Δ to band +0) ✓ |
-| nonblack_frac_51 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_51 | 10 · inclusive interval | — | 52.01803 (Δ +42.02) ✓ | 56.28592 (Δ +46.29) ✓ |
-| lum_span_51 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_51 | True · required | — | True ✓ | True ✓ |
-| lag_51 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.662e-10%) ✓ | 0.8133017 (Δ +1.033%) ✓ |
-| gap_51 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_52 | [12, 245] · inclusive interval | — | 139.9423 (Δ to band +0) ✓ | 128.3862 (Δ to band +0) ✓ |
-| nonblack_frac_52 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_52 | 10 · inclusive interval | — | 52.01797 (Δ +42.02) ✓ | 56.29224 (Δ +46.29) ✓ |
-| lum_span_52 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_52 | True · required | — | True ✓ | True ✓ |
-| lag_52 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -4.68e-09%) ✓ | 0.8013981 (Δ -0.4456%) ✓ |
-| gap_52 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_53 | [12, 245] · inclusive interval | — | 139.9425 (Δ to band +0) ✓ | 128.3712 (Δ to band +0) ✓ |
-| nonblack_frac_53 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_53 | 10 · inclusive interval | — | 52.0178 (Δ +42.02) ✓ | 56.2986 (Δ +46.3) ✓ |
-| lum_span_53 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_53 | True · required | — | True ✓ | True ✓ |
-| lag_53 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.386e-10%) ✓ | 0.804082 (Δ -0.1122%) ✓ |
-| gap_53 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_54 | [12, 245] · inclusive interval | — | 139.9452 (Δ to band +0) ✓ | 128.3428 (Δ to band +0) ✓ |
-| nonblack_frac_54 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_54 | 10 · inclusive interval | — | 52.01708 (Δ +42.02) ✓ | 56.30389 (Δ +46.3) ✓ |
-| lum_span_54 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_54 | True · required | — | True ✓ | True ✓ |
-| lag_54 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -4.869e-10%) ✓ | 0.8024099 (Δ -0.3199%) ✓ |
-| gap_54 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_55 | [12, 245] · inclusive interval | — | 139.9451 (Δ to band +0) ✓ | 128.3137 (Δ to band +0) ✓ |
-| nonblack_frac_55 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_55 | 10 · inclusive interval | — | 52.01721 (Δ +42.02) ✓ | 56.30264 (Δ +46.3) ✓ |
-| lum_span_55 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_55 | True · required | — | True ✓ | True ✓ |
-| lag_55 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.386e-10%) ✓ | 0.8040242 (Δ -0.1194%) ✓ |
-| gap_55 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_56 | [12, 245] · inclusive interval | — | 139.9407 (Δ to band +0) ✓ | 128.287 (Δ to band +0) ✓ |
-| nonblack_frac_56 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_56 | 10 · inclusive interval | — | 52.01832 (Δ +42.02) ✓ | 56.30706 (Δ +46.31) ✓ |
-| lum_span_56 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_56 | True · required | — | True ✓ | True ✓ |
-| lag_56 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.386e-10%) ✓ | 0.8024249 (Δ -0.318%) ✓ |
-| gap_56 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_57 | [12, 245] · inclusive interval | — | 139.941 (Δ to band +0) ✓ | 128.2642 (Δ to band +0) ✓ |
-| nonblack_frac_57 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_57 | 10 · inclusive interval | — | 52.01829 (Δ +42.02) ✓ | 56.30713 (Δ +46.31) ✓ |
-| lum_span_57 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_57 | True · required | — | True ✓ | True ✓ |
-| lag_57 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.386e-10%) ✓ | 0.8021543 (Δ -0.3516%) ✓ |
-| gap_57 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_58 | [12, 245] · inclusive interval | — | 139.944 (Δ to band +0) ✓ | 128.2377 (Δ to band +0) ✓ |
-| nonblack_frac_58 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_58 | 10 · inclusive interval | — | 52.01745 (Δ +42.02) ✓ | 56.30902 (Δ +46.31) ✓ |
-| lum_span_58 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_58 | True · required | — | True ✓ | True ✓ |
-| lag_58 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.386e-10%) ✓ | 0.8023977 (Δ -0.3214%) ✓ |
-| gap_58 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_59 | [12, 245] · inclusive interval | — | 139.9444 (Δ to band +0) ✓ | 128.1985 (Δ to band +0) ✓ |
-| nonblack_frac_59 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_59 | 10 · inclusive interval | — | 52.01737 (Δ +42.02) ✓ | 56.3093 (Δ +46.31) ✓ |
-| lum_span_59 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_59 | True · required | — | True ✓ | True ✓ |
-| lag_59 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -1.866e-09%) ✓ | 0.8041711 (Δ -0.1011%) ✓ |
-| gap_59 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_60 | [12, 245] · inclusive interval | — | 139.944 (Δ to band +0) ✓ | 128.1452 (Δ to band +0) ✓ |
-| nonblack_frac_60 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_60 | 10 · inclusive interval | — | 52.01747 (Δ +42.02) ✓ | 56.30799 (Δ +46.31) ✓ |
-| lum_span_60 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_60 | True · required | — | True ✓ | True ✓ |
-| lag_60 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.11e-10%) ✓ | 0.8022705 (Δ -0.3372%) ✓ |
-| gap_60 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_61 | [12, 245] · inclusive interval | — | 139.9431 (Δ to band +0) ✓ | 128.0831 (Δ to band +0) ✓ |
-| nonblack_frac_61 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_61 | 10 · inclusive interval | — | 52.01769 (Δ +42.02) ✓ | 56.30899 (Δ +46.31) ✓ |
-| lum_span_61 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_61 | True · required | — | True ✓ | True ✓ |
-| lag_61 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -5.145e-10%) ✓ | 0.8097494 (Δ +0.5919%) ✓ |
-| gap_61 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_62 | [12, 245] · inclusive interval | — | 139.9421 (Δ to band +0) ✓ | 128.0391 (Δ to band +0) ✓ |
-| nonblack_frac_62 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_62 | 10 · inclusive interval | — | 52.01798 (Δ +42.02) ✓ | 56.3104 (Δ +46.31) ✓ |
-| lum_span_62 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_62 | True · required | — | True ✓ | True ✓ |
-| lag_62 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.662e-10%) ✓ | 0.8092133 (Δ +0.5253%) ✓ |
-| gap_62 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| mean_lum_63 | [12, 245] · inclusive interval | — | 139.9406 (Δ to band +0) ✓ | 128.018 (Δ to band +0) ✓ |
-| nonblack_frac_63 | [0.5, 1] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
-| channel_std_63 | 10 · inclusive interval | — | 52.01834 (Δ +42.02) ✓ | 56.31131 (Δ +46.31) ✓ |
-| lum_span_63 | [40, 255] · inclusive interval | — | 119 (Δ to band +0) ✓ | 175 (Δ to band +0) ✓ |
-| contact_63 | True · required | — | True ✓ | True ✓ |
-| lag_63 | 0.804905 · rel 0.03 | — | 0.804905 (Δ -2.662e-10%) ✓ | 0.8022752 (Δ -0.3366%) ✓ |
-| gap_63 | [-1, 2] · inclusive interval | — | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ |
+| gap | — | N/A (Historical Isaac trace has no calibrated pixel edges) | — | — |
+| frame_checks | — | N/A (Historical Isaac trace has no full image statistics) | — | — |
+| contact_lag | — | N/A (Historical Isaac trace has no synchronized contact measurement) | — | — |
+| sample_time_0 | Isaac 1 / Gazebo 0.009 / MuJoCo 0 | 1 (+0.0%) ✔ | 0.009 (+0.0%) ✔ | 0 (Δ 0) ✔ |
+| sample_time_1 | Isaac 1.23333 / Gazebo 0.153 / MuJoCo 0.161 | 1.23333 (+0.0%) ✔ | 0.153 (+0.0%) ✔ | 0.161 (+0.0%) ✔ |
+| sample_time_2 | Isaac 1.45 / Gazebo 0.329 / MuJoCo 0.321 | 1.45 (+0.0%) ✔ | 0.329 (+0.0%) ✔ | 0.321 (+0.0%) ✔ |
+| sample_time_3 | Isaac 1.68333 / Gazebo 0.489 / MuJoCo 0.482 | 1.68333 (+0.0%) ✔ | 0.489 (+0.0%) ✔ | 0.482 (+0.0%) ✔ |
+| lag_3 | 8 | 4.97793 (-37.8%) ✘ | — | — |
+| sample_time_4 | Isaac 1.9 / Gazebo 0.649 / MuJoCo 0.643 | 1.9 (+0.0%) ✔ | 0.649 (+0.0%) ✔ | 0.643 (+0.0%) ✔ |
+| lag_4 | 8 | 4.97793 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_5 | Isaac 2.13333 / Gazebo 0.809 / MuJoCo 0.803 | 2.13333 (+0.0%) ✔ | 0.809 (+0.0%) ✔ | 0.803 (+0.0%) ✔ |
+| lag_5 | 8 | 4.97793 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_6 | Isaac 2.35 / Gazebo 0.969 / MuJoCo 0.964 | 2.35 (+0.0%) ✔ | 0.969 (+0.0%) ✔ | 0.964 (+0.0%) ✔ |
+| lag_6 | 8 | 4.97816 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_7 | Isaac 2.58333 / Gazebo 1.129 / MuJoCo 1.125 | 2.58333 (+0.0%) ✔ | 1.129 (+0.0%) ✔ | 1.125 (+0.0%) ✔ |
+| lag_7 | 8 | 4.97825 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_8 | Isaac 2.8 / Gazebo 1.289 / MuJoCo 1.285 | 2.8 (+0.0%) ✔ | 1.289 (+0.0%) ✔ | 1.285 (+0.0%) ✔ |
+| lag_8 | 8 | 4.97821 (-37.8%) ✘ | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| sample_time_9 | Isaac 3.03333 / Gazebo 1.449 / MuJoCo 1.446 | 3.03333 (+0.0%) ✔ | 1.449 (+0.0%) ✔ | 1.446 (+0.0%) ✔ |
+| sample_time_10 | Isaac 3.25 / Gazebo 1.609 / MuJoCo 1.606 | 3.25 (+0.0%) ✔ | 1.609 (+0.0%) ✔ | 1.606 (+0.0%) ✔ |
+| sample_time_11 | Isaac 3.48333 / Gazebo 1.769 / MuJoCo 1.767 | 3.48333 (+0.0%) ✔ | 1.769 (+0.0%) ✔ | 1.767 (+0.0%) ✔ |
+| sample_time_12 | Isaac 3.7 / Gazebo 1.929 / MuJoCo 1.928 | 3.7 (+0.0%) ✔ | 1.929 (+0.0%) ✔ | 1.928 (+0.0%) ✔ |
+| sample_time_13 | Isaac 3.93333 / Gazebo 2.089 / MuJoCo 2.088 | 3.93333 (+0.0%) ✔ | 2.089 (+0.0%) ✔ | 2.088 (+0.0%) ✔ |
+| sample_time_14 | Isaac 4.15 / Gazebo 2.249 / MuJoCo 2.249 | 4.15 (+0.0%) ✔ | 2.249 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
+| sample_time_15 | Isaac 4.38333 / Gazebo 2.409 / MuJoCo 2.41 | 4.38333 (+0.0%) ✔ | 2.409 (+0.0%) ✔ | 2.41 (+0.0%) ✔ |
+| sample_time_16 | Isaac 4.6 / Gazebo 2.569 / MuJoCo 2.57 | 4.6 (+0.0%) ✔ | 2.569 (+0.0%) ✔ | 2.57 (+0.0%) ✔ |
+| sample_time_17 | Isaac 4.83333 / Gazebo 2.729 / MuJoCo 2.731 | 4.83333 (+0.0%) ✔ | 2.729 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
+| sample_time_18 | Isaac 5.05 / Gazebo 2.889 / MuJoCo 2.892 | 5.05 (+0.0%) ✔ | 2.889 (+0.0%) ✔ | 2.892 (+0.0%) ✔ |
+| sample_time_19 | Isaac 5.28333 / Gazebo 3.049 / MuJoCo 3.052 | 5.28333 (+0.0%) ✔ | 3.049 (+0.0%) ✔ | 3.052 (+0.0%) ✔ |
+| sample_time_20 | Isaac 5.5 / Gazebo 3.209 / MuJoCo 3.213 | 5.5 (+0.0%) ✔ | 3.209 (+0.0%) ✔ | 3.213 (+0.0%) ✔ |
+| sample_time_21 | Isaac 5.73333 / Gazebo 3.369 / MuJoCo 3.374 | 5.73333 (+0.0%) ✔ | 3.369 (+0.0%) ✔ | 3.374 (+0.0%) ✔ |
+| sample_time_22 | Isaac 5.95 / Gazebo 3.529 / MuJoCo 3.534 | 5.95 (+0.0%) ✔ | 3.529 (+0.0%) ✔ | 3.534 (+0.0%) ✔ |
+| sample_time_23 | Isaac 6.18333 / Gazebo 3.689 / MuJoCo 3.695 | 6.18333 (+0.0%) ✔ | 3.689 (+0.0%) ✔ | 3.695 (+0.0%) ✔ |
+| sample_time_24 | Isaac 6.4 / Gazebo 3.849 / MuJoCo 3.855 | 6.4 (+0.0%) ✔ | 3.849 (+0.0%) ✔ | 3.855 (+0.0%) ✔ |
+| sample_time_25 | Isaac 6.63333 / Gazebo 4.009 / MuJoCo 4.016 | 6.63333 (+0.0%) ✔ | 4.009 (+0.0%) ✔ | 4.016 (+0.0%) ✔ |
+| sample_time_26 | Isaac 6.85 / Gazebo 4.169 / MuJoCo 4.177 | 6.85 (+0.0%) ✔ | 4.169 (+0.0%) ✔ | 4.177 (+0.0%) ✔ |
+| sample_time_27 | Isaac 7.08333 / Gazebo 4.345 / MuJoCo 4.337 | 7.08333 (+0.0%) ✔ | 4.345 (+0.0%) ✔ | 4.337 (+0.0%) ✔ |
+| sample_time_28 | Isaac 7.3 / Gazebo 4.505 / MuJoCo 4.498 | 7.3 (+0.0%) ✔ | 4.505 (+0.0%) ✔ | 4.498 (+0.0%) ✔ |
+| sample_time_29 | Isaac 7.53333 / Gazebo 4.665 / MuJoCo 4.659 | 7.53333 (+0.0%) ✔ | 4.665 (+0.0%) ✔ | 4.659 (+0.0%) ✔ |
+| sample_time_30 | Isaac 7.75 / Gazebo 4.825 / MuJoCo 4.819 | 7.75 (+0.0%) ✔ | 4.825 (+0.0%) ✔ | 4.819 (+0.0%) ✔ |
+| sample_time_31 | Isaac 7.98333 / Gazebo 4.985 / MuJoCo 4.98 | 7.98333 (+0.0%) ✔ | 4.985 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
+| sample_time_32 | Isaac 1 / Gazebo 0.0087 / MuJoCo 0 | 1 (+0.0%) ✔ | 0.0087 (+0.0%) ✔ | 0 (Δ 0) ✔ |
+| sample_time_33 | Isaac 1.23333 / Gazebo 0.1527 / MuJoCo 0.1606 | 1.23333 (+0.0%) ✔ | 0.1527 (+0.0%) ✔ | 0.1606 (+0.0%) ✔ |
+| sample_time_34 | Isaac 1.45 / Gazebo 0.3287 / MuJoCo 0.3213 | 1.45 (+0.0%) ✔ | 0.3287 (+0.0%) ✔ | 0.3213 (+0.0%) ✔ |
+| sample_time_35 | Isaac 1.68333 / Gazebo 0.4887 / MuJoCo 0.4819 | 1.68333 (+0.0%) ✔ | 0.4887 (+0.0%) ✔ | 0.4819 (+0.0%) ✔ |
+| lag_35 | 0.8 | 0.000677903 (-99.9%) ✘ | — | — |
+| sample_time_36 | Isaac 1.9 / Gazebo 0.6487 / MuJoCo 0.6426 | 1.9 (+0.0%) ✔ | 0.6487 (+0.0%) ✔ | 0.6426 (+0.0%) ✔ |
+| lag_36 | 0.8 | 0.000671148 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_37 | Isaac 2.13333 / Gazebo 0.8087 / MuJoCo 0.8032 | 2.13333 (+0.0%) ✔ | 0.8087 (+0.0%) ✔ | 0.8032 (+0.0%) ✔ |
+| lag_37 | 0.8 | 0.000670751 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_38 | Isaac 2.35 / Gazebo 0.9687 / MuJoCo 0.9639 | 2.35 (+0.0%) ✔ | 0.9687 (+0.0%) ✔ | 0.9639 (+0.0%) ✔ |
+| lag_38 | 0.8 | 0.000693798 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_39 | Isaac 2.58333 / Gazebo 1.1287 / MuJoCo 1.1245 | 2.58333 (+0.0%) ✔ | 1.1287 (+0.0%) ✔ | 1.1245 (+0.0%) ✔ |
+| lag_39 | 0.8 | 0.000663598 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_40 | Isaac 2.8 / Gazebo 1.2887 / MuJoCo 1.2852 | 2.8 (+0.0%) ✔ | 1.2887 (+0.0%) ✔ | 1.2852 (+0.0%) ✔ |
+| lag_40 | 0.8 | 0.000686646 (-99.9%) ✘ | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| sample_time_41 | Isaac 3.03333 / Gazebo 1.4487 / MuJoCo 1.4458 | 3.03333 (+0.0%) ✔ | 1.4487 (+0.0%) ✔ | 1.4458 (+0.0%) ✔ |
+| sample_time_42 | Isaac 3.25 / Gazebo 1.6087 / MuJoCo 1.6065 | 3.25 (+0.0%) ✔ | 1.6087 (+0.0%) ✔ | 1.6065 (+0.0%) ✔ |
+| sample_time_43 | Isaac 3.48333 / Gazebo 1.7687 / MuJoCo 1.7671 | 3.48333 (+0.0%) ✔ | 1.7687 (+0.0%) ✔ | 1.7671 (+0.0%) ✔ |
+| sample_time_44 | Isaac 3.7 / Gazebo 1.9287 / MuJoCo 1.9277 | 3.7 (+0.0%) ✔ | 1.9287 (+0.0%) ✔ | 1.9277 (+0.0%) ✔ |
+| sample_time_45 | Isaac 3.93333 / Gazebo 2.0887 / MuJoCo 2.0884 | 3.93333 (+0.0%) ✔ | 2.0887 (+0.0%) ✔ | 2.0884 (+0.0%) ✔ |
+| sample_time_46 | Isaac 4.15 / Gazebo 2.2487 / MuJoCo 2.249 | 4.15 (+0.0%) ✔ | 2.2487 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
+| sample_time_47 | Isaac 4.38333 / Gazebo 2.4087 / MuJoCo 2.4097 | 4.38333 (+0.0%) ✔ | 2.4087 (+0.0%) ✔ | 2.4097 (+0.0%) ✔ |
+| sample_time_48 | Isaac 4.6 / Gazebo 2.5687 / MuJoCo 2.5703 | 4.6 (+0.0%) ✔ | 2.5687 (+0.0%) ✔ | 2.5703 (+0.0%) ✔ |
+| sample_time_49 | Isaac 4.83333 / Gazebo 2.7287 / MuJoCo 2.731 | 4.83333 (+0.0%) ✔ | 2.7287 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
+| sample_time_50 | Isaac 5.05 / Gazebo 2.8887 / MuJoCo 2.8916 | 5.05 (+0.0%) ✔ | 2.8887 (+0.0%) ✔ | 2.8916 (+0.0%) ✔ |
+| sample_time_51 | Isaac 5.28333 / Gazebo 3.0487 / MuJoCo 3.0523 | 5.28333 (+0.0%) ✔ | 3.0487 (+0.0%) ✔ | 3.0523 (+0.0%) ✔ |
+| sample_time_52 | Isaac 5.5 / Gazebo 3.2087 / MuJoCo 3.2129 | 5.5 (+0.0%) ✔ | 3.2087 (+0.0%) ✔ | 3.2129 (+0.0%) ✔ |
+| sample_time_53 | Isaac 5.73333 / Gazebo 3.3687 / MuJoCo 3.3735 | 5.73333 (+0.0%) ✔ | 3.3687 (+0.0%) ✔ | 3.3735 (+0.0%) ✔ |
+| sample_time_54 | Isaac 5.95 / Gazebo 3.5287 / MuJoCo 3.5342 | 5.95 (+0.0%) ✔ | 3.5287 (+0.0%) ✔ | 3.5342 (+0.0%) ✔ |
+| sample_time_55 | Isaac 6.18333 / Gazebo 3.6887 / MuJoCo 3.6948 | 6.18333 (+0.0%) ✔ | 3.6887 (+0.0%) ✔ | 3.6948 (+0.0%) ✔ |
+| sample_time_56 | Isaac 6.4 / Gazebo 3.8487 / MuJoCo 3.8555 | 6.4 (+0.0%) ✔ | 3.8487 (+0.0%) ✔ | 3.8555 (+0.0%) ✔ |
+| sample_time_57 | Isaac 6.63333 / Gazebo 4.0087 / MuJoCo 4.0161 | 6.63333 (+0.0%) ✔ | 4.0087 (+0.0%) ✔ | 4.0161 (+0.0%) ✔ |
+| sample_time_58 | Isaac 6.85 / Gazebo 4.1847 / MuJoCo 4.1768 | 6.85 (+0.0%) ✔ | 4.1847 (+0.0%) ✔ | 4.1768 (+0.0%) ✔ |
+| sample_time_59 | Isaac 7.08333 / Gazebo 4.3447 / MuJoCo 4.3374 | 7.08333 (+0.0%) ✔ | 4.3447 (+0.0%) ✔ | 4.3374 (+0.0%) ✔ |
+| sample_time_60 | Isaac 7.3 / Gazebo 4.5047 / MuJoCo 4.4981 | 7.3 (+0.0%) ✔ | 4.5047 (+0.0%) ✔ | 4.4981 (+0.0%) ✔ |
+| sample_time_61 | Isaac 7.53333 / Gazebo 4.6647 / MuJoCo 4.6587 | 7.53333 (+0.0%) ✔ | 4.6647 (+0.0%) ✔ | 4.6587 (+0.0%) ✔ |
+| sample_time_62 | Isaac 7.75 / Gazebo 4.8247 / MuJoCo 4.8194 | 7.75 (+0.0%) ✔ | 4.8247 (+0.0%) ✔ | 4.8194 (+0.0%) ✔ |
+| sample_time_63 | Isaac 7.98333 / Gazebo 4.9847 / MuJoCo 4.98 | 7.98333 (+0.0%) ✔ | 4.9847 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
+| mean_lum_0 | [12, 245] | — | 150.226 (Δ from band +0) ✔ | 128.597 (Δ from band +0) ✔ |
+| nonblack_frac_0 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_0 | 10 | — | 23.9365 (+139.4%) ✔ | 56.2516 (+462.5%) ✔ |
+| lum_span_0 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_1 | [12, 245] | — | 149.887 (Δ from band +0) ✔ | 128.572 (Δ from band +0) ✔ |
+| nonblack_frac_1 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_1 | 10 | — | 24.7232 (+147.2%) ✔ | 56.2412 (+462.4%) ✔ |
+| lum_span_1 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_2 | [12, 245] | — | 149.885 (Δ from band +0) ✔ | 128.559 (Δ from band +0) ✔ |
+| nonblack_frac_2 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_2 | 10 | — | 24.7265 (+147.3%) ✔ | 56.2399 (+462.4%) ✔ |
+| lum_span_2 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_3 | [12, 245] | — | 149.886 (Δ from band +0) ✔ | 128.548 (Δ from band +0) ✔ |
+| nonblack_frac_3 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_3 | 10 | — | 24.7258 (+147.3%) ✔ | 56.2368 (+462.4%) ✔ |
+| lum_span_3 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_4 | [12, 245] | — | 149.886 (Δ from band +0) ✔ | 128.535 (Δ from band +0) ✔ |
+| nonblack_frac_4 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_4 | 10 | — | 24.7251 (+147.3%) ✔ | 56.235 (+462.3%) ✔ |
+| lum_span_4 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_4 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_5 | [12, 245] | — | 148.349 (Δ from band +0) ✔ | 128.524 (Δ from band +0) ✔ |
+| nonblack_frac_5 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_5 | 10 | — | 31.8264 (+218.3%) ✔ | 56.2332 (+462.3%) ✔ |
+| lum_span_5 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_5 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_6 | [12, 245] | — | 145.858 (Δ from band +0) ✔ | 128.513 (Δ from band +0) ✔ |
+| nonblack_frac_6 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_6 | 10 | — | 40.5041 (+305.0%) ✔ | 56.2322 (+462.3%) ✔ |
+| lum_span_6 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_6 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_7 | [12, 245] | — | 144.033 (Δ from band +0) ✔ | 128.5 (Δ from band +0) ✔ |
+| nonblack_frac_7 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_7 | 10 | — | 46.2392 (+362.4%) ✔ | 56.2314 (+462.3%) ✔ |
+| lum_span_7 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_7 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_8 | [12, 245] | — | 142.183 (Δ from band +0) ✔ | 128.489 (Δ from band +0) ✔ |
+| nonblack_frac_8 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_8 | 10 | — | 51.0422 (+410.4%) ✔ | 56.2301 (+462.3%) ✔ |
+| lum_span_8 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_8 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_9 | [12, 245] | — | 140.347 (Δ from band +0) ✔ | 128.47 (Δ from band +0) ✔ |
+| nonblack_frac_9 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_9 | 10 | — | 52.0779 (+420.8%) ✔ | 56.2371 (+462.4%) ✔ |
+| lum_span_9 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_9 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| gap_9 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_10 | [12, 245] | — | 138.495 (Δ from band +0) ✔ | 128.439 (Δ from band +0) ✔ |
+| nonblack_frac_10 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_10 | 10 | — | 52.09 (+420.9%) ✔ | 56.2366 (+462.4%) ✔ |
+| lum_span_10 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_10 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| gap_10 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_11 | [12, 245] | — | 137.495 (Δ from band +0) ✔ | 128.441 (Δ from band +0) ✔ |
+| nonblack_frac_11 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_11 | 10 | — | 52.0949 (+420.9%) ✔ | 56.2438 (+462.4%) ✔ |
+| lum_span_11 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_11 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| gap_11 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
+| mean_lum_12 | [12, 245] | — | 138.328 (Δ from band +0) ✔ | 128.4 (Δ from band +0) ✔ |
+| nonblack_frac_12 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_12 | 10 | — | 52.1406 (+421.4%) ✔ | 56.269 (+462.7%) ✔ |
+| lum_span_12 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_13 | [12, 245] | — | 139.525 (Δ from band +0) ✔ | 128.38 (Δ from band +0) ✔ |
+| nonblack_frac_13 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_13 | 10 | — | 52.0947 (+420.9%) ✔ | 56.2848 (+462.8%) ✔ |
+| lum_span_13 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_14 | [12, 245] | — | 139.513 (Δ from band +0) ✔ | 128.407 (Δ from band +0) ✔ |
+| nonblack_frac_14 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_14 | 10 | — | 52.0975 (+421.0%) ✔ | 56.2849 (+462.8%) ✔ |
+| lum_span_14 | [40, 255] | — | 119 (Δ from band +0) ✔ | 153 (Δ from band +0) ✔ |
+| mean_lum_15 | [12, 245] | — | 139.514 (Δ from band +0) ✔ | 128.433 (Δ from band +0) ✔ |
+| nonblack_frac_15 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_15 | 10 | — | 52.0975 (+421.0%) ✔ | 56.2866 (+462.9%) ✔ |
+| lum_span_15 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| mean_lum_16 | [12, 245] | — | 139.516 (Δ from band +0) ✔ | 128.44 (Δ from band +0) ✔ |
+| nonblack_frac_16 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_16 | 10 | — | 52.0969 (+421.0%) ✔ | 56.2871 (+462.9%) ✔ |
+| lum_span_16 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_16 | true | — | true ✔ | true ✔ |
+| lag_16 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4904 (-0.0%) ✔ | 8.51143 (+0.2%) ✔ |
+| gap_16 | Gazebo [11.7443, 15.7443] / MuJoCo [12.6607, 16.6607] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_17 | [12, 245] | — | 139.516 (Δ from band +0) ✔ | 128.431 (Δ from band +0) ✔ |
+| nonblack_frac_17 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_17 | 10 | — | 52.0969 (+421.0%) ✔ | 56.2831 (+462.8%) ✔ |
+| lum_span_17 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_17 | true | — | true ✔ | true ✔ |
+| lag_17 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.49048 (-0.0%) ✔ | 8.57131 (+0.9%) ✔ |
+| gap_17 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7638, 16.7638] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_18 | [12, 245] | — | 139.518 (Δ from band +0) ✔ | 128.418 (Δ from band +0) ✔ |
+| nonblack_frac_18 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_18 | 10 | — | 52.0966 (+421.0%) ✔ | 56.2844 (+462.8%) ✔ |
+| lum_span_18 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_18 | true | — | true ✔ | true ✔ |
+| lag_18 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.53637 (+0.4%) ✔ |
+| gap_18 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7036, 16.7036] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_19 | [12, 245] | — | 139.517 (Δ from band +0) ✔ | 128.405 (Δ from band +0) ✔ |
+| nonblack_frac_19 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_19 | 10 | — | 52.0968 (+421.0%) ✔ | 56.2863 (+462.9%) ✔ |
+| lum_span_19 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_19 | true | — | true ✔ | true ✔ |
+| lag_19 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.55666 (+0.7%) ✔ |
+| gap_19 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7386, 16.7386] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_20 | [12, 245] | — | 139.515 (Δ from band +0) ✔ | 128.389 (Δ from band +0) ✔ |
+| nonblack_frac_20 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_20 | 10 | — | 52.0971 (+421.0%) ✔ | 56.2901 (+462.9%) ✔ |
+| lum_span_20 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_20 | true | — | true ✔ | true ✔ |
+| lag_20 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.56545 (+0.8%) ✔ |
+| gap_20 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7537, 16.7537] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_21 | [12, 245] | — | 139.513 (Δ from band +0) ✔ | 128.376 (Δ from band +0) ✔ |
+| nonblack_frac_21 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_21 | 10 | — | 52.0976 (+421.0%) ✔ | 56.299 (+463.0%) ✔ |
+| lum_span_21 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_21 | true | — | true ✔ | true ✔ |
+| lag_21 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.5342 (+0.4%) ✔ |
+| gap_21 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6999, 16.6999] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_22 | [12, 245] | — | 139.515 (Δ from band +0) ✔ | 128.347 (Δ from band +0) ✔ |
+| nonblack_frac_22 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_22 | 10 | — | 52.0972 (+421.0%) ✔ | 56.3028 (+463.0%) ✔ |
+| lum_span_22 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_22 | true | — | true ✔ | true ✔ |
+| lag_22 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.53075 (+0.4%) ✔ |
+| gap_22 | Gazebo [11.7445, 15.7445] / MuJoCo [12.694, 16.694] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_23 | [12, 245] | — | 139.517 (Δ from band +0) ✔ | 128.316 (Δ from band +0) ✔ |
+| nonblack_frac_23 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_23 | 10 | — | 52.0966 (+421.0%) ✔ | 56.3042 (+463.0%) ✔ |
+| lum_span_23 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_23 | true | — | true ✔ | true ✔ |
+| lag_23 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.53292 (+0.4%) ✔ |
+| gap_23 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6977, 16.6977] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_24 | [12, 245] | — | 139.517 (Δ from band +0) ✔ | 128.291 (Δ from band +0) ✔ |
+| nonblack_frac_24 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_24 | 10 | — | 52.0967 (+421.0%) ✔ | 56.3065 (+463.1%) ✔ |
+| lum_span_24 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_24 | true | — | true ✔ | true ✔ |
+| lag_24 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.54974 (+0.6%) ✔ |
+| gap_24 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7267, 16.7267] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_25 | [12, 245] | — | 139.516 (Δ from band +0) ✔ | 128.267 (Δ from band +0) ✔ |
+| nonblack_frac_25 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_25 | 10 | — | 52.0969 (+421.0%) ✔ | 56.3077 (+463.1%) ✔ |
+| lum_span_25 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_25 | true | — | true ✔ | true ✔ |
+| lag_25 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.50005 (+0.0%) ✔ |
+| gap_25 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6411, 16.6411] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_26 | [12, 245] | — | 139.515 (Δ from band +0) ✔ | 128.241 (Δ from band +0) ✔ |
+| nonblack_frac_26 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_26 | 10 | — | 52.0971 (+421.0%) ✔ | 56.3096 (+463.1%) ✔ |
+| lum_span_26 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_26 | true | — | true ✔ | true ✔ |
+| lag_26 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.5252 (+0.3%) ✔ |
+| gap_26 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6844, 16.6844] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_27 | [12, 245] | — | 139.515 (Δ from band +0) ✔ | 128.205 (Δ from band +0) ✔ |
+| nonblack_frac_27 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_27 | 10 | — | 52.0972 (+421.0%) ✔ | 56.3099 (+463.1%) ✔ |
+| lum_span_27 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_27 | true | — | true ✔ | true ✔ |
+| lag_27 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.54512 (+0.5%) ✔ |
+| gap_27 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7187, 16.7187] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_28 | [12, 245] | — | 139.515 (Δ from band +0) ✔ | 128.152 (Δ from band +0) ✔ |
+| nonblack_frac_28 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_28 | 10 | — | 52.0971 (+421.0%) ✔ | 56.3082 (+463.1%) ✔ |
+| lum_span_28 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_28 | true | — | true ✔ | true ✔ |
+| lag_28 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.57912 (+0.9%) ✔ |
+| gap_28 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7773, 16.7773] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_29 | [12, 245] | — | 139.518 (Δ from band +0) ✔ | 128.093 (Δ from band +0) ✔ |
+| nonblack_frac_29 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_29 | 10 | — | 52.0965 (+421.0%) ✔ | 56.3078 (+463.1%) ✔ |
+| lum_span_29 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_29 | true | — | true ✔ | true ✔ |
+| lag_29 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.574 (+0.9%) ✔ |
+| gap_29 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7684, 16.7684] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_30 | [12, 245] | — | 139.518 (Δ from band +0) ✔ | 128.043 (Δ from band +0) ✔ |
+| nonblack_frac_30 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_30 | 10 | — | 52.0965 (+421.0%) ✔ | 56.3103 (+463.1%) ✔ |
+| lum_span_30 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_30 | true | — | true ✔ | true ✔ |
+| lag_30 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.58334 (+1.0%) ✔ |
+| gap_30 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7846, 16.7846] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_31 | [12, 245] | — | 139.514 (Δ from band +0) ✔ | 128.021 (Δ from band +0) ✔ |
+| nonblack_frac_31 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_31 | 10 | — | 52.0974 (+421.0%) ✔ | 56.3116 (+463.1%) ✔ |
+| lum_span_31 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_31 | true | — | true ✔ | true ✔ |
+| lag_31 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.52011 (+0.3%) ✔ |
+| gap_31 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6756, 16.6756] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
+| mean_lum_32 | [12, 245] | — | 150.387 (Δ from band +0) ✔ | 128.597 (Δ from band +0) ✔ |
+| nonblack_frac_32 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_32 | 10 | — | 23.6324 (+136.3%) ✔ | 56.2516 (+462.5%) ✔ |
+| lum_span_32 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_33 | [12, 245] | — | 150.388 (Δ from band +0) ✔ | 128.57 (Δ from band +0) ✔ |
+| nonblack_frac_33 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_33 | 10 | — | 23.6316 (+136.3%) ✔ | 56.2406 (+462.4%) ✔ |
+| lum_span_33 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_34 | [12, 245] | — | 150.389 (Δ from band +0) ✔ | 128.558 (Δ from band +0) ✔ |
+| nonblack_frac_34 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_34 | 10 | — | 23.6292 (+136.3%) ✔ | 56.2392 (+462.4%) ✔ |
+| lum_span_34 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_35 | [12, 245] | — | 150.39 (Δ from band +0) ✔ | 128.546 (Δ from band +0) ✔ |
+| nonblack_frac_35 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_35 | 10 | — | 23.6289 (+136.3%) ✔ | 56.2364 (+462.4%) ✔ |
+| lum_span_35 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_36 | [12, 245] | — | 150.391 (Δ from band +0) ✔ | 128.534 (Δ from band +0) ✔ |
+| nonblack_frac_36 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_36 | 10 | — | 23.6266 (+136.3%) ✔ | 56.2346 (+462.3%) ✔ |
+| lum_span_36 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_36 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_37 | [12, 245] | — | 148.86 (Δ from band +0) ✔ | 128.522 (Δ from band +0) ✔ |
+| nonblack_frac_37 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_37 | 10 | — | 31.0299 (+210.3%) ✔ | 56.2325 (+462.3%) ✔ |
+| lum_span_37 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_37 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_38 | [12, 245] | — | 146.359 (Δ from band +0) ✔ | 128.511 (Δ from band +0) ✔ |
+| nonblack_frac_38 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_38 | 10 | — | 39.9619 (+299.6%) ✔ | 56.2326 (+462.3%) ✔ |
+| lum_span_38 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_38 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_39 | [12, 245] | — | 144.532 (Δ from band +0) ✔ | 128.499 (Δ from band +0) ✔ |
+| nonblack_frac_39 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_39 | 10 | — | 45.826 (+358.3%) ✔ | 56.2307 (+462.3%) ✔ |
+| lum_span_39 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_39 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_40 | [12, 245] | — | 142.695 (Δ from band +0) ✔ | 128.487 (Δ from band +0) ✔ |
+| nonblack_frac_40 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_40 | 10 | — | 50.721 (+407.2%) ✔ | 56.2304 (+462.3%) ✔ |
+| lum_span_40 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| gap_40 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_41 | [12, 245] | — | 140.85 (Δ from band +0) ✔ | 128.468 (Δ from band +0) ✔ |
+| nonblack_frac_41 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_41 | 10 | — | 51.9746 (+419.7%) ✔ | 56.2366 (+462.4%) ✔ |
+| lum_span_41 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_41 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| gap_41 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_42 | [12, 245] | — | 139.008 (Δ from band +0) ✔ | 128.434 (Δ from band +0) ✔ |
+| nonblack_frac_42 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_42 | 10 | — | 51.9866 (+419.9%) ✔ | 56.236 (+462.4%) ✔ |
+| lum_span_42 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_42 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| gap_42 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_43 | [12, 245] | — | 138.012 (Δ from band +0) ✔ | 128.441 (Δ from band +0) ✔ |
+| nonblack_frac_43 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_43 | 10 | — | 51.9889 (+419.9%) ✔ | 56.2446 (+462.4%) ✔ |
+| lum_span_43 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| lag_43 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| gap_43 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_44 | [12, 245] | — | 138.835 (Δ from band +0) ✔ | 128.395 (Δ from band +0) ✔ |
+| nonblack_frac_44 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_44 | 10 | — | 52.0189 (+420.2%) ✔ | 56.2716 (+462.7%) ✔ |
+| lum_span_44 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_45 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.382 (Δ from band +0) ✔ |
+| nonblack_frac_45 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_45 | 10 | — | 52.0181 (+420.2%) ✔ | 56.2846 (+462.8%) ✔ |
+| lum_span_45 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
+| mean_lum_46 | [12, 245] | — | 139.941 (Δ from band +0) ✔ | 128.411 (Δ from band +0) ✔ |
+| nonblack_frac_46 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_46 | 10 | — | 52.0181 (+420.2%) ✔ | 56.2845 (+462.8%) ✔ |
+| lum_span_46 | [40, 255] | — | 119 (Δ from band +0) ✔ | 173 (Δ from band +0) ✔ |
+| mean_lum_47 | [12, 245] | — | 139.944 (Δ from band +0) ✔ | 128.435 (Δ from band +0) ✔ |
+| nonblack_frac_47 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_47 | 10 | — | 52.0175 (+420.2%) ✔ | 56.2857 (+462.9%) ✔ |
+| lum_span_47 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| mean_lum_48 | [12, 245] | — | 139.946 (Δ from band +0) ✔ | 128.438 (Δ from band +0) ✔ |
+| nonblack_frac_48 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_48 | 10 | — | 52.0169 (+420.2%) ✔ | 56.2875 (+462.9%) ✔ |
+| lum_span_48 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_48 | true | — | true ✔ | true ✔ |
+| lag_48 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802336 (-0.3%) ✔ |
+| gap_48 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_49 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.429 (Δ from band +0) ✔ |
+| nonblack_frac_49 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_49 | 10 | — | 52.0179 (+420.2%) ✔ | 56.2823 (+462.8%) ✔ |
+| lum_span_49 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_49 | true | — | true ✔ | true ✔ |
+| lag_49 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.803147 (-0.2%) ✔ |
+| gap_49 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_50 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.416 (Δ from band +0) ✔ |
+| nonblack_frac_50 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_50 | 10 | — | 52.018 (+420.2%) ✔ | 56.2832 (+462.8%) ✔ |
+| lum_span_50 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_50 | true | — | true ✔ | true ✔ |
+| lag_50 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802176 (-0.3%) ✔ |
+| gap_50 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_51 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.404 (Δ from band +0) ✔ |
+| nonblack_frac_51 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_51 | 10 | — | 52.018 (+420.2%) ✔ | 56.2859 (+462.9%) ✔ |
+| lum_span_51 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_51 | true | — | true ✔ | true ✔ |
+| lag_51 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.813302 (+1.0%) ✔ |
+| gap_51 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_52 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.386 (Δ from band +0) ✔ |
+| nonblack_frac_52 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_52 | 10 | — | 52.018 (+420.2%) ✔ | 56.2922 (+462.9%) ✔ |
+| lum_span_52 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_52 | true | — | true ✔ | true ✔ |
+| lag_52 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.801398 (-0.4%) ✔ |
+| gap_52 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_53 | [12, 245] | — | 139.943 (Δ from band +0) ✔ | 128.371 (Δ from band +0) ✔ |
+| nonblack_frac_53 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_53 | 10 | — | 52.0178 (+420.2%) ✔ | 56.2986 (+463.0%) ✔ |
+| lum_span_53 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_53 | true | — | true ✔ | true ✔ |
+| lag_53 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804082 (-0.1%) ✔ |
+| gap_53 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_54 | [12, 245] | — | 139.945 (Δ from band +0) ✔ | 128.343 (Δ from band +0) ✔ |
+| nonblack_frac_54 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_54 | 10 | — | 52.0171 (+420.2%) ✔ | 56.3039 (+463.0%) ✔ |
+| lum_span_54 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_54 | true | — | true ✔ | true ✔ |
+| lag_54 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.80241 (-0.3%) ✔ |
+| gap_54 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_55 | [12, 245] | — | 139.945 (Δ from band +0) ✔ | 128.314 (Δ from band +0) ✔ |
+| nonblack_frac_55 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_55 | 10 | — | 52.0172 (+420.2%) ✔ | 56.3026 (+463.0%) ✔ |
+| lum_span_55 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_55 | true | — | true ✔ | true ✔ |
+| lag_55 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804024 (-0.1%) ✔ |
+| gap_55 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_56 | [12, 245] | — | 139.941 (Δ from band +0) ✔ | 128.287 (Δ from band +0) ✔ |
+| nonblack_frac_56 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_56 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3071 (+463.1%) ✔ |
+| lum_span_56 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_56 | true | — | true ✔ | true ✔ |
+| lag_56 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802425 (-0.3%) ✔ |
+| gap_56 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_57 | [12, 245] | — | 139.941 (Δ from band +0) ✔ | 128.264 (Δ from band +0) ✔ |
+| nonblack_frac_57 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_57 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3071 (+463.1%) ✔ |
+| lum_span_57 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_57 | true | — | true ✔ | true ✔ |
+| lag_57 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802154 (-0.4%) ✔ |
+| gap_57 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_58 | [12, 245] | — | 139.944 (Δ from band +0) ✔ | 128.238 (Δ from band +0) ✔ |
+| nonblack_frac_58 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_58 | 10 | — | 52.0175 (+420.2%) ✔ | 56.309 (+463.1%) ✔ |
+| lum_span_58 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_58 | true | — | true ✔ | true ✔ |
+| lag_58 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802398 (-0.3%) ✔ |
+| gap_58 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_59 | [12, 245] | — | 139.944 (Δ from band +0) ✔ | 128.199 (Δ from band +0) ✔ |
+| nonblack_frac_59 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_59 | 10 | — | 52.0174 (+420.2%) ✔ | 56.3093 (+463.1%) ✔ |
+| lum_span_59 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_59 | true | — | true ✔ | true ✔ |
+| lag_59 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804171 (-0.1%) ✔ |
+| gap_59 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_60 | [12, 245] | — | 139.944 (Δ from band +0) ✔ | 128.145 (Δ from band +0) ✔ |
+| nonblack_frac_60 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_60 | 10 | — | 52.0175 (+420.2%) ✔ | 56.308 (+463.1%) ✔ |
+| lum_span_60 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_60 | true | — | true ✔ | true ✔ |
+| lag_60 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802271 (-0.3%) ✔ |
+| gap_60 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_61 | [12, 245] | — | 139.943 (Δ from band +0) ✔ | 128.083 (Δ from band +0) ✔ |
+| nonblack_frac_61 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_61 | 10 | — | 52.0177 (+420.2%) ✔ | 56.309 (+463.1%) ✔ |
+| lum_span_61 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_61 | true | — | true ✔ | true ✔ |
+| lag_61 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.809749 (+0.6%) ✔ |
+| gap_61 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_62 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.039 (Δ from band +0) ✔ |
+| nonblack_frac_62 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_62 | 10 | — | 52.018 (+420.2%) ✔ | 56.3104 (+463.1%) ✔ |
+| lum_span_62 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_62 | true | — | true ✔ | true ✔ |
+| lag_62 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.809213 (+0.5%) ✔ |
+| gap_62 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| mean_lum_63 | [12, 245] | — | 139.941 (Δ from band +0) ✔ | 128.018 (Δ from band +0) ✔ |
+| nonblack_frac_63 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
+| channel_std_63 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3113 (+463.1%) ✔ |
+| lum_span_63 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
+| contact_63 | true | — | true ✔ | true ✔ |
+| lag_63 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802275 (-0.3%) ✔ |
+| gap_63 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-The Isaac source is a 6.0.1 render trace. Compare command, plate, cube and image luminance at the recorded ticks.
+Isaac 6.0.1 supplies a historical command/pose trace. The pre-contact lag can be graded. Calibrated pixel edges, full frame statistics, and synchronized contact measurements are unavailable.
+The green bar marks the commanded front face. Contact adds the steady cube reaction.
+
+[Isaac 6.0.1 visual trace](../test/isaac_ref/D1-viz-6.0.1.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D1-viz.json)
+
+[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/D1-10000-08.png)
+
+[MuJoCo measurements](../test/results/D1-viz.json)
+
+[D1-viz.mp4](../test/results/artifacts/D1-viz.mp4) · [D1-1e+04-00.png](../test/results/artifacts/D1-frames/D1-1e+04-00.png)
 
 ### Isaac-matched measurements
 
@@ -2649,42 +2599,42 @@ The Isaac source is a 6.0.1 render trace. Compare command, plate, cube and image
 
 Uses the historical camera and the 32 Isaac physics sample indices per gain.
 
-## #209 · Visual and metric acceptance
+## #209 — Visual and metric acceptance
 
-Scene inventory, pose, dimensions, projection and frame statistics.
+Inventory, poses within 2 mm, dimensions within 1 cm, frame stats and NDC.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `baf293768111244d91d56f4fe505f01786dd9de5`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:12:08.013511+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:10:43.956177+00:00.
-
-[Gazebo result](../test/results/209.json)
-[Isaac recording](../test/isaac_ref/209-visual-metric.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/209.json)
-[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/artifacts/209-frame.png)
-[Gazebo frame](../test/results/artifacts/209-frame.png)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| inventory | True · required | True ✓ | True ✓ | True ✓ |
-| pose_base | [0, 0.002] · inclusive interval | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| dims_base | [0, 0.01] · inclusive interval | 1.192093e-08 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| ndc_base | True · required | True ✓ | True ✓ | True ✓ |
-| mean_lum | [12, 245] · inclusive interval | 147.2198 (Δ to band +0) ✓ | 161.9856 (Δ to band +0) ✓ | 88.74539 (Δ to band +0) ✓ |
-| nonblack_frac | [0.5, 1] · inclusive interval | 1 (Δ to band +0) ✓ | 1 (Δ to band +0) ✓ | 0.5986198 (Δ to band +0) ✓ |
-| channel_std | 10 · inclusive interval | 32.83087 (Δ +22.83) ✓ | 26.73142 (Δ +16.73) ✓ | 84.10057 (Δ +74.1) ✓ |
-| lum_span | [40, 255] · inclusive interval | 177.6798 (Δ to band +0) ✓ | 137 (Δ to band +0) ✓ | 221.8068 (Δ to band +0) ✓ |
-| pose_mast | [0, 0.002] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| dims_mast | [0, 0.01] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| ndc_mast | True · required | — | True ✓ | True ✓ |
-| pose_fork_left | [0, 0.002] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| dims_fork_left | [0, 0.01] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| ndc_fork_left | True · required | — | True ✓ | True ✓ |
-| pose_fork_right | [0, 0.002] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| dims_fork_right | [0, 0.01] · inclusive interval | — | 0 (Δ to band +0) ✓ | 0 (Δ to band +0) ✓ |
-| ndc_fork_right | True · required | — | True ✓ | True ✓ |
+| inventory | true | true ✔ | true ✔ | true ✔ |
+| pose_base | [0, 0.002] | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| dims_base | [0, 0.01] | 1.19209e-08 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| ndc_base | true | true ✔ | true ✔ | true ✔ |
+| mean_lum | [12, 245] | 147.22 (Δ from band +0) ✔ | 161.986 (Δ from band +0) ✔ | 88.7454 (Δ from band +0) ✔ |
+| nonblack_frac | [0.5, 1] | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ | 0.59862 (Δ from band +0) ✔ |
+| channel_std | 10 | 32.8309 (+228.3%) ✔ | 26.7314 (+167.3%) ✔ | 84.1006 (+741.0%) ✔ |
+| lum_span | [40, 255] | 177.68 (Δ from band +0) ✔ | 137 (Δ from band +0) ✔ | 221.807 (Δ from band +0) ✔ |
+| pose_mast | [0, 0.002] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| dims_mast | [0, 0.01] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| ndc_mast | true | — | true ✔ | true ✔ |
+| pose_fork_left | [0, 0.002] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| dims_fork_left | [0, 0.01] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| ndc_fork_left | true | — | true ✔ | true ✔ |
+| pose_fork_right | [0, 0.002] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| dims_fork_right | [0, 0.01] | — | 0 (Δ from band +0) ✔ | 0 (Δ from band +0) ✔ |
+| ndc_fork_right | true | — | true ✔ | true ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend on the renderer.
+Two directional lights represent the key and ambient contribution.
+
+[Isaac measurements](../test/isaac_ref/209-visual-metric.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/209.json)
+
+[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/209-frame.png)
+
+[MuJoCo measurements](../test/results/209.json)
+
+[209-frame.png](../test/results/artifacts/209-frame.png)
 
 ### Isaac-matched measurements
 
@@ -2705,40 +2655,39 @@ Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend 
 
 Same scene and lens. Pixel statistics vary with lighting and renderer implementation.
 
-## #94 · Model A primitive stability
+## #94 — Model A primitive analog
 
-Rigid chassis tracking, bounded clutter, settling and pallet engagement.
+Chassis track < 1 μm, lock drift < 10⁻⁶, settle < 0.05 m/s, pallet moves > 0.5 m.
 
-Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `baf293768111244d91d56f4fe505f01786dd9de5`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:12:34.513370+00:00.
-MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:10:48.939990+00:00.
-
-[Gazebo result](../test/results/94.json)
-[Isaac recording](../test/isaac_ref/94-modela-stability.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/bea1736495c3f454a5ad199a2149b3cc6e3cb8e0/test/results/94.json)
-
-| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
+| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| track_pos_max_m | 1e-06 · strict upper bound | 2.639164e-07 (Δ -9.974e-05) ✓ | 5.489476e-12 (Δ -1e-06) ✓ | 1.171777e-07 (Δ -8.828e-07) ✓ |
-| track_ang_max_deg | 0.0001 · strict upper bound | 3.415095e-06 (Δ -0.009997) ✓ | 3.560581e-09 (Δ -0.0001) ✓ | 4.517917e-07 (Δ -9.955e-05) ✓ |
-| z_drift_m | 1e-06 · strict upper bound | 0 (Δ -1e-06) ✓ | 0 (Δ -1e-06) ✓ | 2.522863e-09 (Δ -9.975e-07) ✓ |
-| roll_max_deg | 1e-06 · strict upper bound | 0 (Δ -1e-06) ✓ | 0 (Δ -1e-06) ✓ | 2.984683e-08 (Δ -9.702e-07) ✓ |
-| pitch_max_deg | 1e-06 · strict upper bound | 0 (Δ -1e-06) ✓ | 0 (Δ -1e-06) ✓ | 7.798688e-08 (Δ -9.22e-07) ✓ |
-| pallet | 0.05 · strict upper bound | 2.958593e-05 (Δ -0.04997) ✓ | 0.0003007161 (Δ -0.0497) ✓ | 1.002783e-11 (Δ -0.05) ✓ |
-| light_a | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 4.169046e-05 (Δ -0.04996) ✓ | 1.63471e-10 (Δ -0.05) ✓ |
-| light_b | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 0.0016357 (Δ -0.04836) ✓ | 1.634315e-10 (Δ -0.05) ✓ |
-| medium_a | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 5.759221e-06 (Δ -0.04999) ✓ | 1.287972e-10 (Δ -0.05) ✓ |
-| heavy_backstop | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 0.004517256 (Δ -0.04548) ✓ | 9.609626e-11 (Δ -0.05) ✓ |
-| baffle_wall | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 1.22902e-07 (Δ -0.05) ✓ | 1.444568e-11 (Δ -0.05) ✓ |
-| drop_a | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 8.55568e-06 (Δ -0.04999) ✓ | 1.347243e-10 (Δ -0.05) ✓ |
-| drop_b | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 1.111537e-06 (Δ -0.05) ✓ | 1.347582e-10 (Δ -0.05) ✓ |
-| drop_c | 0.05 · strict upper bound | 0 (Δ -0.05) ✓ | 1.111857e-06 (Δ -0.05) ✓ | 1.516655e-10 (Δ -0.05) ✓ |
-| max_abs_coord | [0, 1000] · inclusive interval | 6.962605 (Δ to band +0) ✓ | 6.751676 (Δ to band +0) ✓ | 6.890888 (Δ to band +0) ✓ |
-| pallet_displacement | 0.5 · strict lower bound | 4.805449 (Δ +4.305) ✓ | 4.691094 (Δ +4.191) ✓ | 4.762207 (Δ +4.262) ✓ |
-| stable | True · required | True ✓ | True ✓ | True ✓ |
+| track_pos_max_m | Isaac 0.0001 / Gazebo 1e-06 / MuJoCo 1e-06 | 2.63916e-07 (-99.7%) ✔ | 5.48948e-12 (-100.0%) ✔ | 1.17178e-07 (-88.3%) ✔ |
+| track_ang_max_deg | Isaac 0.01 / Gazebo 0.0001 / MuJoCo 0.0001 | 3.41509e-06 (-100.0%) ✔ | 3.56058e-09 (-100.0%) ✔ | 4.51792e-07 (-99.5%) ✔ |
+| z_drift_m | 1e-06 | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ | 2.52286e-09 (-99.7%) ✔ |
+| roll_max_deg | 1e-06 | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ | 2.98468e-08 (-97.0%) ✔ |
+| pitch_max_deg | 1e-06 | 0 (-100.0%) ✔ | 0 (-100.0%) ✔ | 7.79869e-08 (-92.2%) ✔ |
+| pallet | 0.05 | 2.95859e-05 (-99.9%) ✔ | 0.000300716 (-99.4%) ✔ | 1.00278e-11 (-100.0%) ✔ |
+| light_a | 0.05 | 0 (-100.0%) ✔ | 4.16905e-05 (-99.9%) ✔ | 1.63471e-10 (-100.0%) ✔ |
+| light_b | 0.05 | 0 (-100.0%) ✔ | 0.0016357 (-96.7%) ✔ | 1.63431e-10 (-100.0%) ✔ |
+| medium_a | 0.05 | 0 (-100.0%) ✔ | 5.75922e-06 (-100.0%) ✔ | 1.28797e-10 (-100.0%) ✔ |
+| heavy_backstop | 0.05 | 0 (-100.0%) ✔ | 0.00451726 (-91.0%) ✔ | 9.60963e-11 (-100.0%) ✔ |
+| baffle_wall | 0.05 | 0 (-100.0%) ✔ | 1.22902e-07 (-100.0%) ✔ | 1.44457e-11 (-100.0%) ✔ |
+| drop_a | 0.05 | 0 (-100.0%) ✔ | 8.55568e-06 (-100.0%) ✔ | 1.34724e-10 (-100.0%) ✔ |
+| drop_b | 0.05 | 0 (-100.0%) ✔ | 1.11154e-06 (-100.0%) ✔ | 1.34758e-10 (-100.0%) ✔ |
+| drop_c | 0.05 | 0 (-100.0%) ✔ | 1.11186e-06 (-100.0%) ✔ | 1.51666e-10 (-100.0%) ✔ |
+| max_abs_coord | [0, 1000] | 6.9626 (Δ from band +0) ✔ | 6.75168 (Δ from band +0) ✔ | 6.89089 (Δ from band +0) ✔ |
+| pallet_displacement | 0.5 | 4.80545 (+861.1%) ✔ | 4.69109 (+838.2%) ✔ | 4.76221 (+852.4%) ✔ |
+| stable | true | true ✔ | true ✔ | true ✔ |
 | **Law pass** | | **PASS** | **PASS** | **PASS** |
 
-The primitive fixed-link assembly models the unavailable Isaac USD. The pallet mass is assumed to be 15 kg.
+Isaac used the original USD asset. The primitive analog compares stability across different assets.
+The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg.
+
+[Isaac measurements](../test/isaac_ref/94-modela-stability.json)
+
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/94.json)
+
+[MuJoCo measurements](../test/results/94.json)
 
 ### Isaac-matched measurements
 
@@ -2772,6 +2721,34 @@ The primitive fixed-link assembly models the unavailable Isaac USD. The pallet m
 
 Same timing, path and clutter. The primitive forklift and 15 kg pallet are approximations of the unavailable USD.
 
+## planar-drive · Primitive chassis twist tracking
+
+Integrate a constant planar twist for four seconds at 60 Hz. The straight case uses the documented Isaac command of 0.5 m/s. The supplemental body-frame arc adds 0.5 rad/s. Isaac's scripts do not record a timed route, so both four-second durations are defined here. A 1 cm final position band allows up to one translational step (8.33 mm) for discrete integration. The 1 µrad heading and 1 µ-unit/s velocity gates test the direct drive readbacks.
+
+| Quantity | Isaac | Gazebo DART | MuJoCo | Law prediction or bound | Verdict |
+|---|---|---:|---:|---|---|
+| Straight final position error | no record | 3.34e−10 m | 0 m | ≤0.010 m | Both pass |
+| Arc final position error | no record | 3.34e−10 m | 0.007012 m | ≤0.010 m | Both pass |
+| Straight maximum heading error | no record | 0 rad | 0 rad | ≤1e−6 rad | Both pass |
+| Arc maximum heading error | no record | 3.42e−10 rad | 0 rad | ≤1e−6 rad | Both pass |
+| Maximum planar velocity error | no record | 2.05e−8 m/s | 0 m/s | ≤1e−6 m/s | Both pass |
+| Maximum angular velocity error | no record | 2.05e−8 rad/s | 5.56e−17 rad/s | ≤1e−6 rad/s | Both pass |
+
+[Isaac planar command reference](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py)
+
+## A-212-load · External payload contact precision
+
+A 10 kg cube rests on a 0.1 kg platform. The linear drive holds 0.300 m. The law predicts (10.1 kg)g/k for droop and (10 kg)g for mean contact force. Shared tolerance is ±2%.
+
+| Quantity | Isaac 6.2.0 | Gazebo DART | MuJoCo | Law prediction | Verdict |
+|---|---:|---:|---:|---:|---|
+| Droop at 100,000 N/m | 0.992376 mm (+0.158%) | 0.990810 mm | 0.990810 mm | 0.990810 mm | All pass |
+| Droop at 5,000 N/m | 19.721407 mm (−0.478%) | 19.816200 mm | 19.816200 mm | 19.816200 mm | All pass |
+| Mean contact force at 100,000 N/m | no record | 98.100 N | 98.100 N | 98.100 N | Both port measurements pass |
+| Mean contact force at 5,000 N/m | no record | 98.100 N | 98.100 N | 98.100 N | Both port measurements pass |
+
+[Isaac #184 revalidation](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/184-precision-load.json)
+
 ## Roll-up
 
 | Item | Isaac law | Gazebo law | MuJoCo law | Behavioral agreement with Isaac |
@@ -2792,17 +2769,4 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |
-
-## Planar vehicle control
-
-The comparison uses a 1/60 s clock. The straight lane commands 0.5 m/s along world x. The body-frame turn commands 0.5 m/s forward and 0.5 rad/s yaw. Isaac's subscriber examples accept live commands, and no reference trajectory is committed.
-
-| Quantity | Isaac | Gazebo (DART) | MuJoCo | Law prediction | Verdict |
-|---|---|---:|---:|---:|---|
-| Straight final position error (m) | no record | 3.34e-10 | 0 | ≤0.01 | Gazebo and MuJoCo pass |
-| Turn final position error (m) | no record | 3.34e-10 | 0.0070123 | ≤0.01 | Gazebo and MuJoCo pass |
-| Turn final heading error (rad) | no record | 3.42e-10 | 0 | ≤1e-6 | Gazebo and MuJoCo pass |
-| Maximum linear velocity error (m/s) | no record | 2.05e-8 | 0 | ≤1e-6 | Gazebo and MuJoCo pass |
-| Maximum angular velocity error (rad/s) | no record | 2.05e-8 | 5.55e-17 | ≤1e-6 | Gazebo and MuJoCo pass |
-
-The MuJoCo turn uses the Isaac L2 explicit Euler update and is graded against continuous SE(2) integration.
+| planar-drive | N/A (no record) | PASS | PASS | N/A (Isaac scripts supply commands but no timed trajectory) |
