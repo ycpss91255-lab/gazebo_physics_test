@@ -17,10 +17,10 @@ class PlanarCmdVelTest(unittest.TestCase):
         self.assertEqual(world.joints, [])
 
     def test_report_rebases_the_first_moving_sample(self):
-        stationary = [10, 0, .1, 0, 0, 0, 0, 0, 0]
-        moving = [10.005, 0, .1, 0, 0, 0, .5, 0, 0]
-        next_sample = [10.010, 0, .1, 0, 0, 0, .5, 0, 0]
+        stationary = [10, 0, .1, 1, 0, 0, 0, 0, 0]
+        moving = [10.005, 0, .1, 1, 0, 0, 0, .5, 0]
+        next_sample = [10.010, 0, .1, 1, 0, 0, 0, .5, 0]
         rows = [(1, [], [stationary]), (2, [], [moving]), (3, [], [next_sample])]
-        result = measure(rows, (.5, 0, 0), duration=.01, dt=.01)
+        result = measure(rows, (.5, 0, 0), duration=.02, dt=.01)
         self.assertAlmostEqual(result["trace"][-1]["pose"][0], .01)
         self.assertAlmostEqual(result["position_error_m"], 0)
