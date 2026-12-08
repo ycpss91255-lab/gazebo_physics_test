@@ -137,6 +137,7 @@ def main():
     measurements = [dict(case=name, **run_case(command, domain))
                     for (name, command), domain in zip(CASES, domains)]
     checks = []
+    tracking_laws = []
     for row in measurements:
         name = row["case"]
         checks.extend(ground_checks(name, row))
@@ -147,17 +148,17 @@ def main():
                        max((abs((b - a) / 1e9 - 1 / PUBLISH_HZ) for a, b in zip(stamps, stamps[1:])), default=0),
                        DT + 1e-9),
         ])
-        row["tracking_checks"] = [
+        tracking_laws.extend([
             laws.below(f"{name} position", row["position_error_m"], .025),
             laws.below(f"{name} heading", row["heading_error_rad"], .02),
-        ]
+        ])
     result = schema.gazebo_result(
         "planar-cmd-vel", "exp_planar_cmd_vel",
         dict(dt_s=DT, duration_s=DURATION, settle_s=SETTLE, settle_check_s=SETTLE_CHECK,
              publish_hz=PUBLISH_HZ, spawn_height_m=SPAWN_HEIGHT, half_height_m=HALF_HEIGHT,
              height_tolerance_m=HEIGHT_TOLERANCE, ground_mu=FRICTION, chassis_mu=FRICTION,
              ros_automatic_discovery_range="LOCALHOST"),
-        dict(cases=measurements), [], checks=checks,
+        dict(cases=measurements), tracking_laws, checks=checks,
     )
     schema.write(args.out, result)
     return 0 if result["pass"] else 1
