@@ -37,6 +37,21 @@ in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
 
 The five stiffnesses give approximately 19.62, 9.81, 0.981, 0.1962, and 0.0981 mm of sag. The slope is −1, compared with −1.156 in the pinned Isaac sweep. At 1 MN/m, the numerical spread across four damping factors is far below 0.001 mm. The pinned Isaac recording gives 0.0379 mm at the highest stiffness and about 0.072 mm spread across its damping control. [Gazebo result](../../test/results/A-212.json) · [Isaac recording](../../test/isaac_ref/A-212-sag.json)
 
+## A-212-load
+
+```bash
+export ROS_DOMAIN_ID=114
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+in_gazebo env ROS_DOMAIN_ID="$ROS_DOMAIN_ID" ROS_AUTOMATIC_DISCOVERY_RANGE="$ROS_AUTOMATIC_DISCOVERY_RANGE" \
+  python3 src/script/exp_drive_precision_load.py --out test/results/A-212-load.json
+```
+
+Choose an unused nonzero ROS domain for each NUC run. The experiment records the domain in JSON and the runner assigns a unique Gazebo Transport partition. The world uses built-in box geometry and runs without external model files.
+
+For each stiffness, the driver subtracts the payload's 0.1 m half-height from the probed payload center height and subtracts the platform's top height (its probed center plus 0.02 m). Gazebo reads both heights from published link poses. Isaac reads the payload center and computes its expected resting height as the settled joint coordinate plus 0.32 m. Gazebo reports steady and terminal gap magnitudes below 0.001 mm at the link-pose readback floor. Identical raw values can reflect a held pose publication. The result includes a 200 Hz trace and steady statistics computed from all 10,000 samples in the final second. The maximum absolute steady gap must be at most 1 mm. The raw terminal sample is compared with the exact gap in the pinned Isaac 6.2.0 result. See the [payload gap chart and reference results](charts/A-212.md#a-212-load--payload-gap).
+
+For the 60 fps real-time clip, run `python3 src/script/record_law_videos.py --item A-212-load --out <output-directory>` in the [video image](VIDEOS.md#record-locally), with another unused nonzero ROS domain and localhost discovery.
+
 ## A-227
 
 ```bash
