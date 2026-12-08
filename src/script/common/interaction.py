@@ -83,13 +83,18 @@ def carry_points(samples, commands, points, k, dt):
     for lane, _, index in points:
         plate, cube = ([row[2][index + offset] for row in samples] for offset in (0, 1))
         errors = [1000 * abs(cmd - body[0]) for cmd, body in zip(commands, plate)]
+        # In error coordinates the ODE forcing is m*a + d*v for noFF
+        # and m*a for FF. Integrating that forcing avoids a fictitious
+        # half-step lag from holding the sampled absolute ramp target.
         targets = []
-        for row in samples:
-            time = (row[0] - 1) * dt - WARMUP
-            position, velocity = triangular(time)
-            targets.append(position + (2 / math.sqrt(k) * velocity if lane == "FF" else 0))
+        for tick, _, _ in samples:
+            time = (tick - .5) * dt - WARMUP
+            _, velocity = triangular(time)
+            acceleration = ACCELERATION if 0 < time < 2.5 else -ACCELERATION if 2.5 <= time < 5 else 0
+            targets.append((2 * acceleration + (2 * math.sqrt(k) * velocity if lane == "noFF" else 0)) / k)
         reference = laws.ode_response(targets, 2, k, 2 * math.sqrt(k), dt) if dt * math.sqrt(k) < 10 else []
-        peak = max((1000 * abs(cmd - pos) for cmd, pos in zip(commands, reference)), default=None)
+        peak = max((1000 * abs(error) for error in reference), default=None)
+        peak_index = max(range(len(errors)), key=errors.__getitem__)
         start, end = round(1.75 / dt), round(3 / dt)
         travel = plate[-1][0] - plate[0][0]
         delivered = cube[-1][0] - cube[0][0]
@@ -98,7 +103,7 @@ def carry_points(samples, commands, points, k, dt):
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
                             carrier=dict(travel_m=travel, err_max_mm=max(errors),
                                          err_plateau_mean_mm=mean(errors[start:end]), err_settle_mm=errors[-1],
-                                         err_ref_max_mm=peak),
+                                         err_ref_max_mm=peak, err_peak_time_s=samples[peak_index][0]*dt),
                             payload=dict(travel_m=delivered, lag_mm=lag, final_z_m=cube[-1][2],
                                          riding=riding, delivery_ok=riding and abs(lag) < 1)))
     return results

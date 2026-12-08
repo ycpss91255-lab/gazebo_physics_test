@@ -65,20 +65,13 @@ def measure(isaac_matched=False):
     ground(world)
     targets = [path(step * dt - 2) for step in range(world.steps + 1)]
     content = link("body", 1e7, inertia=1e6, gravity=False)
-    parent = "world"
-    for index, (child, axis) in enumerate((("axis_x", "1 0 0"), ("axis_y", "0 1 0"), ("body", "0 0 1"))):
-        if child != "body":
-            content += link(child, 1, gravity=False)
-        name = f"drive_{index}"
-        content += joint(name, parent, child, axis, "revolute" if index == 2 else "prismatic")
-        world.joints.append(dict(model="forklift", joint=name, mode="servo",
-                                 target=profile(0, period=dt, samples=[item[index] for item in targets])))
-        parent = child
+    sampled = [profile(0, period=dt, samples=[value[i] for value in targets]) for i in range(3)]
     for name, origin, dimensions in PARTS:
         content += link(name, 1, geometry=size(dimensions), pose=pose(origin), gravity=False, bits=2)
         content += joint(f"{name}_mount", "body", name, kind="fixed")
     world.model("forklift", content)
-    world.bodies.append(dict(model="forklift"))
+    world.bodies.append(dict(model="forklift", mode="overwrite",
+                             motion=[sampled[0], sampled[1], profile(0), sampled[2]]))
     for name, role, origin, dimensions, mass in CLUTTER:
         world.model(name, link("body", mass, geometry=size(dimensions),
                                inertia=mass * sum(d*d for d in dimensions) / 18), pose(origin))
@@ -101,6 +94,6 @@ def measure(isaac_matched=False):
                            settle_speed_mps=settled, settled=settled < .05))
     bound = max(abs(value) for _, _, b in rows for body in b for value in body[:3])
     return (dict(dt_s=dt, steps=world.steps, warmup_s=2, pallet_mass_kg=15, mu=.5,
-                 isaac_matched=isaac_matched),
+                 isaac_matched=isaac_matched, velocity_recipe="free_link_state_overwrite"),
             dict(chassis=chassis, bodies=bodies, pallet_displacement_m=bodies[-1]["displacement_m"],
                  max_abs_coord_m=bound, stable=math.isfinite(bound) and bound < 1000), [], [])

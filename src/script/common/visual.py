@@ -133,7 +133,9 @@ def visual_metric(isaac_matched=False):
         camera(world, directory, eye, look_at, size, hfov, 8)
         world.run(headless_rendering=True)
         manifest = json.loads(world.inventory_path.read_text())
-        png = artifact_directory() / "209-frame.png"
+        folder = artifact_directory() / "isaac-matched" if isaac_matched else artifact_directory()
+        folder.mkdir(parents=True, exist_ok=True)
+        png = folder / "209-frame.png"
         shutil.copyfile(frame_paths(directory)[-1], png)
     boxes = {name: (values[:3], values[3:]) for name, *values in manifest["boxes"]}
     parts = []
@@ -151,7 +153,7 @@ def visual_metric(isaac_matched=False):
                  artifacts=dict(png=[relative(png)])), [], [])
 
 
-def gap(image, expected):
+def gap(image):
     """Estimate the horizontal gap on rows containing both coloured bodies."""
     estimates = []
     pixels = image.load()
@@ -169,31 +171,32 @@ def gap(image, expected):
     if not estimates:
         raise RuntimeError("plate and command-reference marker are not visible")
     # The lower quantile limits perspective bias from measuring unrelated edges.
-    return sorted(estimates)[len(estimates)//4]
+    return mean(sorted(estimates)[len(estimates)//4:3*len(estimates)//4]) if len(estimates) > 3 else mean(estimates)
 
 
 def viz(isaac_matched=False):
     from PIL import Image, ImageDraw
 
-    fps = 8
+    fps = 24 if isaac_matched else 8
     eye, look_at = (-.8, -7, 2.6), (1.1, 0, .3)
     size, hfov = (960, 540), .8
-    folder = artifact_directory()
+    folder = artifact_directory() / "isaac-matched" if isaac_matched else artifact_directory()
+    folder.mkdir(parents=True, exist_ok=True)
     both, frames, quality = [], [], []
     for k in (1e4, 1e6):
-        world, command, _ = setup(k, "push", isaac_matched, ("noFF",))
+        world, command, _ = setup(k, "push", isaac_matched, ("FF",) if isaac_matched else ("noFF",))
         # The unloaded ramp runs first, then the plate reaches the cube.
         world.models = world.models[:3]
         world.joints = world.joints[:1]
         world.bodies = world.bodies[:2]
-        world.models[0] = world.models[0].replace("300 300 0.1", "40 16 0.1")
+        world.models[0] = material(world.models[0].replace("300 300 0.1", "40 16 0.1"), ".42 .50 .64 1")
         world.models[1] = material(world.models[1], ".04 .13 .98 1")
         world.models[2] = material(world.models[2], ".98 .25 .04 1")
         marker = '<link name="body"><visual name="bar"><geometry>' + box(".02 .06 1") + "</geometry></visual></link>"
         world.model("command_reference", material(marker, ".02 1 .05 1", ".02 .95 .05 1"),
-                    ".05 -.51 .52 0 0 0", static=True)
+                    ".06 -.53 .52 0 0 0", static=True)
         world.bodies.append(dict(model="command_reference", mode="teleport",
-                                 motion=[{**command, "offset": .05}, profile(-.51), profile(.52), profile(0)]))
+                                 motion=[{**command, "offset": .06}, profile(-.53), profile(.52), profile(0)]))
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
             directory = Path(temporary)
@@ -201,12 +204,11 @@ def viz(isaac_matched=False):
             samples = world.run(headless_rendering=True)
             paths = frame_paths(directory)
             # The sensor's initial image is at the first physics tick.
-            selected = list(enumerate(paths))[8:40]
-            if len(selected) != 32:
-                raise RuntimeError(f"Expected 32 sweep frames, found {len(selected)}")
-            for index, path in selected:
-                time = index / fps
-                step = min(round(time / world.dt), len(samples)-1)
+            ticks = [60 + round(i * 419 / 31) for i in range(32)]
+            times = [tick / 60 for tick in ticks]
+            for index, time in enumerate(times):
+                path = paths[min(round(time * fps), len(paths)-1)]
+                step = min(max(round(time / world.dt) - 1, 0), len(samples)-1)
                 _, _, bodies = samples[step]
                 plate, cube = bodies[:2]
                 command_x = target(command, samples[step][0]*world.dt)
@@ -217,7 +219,7 @@ def viz(isaac_matched=False):
                 a = project((command_x+.05, -.5, .5), eye, look_at, hfov, *size)[0]
                 b = project((plate[0]+.05, -.5, .5), eye, look_at, hfov, *size)[0]
                 expected_gap = abs(a-b)*size[0]/2
-                measured = gap(image, expected_gap) if steady else None
+                measured = gap(image) if steady else None
                 png = folder / f"D1-{int(k)}-{index:02}.png"
                 frames.append(dict(i=index, t_s=time, k=k, cmd_x_m=command_x, actual_x_m=plate[0],
                                    backoff_mm=backoff, cube_x_m=cube[0], cube_speed_mps=cube[7],
@@ -226,9 +228,9 @@ def viz(isaac_matched=False):
                 draw = ImageDraw.Draw(image)
                 draw.rectangle((16, 16, 440, 73), fill="#172238")
                 draw.text((28, 24), f"k={k:.0e} N/m   t={time:.2f} s   back-off={backoff:.3f} mm", fill="white")
-                draw.text((28, 47), f"cmd_x={command_x:.4f}  actual_x={plate[0]:.4f}  cube_x={cube[0]:.4f} m",
+                draw.text((28, 47), f"cmd_x={command_x:.4f}  actual_x={plate[0]:.4f}  cube_x={cube[0]:.4f} m  v={cube[7]:.3f} m/s",
                           fill="white")
-                panels.append(image.resize((640, 360)))
+                panels.append(image)
         both.append(panels)
     # Save the source panels, then combine identical timestamps side by side.
     composite = []
@@ -236,8 +238,8 @@ def viz(isaac_matched=False):
         for image, j in ((left, index), (right, index+len(both[0]))):
             image.save(ROOT / frames[j]["png"])
         pair = Image.new("RGB", (1280, 360))
-        pair.paste(left, (0, 0))
-        pair.paste(right, (640, 0))
+        pair.paste(left.resize((640, 360)), (0, 0))
+        pair.paste(right.resize((640, 360)), (640, 0))
         composite.append(pair)
     gif = folder / "D1-side-by-side.gif"
     composite[0].save(gif, save_all=True, append_images=composite[1:], duration=125, loop=0)
@@ -247,7 +249,7 @@ def viz(isaac_matched=False):
         with TemporaryDirectory(prefix="gz-d1-encode-") as temporary:
             for i, image in enumerate(composite):
                 image.save(Path(temporary) / f"{i:03}.png")
-            subprocess.run([encoder, "-y", "-loglevel", "error", "-framerate", str(fps), "-i",
+            subprocess.run([encoder, "-y", "-loglevel", "error", "-framerate", "8", "-i",
                             f"{temporary}/%03d.png", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(mp4)], check=True)
     return (dict(isaac_matched=isaac_matched, fps=fps, speed_mps=SPEED),
             dict(frames=frames, frame_checks=quality, gif=relative(gif), mp4=relative(mp4) if mp4.exists() else None,

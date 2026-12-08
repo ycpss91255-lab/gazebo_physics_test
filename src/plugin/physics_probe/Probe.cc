@@ -8,6 +8,7 @@
 #include <vector>
 
 #include <boost/property_tree/json_parser.hpp>
+#include <sdf/Box.hh>
 #include <gz/msgs/image.pb.h>
 #include <gz/plugin/Register.hh>
 #include <gz/transport/Node.hh>
@@ -242,8 +243,11 @@ class Probe final : public System, public ISystemConfigure,
   void WriteInventory(const EntityComponentManager &ecm, const std::string &path) {
     std::ofstream manifest(path);
     manifest << std::setprecision(17);
-    manifest << "{\"cameras\":" << ecm.EntitiesByComponents(c::Camera()).size()
-             << ",\"lights\":" << ecm.EntitiesByComponents(c::Light()).size()
+    std::size_t cameras = 0;
+    std::size_t lights = 0;
+    ecm.Each<c::Camera>([&](const Entity &, const c::Camera *) { ++cameras; return true; });
+    ecm.Each<c::Light>([&](const Entity &, const c::Light *) { ++lights; return true; });
+    manifest << "{\"cameras\":" << cameras << ",\"lights\":" << lights
              << ",\"boxes\":[";
     const char *separator = "";
     ecm.Each<c::Visual, c::Geometry, c::ParentEntity>(

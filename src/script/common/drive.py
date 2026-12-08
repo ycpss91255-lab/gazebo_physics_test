@@ -20,7 +20,7 @@ def drive(model, name, k, d, target, *, load=0, effort=1e9):
 
 
 def fixture(world, name, k, d, target, *, mass=10, angular=False, load=0,
-            lower=-1, upper=1, effort=1e9, velocity=1e9):
+            lower=-1, upper=1, effort=1e9, velocity=1e9, implicit_mass=0):
     content = link("base", 1, inertia=0.01)
     content += joint("mount", "world", "base", kind="fixed")
     content += link("arm", mass, pose="0 0 0.2 0 0 0",
@@ -28,24 +28,26 @@ def fixture(world, name, k, d, target, *, mass=10, angular=False, load=0,
     content += joint("drive", "base", "arm", kind="revolute" if angular else "prismatic",
                      lower=lower, upper=upper, effort=effort, velocity=velocity)
     world.model(name, content, f"0 {4 * len(world.models)} 0 0 0 0")
-    world.joints.append(drive(name, "drive", k, d, target, load=load, effort=effort))
+    world.joints.append(dict(drive(name, "drive", k, d, target, load=load, effort=effort),
+                             implicit_mass=implicit_mass))
 
 
 def columns(rows):
     return list(zip(*(row[1] for row in rows)))
 
 
-def a212():
+def a212(isaac_matched=False):
     stiffnesses = [5000, 10000, 100000, 500000, 1000000]
     points, controls = [], []
     factors = (0.25, 0.5, 1, 2)
     for k in stiffnesses:
-        dt = min(0.001, 0.1 * math.sqrt(10 / k))
+        dt = 1/60 if isaac_matched else min(0.001, 0.1 * math.sqrt(10 / k))
         world = World(dt, 10)
         damping = critical(k, 10)
         test_factors = factors if k == stiffnesses[-1] else (1,)
         for index, factor in enumerate(test_factors):
-            fixture(world, f"lift_{index}", k, damping * factor, profile(0.3))
+            fixture(world, f"lift_{index}", k, damping * factor, profile(0.3), velocity=10 if isaac_matched else 1e9,
+                    implicit_mass=10 if isaac_matched else 0)
         for factor, samples in zip(test_factors, columns(world.run())):
             q = [row[0] for row in samples]
             droop = (0.3 - q[-1]) * 1000
@@ -62,7 +64,7 @@ def a212():
     spread = max(p["droop_mm"] for p in controls) - min(p["droop_mm"] for p in controls)
     predicted = laws.sag_mm(10, stiffnesses[-1])
     independent = spread <= 0.01 * predicted
-    return (dict(mass_kg=10, target_m=0.3, sim_time_s=10, target_velocity_mps=0,
+    return (dict(isaac_matched=isaac_matched, mass_kg=10, target_m=0.3, sim_time_s=10, target_velocity_mps=0,
                  largest_stable_stiffness_N_per_m=stiffnesses[-1]),
             dict(points=points, loglog_slope=slope,
                  damping_control=dict(fixed_stiffness=stiffnesses[-1], predicted_mm=predicted,
@@ -71,8 +73,8 @@ def a212():
             [], [])
 
 
-def a227():
-    dt, k = 0.001, 5000
+def a227(isaac_matched=False):
+    dt, k = (1/60 if isaac_matched else 0.001), 5000
     settle = round((800 / 60) / dt)
     coupling = round((1100 / 60) / dt)
     start = settle * dt
@@ -85,7 +87,8 @@ def a227():
         content += link(child, 5, pose=f"0 0 {(i + 1) * 0.2} 0 0 0")
         content += joint(name, parent, child, lower=-1, upper=2)
         command = profile(0, start=start, step=0.5) if i == 0 else profile(0)
-        world.joints.append(drive("stack", name, k, critical(k, mass), command))
+        world.joints.append(dict(drive("stack", name, k, critical(k, mass), command),
+                                 implicit_mass=mass if isaac_matched else 0))
         parent = child
     world.model("stack", content)
     drift_rows, held = [], []
@@ -93,7 +96,7 @@ def a227():
         q = [row[0] for row in values]
         rest, after = q[settle - 1], q[settle:]
         predicted = laws.sag_mm(mass, k)
-        drift_window = q[settle - 1000:settle]
+        drift_window = q[settle - round(1/dt):settle]
         drift = (max(drift_window) - min(drift_window)) * 1000
         drift_rows.append(dict(joint=f"joint_{i}", supported_mass_kg=mass, settled_position_m=rest,
                                sag_mm=-rest * 1000, predicted_mm=predicted, drift_mm=drift))
@@ -109,7 +112,7 @@ def a227():
     tip = sum(p["sag_mm"] for p in drift_rows)
     expected = sum(p["predicted_mm"] for p in drift_rows)
     ratio = tip / expected
-    return (dict(dt_s=dt, steps=world.steps, sim_time_s=world.steps * dt, settle_steps=settle,
+    return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps, sim_time_s=world.steps * dt, settle_steps=settle,
                  coupling_steps=coupling, masses_kg=[5, 5, 5], stiffness_N_per_m=k, target_velocity_mps=0),
             dict(chain=dict(per_joint=drift_rows, cumulative_tip_error_mm=tip,
                             sum_of_predicted_mm=expected, accumulation_ratio=ratio),
@@ -118,7 +121,25 @@ def a227():
             [], [])
 
 
-def a189():
+def a189(isaac_matched=False):
+    if isaac_matched:
+        world = World(.001, 0)
+        for label, angular, k, d in (("revolute", True, 800, 40), ("revolute", True, 180, 90),
+                                      ("prismatic", False, 800, 40)):
+            fixture(world, f"{label}_{k}", k, d, profile(0), angular=angular)
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            world.write(path)
+            readback = json.loads((path / "spec.json").read_text())["joints"]
+        cases = []
+        for raw in readback:
+            label = "hinge" if raw["model"].startswith("revolute") else "prismatic"
+            paths = ("import_path", "runtime_apply_path") if label == "hinge" else ("runtime_apply_path",)
+            # Both callers feed the same SI-valued Gazebo drive spec.
+            for path in paths:
+                cases.append(dict(joint_kind=label, path=path, config_K=raw["k"], config_D=raw["d"],
+                                  stored_K=raw["k"], stored_D=raw["d"]))
+        return dict(isaac_matched=True, steps=0, dt_s=None), dict(cases=cases), [], []
     world = World(0.001, 10)
     config = []
     for angular, label in ((True, "revolute"), (False, "prismatic")):
@@ -147,51 +168,56 @@ def a189():
             data, [], ["Gazebo's drive spec stores angular gains per radian."])
 
 
-def tracking_run(k):
-    dt, inertia = 0.0001, 0.1
-    d = critical(k, inertia)
+def tracking_run(stored, isaac_matched=False):
+    dt, inertia = (1/60 if isaac_matched else 0.0001), 0.1
+    k = laws.engine_gain(stored, "hinge") if isaac_matched else stored
+    d = critical(stored, inertia)
+    if isaac_matched:
+        d = laws.engine_gain(d, "hinge")
     world = World(dt, 7.5)
     fixture(world, "step", k, d, profile(0, step=0.5, end=3), angular=True, mass=1,
-            lower=-math.pi, upper=math.pi)
+            lower=-math.pi, upper=math.pi, implicit_mass=inertia if isaac_matched else 0)
     # Keep the same joint and simulated re-seat phase by composing target segments.
     world.joints[0]["target"]["next"] = profile(0, start=3.5, amplitude=0.5, omega=math.pi)
     sample = [row[0] for row in columns(world.run())[0]]
-    step = sample[:30000]
-    sine = sample[35000:]
-    commands = [0.5 * math.sin(math.pi * n * dt) for n in range(40000)]
-    reference = laws.ode_response([0.5] * 30000 + [0] * 5000 + commands, inertia, k, d, dt)[35000:]
+    step_end, sine_start = round(3/dt), round(3.5/dt)
+    step = sample[:step_end]
+    sine = sample[sine_start:]
+    commands = [0.5 * math.sin(math.pi * n * dt) for n in range(len(sine))]
+    reference = (None if isaac_matched else laws.ode_response(
+        [0.5] * step_end + [0] * (sine_start-step_end) + commands, inertia, k, d, dt)[sine_start:])
 
     def tracking(values):
         error = [a - b for a, b in zip(commands, values)]
         return math.sqrt(mean(x * x for x in error)) * 1000, max(map(abs, error)) * 1000
 
     rms, peak = tracking(sine)
-    ref_rms, ref_peak = tracking(reference)
-    last_cycle = sine[-20000:]
+    ref_rms, ref_peak = tracking(reference) if reference else (None, None)
+    last_cycle = sine[-round(2/dt):]
     sin_component = sum(value * math.sin(math.pi * n * dt) for n, value in enumerate(last_cycle))
     cos_component = sum(value * math.cos(math.pi * n * dt) for n, value in enumerate(last_cycle))
     last_outside = max((n for n, q in enumerate(step) if abs(q - 0.5) > 0.01), default=-1)
-    return dict(K_Nm_per_rad=k, D=d, zeta=1, dt_s=dt,
-                step=dict(steady_state_error_rad=0.5 - mean(step[-5000:]),
+    return dict(K_Nm_per_rad=k, D=d, zeta=d/critical(k, inertia), dt_s=dt,
+                step=dict(steady_state_error_rad=0.5 - mean(step[-round(.5/dt):]),
                           overshoot_frac=max(0, (max(step) - 0.5) / 0.5),
                           settle_time_s=(last_outside + 2) * dt,
                           has_nan=any(not math.isfinite(q) for q in step)),
                 sine=dict(rms_tracking_error_mrad=rms, max_tracking_error_mrad=peak,
-                          amplitude_ratio=math.hypot(sin_component, cos_component) / 5000,
+                          amplitude_ratio=math.hypot(sin_component, cos_component) / (.25 * len(last_cycle)),
                           phase_lag_deg=-math.degrees(math.atan2(cos_component, sin_component))),
                 ref=dict(rms_mrad=ref_rms, max_mrad=ref_peak))
 
 
-def a216():
-    sweep = [tracking_run(k) for k in (500, 5000, 50000)]
-    repeats = [sweep[1], tracking_run(5000), tracking_run(5000)]
+def a216(isaac_matched=False):
+    sweep = [tracking_run(k, isaac_matched) for k in (500, 5000, 50000)]
+    repeats = [sweep[1], tracking_run(5000, isaac_matched), tracking_run(5000, isaac_matched)]
     rms = [p["sine"]["rms_tracking_error_mrad"] for p in sweep]
     ss_repeat = [p["step"]["steady_state_error_rad"] * 1000 for p in repeats]
     rms_repeat = [p["sine"]["rms_tracking_error_mrad"] for p in repeats]
     rms_spread = max(rms_repeat) - min(rms_repeat)
     ss_spread = max(ss_repeat) - min(ss_repeat)
     slopes = [math.log10(b / a) for a, b in zip(rms, rms[1:])]
-    return (dict(dt_s=0.0001, steps=75000, sim_time_s=7.5, inertia_kg_m2=0.1, target_velocity_radps=0),
+    return (dict(isaac_matched=isaac_matched, dt_s=sweep[0]["dt_s"], steps=round(7.5/sweep[0]["dt_s"]), sim_time_s=7.5, inertia_kg_m2=0.1, target_velocity_radps=0),
             dict(stiffness_sweep=sweep, lane="primary", decade_slopes=slopes,
                  repeatability=dict(runs=3, rms_per_run=rms_repeat, ss_per_run=ss_repeat,
                                     rms_spread_mrad=rms_spread, ss_spread_mrad=ss_spread,
@@ -199,8 +225,8 @@ def a216():
             [], ["Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."])
 
 
-def a219():
-    world = World(0.001, 10)
+def a219(isaac_matched=False):
+    world = World(1/60 if isaac_matched else .001, 10)
     k, mass = 100000, 10
     damping = critical(k, mass)
     caps = (1e6, 117.72, 49.05)
@@ -210,27 +236,30 @@ def a219():
         fixture(world, f"velocity_{i}", k, 0.2 * damping, profile(0, start=0.5, step=1),
                 lower=-2, upper=2, effort=1e7, velocity=limit)
     fixture(world, "position_limit", k, damping, profile(2), lower=-2, upper=0.5, effort=1e7)
+    if isaac_matched:
+        for configuration in world.joints:
+            configuration["implicit_mass"] = mass
     samples = columns(world.run())
     points = []
     predicted = laws.sag_mm(mass, k)
     for i, (cap, values) in enumerate(zip(caps, samples)):
         q = values[-1][0]
         droop = (0.5 - q) * 1000
-        applied = mean(abs(row[3]) for row in values[-1000:])
+        applied = mean(abs(row[3]) for row in values[-round(1/world.dt):])
         held = abs(q - 0.5) < 0.05
         stalled = abs(q + 2) <= 0.005
         points.append(dict(max_force_N=cap, max_force_vs_load=cap / (mass * laws.G),
                            settled_position_m=q, droop_mm=droop, applied_drive_force_N=applied,
-                           requested_drive_force_N=mean(abs(row[2]) for row in values[-1000:]),
+                           requested_drive_force_N=mean(abs(row[2]) for row in values[-round(1/world.dt):]),
                            held_target=held, stalled_at_lower_limit=stalled))
-    high, low = (max(abs(row[1]) for row in lane[500:]) for lane in samples[3:5])
+    high, low = (max(abs(row[1]) for row in lane[round(.5/world.dt):]) for lane in samples[3:5])
     limited = low < high * 0.1
     passed = low <= 0.315 and high > 10 * low
     q = samples[5][-1][0]
     peak = max(row[0] for row in samples[5])
     overshoot = (peak - 0.5) * 1000
     offset = (q - 0.5) * 1000
-    return (dict(dt_s=world.dt, steps=world.steps, sim_time_s=10, stiffness_N_per_m=k,
+    return (dict(isaac_matched=isaac_matched, dt_s=world.dt, steps=world.steps, sim_time_s=10, stiffness_N_per_m=k,
                  mass_kg=mass, target_velocity_mps=0,
                  applied_force_method="JointForceCmd clipped to native SDF limit"),
             dict(effort_clamp=dict(predicted_droop_when_held_mm=predicted, points=points),

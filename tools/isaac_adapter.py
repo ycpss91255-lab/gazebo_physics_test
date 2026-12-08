@@ -9,7 +9,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/script"))
 
+sys.path.insert(0, str(ROOT))
 from common import laws
+from tools import isaac_round_two as round_two
 from common.schema import SCHEMA, passes, validate, write
 
 REF = ROOT / "test/isaac_ref"
@@ -22,6 +24,13 @@ FILES = {
     "B-215": ("hold", "exp_l2_kinematic_substitution"),
     "B-220": ("push", "exp_l2_push_dynamic"),
     "B-218": ("carry", "exp_l2_carry_speed_limit"),
+    "C-221": ("seam", "exp_l2_loop_joint_boundary"),
+    "C-229": ("basecarry", "exp_l2_base_carries_arm"),
+    "D1": ("l25-push", "exp_l25_dynamic_interaction"),
+    "D2": ("l25-carry", "exp_l25_dynamic_interaction"),
+    "D1-viz": ("6.0.1", "exp_l25_dynamic_interaction"),
+    "#209": ("visual-metric", "exp_visual_metric_acceptance"),
+    "#94": ("modela-stability", "exp_modela_usd_stability"),
 }
 
 
@@ -114,17 +123,22 @@ NORMALIZE = {"A-212": sag, "A-227": serial, "A-189": gains, "A-216": tracking,
              "A-219": limits, "B-215": poses, "B-220": push, "B-218": carry}
 
 
+NORMALIZE.update({"C-221": round_two.weld, "C-229": round_two.arm, "D1": round_two.push,
+                  "D2": round_two.carry, "D1-viz": round_two.viz, "#209": round_two.visual,
+                  "#94": round_two.model_a})
+
+
 def adapt(item):
     label, driver = FILES[item]
-    source = REF / f"{item}-{label}.json"
+    source = REF / f"{item.lstrip('#')}-{label}.json"
     raw = json.loads(source.read_text())
     params, data = NORMALIZE[item](raw)
     params.update(dt_s=raw.get("physics_dt"), gravity=raw.get("gravity", laws.G),
                   source_json=str(source.relative_to(ROOT)))
-    result = dict(schema=SCHEMA, item=item, engine="isaac", engine_version={"isaac_sim": "6.2.0"},
+    result = dict(schema=SCHEMA, item=item, engine="isaac", engine_version={"isaac_sim": raw["isaac_variant"]},
                   driver=f"src/script/{driver}.py", git_sha=(REF / "SHA").read_text().strip(),
                   image=None, timestamp_utc=None, params=params, measurements=data,
-                  laws=laws.grade(item, params, data, "isaac"), checks=[], expected_engine_differences=[],
+                  laws=round_two.viz_checks(data) if item == "D1-viz" else laws.grade(item, params, data, "isaac"), checks=[], expected_engine_differences=[],
                   artifacts=dict(png=[], mp4=None, trace=None), error=raw.get("error"))
     result["pass"] = passes(result)
     validate(result)

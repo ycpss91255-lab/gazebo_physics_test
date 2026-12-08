@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
 from tools.isaac_adapter import passes
+from tools.matched import normalize
 from common import laws
 from common.schema import validate
 
@@ -40,6 +41,14 @@ NOTES = {
     "A-219": "Isaac artifact (implicit drive, dt = 1/60) for hold droop. Isaac's reported force includes the limit reaction. See [drive-limit evidence](experiments/REPRODUCE.md#a-219).",
     "A-189": "Isaac stores angular gains per degree. The table shows SI values after one conversion. The Isaac benchmark was stage-only.",
     "B-218": "Isaac's high-friction lag is short (friction-patch artifact). Its recording has no teleport lane.",
+    "C-221": "Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.",
+    "C-229": "Isaac's absolute joint-angle peaks are unexplained. The [6.0.1 unjointed trace](../test/isaac_ref/C-229-hierarchy-6.0.1.json) provides the hierarchy reference.",
+    "D1": "Isaac artifact (implicit drive, dt = 1/60). Its reported maxima differ from the steady-window load increment. [Reference evidence](experiments/REPRODUCE.md#d1).",
+    "D2": "Isaac artifact (implicit drive, dt = 1/60). The [fine-step control](../test/isaac_ref/D2-fine-dt-6.0.1.json) reduces the 1e5 N/m payload lag to 19 mm.",
+    "D1-viz": "The Isaac source is a 6.0.1 render trace. Compare command, plate, cube and image luminance at the recorded ticks.",
+    "#209": "Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend on the renderer.",
+    "#94": "The primitive fixed-link assembly models the unavailable Isaac USD. The pallet mass is assumed to be 15 kg.",
+
 }
 
 
@@ -91,13 +100,6 @@ def teleport_investigation(gazebo):
             "Backward motion develops as the payload tips over the moving edge, then continues through the fall and landing. The formal check uses maximum horizontal excursion during top support divided by plate travel. The complete-sweep excursion is informational.", ""]
 
 
-DEVIATIONS = {
-    "A-212": "Isaac departs from static sag and damping independence.",
-    "A-219": "Isaac exceeds the held-sag and low-speed tolerances.",
-    "B-218": "Isaac departs from the high-friction lag law. Gazebo exceeds two teleport transfer limits.",
-
-}
-
 
 def format_value(value):
     if isinstance(value, bool) or value is None:
@@ -118,6 +120,11 @@ def observed(row):
         delta = (obs / pred - 1) * 100 if pred and row["tolerance"].startswith("rel") else obs - pred
         suffix = "%" if pred and row["tolerance"].startswith("rel") else ""
         value = f"{value} (Δ {delta:+.4g}{suffix})"
+    if type(obs) in (int, float) and isinstance(pred, list) and len(pred) == 2:
+        delta = obs - min(max(obs, pred[0]), pred[1])
+        value = f"{value} (Δ to band {delta:+.4g})"
+    if "full_travel_fraction" in row:
+        value += f" (full sweep {100 * row['full_travel_fraction']:.3g}%)"
     return f"{value} {'✓' if row['pass'] else '✗'}"
 
 
@@ -185,10 +192,39 @@ def recording(directory, item):
         return None
     result = json.loads(path.read_text())
     validate(result)
-    if item == "B-218":
+    if item == "B-218" and directory.name != "isaac-matched":
         result["laws"] = laws.grade(item, result["params"], result["measurements"], result["engine"])
         result["pass"] = passes(result)
     return result
+
+
+def deviation(observed, reference):
+    if reference:
+        return f"{100*(observed-reference)/abs(reference):+.2f}%"
+    return "0.00%" if observed == 0 else f"undefined (Δ {observed:+.7g})"
+
+
+def matched_rows(item, directory, peer, isaac):
+    if isaac is None:
+        return []
+    gazebo = recording(directory / "isaac-matched", item)
+    mujoco = recording(peer / "isaac-matched", item) if peer else None
+    if gazebo is None and mujoco is None:
+        return []
+    references, gz_values, mj_values = map(normalize, (isaac, gazebo, mujoco))
+    lines = ["<details>", f"<summary>Isaac-matched numeric deviations for {item}</summary>", "",
+             f"Isaac dt = {format_value(isaac['params'].get('dt_s'))} s. "
+             "Relative deviation is (engine − Isaac) / |Isaac|. An exact zero reference uses absolute delta.",
+             "", "| Quantity | Isaac | Gazebo (deviation) | MuJoCo (deviation) |", "|---|---|---|---|"]
+    for key, val in references.items():
+        observed_values = [group.get(key) for group in (gz_values, mj_values)]
+        if all(value is None for value in observed_values):
+            continue
+        readings = ["—" if value is None else f"{format_value(value)} ({deviation(value, val)})"
+                    for value in observed_values]
+        lines.append("| " + " | ".join([key, format_value(val), *readings]) + " |")
+    lines.extend(["", "</details>", ""])
+    return lines
 
 
 def render(peer=None, peer_sha=None):
@@ -222,6 +258,9 @@ def render(peer=None, peer_sha=None):
         if gazebo:
             for artifact in gazebo["artifacts"].get("png", []):
                 lines.append(f"[Gazebo frame](../{artifact})")
+            video = gazebo["artifacts"].get("mp4")
+            if video:
+                lines.append(f"[Gazebo video](../{video})")
         lines.extend(["", "| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |", "|---|---|---|---|---|"])
         for key in dict.fromkeys(key for group in rows for key in group):
             entries = [group.get(key) for group in rows]
@@ -240,6 +279,7 @@ def render(peer=None, peer_sha=None):
             lines.extend([NOTES[item], ""])
         if item == "B-220":
             lines.extend([PUSH_INVESTIGATION, ""])
+        lines.extend(matched_rows(item, directory, peer, isaac))
         failures = [engine for engine, verdict in zip(engines, statuses) if verdict == "FAIL"]
         missing = [engine for engine, result in zip(engines, recordings) if result is None]
         if failures:

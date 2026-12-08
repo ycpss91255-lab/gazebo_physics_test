@@ -4,7 +4,6 @@ from statistics import mean
 from uuid import uuid4
 
 from . import laws
-from .l2 import target
 from .probe import World, box, joint, link, profile
 
 
@@ -81,16 +80,17 @@ def weld(isaac_matched=False):
                 isaac_matched=isaac_matched), dict(lanes=lanes, mass_independence_ratio=ratios), [], []
 
 
-def base_motion(a):
-    stop = profile(a / 2, start=1.5)
-    brake = profile(.375 * a, start=1, speed=.5*a, acceleration=-a, end=1.5, next=stop)
-    cruise = profile(.125*a, start=.5, speed=.5*a, end=1, next=brake)
-    return profile(0, acceleration=a, end=.5, next=cruise)
+def base_motion(a, warmup=0):
+    stop = profile(a / 2, start=warmup+1.5)
+    brake = profile(.375*a, start=warmup+1, speed=.5*a, acceleration=-a, end=warmup+1.5, next=stop)
+    cruise = profile(.125*a, start=warmup+.5, speed=.5*a, end=warmup+1, next=brake)
+    return profile(0, start=warmup, acceleration=a, end=warmup+.5, next=cruise)
 
 
 def arm(isaac_matched=False):
     dt = 1/60 if isaac_matched else .001
-    world = World(dt, 2.5)
+    warmup = 1 if isaac_matched else 0
+    world = World(dt, warmup + 2.5)
     mass, length = 2, .4
     inertia = mass * .2**2 / 6 + mass * length**2
     trials = []
@@ -107,7 +107,7 @@ def arm(isaac_matched=False):
             content += joint("hinge", "body", "arm", "0 1 0", "revolute").replace(
                 "<parent>", '<pose relative_to="body">0 0 0 0 0 0</pose><parent>', 1)
             world.model(name, content, f"0 {4*index} .5 0 0 0")
-            world.joints.extend((slider(base_motion(a), name),
+            world.joints.extend((slider(base_motion(a, warmup), name),
                                  dict(model=name, joint="hinge", mode="force", target=profile(0), k=k, d=d,
                                       implicit_mass=inertia if isaac_matched else 0)))
             world.bodies.extend((dict(model=name), dict(model=name, link="arm")))
@@ -117,7 +117,7 @@ def arm(isaac_matched=False):
         name = f"nested_base_{i}"
         content = link("body", 1, gravity=False)
         content += '<model name="nested_arm"><pose>0 0 -.4 0 0 0</pose>' + link("body", 2) + "</model>"
-        command = base_motion(5)
+        command = base_motion(5, warmup)
         y = 20 + 4*i
         base = dict(model=name)
         if recipe == "physics":
@@ -129,7 +129,7 @@ def arm(isaac_matched=False):
         world.bodies.extend((base, dict(model=name, nested="nested_arm")))
         hierarchy.append(dict(base_driver=recipe))
     rows = world.run()
-    times = [step * dt for step, _, _ in rows]
+    times = [step * dt - warmup for step, _, _ in rows]
     peaks = []
     for i, point in enumerate(trials):
         a, k, d = (point[key] for key in ("accel", "K", "D"))
@@ -146,11 +146,11 @@ def arm(isaac_matched=False):
         peaks.append(max(peak_a, peak_d))
         point.update(base_travel_m=travel, arm_travel_m=arm_travel, follow_ratio=arm_travel/travel,
                      ride_error_max_m=max(ride), peak_dev_accel_rad=peak_a, peak_dev_decel_rad=peak_d,
-                     peak_ref_rad=max(map(abs, reference), default=None), residual_rad=angles[-1],
+                     peak_ref_rad=max(map(abs, reference), default=None), residual_rad=mean(abs(q) for t, q in zip(times, angles) if t > 2) if isaac_matched else angles[-1],
                      stable=all(math.isfinite(q) for q in angles))
     for i, point in enumerate(hierarchy, start=len(trials)):
         base, child = rows[-1][2][2*i:2*i+2]
         point.update(base_travel_m=base[0], arm_travel_m=child[0], follow_ratio=child[0]/base[0])
-    return (dict(dt_s=dt, steps=world.steps, isaac_matched=isaac_matched), dict(
+    return (dict(dt_s=dt, steps=world.steps, warmup_s=warmup, isaac_matched=isaac_matched), dict(
         revolute=trials, accel_monotonic=[dict(peak_ratio=peaks[i+1]/peaks[i]) for i in (0, 2)],
         hierarchy=dict(engine_mechanism="nested SDF model", compile_error=None, lanes=hierarchy)), [], [])
