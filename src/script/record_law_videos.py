@@ -35,6 +35,7 @@ class Shot:
     run_index: int = 0
     title: str = ""
     window: tuple | None = None
+    camera_rate: int = 2 * FPS
 
 
 def sample_for_stamp(rows, stamp, dt):
@@ -234,7 +235,7 @@ def regular_shot(item):
         "94": Shot(lambda: modela.measure()[1], (4.2, .3, .2), (0, -10, 10),
                    (metric("Pallet travel", "pallet_displacement_m", "m"),
                     metric("Chassis tracking error (joints)", "chassis.track_pos_max_m", "m")),
-                   body_hud((0, "Forklift", 0), (-1, "Pallet", 3.5)), title="Model A forklift primitive scene", window=(2, 30)),
+                   body_hud((0, "Forklift", 0), (-1, "Pallet", 3.5)), title="Model A forklift primitive scene", window=(2, 30), camera_rate=FPS),
     }
     return choices[item]
 
@@ -253,9 +254,9 @@ def capture(shot, directory):
         decorate(world)
         eye = tuple(a + b for a, b in zip(shot.aim, shot.offset))
         visual.camera(world, directory, eye, shot.aim, SIZE, .85,
-                      0 if world.dt >= 1 / FPS else 2 * FPS, stamped=True)
+                      0 if world.dt >= 1 / FPS else shot.camera_rate, stamped=True)
         world.camera_output = directory
-        rows = run(world, headless_rendering=True)
+        rows = run(world, headless_rendering=True, timeout=900)
         recorded.append((world.dt, rows))
         return rows
 
