@@ -80,9 +80,10 @@ def push_points(samples, commands, points, k, dt, start):
 
 def carry_points(samples, commands, points, k, dt):
     results = []
-    for lane, _, index in points:
+    for joint_index, (lane, _, index) in enumerate(points):
         plate, cube = ([row[2][index + offset] for row in samples] for offset in (0, 1))
-        errors = [1000 * abs(cmd - body[0]) for cmd, body in zip(commands, plate)]
+        positions = [joints[joint_index][0] for _, joints, _ in samples]
+        errors = [1000 * abs(cmd - position) for cmd, position in zip(commands, positions)]
         # In error coordinates the ODE forcing is m*a + d*v for noFF
         # and m*a for FF. Integrating that forcing avoids a fictitious
         # half-step lag from holding the sampled absolute ramp target.
@@ -96,7 +97,7 @@ def carry_points(samples, commands, points, k, dt):
         peak = max((1000 * abs(error) for error in reference), default=None)
         peak_index = max(range(len(errors)), key=errors.__getitem__)
         start, end = round(1.75 / dt), round(3 / dt)
-        travel = plate[-1][0] - plate[0][0]
+        travel = positions[-1] - positions[0]
         delivered = cube[-1][0] - cube[0][0]
         lag = 1000 * (travel - delivered)
         riding = cube[-1][2] > .45

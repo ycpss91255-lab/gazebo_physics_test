@@ -194,9 +194,9 @@ def viz(isaac_matched=False):
         world.models[2] = material(world.models[2], ".98 .25 .04 1")
         marker = '<link name="body"><visual name="bar"><geometry>' + box(".02 .06 1") + "</geometry></visual></link>"
         world.model("command_reference", material(marker, ".02 1 .05 1", ".02 .95 .05 1"),
-                    ".06 -.53 .52 0 0 0", static=True)
+                    ".06 -.515 .52 0 0 0", static=True)
         world.bodies.append(dict(model="command_reference", mode="teleport",
-                                 motion=[{**command, "offset": .06}, profile(-.53), profile(.52), profile(0)]))
+                                 motion=[{**command, "offset": .06}, profile(-.515), profile(.52), profile(0)]))
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
             directory = Path(temporary)

@@ -67,6 +67,14 @@ struct Profile {
            amplitude * std::sin(omega * local);
   }
 
+  double Rate(double time) const {
+    if (time >= end) return next ? next->Rate(time) : 0;
+    if (time < start) return 0;
+    const double local = time - start;
+    const double ramp = local < duration ? speed + acceleration * local : 0;
+    return ramp + amplitude * omega * std::cos(omega * local);
+  }
+
   double offset, start, duration, speed, amplitude, omega, step, acceleration, end;
   double period;
   std::vector<double> samples;
@@ -172,7 +180,7 @@ class Probe final : public System, public ISystemConfigure,
       } else {
         const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
         const double targetVelocity = joint.feedForward
-          ? (joint.target.At(time) - joint.target.At(time - dt)) / dt : joint.targetVelocity;
+          ? joint.target.Rate(time - dt) : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
                           joint.damping * (targetVelocity - velocity) + joint.load;
         if (joint.implicitMass > 0) {

@@ -17,6 +17,8 @@ FIELDS = {"schema", "item", "engine", "engine_version", "driver", "git_sha", "im
 
 
 def passes(result):
+    if result["params"].get("isaac_matched") or result["params"].get("lane") == "isaac-matched":
+        return False
     verdicts = result["laws"] + result["checks"]
     return result["error"] is None and all(
         check["pass"] is True for check in verdicts if check.get("status") != "N/A"

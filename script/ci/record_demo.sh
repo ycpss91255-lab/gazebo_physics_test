@@ -1,12 +1,37 @@
 #!/usr/bin/env bash
-# Record the B-218 velocity-bearing lanes using the probe and Gazebo Cameras.
+# Record D1 or B-218 using the Gazebo probe and ogre2 cameras.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+
+mode=${1:-carry}
+case "$mode" in
+  carry|d1) ;;
+  *) printf 'usage: %s [carry|d1]\n' "$0" >&2; exit 2 ;;
+esac
 
 output=.demo-artifacts
 sim_image=${PHYSICS_IMAGE:-cyc/gazebo:test}
 encoder=${PHYSICS_FFMPEG_IMAGE:-jrottenberg/ffmpeg:7.1-ubuntu}
 mkdir -p "$output"
+
+if [[ "$mode" == d1 ]]; then
+  chmod a+rwx "$output"
+  probe=${PHYSICS_PROBE_BUILD:-$PWD/build}
+  docker run --rm --label owner=gazebo-physics-r2 \
+    -v "$PWD:/work" -v "$probe:/probe:ro" -w /work --entrypoint bash "$sim_image" -ec '
+      source /opt/ros/jazzy/setup.bash
+      umask 000
+      PHYSICS_PROBE_BUILD=/probe LIBGL_ALWAYS_SOFTWARE=1 python3 src/script/exp_l25_dynamic_interaction.py \
+        --mode viz --out .demo-artifacts/d1.json
+    '
+  docker run --rm --label owner=gazebo-physics-r2 \
+    -v "$PWD:/work" -w /work --entrypoint ffmpeg "$encoder" \
+    -hide_banner -loglevel error -y -i test/results/artifacts/D1-side-by-side.gif \
+    -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$output/demo.mp4"
+  test "$(stat -c %s "$output/demo.mp4")" -lt 9500000
+  exit
+fi
+
 frames=$(mktemp -d "$output/carry.XXXXXX")
 trap 'rm -rf -- "$frames"' EXIT
 chmod a+rwx "$frames"

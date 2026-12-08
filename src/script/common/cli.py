@@ -11,14 +11,18 @@ from .schema import gazebo_result, write
 def execute(item, driver, measure, out):
     params, measurements, checks, differences = measure()
     matched = params.get("isaac_matched", False)
-    verdicts = [] if matched else laws.grade(item, params, measurements, "gazebo")
+    if matched:
+        params["lane"] = "isaac-matched"
+        verdicts = [laws.unavailable("acceptance", "Informational Isaac-matched lane")]
+    else:
+        verdicts = laws.grade(item, params, measurements, "gazebo")
     result = gazebo_result(item, driver, params, measurements, verdicts,
                            checks=checks, differences=differences)
     if "artifacts" in measurements:
         result["artifacts"].update(measurements["artifacts"])
     write(out, result)
     print(f"{item}: {'recorded' if matched else 'PASS' if result['pass'] else 'FAIL'} ({out})")
-    return result["pass"]
+    return result["error"] is None if matched else result["pass"]
 
 
 def main(item, measure, *, isaac_matched=False):

@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
-from tools.isaac_adapter import passes
+from common.schema import passes
 from tools.matched import normalize
 from common import laws
 from common.schema import validate
@@ -83,8 +83,8 @@ def teleport_investigation(gazebo):
         "",
         "The 0.6 m/s, μ = 0.5 run records the following checkpoints.",
         "",
-        "| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) |",
-        "|---|---:|---:|---:|---:|",
+        "| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |",
+        "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for key, label in (("trailing_edge_overhang", "Nominal footprint reaches trailing edge"),
                        ("first_backward_velocity", "First vx below −0.01 m/s"),
@@ -95,7 +95,9 @@ def teleport_investigation(gazebo):
             continue
         event = trace[key]
         lines.append(f"| {label} | {event['time_s']:.3f} | {event['plate_travel_m']:.4f} | "
-                     f"{event['payload_travel_m']:+.6f} | {event['payload_z_m']:.5f} |")
+                     f"{event['payload_travel_m']:+.6f} | {event['payload_z_m']:.5f} | "
+                     f"{format_value(event.get('payload_vx_mps'))} | {format_value(event.get('payload_pitch_deg'))} | "
+                     f"{event['plate_reports_payload_contact']} |")
     return [*lines, "",
             "Backward motion develops as the payload tips over the moving edge, then continues through the fall and landing. The formal check uses maximum horizontal excursion during top support divided by plate travel. The complete-sweep excursion is informational.", ""]
 
@@ -283,7 +285,8 @@ def render(peer=None, peer_sha=None):
         failures = [engine for engine, verdict in zip(engines, statuses) if verdict == "FAIL"]
         missing = [engine for engine, result in zip(engines, recordings) if result is None]
         if failures:
-            verdict = f"{', '.join(failures)} deviate on the failed checks above."
+            verb = "deviates" if len(failures) == 1 else "deviate"
+            verdict = f"{', '.join(failures)} {verb} on the failed checks above."
         else:
             verdict = "Recorded engines meet the applicable laws."
         if missing:
