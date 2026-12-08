@@ -1,7 +1,9 @@
 """Record representative Gazebo law cases with ogre2 and timestamped probe telemetry."""
 
 import argparse
+from bisect import bisect_left
 from dataclasses import dataclass
+from fractions import Fraction
 from functools import partial
 import json
 import math
@@ -18,8 +20,7 @@ from common.probe import ROOT, World, box
 
 ITEMS = ("P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
          "B-220", "B-220-engines", "C-221", "C-229", "D1", "D2", "D1-viz", "209", "94")
-FPS = 12
-FRAME_COUNT = 8 * FPS
+FPS = 60
 SIZE = (864, 486)
 PALETTE = (".08 .44 .95 1", "1 .34 .06 1", ".2 .82 .62 1")
 
@@ -43,10 +44,26 @@ def sample_for_stamp(rows, stamp, dt):
     return rows[step - 1]
 
 
-def playback_frames(images, count):
-    if len(images) < 2 or count < 2:
-        raise ValueError("at least two source and output frames are required")
-    return [images[round(i * (len(images) - 1) / (count - 1))] for i in range(count)]
+def frame_times(start, end):
+    start, end = Fraction(str(start)), Fraction(str(end))
+    return [start + Fraction(index, FPS) for index in range(int((end - start) * FPS))]
+
+
+def camera_frames(paths, start, end):
+    stamps = [int(path.stem) for path in paths]
+    if not stamps:
+        raise ValueError("camera produced no frames")
+    last = None
+    for time in frame_times(start, end):
+        target = round(time * 1_000_000_000)
+        index = min(bisect_left(stamps, target), len(stamps) - 1)
+        if index > 0 and target - stamps[index - 1] <= abs(stamps[index] - target):
+            index -= 1
+        stamp = stamps[index]
+        if stamp == last or abs(stamp - target) > 1_000_000_000 / FPS:
+            raise ValueError(f"missing camera frame at {float(time):.6f} s (nearest {stamp} ns)")
+        last = stamp
+        yield paths[index], float(time)
 
 
 def metric(label, path, unit):
@@ -235,7 +252,8 @@ def capture(shot, directory):
             return run(world, **kwargs)
         decorate(world)
         eye = tuple(a + b for a, b in zip(shot.aim, shot.offset))
-        visual.camera(world, directory, eye, shot.aim, SIZE, .85, 16, stamped=True)
+        visual.camera(world, directory, eye, shot.aim, SIZE, .85,
+                      0 if world.dt >= 1 / FPS else 2 * FPS, stamped=True)
         world.camera_output = directory
         rows = run(world, headless_rendering=True)
         recorded.append((world.dt, rows))
@@ -245,20 +263,18 @@ def capture(shot, directory):
         record = shot.run()
     (dt, rows), = recorded
     paths = sorted(directory.glob("*.ppm"), key=lambda path: int(path.stem))
-    if shot.window:
-        start, end = shot.window
-        paths = [p for p in paths if start <= int(p.stem) / 1e9 <= end]
+    start, end = shot.window or (0, min(10, len(rows) * dt))
     frames = []
-    for path in paths:
+    for path, time in camera_frames(paths, start, end):
         stamp = int(path.stem)
         _, joints, bodies = sample_for_stamp(rows, stamp, dt)
-        frames.append((path, stamp / 1e9, shot.telemetry(stamp / 1e9, joints, bodies)))
+        frames.append((path, time, shot.telemetry(stamp / 1e9, joints, bodies)))
     return record, frames
 
 
 def encode(frames, movie):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(FPS),
-                    "-i", str(frames / "%03d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-i", str(frames / "%04d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(movie)], check=True)
 
 
@@ -277,7 +293,7 @@ def footage(item, shots, temp, movie):
         actual, frames = capture(shot, folder)
         caption, metrics = result_hud(shot.metrics, actual, reference)
         comparisons[shot.title] = metrics
-        tracks.append((shot, caption, playback_frames(frames, FRAME_COUNT if len(shots) == 1 else FRAME_COUNT // len(shots))))
+        tracks.append((shot, caption, frames))
     index = 0
     for shot, caption, frames in tracks:
         for path, time, telemetry in frames:
@@ -291,7 +307,7 @@ def footage(item, shots, temp, movie):
             draw.text((18, 10), f"{item}  |  {shot.title}", font=heading, fill="white")
             draw.text((18, SIZE[1] + 54), f"Sim {time:.3f} s   |   {telemetry}", font=font, fill="white")
             draw.text((18, SIZE[1] + 80), caption, font=font, fill="#ace6ff")
-            canvas.save(temp / f"{index:03}.png")
+            canvas.save(temp / f"{index:04}.png")
             index += 1
     encode(temp, movie)
     return comparisons
@@ -299,16 +315,25 @@ def footage(item, shots, temp, movie):
 
 def visual_footage(item, reference, temporary, movie):
     if item == "D1-viz":
+        from PIL import Image
+
+        def record_ramp(k, directory):
+            for index, (path, _) in enumerate(camera_frames(sorted(directory.glob("*.ppm"), key=lambda path: int(path.stem)), 1, 6)):
+                with Image.open(path) as image:
+                    image.resize((640, 360)).save(temporary / f"{int(k)}-{index:04}.png")
+
         with patch.object(visual, "artifact_directory", return_value=temporary), \
              patch.object(visual, "relative", side_effect=str):
-            _, record, _, _ = visual.viz()
+            _, record, _, _ = visual.viz(record_ramp=record_ramp)
         actual = [row["gap_px"] for row in record["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
         expected = [row["gap_px"] for row in reference["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
         if not actual:
             raise RuntimeError("D1-viz has no steady contact images")
         gap = f"{min(actual):.2g}" if min(actual) == max(actual) else f"{min(actual):.2g}-{max(actual):.2g}"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(temporary / "D1-side-by-side.mp4"),
-                        "-vf", "setpts=2*PTS,scale=1280:-2,fps=12,pad=1280:416:0:56:0x152238,"
+        subprocess.run(["ffmpeg", "-v", "error", "-y",
+                        "-framerate", str(FPS), "-i", str(temporary / "10000-%04d.png"),
+                        "-framerate", str(FPS), "-i", str(temporary / "1000000-%04d.png"),
+                        "-filter_complex", "hstack,pad=1280:416:0:56:0x152238,"
                         f"drawtext=font=DejaVu Sans:text='10 kN/m  |  {gap} native px contact gap':"
                         "fontcolor=white:fontsize=23:x=20:y=16,"
                         "drawtext=font=DejaVu Sans:text='1 MN/m  |  Near-flush command reference':"
@@ -338,7 +363,7 @@ def visual_footage(item, reference, temporary, movie):
     draw.text((22, 46), caption, font=font, fill="#ace6ff")
     image.save(temporary / "still.png")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(temporary / "still.png"),
-                    "-t", "8", "-vf", "fps=12", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-t", "8", "-r", str(FPS), "-c:v", "libx264", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(movie)], check=True)
     return comparison
 
@@ -401,9 +426,11 @@ def record_item(item, output, event_clock=False):
         else:
             checks = footage(item, selected_shots(item, reference, event_clock), temp, movie)
     probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
-                        "-show_entries", "stream=codec_name:format=duration", "-of", "json", str(movie)]))
+                        "-show_entries", "stream=codec_name,avg_frame_rate,nb_frames:format=duration", "-of", "json", str(movie)]))
     duration = float(probe["format"]["duration"])
-    if probe["streams"][0]["codec_name"] != "h264" or not 5 <= duration <= 20 or movie.stat().st_size > 9_500_000:
+    stream = probe["streams"][0]
+    if (stream["codec_name"] != "h264" or Fraction(stream["avg_frame_rate"]) != FPS
+            or int(stream["nb_frames"]) != round(duration * FPS) or movie.stat().st_size > 9_500_000):
         raise RuntimeError(f"invalid attachment: {movie}")
     for number, time in enumerate(frame_review_times(item, duration, event_clock), 1):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(time), "-i", str(movie), "-frames:v", "1",

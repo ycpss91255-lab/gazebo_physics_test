@@ -200,7 +200,7 @@ def panel_size(camera_size):
     return 2 * width, height
 
 
-def viz(isaac_matched=False):
+def viz(isaac_matched=False, *, record_ramp=None):
     from PIL import Image, ImageDraw
 
     fps = 60
@@ -238,7 +238,7 @@ def viz(isaac_matched=False):
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
             directory = Path(temporary)
-            camera(world, directory, eye, look_at, size, hfov, fps, stamped=True)
+            camera(world, directory, eye, look_at, size, hfov, 2 * fps if record_ramp else fps, stamped=True)
             world.camera_output = directory
             world.bodies.append(dict(model="camera", link="mount", mode="teleport",
                                      motion=[dict(command, offset=eye[0]), profile(eye[1]),
@@ -277,6 +277,8 @@ def viz(isaac_matched=False):
                 draw.text((28, 47), f"cmd_x={command_x:.4f}  actual_x={plate[0]:.4f}  cube_x={cube[0]:.4f} m  v={cube[7]:.3f} m/s",
                           fill="white")
                 panels.append(image)
+            if record_ramp:
+                record_ramp(k, directory)
         both.append(panels)
     # Save the source panels, then combine identical timestamps side by side.
     composite = []
