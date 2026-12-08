@@ -1,0 +1,421 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "vendor-collision-inventory",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_vendor_collision.py",
+  "git_sha": "05af4b1793ce76fe84fe89ef70a3d9728af720dd",
+  "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
+  "timestamp_utc": "2026-12-08T17:34:14.499809+00:00",
+  "params": {
+    "gravity": 9.81,
+    "assets": [
+      "pallet",
+      "o3dyn_pallet",
+      "pallet_holder",
+      "small_KLT",
+      "small_KLT_visual_collision"
+    ],
+    "bounds_absolute_tolerance_m": 5e-05,
+    "load_steps": 200
+  },
+  "measurements": {
+    "assets": [
+      {
+        "asset": "pallet",
+        "mesh_count": 1,
+        "total_triangles": 304,
+        "collider_count": 1,
+        "collider_types": [
+          "box"
+        ],
+        "world_size_m": [
+          1.2132349124572812,
+          0.8022984744988719,
+          0.14250568640636926
+        ],
+        "isaac": {
+          "mesh_count": 1,
+          "total_triangles": 304,
+          "collider_count": 1,
+          "world_size_m": [
+            1.2132,
+            0.8023,
+            0.1425
+          ],
+          "colliders": [
+            {
+              "type": "Mesh",
+              "approximation": "boundingCube"
+            }
+          ]
+        },
+        "gazebo_load": {
+          "pass": true,
+          "returncode": 0,
+          "collision_entities": [
+            [
+              "body",
+              "collision_0_boundingCube",
+              "box"
+            ]
+          ],
+          "errors": []
+        }
+      },
+      {
+        "asset": "o3dyn_pallet",
+        "mesh_count": 19,
+        "total_triangles": 126590,
+        "collider_count": 3,
+        "collider_types": [
+          "mesh",
+          "box",
+          "plane"
+        ],
+        "world_size_m": [
+          1.2030000799223757,
+          0.8028102313844059,
+          0.5869194149914555
+        ],
+        "isaac": {
+          "mesh_count": 19,
+          "total_triangles": 126590,
+          "collider_count": 3,
+          "world_size_m": [
+            1.203,
+            0.8028,
+            0.5869
+          ],
+          "colliders": [
+            {
+              "type": "Plane",
+              "approximation": null
+            },
+            {
+              "type": "Mesh",
+              "approximation": "convexDecomposition"
+            },
+            {
+              "type": "Cube",
+              "approximation": null
+            }
+          ]
+        },
+        "gazebo_load": {
+          "pass": true,
+          "returncode": 0,
+          "collision_entities": [
+            [
+              "body",
+              "collision_1_convexDecomposition",
+              "mesh"
+            ],
+            [
+              "body",
+              "collision_2_analytic",
+              "box"
+            ],
+            [
+              "stage",
+              "collision_0_analytic",
+              "plane"
+            ]
+          ],
+          "errors": []
+        }
+      },
+      {
+        "asset": "pallet_holder",
+        "mesh_count": 3,
+        "total_triangles": 75104,
+        "collider_count": 0,
+        "collider_types": [],
+        "world_size_m": [
+          1.1770211147437735,
+          1.8355256242560074,
+          1.3195686045385457
+        ],
+        "isaac": {
+          "mesh_count": 3,
+          "total_triangles": 75104,
+          "collider_count": 0,
+          "world_size_m": [
+            1.177,
+            1.8355,
+            1.3196
+          ],
+          "colliders": []
+        },
+        "gazebo_load": {
+          "pass": true,
+          "returncode": 0,
+          "collision_entities": [],
+          "errors": []
+        }
+      },
+      {
+        "asset": "small_KLT",
+        "mesh_count": 3,
+        "total_triangles": 2884,
+        "collider_count": 9,
+        "collider_types": [
+          "box",
+          "box",
+          "box",
+          "box",
+          "box",
+          "box",
+          "box",
+          "box",
+          "box"
+        ],
+        "world_size_m": [
+          0.197842780072242,
+          0.2966346774678409,
+          0.14635991877147864
+        ],
+        "isaac": {
+          "mesh_count": 3,
+          "total_triangles": 2884,
+          "collider_count": 9,
+          "world_size_m": [
+            0.1978,
+            0.2966,
+            0.1464
+          ],
+          "colliders": [
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "boundingCube"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            },
+            {
+              "type": "Cube",
+              "approximation": "none"
+            }
+          ]
+        },
+        "gazebo_load": {
+          "pass": true,
+          "returncode": 0,
+          "collision_entities": [
+            [
+              "body",
+              "collision_0_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_1_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_2_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_3_boundingCube",
+              "box"
+            ],
+            [
+              "body",
+              "collision_4_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_5_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_6_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_7_none",
+              "box"
+            ],
+            [
+              "body",
+              "collision_8_none",
+              "box"
+            ]
+          ],
+          "errors": []
+        }
+      },
+      {
+        "asset": "small_KLT_visual_collision",
+        "mesh_count": 3,
+        "total_triangles": 2884,
+        "collider_count": 1,
+        "collider_types": [
+          "box"
+        ],
+        "world_size_m": [
+          0.197842780072242,
+          0.2966346774678409,
+          0.14635991877147864
+        ],
+        "isaac": {
+          "mesh_count": 3,
+          "total_triangles": 2884,
+          "collider_count": 1,
+          "world_size_m": [
+            0.1978,
+            0.2966,
+            0.1464
+          ],
+          "colliders": [
+            {
+              "type": "Mesh",
+              "approximation": "boundingCube"
+            }
+          ]
+        },
+        "gazebo_load": {
+          "pass": true,
+          "returncode": 0,
+          "collision_entities": [
+            [
+              "body",
+              "collision_0_boundingCube",
+              "box"
+            ]
+          ],
+          "errors": []
+        }
+      }
+    ]
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "pallet_preserves_region_and_mesh_counts",
+      "pass": true
+    },
+    {
+      "id": "o3dyn_pallet_preserves_region_and_mesh_counts",
+      "pass": true
+    },
+    {
+      "id": "pallet_holder_preserves_region_and_mesh_counts",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_preserves_region_and_mesh_counts",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_visual_collision_preserves_region_and_mesh_counts",
+      "pass": true
+    },
+    {
+      "id": "pallet_matches_isaac_bounds",
+      "pass": true
+    },
+    {
+      "id": "o3dyn_pallet_matches_isaac_bounds",
+      "pass": true
+    },
+    {
+      "id": "pallet_holder_matches_isaac_bounds",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_matches_isaac_bounds",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_visual_collision_matches_isaac_bounds",
+      "pass": true
+    },
+    {
+      "id": "pallet_loads_in_gazebo",
+      "pass": true
+    },
+    {
+      "id": "o3dyn_pallet_loads_in_gazebo",
+      "pass": true
+    },
+    {
+      "id": "pallet_holder_loads_in_gazebo",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_loads_in_gazebo",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_visual_collision_loads_in_gazebo",
+      "pass": true
+    },
+    {
+      "id": "pallet_matches_isaac_collision_kinds",
+      "pass": true
+    },
+    {
+      "id": "o3dyn_pallet_matches_isaac_collision_kinds",
+      "pass": true
+    },
+    {
+      "id": "pallet_holder_matches_isaac_collision_kinds",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_matches_isaac_collision_kinds",
+      "pass": true
+    },
+    {
+      "id": "small_KLT_visual_collision_matches_isaac_collision_kinds",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [
+    "Bounds use exported mesh vertices. Source bounds can include authored USD extents.",
+    "The loaded pallet wood region uses a static triangle mesh in Gazebo in place of Isaac convex decomposition."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}
