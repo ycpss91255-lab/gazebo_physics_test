@@ -1,0 +1,30 @@
+import json
+import xml.etree.ElementTree as ET
+
+from common.drive import fixture
+from common.probe import World, profile
+
+
+def test_native_spring_authors_passive_terms_and_target_only_command(tmp_path):
+    world = World(1/60, 1, matched_drive="native-spring")
+    fixture(world, "lift", 5000, 40, profile(.3, start=.5, step=.2), implicit_mass=10)
+    sdf = ET.parse(world.write(tmp_path))
+    dynamics = sdf.find(".//joint[@name='drive']/axis/dynamics")
+    assert {element.tag: float(element.text) for element in dynamics} == {
+        "spring_reference": .3, "spring_stiffness": 5000, "damping": 40,
+    }
+    drive = json.loads((tmp_path / "spec.json").read_text())["joints"][0]
+    assert drive["mode"] == "spring_target"
+    assert drive["spring_reference"] == .3
+    assert drive["implicit_mass"] == 0
+    assert world.joints[0]["mode"] == "force"
+
+
+def test_explicit_control_disables_previous_backward_euler_approximation(tmp_path):
+    world = World(1/60, 1, matched_drive="explicit-pd")
+    fixture(world, "lift", 5000, 40, profile(.3), implicit_mass=10)
+    sdf = ET.parse(world.write(tmp_path))
+    assert sdf.find(".//joint[@name='drive']/axis/dynamics") is None
+    drive = json.loads((tmp_path / "spec.json").read_text())["joints"][0]
+    assert drive["mode"] == "force"
+    assert drive["implicit_mass"] == 0
