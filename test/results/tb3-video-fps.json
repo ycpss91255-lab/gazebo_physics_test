@@ -1,0 +1,19 @@
+{
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_read_frames": "600"
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "frames_retained": 600,
+  "source_composite_unique_sha256": 600,
+  "unique_raw_camera_sha256": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+  ]
+}
