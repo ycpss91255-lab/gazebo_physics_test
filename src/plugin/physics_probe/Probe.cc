@@ -164,8 +164,13 @@ class Probe final : public System, public ISystemConfigure,
       Set<c::WorldPoseCmd>(ecm, body.model, pose);
       if (body.mode == "overwrite") {
         const auto rate = [&](int axis) { return (motion[axis].At(time) - motion[axis].At(sample)) / dt; };
-        Set<c::LinearVelocityCmd>(ecm, body.link, gz::math::Vector3d(rate(0), rate(1), rate(2)));
-        Set<c::AngularVelocityCmd>(ecm, body.link, gz::math::Vector3d(0, 0, rate(3)));
+        // Physics converts link-frame commands using the current ECM link rotation.
+        // The finite differences above describe velocities in world coordinates.
+        const auto rotation = Link(body.link).WorldPose(ecm).value().Rot();
+        Set<c::LinearVelocityCmd>(ecm, body.link,
+            rotation.RotateVectorReverse(gz::math::Vector3d(rate(0), rate(1), rate(2))));
+        Set<c::AngularVelocityCmd>(ecm, body.link,
+            rotation.RotateVectorReverse(gz::math::Vector3d(0, 0, rate(3))));
       }
     }
   }
