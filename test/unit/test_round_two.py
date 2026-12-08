@@ -56,3 +56,11 @@ def test_model_a_path_preserves_heading_and_hold():
     assert path(8) == pytest.approx((2.5, 0, 0))
     assert path(28) == pytest.approx((5.964101615, 2, 1.047197551))
     assert path(40) == path(28)
+
+
+def test_matched_deviation_uses_absolute_reference_and_reports_zero():
+    from tools.compare import deviation
+
+    assert deviation(-3, -2) == "-50.00%"
+    assert deviation(0, 0) == "0.00%"
+    assert deviation(.5, 0) == "undefined (Δ +0.5)"
