@@ -78,3 +78,12 @@ def test_demo_script_rejects_unknown_mode(tmp_path):
                             text=True, capture_output=True, env={"PATH": f"{tmp_path}:/usr/bin:/bin"})
     assert result.returncode == 2
     assert "usage:" in result.stderr
+
+
+def test_matched_observation_uses_command_written_before_physics():
+    from common.interaction import command_time
+
+    dt = 1 / 60
+    assert command_time(1, dt, True) == 0
+    assert command_time(180, dt, True) == pytest.approx(3 - dt)
+    assert command_time(180, dt, False) == pytest.approx(3)
