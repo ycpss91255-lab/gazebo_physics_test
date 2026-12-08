@@ -234,6 +234,15 @@ class Probe final : public System, public ISystemConfigure,
         const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
         link.AddWorldWrench(ecm, -body.linearDrag * velocity, gz::math::Vector3d::Zero);
       }
+      if (body.mode == "velocity_only") {
+        const auto rotation = Link(body.link).WorldPose(ecm).value().Rot();
+        const auto &twist = body.motion;
+        Set<c::LinearVelocityCmd>(ecm, body.link, rotation.RotateVectorReverse(
+            gz::math::Vector3d(twist[0].At(commandTime), twist[1].At(commandTime), 0)));
+        Set<c::AngularVelocityCmd>(ecm, body.link, rotation.RotateVectorReverse(
+            gz::math::Vector3d(0, 0, twist[2].At(commandTime))));
+        continue;
+      }
       if (body.motion.empty()) continue;
       const double sample = body.mode == "overwrite" ? time - dt : time;
       const auto &motion = body.motion;
@@ -293,7 +302,12 @@ class Probe final : public System, public ISystemConfigure,
       }
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
-          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce << ']';
+          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce;
+      if (body.mode == "velocity_only") {
+        const auto angular = link.WorldAngularVelocity(ecm).value();
+        out << ',' << velocity.Y() << ',' << angular.X() << ',' << angular.Y() << ',' << angular.Z();
+      }
+      out << ']';
       separator = ",";
     }
     out << ']';

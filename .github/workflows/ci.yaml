@@ -49,6 +49,12 @@ jobs:
         env:
           ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vendor-fixtures
 
+      - name: Report the model-dependent OpenBase experiment skip
+        run: python -m pytest -q -rs test/integration/test_openbase_gazebo.py
+        env:
+          PYTHONPATH: src/script
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/isaac_test_models
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
