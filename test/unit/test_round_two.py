@@ -97,3 +97,77 @@ def test_payload_drag_is_sent_to_the_probe_with_mass_scaling():
     payload(world, "cube", .2, 2, (0, 0, .8), damping=.2)
     assert world.bodies[0]["linear_drag_N_s_per_m"] == pytest.approx(.4)
     assert "<velocity_decay>" not in world.models[0]
+
+
+def test_push_trace_retains_every_command_pose_and_contact():
+    from common.interaction import push_points
+
+    samples = [
+        [1, [], [[0, 0, .32, 1, 0, 0, 0, 0, False],
+                 [1, 0, .15, 1, 0, 0, 0, 0, False],
+                 [.1, 4, .32, 1, 0, 0, 0, 0, False]]],
+        [2, [], [[.2, 0, .32, 1, 0, 0, 0, 0, True],
+                 [1.1, 0, .15, 1, 0, 0, 0, .1, False],
+                 [.3, 4, .32, 1, 0, 0, 0, 0, False]]],
+    ]
+    settled = [
+        3, [], [[.33, 0, .32, 1, 0, 0, 0, 0, False],
+                [1.1, 0, .15, 1, 0, 0, 0, 0, False],
+                [.35, 4, .32, 1, 0, 0, 0, 0, False]],
+    ]
+    matched, = push_points(samples + [settled], [.15, .35, .35],
+                           [("FF", True, 0), ("FF", False, 2)], 1e4, 3, 1,
+                           isaac_matched=True)
+    assert matched["isaac_metrics"] == pytest.approx({
+        "backoff_overall_mm": 150,
+        "backoff_contact_mm": 150,
+        "control_following_lag_mm": 50,
+        "contact_reaction_mm": 100,
+        "steady_lag_mm": 20,
+    })
+    case, = push_points(samples, [.15, .35], [("FF", True, 0), ("FF", False, 2)],
+                        1e4, 3, 1)
+    assert case["stiffness"] == 1e4
+    assert case["feed_forward"] is True
+    assert case["time_series"] == {
+        "time_s": [3, 6],
+        "command_x_m": [.15, .35],
+        "plate_xyz_m": [[0, 0, .32], [.2, 0, .32]],
+        "control_plate_x_m": [.1, .3],
+        "cube_xyz_m": [[1, 0, .15], [1.1, 0, .15]],
+        "plate_cube_contact": [False, True],
+    }
+    assert case["cube"]["contact_backoff_mm"] == pytest.approx(100)
+
+
+def test_push_trace_sidecar_round_trips_cases(tmp_path):
+    import gzip
+    import json
+
+    from common.interaction import write_push_series
+
+    output = tmp_path / "D1.json"
+    trace = {
+        "time_s": [0.000031625124568, 0.000063250249136],
+        "plate_xyz_m": [[1.0000000001234, 0, .32], [1.0000000005678, 0, .32]],
+        "plate_cube_contact": [False, True],
+    }
+    points = [
+        {"stiffness": 1e7, "feed_forward": False, "time_series": trace},
+        {"stiffness": 1e7, "feed_forward": True, "time_series": trace},
+    ]
+    write_push_series(output, points)
+    for index, point in enumerate(points):
+        link = point["time_series"]
+        assert set(link) == {"path", "case_index", "sample_count"}
+        assert link["case_index"] == index
+        assert link["sample_count"] == 2
+        with gzip.open(output.parent / link["path"], "rt") as stream:
+            case = json.load(stream)[index]
+        assert case["stiffness"] == point["stiffness"]
+        assert case["feed_forward"] is point["feed_forward"]
+        assert case["time_series"] == {
+            "time_s": [0.000031625125, 0.000063250249],
+            "plate_xyz_m": [[1.000000000123, 0, .32], [1.000000000568, 0, .32]],
+            "plate_cube_contact": [False, True],
+        }

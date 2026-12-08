@@ -23,6 +23,7 @@ if __name__ == "__main__":
         from common.visual import viz
         experiment = partial(viz, isaac_matched=args.isaac_matched, video=not args.no_video)
     else:
-        experiment = partial(measure, args.mode, isaac_matched=args.isaac_matched, matched_drive=args.matched_drive)
+        experiment = partial(measure, args.mode, isaac_matched=args.isaac_matched,
+                             matched_drive=args.matched_drive, trace_output=args.out)
     item = {"push": "D1", "carry": "D2", "viz": "D1-viz"}[args.mode]
     raise SystemExit(0 if execute(item, Path(__file__).stem, experiment, args.out, matched_drive=args.matched_drive) else 1)

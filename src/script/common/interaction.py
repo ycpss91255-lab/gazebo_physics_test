@@ -1,6 +1,13 @@
 """Finite-drive pushing and frictional delivery on a world-prismatic slider."""
+import gzip
+from hashlib import file_digest
+from io import TextIOWrapper
+import json
 import math
+import os
+from pathlib import Path
 from statistics import mean
+from tempfile import NamedTemporaryFile
 
 from . import laws
 from .l2 import ground, payload, target
@@ -62,20 +69,26 @@ def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF"), matched_drive=None
     return world, command, points
 
 
-def push_points(samples, commands, points, k, dt, start):
+def push_points(samples, commands, points, k, dt, start, isaac_matched=False):
     results = []
     for contact, control in zip(points[::2], points[1::2]):
         lane, _, index = contact
         plate = [row[2][index] for row in samples]
         cube = [row[2][index + 1] for row in samples]
-        contacts = [i for i, body in enumerate(plate) if body[8]]
+        touching = [bool(body[8]) for body in plate]
+        contacts = [i for i, active in enumerate(touching) if active]
+        control_x = [row[2][control[2]][0] for row in samples]
         first = next((i for i in contacts if samples[i][0] * dt >= start), len(samples))
         end = round((start + 5) / dt)
         window = slice(min(first + round(.5 / dt), end - 1), end)
         load_lag = [1000 * (cmd - body[0]) for cmd, body in zip(commands, plate)]
-        free_lag = [1000 * (cmd - row[2][control[2]][0]) for cmd, row in zip(commands, samples)]
+        free_lag = [1000 * (cmd - position) for cmd, position in zip(commands, control_x)]
         loaded, free = mean(load_lag[window]), mean(free_lag[window])
+        trace = dict(time_s=[step * dt for step, _, _ in samples], command_x_m=commands,
+                     plate_xyz_m=[body[:3] for body in plate], control_plate_x_m=control_x,
+                     cube_xyz_m=[body[:3] for body in cube], plate_cube_contact=touching)
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
+                            feed_forward=lane == "FF", time_series=trace,
                             stable=max(map(abs, load_lag + free_lag)) < 10000,
                             control=dict(steady_lag_mm=free, max_lag_mm=max(map(abs, free_lag)),
                                          predicted_lag_mm=2000 * SPEED / math.sqrt(k) if lane == "noFF" else 0),
@@ -85,6 +98,17 @@ def push_points(samples, commands, points, k, dt, start):
                                       contact_backoff_mm=loaded-free, predicted_backoff_mm=500 * laws.G / k,
                                       contact_frames=len(contacts), displacement_m=cube[-1][0]-1,
                                       peak_speed_mps=max(body[7] for body in cube), final_z_m=cube[-1][2])))
+        if isaac_matched:
+            point = results[-1]
+            control_peak = point["control"]["max_lag_mm"]
+            contact_peak = point["cube"]["max_contact_lag_mm"]
+            point["isaac_metrics"] = dict(
+                backoff_overall_mm=point["cube"]["max_lag_mm"],
+                backoff_contact_mm=contact_peak,
+                control_following_lag_mm=control_peak,
+                contact_reaction_mm=contact_peak - control_peak,
+                steady_lag_mm=point["cube"]["settle_lag_mm"],
+            )
     return results
 
 
@@ -129,7 +153,42 @@ def carry_points(samples, commands, points, k, dt, isaac_matched, *, subdivide_r
     return results
 
 
-def measure(mode, isaac_matched=False, matched_drive=None):
+def write_push_series(output, points):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cases = []
+    for point in points:
+        trace = {}
+        for column, values in point["time_series"].items():
+            if column.endswith("_xyz_m"):
+                trace[column] = [[round(coordinate, 12) for coordinate in row] for row in values]
+            elif column == "plate_cube_contact":
+                trace[column] = values
+            else:
+                trace[column] = [round(value, 12) for value in values]
+        cases.append(dict(stiffness=point["stiffness"], feed_forward=point["feed_forward"],
+                          time_series=trace))
+
+    with NamedTemporaryFile(dir=output.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0,
+                               compresslevel=6) as compressed, TextIOWrapper(compressed, encoding="ascii") as text:
+                json.dump(cases, text, allow_nan=False, separators=(",", ":"))
+            stream.close()
+            with temporary.open("rb") as source:
+                digest = file_digest(source, "sha256").hexdigest()
+            name = f"{output.stem}-timeseries-{digest}.json.gz"
+            temporary.chmod(0o644)
+            temporary.replace(output.parent / name)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+    for index, point in enumerate(points):
+        point["time_series"] = dict(path=name, case_index=index,
+                                    sample_count=len(cases[index]["time_series"]["time_s"]))
+
+
+def measure(mode, isaac_matched=False, matched_drive=None, *, trace_output=None):
     all_points, failures = [], []
     for k in STIFFNESSES:
         lanes = ("noFF", "FF")
@@ -143,7 +202,7 @@ def measure(mode, isaac_matched=False, matched_drive=None):
             continue
         commands = [target(command, command_time(step, world.dt, isaac_matched)) for step, _, _ in samples]
         if mode == "push":
-            all_points.extend(push_points(samples, commands, points, k, world.dt, WARMUP))
+            all_points.extend(push_points(samples, commands, points, k, world.dt, WARMUP, isaac_matched))
         else:
             all_points.extend(carry_points(samples, commands, points, k, world.dt, isaac_matched))
     data = dict(points=all_points)
@@ -155,6 +214,11 @@ def measure(mode, isaac_matched=False, matched_drive=None):
             backoff = [p["cube"]["contact_backoff_mm"] for p in all_points if p["drive_lane"] == lane]
             slopes[lane] = laws.slope(STIFFNESSES, backoff) if len(backoff) == 4 and min(backoff) > 0 else None
         data["backoff_loglog_slope"] = slopes
-    return dict(warmup_s=WARMUP, sweep_s=5, settle_s=2, slider_mass_kg=1, cube_mass_kg=1,
+        if trace_output is not None and all_points:
+            write_push_series(trace_output, all_points)
+    params = dict(warmup_s=WARMUP, sweep_s=5, settle_s=2, slider_mass_kg=1, cube_mass_kg=1,
                 speed_mps=SPEED, acceleration_mps2=ACCELERATION, mu=.5, cube_damping_N_s_per_m=.2 if isaac_matched and mode == "push" else 0,
-                isaac_matched=isaac_matched), data, [], []
+                isaac_matched=isaac_matched)
+    if mode == "push" and "ROS_DOMAIN_ID" in os.environ:
+        params["ros_domain_id"] = int(os.environ["ROS_DOMAIN_ID"])
+    return params, data, [], []

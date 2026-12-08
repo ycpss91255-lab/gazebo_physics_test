@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "76b2dc6ce2fdd703a7eecc40899f9fe1eb8133ab",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
-  "timestamp_utc": "2026-12-08T02:09:58.868043+00:00",
+  "git_sha": "29f4a40e246fa55876929a54e079e006e7705be8",
+  "image": "gazebo:issue-41-r2-headless",
+  "timestamp_utc": "2026-12-08T17:50:23.272925+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -22,7 +22,8 @@
     "acceleration_mps2": 0.75,
     "mu": 0.5,
     "cube_damping_N_s_per_m": 0,
-    "isaac_matched": false
+    "isaac_matched": false,
+    "ros_domain_id": 173
   },
   "measurements": {
     "points": [
@@ -31,6 +32,12 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 0,
+          "sample_count": 8000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 8.000000000001405,
@@ -55,6 +62,12 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 1,
+          "sample_count": 8000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 1.3912662760768868e-12,
@@ -79,6 +92,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 2,
+          "sample_count": 25298
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 2.5298165449740284,
@@ -103,6 +122,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 3,
+          "sample_count": 25298
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -5.569036826485963e-06,
@@ -127,6 +152,12 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 4,
+          "sample_count": 80000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.7999999999985745,
@@ -151,6 +182,12 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 5,
+          "sample_count": 80000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -1.4356071886822973e-12,
@@ -175,6 +212,12 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 6,
+          "sample_count": 252980
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.25298221281329747,
@@ -199,6 +242,12 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-369fb12808f06505204c25c29468c518799f49a847e5b123566de5ac752c373f.json.gz",
+          "case_index": 7,
+          "sample_count": 252980
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -1.7081953023591573e-13,
