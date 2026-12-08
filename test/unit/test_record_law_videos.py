@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
 
-from record_law_videos import ITEMS, frame_review_times, interaction_case, sample_for_stamp, selected_shots
+from record_law_videos import ITEMS, frame_review_times, interaction_case, regular_shot, sample_for_stamp, selected_shots
 
 
 class RecorderTest(unittest.TestCase):
@@ -36,6 +36,9 @@ class RecorderTest(unittest.TestCase):
             self.assertEqual(frame_review_times(item, 8, False), (3, 7))
         self.assertEqual(frame_review_times("B-218", 8, True), (2, 6))
         self.assertEqual(frame_review_times("A-212", 8, False), (2, 6))
+
+    def test_forklift_clip_includes_the_approach_and_complete_turn(self):
+        self.assertEqual(regular_shot("94").window, (2, 30))
 
     def test_camera_stamp_selects_post_step_sample(self):
         rows = [(i, [], []) for i in range(1, 5)]
