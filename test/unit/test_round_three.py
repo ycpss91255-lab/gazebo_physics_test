@@ -108,3 +108,33 @@ def test_readback_floor_does_not_claim_exact_zero():
 
     assert readback_m(0) == "< 1e-6 m (readback floor)"
     assert readback_m(1.2e-6) == 1.2e-6
+
+
+def test_d1_recording_exposes_encoder_to_the_simulator(tmp_path, monkeypatch):
+    import os
+    import subprocess
+    from pathlib import Path
+
+    script = Path("script/ci/record_demo.sh")
+    fake_repo = tmp_path / "repo"
+    target = fake_repo / script
+    target.parent.mkdir(parents=True)
+    target.write_text(script.read_text())
+    encoder = tmp_path / "my-encoder"
+    encoder.touch()
+    mock_docker = tmp_path / "docker"
+    mock_docker.write_text("""#!/bin/bash
+set -eu
+case "$*" in
+    *PHYSICS_FFMPEG=/physics-ffmpeg*)
+        mkdir -p test/results/artifacts
+        printf 'video' > test/results/artifacts/D1-side-by-side.mp4
+        ;;
+    *) exit 42 ;;
+esac
+""")
+    mock_docker.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
+    monkeypatch.setenv("PHYSICS_FFMPEG", str(encoder))
+    subprocess.run(["bash", str(target), "d1"], check=True)
+    assert (fake_repo / ".demo-artifacts/demo.mp4").read_text() == "video"
