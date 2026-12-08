@@ -107,7 +107,7 @@ def statistics(image):
 
 
 def artifact_directory():
-    path = ROOT / "test/results/artifacts"
+    path = ROOT / os.environ.get("PHYSICS_ARTIFACT_DIR", "test/results/artifacts")
     path.mkdir(parents=True, exist_ok=True)
     return path
 

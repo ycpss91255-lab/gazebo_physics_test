@@ -223,6 +223,25 @@ For a fixed spring reference `r`, DART supplies `k(r − q) − d qdot` implicit
 
 The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulative sag for A-227. These are +159.07% and −2.24% from the Isaac recordings, respectively. At 5 kN/m A-212 agrees within 1%. The high-gain A-212 discrepancy remains even when the drive is implicit because DART's static equilibrium follows mg/k. The native A-227 coupling peak for the middle joint is about 36.0 mm versus 45.2 mm in Isaac, so agreement on equilibrium does not imply agreement on the transient. [Comparison](../COMPARISON.md)
 
+## Hosted experiment checks
+
+The CI experiment job builds the physics probe in a Gazebo Harmonic image and runs the
+law lane and standalone diagnostics. It writes fresh JSON to `.ci-experiments`.
+The job summary gives the duration for each run and lists the fixture-dependent
+counterparts as `needs local models`. The container receives no model mount.
+
+```bash
+docker build --tag gazebo-issue-115:ci - < script/ci/experiments.Dockerfile
+bash script/ci/experiments.sh
+```
+
+Pass `--item A-212` to reproduce a single experiment. Each acceptance run must
+pass the driver’s laws and preserve the committed verdict inventory. Numeric
+observations allow the largest of 5% of the recording, 10% of the law prediction
+or bound, and an absolute floor of 1e-8. The pose-only teleport diagnostic
+compares trial displacements and checks the static Bullet lane against Isaac.
+The articulation diagnostic compares seam traces with an absolute floor of 1 µm.
+
 ## Verification and comparison
 
 ```bash

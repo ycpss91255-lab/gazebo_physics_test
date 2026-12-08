@@ -1,0 +1,54 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "script/ci"))
+import run_experiments
+from run_experiments import MATCHED, verify_matched, verify_result
+
+
+@pytest.mark.parametrize("change, message", [
+    ("law", "failed law"),
+    ("drift", "committed observation"),
+    ("missing", "verdict inventory"),
+])
+def test_ci_rejects_regressed_result(change, message):
+    reference = json.loads(Path("test/results/A-212.json").read_text())
+    fresh = deepcopy(reference)
+    row = fresh["laws"][0]
+    if change == "law":
+        row["pass"] = fresh["pass"] = False
+    elif change == "drift":
+        row["observed"] *= 2
+    else:
+        fresh["laws"].pop(0)
+    with pytest.raises(ValueError, match=message):
+        verify_result(fresh, reference)
+
+
+def test_ci_schedules_every_matched_baseline(monkeypatch, tmp_path):
+    runs = {}
+    monkeypatch.setattr(run_experiments, "run", lambda item, module, output: runs.update({item: module}))
+    monkeypatch.setattr(run_experiments, "verify_model_skip", lambda item, module: None)
+    monkeypatch.setattr(sys, "argv", ["run_experiments", "--out-dir", str(tmp_path)])
+    assert run_experiments.main() == 0
+    assert {item: runs[item] for item in MATCHED} == {item: spec[0] for item, spec in MATCHED.items()}
+    root = Path("test/results")
+    assert {baseline for _, baseline, _ in MATCHED.values()} == {
+        path.relative_to(root) for path in (root / "isaac-matched").rglob("*.json")
+    }
+    assert MATCHED["isaac-matched/B-218-standalone"] == (
+        "exp_l2_carry_speed_limit", Path("isaac-matched/B-218.json"), ("--isaac-matched",)
+    )
+
+
+def test_ci_rejects_isaac_matched_measurement_drift():
+    reference = json.loads(Path("test/results/isaac-matched/native-spring/A-212.json").read_text())
+    verify_matched(reference, reference)
+    fresh = deepcopy(reference)
+    fresh["measurements"]["points"][0]["droop_mm"] *= 2
+    with pytest.raises(ValueError, match="droop_mm.*committed observation"):
+        verify_matched(fresh, reference)

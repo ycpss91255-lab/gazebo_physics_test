@@ -106,9 +106,36 @@ jobs:
             *) python3 tools/check_sim_differences.py "$REPOSITORY" ;;
           esac
 
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build the Gazebo experiment image
+        run: docker build --tag gazebo-issue-115:ci - < script/ci/experiments.Dockerfile
+      - name: Run the model-free experiments
+        run: bash script/ci/experiments.sh
+      - name: Publish experiment durations and model skips
+        if: always()
+        run: |
+          if test -f .ci-experiments/summary.md; then
+            cat .ci-experiments/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload fresh result JSON
+        if: always() && hashFiles('.ci-experiments/summary.md') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gazebo-experiment-results
+          path: |
+            .ci-experiments/**/*.json
+            .ci-experiments/summary.md
+          include-hidden-files: true
+
   ci-rollup:
     if: always()
-    needs: [py-compile, unit, plugin-build, commit-attribution, sim-differences-sync]
+    needs: [py-compile, unit, plugin-build, experiments, commit-attribution, sim-differences-sync]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

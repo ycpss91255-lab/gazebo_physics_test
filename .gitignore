@@ -3,3 +3,4 @@
 __pycache__/
 .pytest_cache/
 /isaac_test_models/
+/.ci-experiments/
