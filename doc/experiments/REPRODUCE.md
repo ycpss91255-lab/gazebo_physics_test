@@ -258,3 +258,64 @@ vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
+
+## VLP-16 LiDAR cost and cadence
+
+Run on the NUC in the Gazebo Sim 8 stream image with the Intel render node
+available and a private container cgroup. Use the staged VLP-16 profile under
+`ISAAC_TEST_MODELS` (default `~/isaac_test_models`). The driver reads the
+profile from the local model root and reports `needs local models` when it is absent.
+
+```bash
+lidar_gazebo() {
+  docker run --rm --label owner=gazebo_physics_test-124 \
+    --device /dev/dri/renderD128 --group-add "$(stat -c %g /dev/dri/renderD128)" \
+    -e ISAAC_TEST_MODELS=/models \
+    -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro" \
+    -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+    -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
+}
+lidar_gazebo cmake -S src/plugin/vlp16_observer -B build/vlp16
+lidar_gazebo cmake --build build/vlp16 --parallel 2
+lidar_gazebo python3 src/script/exp_vlp16_lidar_cost.py \
+  --observer build/vlp16/vlp16_observer --out test/results/vlp16-lidar-cost.json
+lidar_gazebo python3 tools/plot_vlp16_lidar_cost.py \
+  test/results/vlp16-lidar-cost.json test/results/artifacts/vlp16-lidar-cost.png
+```
+
+The benchmark repeats fresh launches for 0, 1, 2 and 4 sensors three times.
+It lets the server pace 60 physics steps per simulation second at a real-time
+factor of 1. Each measurement starts after all channels have returns and
+at least 8 wall seconds and 2 simulation seconds of settling have passed.
+The world statistics bracket at least 10 simulation seconds of scans. Every
+launch has a separate ROS domain and Gazebo partition. Use
+`--software` to request Mesa software rendering explicitly.
+
+Gazebo publishes a full-circle range image at each sweep time. The profile
+sets 1,810 azimuth columns, 16 beams from −15° to +15°, a 1–100 m range and a
+10 Hz sweep rate. Gazebo samples the geometry at the sweep timestamp. Isaac
+models rotary firing during the sweep. The static workload uses the published
+ground, box and wall recipe with the 2 m box and 5 m wall near faces from
+Isaac's validation setup. Fixture extents and sensor offsets are Gazebo
+reconstruction choices. The prediction is 10 sweeps per simulation second
+per sensor and 10 × RTF sweeps per wall second. The observer hashes each
+hit-bearing range image and uses sensor plus simulation stamp to count fresh
+deliveries through identical returns. CPU cores are container CPU seconds
+divided by wall seconds. DRM memory is sampled client allocation on the
+shared-memory Intel GPU.
+
+For the on-screen capture, provide Xvfb, Tk, Pillow and FFmpeg in the
+capture container. The viewer orbits around actual points from the latest
+live sweep. It reads the X11 framebuffer and records each source frame hash
+alongside the sensor timestamp and range hash.
+
+```bash
+lidar_gazebo xvfb-run -a -s '-screen 0 512x320x24' \
+  python3 src/script/record_vlp16_scan.py \
+  --observer build/vlp16/vlp16_observer --out recordings/vlp16-scan.mp4
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=r_frame_rate,avg_frame_rate,nb_read_frames,duration \
+  -of json recordings/vlp16-scan.mp4
+ffmpeg -i recordings/vlp16-scan.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' \
+  -fps_mode vfr -an -f null -
+```

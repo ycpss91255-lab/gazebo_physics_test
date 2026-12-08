@@ -49,6 +49,11 @@ jobs:
         env:
           ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vendor-fixtures
 
+      - name: Report the VLP-16 benchmark skip without the staged profile
+        run: python src/script/exp_vlp16_lidar_cost.py --out "$RUNNER_TEMP/vlp16-lidar-cost.json"
+        env:
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vlp16-profile
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
