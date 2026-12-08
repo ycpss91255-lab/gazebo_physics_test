@@ -22,11 +22,12 @@ def test_carry_regime_excludes_rotation_after_footprint_loss():
     cube = [0, 0, .8, 1, 0, 0, 0, 0, 0]
     trace = carry_trace([
         (1, [], [plate, cube]),
-        (2, [], [[.91, *plate[1:]], [*cube[:3], .924, 0, .383, *cube[7:]]]),
-        (3, [], [[1.1, *plate[1:8], 0], [0, 0, .7, 0, 0, 1, 0, 0, 0]]),
+        (2, [], [[.91, *plate[1:]], cube]),
+        (3, [], [[1.0, *plate[1:]], [*cube[:3], .924, 0, .383, *cube[7:]]]),
+        (4, [], [[1.1, *plate[1:8], 0], [0, 0, .7, 0, 0, 1, 0, 0, 0]]),
     ], 0, .001)
-    assert laws.payload_regime(trace["max_abs_supported_pitch_deg"]) == "slide"
-    assert trace["top_contact_loss"]["time_s"] == .003
+    assert laws.payload_regime(trace["regime_pitch_deg"]) == "slide"
+    assert trace["top_contact_loss"]["time_s"] == .004
 
 
 def test_matched_viz_uses_reference_physics_steps():
@@ -52,3 +53,10 @@ def test_regenerated_solver_cases_include_health():
         for key in cases:
             rows = rows[key]
         assert all(row.get("solver_health") == "ok" for row in rows), item
+
+
+def test_matched_tables_key_viz_readings_by_reference_physics_step():
+    from tools.compare import matched_rows
+
+    lines = matched_rows("D1-viz", Path("test/results"), None, adapt("D1-viz"))
+    assert any(line.startswith("| frames[10000,step 60].t_s | 1 | 1 (0.0%) |") for line in lines)
