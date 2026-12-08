@@ -27,7 +27,7 @@ def test_tipping_detector_retains_inversion_and_records_edge_events():
     trace = carry_trace([(1000, [], [plate, cube]),
                          (1001, [], [later_plate, later_cube])], 0, .001)
     assert trace["max_abs_payload_pitch_deg"] == pytest.approx(180)
-    assert trace["trailing_edge_overhang"]["time_s"] == pytest.approx(1.001)
+    assert trace["full_footprint_loss"]["time_s"] == pytest.approx(1.001)
     assert trace["last_top_contact"]["time_s"] == pytest.approx(1)
 
 
@@ -87,24 +87,24 @@ def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
 
 
 def test_matched_health_keeps_unstable_values_out_of_deviations():
-    from tools.matched import normalize
+    from tools.matched_report import _matched_measurements
 
     result = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [
         {"stiffness_N_per_m": 5000, "solver_health": "ok", "droop_mm": 19.62},
         {"stiffness_N_per_m": 100000, "solver_health": "unstable", "droop_mm": -33},
     ]}}
-    assert normalize(result)["points[5000].droop_mm"] == 19.62
-    assert "points[100000].droop_mm" not in normalize(result)
+    assert _matched_measurements(result)["points[5000].droop_mm"] == 19.62
+    assert "points[100000].droop_mm" not in _matched_measurements(result)
 
 
 def test_matched_keys_distinguish_damping_and_reject_duplicates():
-    from tools.matched import case_label, normalize
+    from tools.matched_report import _matched_measurements
 
     point = {"stiffness_N_per_m": 1e6, "damping_factor": .25, "droop_mm": .1}
-    assert case_label(point, 0) != case_label(dict(point, damping_factor=.5), 0)
     result = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [point, point]}}
-    with pytest.raises(ValueError, match="Duplicate"):
-        normalize(result)
+    assert len(_matched_measurements({**result, "measurements": {"points": [point, dict(point, damping_factor=.5)]}})) == 2
+    with pytest.raises(ValueError, match="duplicate"):
+        _matched_measurements(result)
 
 
 def test_readback_floor_does_not_claim_exact_zero():
@@ -161,5 +161,5 @@ def test_diagnostic_column_keeps_raw_unstable_value_without_percent(monkeypatch,
                         lambda directory, item: unstable if directory.name == "explicit-pd" else None)
     lines = compare.matched_rows("A-212", tmp_path, None, reference)
     row = next(line for line in lines if line.startswith("| points[100000].droop_mm "))
-    assert "unstable / diverged (raw -33)" in row
+    assert "unstable (raw -33)" in row
     assert "%" not in row

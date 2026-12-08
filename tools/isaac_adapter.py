@@ -138,7 +138,7 @@ def adapt(item):
     result = dict(schema=SCHEMA, item=item, engine="isaac", engine_version={"isaac_sim": raw["isaac_variant"]},
                   driver=f"src/script/{driver}.py", git_sha=(REF / "SHA").read_text().strip(),
                   image=None, timestamp_utc=None, params=params, measurements=data,
-                  laws=round_two.viz_checks(data) if item == "D1-viz" else laws.grade(item, params, data, "isaac"), checks=[], expected_engine_differences=[],
+                  laws=laws.grade(item, params, data, "isaac"), checks=[], expected_engine_differences=[],
                   artifacts=dict(png=[], mp4=None, trace=None), error=raw.get("error"))
     result["pass"] = passes(result)
     validate(result)

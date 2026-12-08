@@ -80,6 +80,6 @@ def test_teleport_trace_separates_supported_motion_from_fall():
     trace = teleport_history(samples, 0, 0.001)
     assert trace["plate_max_reported_speed_mps"] == 0
     assert trace["max_abs_payload_travel_with_full_footprint_m"] == pytest.approx(0.001)
-    assert trace["first_below_top_support"]["payload_travel_m"] == pytest.approx(-0.015)
+    assert trace["first_fall"]["payload_travel_m"] == pytest.approx(-0.015)
     assert trace["first_near_ground"]["payload_travel_m"] == pytest.approx(-0.15)
-    assert trace["end"]["payload_travel_m"] == pytest.approx(-0.249)
+    assert trace["final_excursion"]["payload_travel_m"] == pytest.approx(-0.249)

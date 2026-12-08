@@ -68,7 +68,7 @@ def test_comparison_labels_both_drive_forms(tmp_path, monkeypatch):
     report = "\n".join(compare.matched_rows("A-212", tmp_path, None, isaac))
     assert "Gazebo native spring" in report
     assert "Gazebo explicit PD" in report
-    assert "| droop_mm | 2 | 2.1 (+5.00%) | 12 (+500.00%) |" in report
+    assert "| droop_mm | 2 | 2.1 (+5.0%) | 12 (+500.0%) |" in report
 
 
 def test_explicit_collision_overflow_is_recorded_as_solver_divergence(monkeypatch):
@@ -98,7 +98,11 @@ def test_divergent_sag_does_not_claim_the_largest_gain_is_stable(monkeypatch):
 
 
 def test_sag_pairs_align_isaac_and_gazebo_stiffness_fields():
-    from tools.matched import case_label
+    from tools.matched_report import _matched_measurements
 
-    assert case_label({"stiffness": 1e6, "stiffness_N_per_m": 1e6}, 0) == case_label(
-        {"stiffness_N_per_m": 1e6}, 0)
+    def quantities(**gain):
+        return _matched_measurements({"item": "A-212", "engine": "gazebo", "measurements": {
+            "points": [{"stiffness_N_per_m": 1e6, "droop_mm": .1, **gain}]
+        }})
+
+    assert quantities(stiffness=1e6) == quantities() == {"points[1e+06].droop_mm": .1}

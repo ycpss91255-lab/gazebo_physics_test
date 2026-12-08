@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
+  "git_sha": "3208793aca8e1a5ae3ebd366f16de7c53a0a4b63",
   "image": "physics-codex-679669/gazebo:941f33fc7cb2",
-  "timestamp_utc": "2026-12-08T02:12:01.981619+00:00",
+  "timestamp_utc": "2026-12-08T02:48:10.101939+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -31,6 +31,7 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "noFF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 37.42052742179691,
@@ -52,6 +53,7 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "FF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 0.15287318305379216,
@@ -73,6 +75,7 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "noFF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 11.850593145234178,
@@ -94,6 +97,7 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "FF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 0.015287293890331455,
@@ -115,6 +119,7 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "noFF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999994,
           "err_max_mm": 3.7492052742176263,
@@ -136,6 +141,7 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "FF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.6875,
           "err_max_mm": 0.0015287318300138963,
@@ -157,6 +163,7 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "noFF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.6875,
           "err_max_mm": 1.185774634490766,
@@ -178,6 +185,7 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "FF",
+        "solver_health": "ok",
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 0.00015287264609753493,

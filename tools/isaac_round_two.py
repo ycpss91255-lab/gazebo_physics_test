@@ -74,20 +74,8 @@ def visual(raw):
 
 
 def viz(raw):
-    frames = []
-    for point in raw["per_k"].values():
-        for frame in point["frames"]:
-            frames.append(dict(frame, k=point["stiffness"], backoff_mm=frame["back_off_mm"]))
-    return {}, dict(frames=frames)
-
-
-def viz_checks(data):
-    rows = []
-    for k in (1e4, 1e6):
-        frames = [p for p in data["frames"] if p["k"] == k]
-        rows.append(laws.verdict(f"nonblack_{k:g}", 32, sum(p["nonblack"] for p in frames), "all frames",
-                                 len(frames) == 32 and all(p["nonblack"] for p in frames)))
-    return rows + [laws.unavailable("gap", "Trace has no pixel gap measurements")]
+    record = laws.isaac_viz_record(raw)
+    return record["params"], record["measurements"]
 
 
 def model_a(raw):

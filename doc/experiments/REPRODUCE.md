@@ -85,7 +85,7 @@ in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --out test/results/B-21
 
 The 0.2 m cube matches the Isaac payload. With width equal to height, μ = 1 reaches the moment-balance tipping threshold. The Coulomb slip and critical-speed checks apply at μ = 0.2 and 0.5. Their measured carry/fall brackets are 1.9737–2.0257 and 3.0386–3.1207 m/s, both narrower than 5% of predicted critical speed. The μ = 1 cases record slide/tip from the maximum pitch through the first fall, with a 10° threshold. At 4.297 m/s Gazebo reaches about 1.4° before falling or finishing, versus 32.8° at 4.413 m/s. The Isaac recording has no orientation data. A matched damping control repeats the sweep with 0.05 s⁻¹ linear damping.
 
-The same trace identifies the first loss of full nominal footprint (centre separation 0.9 m), the last plate contact before separation, the first sample more than 10 mm below the top-support height, and final displacement at the end of the sweep. The plate trailing edge sits 1.0 m from its centre. The 1.1 m in the predicted slip limit is the specification's effective length. At μ = 0.5 and 0.6 m/s static teleport yields zero horizontal excursion during full-footprint support. The payload later tips, gains backward velocity while touching the plate edge, and lands with a final excursion of −0.249 m. This is 8.3% of plate travel. Only the supported phase contributes to B-218's 5% teleport gate. [Result](../../test/results/B-218.json)
+The same trace identifies the first loss of full nominal footprint (centre separation 0.9 m), the first loss of established top contact after footprint loss, the first sample more than 10 mm below the top-support height, and final displacement at the end of the sweep. Gazebo and MuJoCo classify slide or tip from the pitch at footprint loss, or the maximum pitch across the trace if the footprint stays on the plate. The plate trailing edge sits 1.0 m from its centre. The 1.1 m in the predicted slip limit is the specification's effective length. At μ = 0.5 and 0.6 m/s static teleport yields zero horizontal excursion during full-footprint support. The payload later tips, gains backward velocity while touching the plate edge, and lands with a final excursion of −0.249 m. This is 8.3% of plate travel. Only the supported phase contributes to B-218's 5% teleport gate. [Result](../../test/results/B-218.json)
 
 Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The side-by-side video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5.
 
@@ -142,7 +142,7 @@ in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out tes
 bash script/ci/record_demo.sh d1
 ```
 
-The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
+The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows in the law lane. The Isaac-matched lane uses the exact physics steps from the pinned Isaac trace, including warmup, for both telemetry and images. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
 
 ## Issue 209 visual and metric acceptance
 
@@ -190,7 +190,7 @@ The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulativ
 PYTHONPATH=src/script python3 -m pytest -q test/unit
 in_gazebo env PYTHONPATH=src/script python3 -m pytest -q test/integration
 sha256sum --check test/laws.sha256
-python3 tools/compare.py --peer /path/to/mujoco_physics_test/test/results
+python3 tools/compare.py --peer /path/to/frozen/mujoco_physics_test/test/results
 python3 tools/isaac_adapter.py A-212 --out /tmp/isaac-A-212.json
 ```
 

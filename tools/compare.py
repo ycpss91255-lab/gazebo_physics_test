@@ -10,8 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
 from common.schema import passes
-from tools.matched import normalize, quantities
-from common.cli import DRIVE_ITEMS
+from tools.matched_report import _matched_table
 from common.probe import MATCHED_DRIVES
 from common import laws
 from common.schema import validate
@@ -88,11 +87,11 @@ def teleport_investigation(gazebo):
         "| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
-    for key, label in (("trailing_edge_overhang", "Nominal footprint reaches trailing edge"),
+    for key, label in (("full_footprint_loss", "Nominal footprint reaches trailing edge"),
                        ("first_backward_velocity", "First vx below −0.01 m/s"),
-                       ("first_below_top_support", "Payload drops below support height"),
+                       ("first_fall", "Payload drops below support height"),
                        ("first_near_ground", "Payload approaches the ground"),
-                       ("end", "Last constant-speed sample")):
+                       ("final_excursion", "Last constant-speed sample")):
         if key not in trace:
             continue
         event = trace[key]
@@ -208,72 +207,28 @@ def recording(directory, item):
     return result
 
 
-def deviation(observed, reference):
-    if reference:
-        return f"{100*(observed-reference)/abs(reference):+.2f}%"
-    return "0.00%" if observed == 0 else f"undefined (Δ {observed:+.7g})"
-
-
 def matched_rows(item, directory, peer, isaac):
-    if isaac is None:
-        return []
     matched = directory / "isaac-matched"
-    legacy = recording(matched, item)
-    native, explicit = [recording(matched / mode, item) for mode in MATCHED_DRIVES]
+    labels = ("Gazebo native spring", "Gazebo explicit PD")
+    gazebo = {label: result for label, mode in zip(labels, MATCHED_DRIVES, strict=True)
+              if (result := recording(matched / mode, item)) is not None}
+    if not gazebo and (legacy := recording(matched, item)) is not None:
+        gazebo["Gazebo"] = legacy
     mujoco = recording(peer / "isaac-matched", item) if peer else None
-    variants = item in DRIVE_ITEMS and (native is not None or explicit is not None)
-    labels = ["Gazebo native spring", "Gazebo explicit PD"] if variants else ["Gazebo"]
-    records = [native, explicit] if variants else [legacy]
-    labels.append("MuJoCo")
-    records.append(mujoco)
-    if not any(records):
-        return []
-    references = normalize(isaac)
-    diagnostics = [{} for _ in records]
-    readings_by_engine = [normalize(result, failures)
-                          for result, failures in zip(records, diagnostics)]
-    lines = ["<details>", f"<summary>Isaac-matched numeric deviations for {item}</summary>", "",
-             f"Isaac dt = {format_value(isaac['params'].get('dt_s'))} s. "
-             "Relative deviation is (engine − Isaac) / |Isaac|. An exact zero reference uses absolute delta.",
-             ""]
-    for label, result in zip(labels, records):
-        if result:
-            measurements = result["measurements"]
-            if failure := measurements.get("solver_failure"):
-                lines.append(f"{label} diverged. {failure}.")
-            for failure in measurements.get("solver_failures", []):
-                lines.append(f"{label} diverged at k = {failure['stiffness']:g} N/m. {failure['reason']}.")
-    if variants:
-        lines.append("Gazebo native spring uses the DART passive spring/damper with a target-only force offset. "
-                     "Gazebo explicit PD evaluates the full force from the prior state.")
-        if item == "A-219":
-            lines.append("The held spring values compare equilibrium droop. The passive drive does not test effort caps.")
-        lines.append("")
-    lines.append("| Quantity | Isaac | " + " | ".join(f"{label} (deviation)" for label in labels) + " | Diagnostic |")
-    lines.append("|" + "---|" * (3 + len(labels)))
-    raw_diagnostics = [dict((key, value) for case, data in failures.items()
-                            for key, value in quantities(data, "" if case == "whole run" else case,
-                                                         include_unstable=True))
-                       for failures in diagnostics]
-    for key, val in references.items():
-        observed_values = [group.get(key) for group in readings_by_engine]
-        unhealthy = [(label, raw.get(key)) for label, failures, raw in zip(labels, diagnostics, raw_diagnostics)
-                     if any(key == case or key.startswith((case + ".", case + "["))
-                            or case == "whole run" for case in failures)]
-        if all(value is None for value in observed_values) and not unhealthy:
-            continue
-        readings = ["—" if value is None else f"{format_value(value)} ({deviation(value, val)})"
-                    for value in observed_values]
-        diagnostic = ", ".join(f"{label} unstable / diverged" +
-                               (f" (raw {format_value(value)})" if value is not None else "")
-                               for label, value in unhealthy) or "—"
-        lines.append("| " + " | ".join([key, format_value(val), *readings, diagnostic]) + " |")
-    for label, failures in zip(labels, diagnostics):
-        if failures:
-            lines.append(f"| — | — | " + " | ".join("—" for _ in labels) +
-                         f" | {label} unstable / diverged: {', '.join(failures)} |")
-    lines.extend(["", "</details>", ""])
+    lines = []
+    _matched_table(lines, isaac, mujoco, gazebo, item)
     return lines
+
+
+def peer_matched_tables(directory, peer):
+    # The frozen MuJoCo checkout supplies the canonical Isaac normalization.
+    peer = peer.resolve()
+    command = peer.parents[1] / "tools/compare.py"
+    if not command.is_file():
+        return None
+    return json.loads(subprocess.check_output(
+        [sys.executable, str(command), "--matched-json", "--results", str(peer),
+         "--peer", str(directory)], cwd=peer.parents[1], text=True))
 
 
 def render(peer=None, peer_sha=None):
@@ -284,6 +239,7 @@ def render(peer=None, peer_sha=None):
              f"MuJoCo peer revision `{peer_sha or 'unavailable'}`.",
              "Gazebo and MuJoCo recording versions, source revisions, images and UTC dates appear below.",
              "Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.", ""]
+    matched_tables = peer_matched_tables(directory, peer) if peer else None
     rollup = []
     for item, (name, law) in ITEMS.items():
         gazebo = recording(directory, item)
@@ -349,7 +305,10 @@ def render(peer=None, peer_sha=None):
                              lane["normal_contact_impulse_Ns"], lane["max_geometric_overlap_m"])
                     lines.append("| " + " | ".join(map(format_value, cells)) + " |")
                 lines.append("")
-        lines.extend(matched_rows(item, directory, peer, isaac))
+        if matched_tables is None:
+            lines.extend(matched_rows(item, directory, peer, isaac))
+        else:
+            lines.extend(matched_tables.get(item, []))
         agreement = laws.agreement_with_isaac(item, bool(gazebo), bool(mujoco))
         rollup.append("| " + " | ".join([item, *statuses, agreement]) + " |")
     return "\n".join([*lines, "## Roll-up", "", laws.ROLLUP_HEADER,

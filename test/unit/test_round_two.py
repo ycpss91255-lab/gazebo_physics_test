@@ -12,7 +12,7 @@ def test_teleport_trace_distinguishes_supported_and_falling_motion():
     trace = teleport_history([row(1, 0, 0, .8, True), row(2, .7, 0, .8, True),
                               row(3, 1, -.02, .78, True), row(4, 1.5, -.25, .1, False)], 0, .001)
     assert trace["max_abs_supported_payload_travel_m"] == 0
-    assert trace["end"]["payload_travel_m"] == -.25
+    assert trace["final_excursion"]["payload_travel_m"] == -.25
 
 
 def test_triangular_carry_command():
@@ -59,11 +59,11 @@ def test_model_a_path_preserves_heading_and_hold():
 
 
 def test_matched_deviation_uses_absolute_reference_and_reports_zero():
-    from tools.compare import deviation
+    from tools.matched_report import deviation
 
-    assert deviation(-3, -2) == "-50.00%"
-    assert deviation(0, 0) == "0.00%"
-    assert deviation(.5, 0) == "undefined (Δ +0.5)"
+    assert deviation(-3, -2) == "-50.0%"
+    assert deviation(0, 0) == "0.0%"
+    assert deviation(.5, 0) == "undefined (zero reference)"
 
 
 def test_demo_script_rejects_unknown_mode(tmp_path):
