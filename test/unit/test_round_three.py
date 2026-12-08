@@ -58,15 +58,16 @@ def test_push_includes_damping_pairs_and_one_nonstatic_teleport(monkeypatch):
     assert data["servo_control"]["recipe"] == "servo"
 
 
-def test_viz_encoder_removes_stale_movie(tmp_path, monkeypatch):
+def test_viz_encoder_preserves_existing_movie_when_encoder_is_missing(tmp_path, monkeypatch):
     from common.visual import encode_video
 
     output = tmp_path / "old.mp4"
     output.touch()
     monkeypatch.delenv("PHYSICS_FFMPEG", raising=False)
     monkeypatch.setattr("common.visual.shutil.which", lambda _: None)
-    assert encode_video([], output) is None
-    assert not output.exists()
+    with pytest.raises(RuntimeError, match="FFmpeg is required"):
+        encode_video([], output)
+    assert output.exists()
 
 
 def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
