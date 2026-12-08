@@ -234,3 +234,27 @@ python3 tools/isaac_adapter.py A-212 --out /tmp/isaac-A-212.json
 ```
 
 Review the [comparison report](../COMPARISON.md) for per-law verdicts and the [reference SHA](../../test/isaac_ref/SHA) for the pinned Isaac recordings.
+
+## Vendor collision inventory
+
+Run on the NUC with the local USD conversions under
+`$ISAAC_TEST_MODELS/converted/vendor-collision/<asset>/model.sdf` and their
+relative OBJ files. The OBJ faces must reference vertex normals. The driver
+validates the SDF, compares the file inventory and dimensions with Isaac, and
+steps each static fixture 200 times with DART. It captures Gazebo's collision
+entities at the final step, compares the geometry kinds with the mapped Isaac
+collider kinds, and records simulator errors and exit status.
+
+```bash
+export PHYSICS_IMAGE=sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006
+vendor_gazebo() {
+  docker run --rm --ulimit core=0 --label owner=gazebo_physics_test-97 \
+    -e PHYSICS_IMAGE -e ISAAC_TEST_MODELS=/models \
+    -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro" -v "$PWD:/work" \
+    -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+    -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
+}
+vendor_gazebo cmake -S src/plugin/physics_probe -B build
+vendor_gazebo cmake --build build --parallel 2
+vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
+```

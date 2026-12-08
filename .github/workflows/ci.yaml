@@ -44,6 +44,11 @@ jobs:
       - name: Report the model-dependent pallet experiment skip
         run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_pallet_entry_map.py --out "${{ runner.temp }}/pallet-entry-map.json"
 
+      - name: Report the vendor fixture run as skipped without local models
+        run: python src/script/exp_vendor_collision.py --out "$RUNNER_TEMP/vendor-collision-inventory.json"
+        env:
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vendor-fixtures
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20

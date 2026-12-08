@@ -258,6 +258,10 @@ class Probe final : public System, public ISystemConfigure,
     if (info.iterations == 1) {
       if (const auto path = spec.get_optional<std::string>("inventory")) WriteInventory(ecm, *path);
     }
+    if (const auto step = spec.get_optional<unsigned int>("collision_inventory_step");
+        step && info.iterations == *step) {
+      WriteCollisionInventory(ecm);
+    }
     out << '[' << info.iterations << ",[";
     const char *separator = "";
     for (const auto &joint : joints) {
@@ -310,6 +314,23 @@ class Probe final : public System, public ISystemConfigure,
   }
 
  private:
+  void WriteCollisionInventory(const EntityComponentManager &ecm) {
+    std::ofstream inventory(spec.get<std::string>("collision_inventory"));
+    inventory << '[';
+    const char *separator = "";
+    ecm.Each<c::Collision, c::Name, c::Geometry, c::ParentEntity>(
+      [&](const Entity &, const c::Collision *, const c::Name *name,
+          const c::Geometry *geometry, const c::ParentEntity *parent) {
+        const auto *link = ecm.Component<c::Name>(parent->Data());
+        const auto shape = geometry->Data().ToElement()->GetFirstElement()->GetName();
+        inventory << separator << "[" << std::quoted(link->Data()) << ','
+                  << std::quoted(name->Data()) << ',' << std::quoted(shape) << ']';
+        separator = ",";
+        return true;
+      });
+    inventory << ']';
+  }
+
   void WriteInventory(const EntityComponentManager &ecm, const std::string &path) {
     std::ofstream manifest(path);
     manifest << std::setprecision(17);
