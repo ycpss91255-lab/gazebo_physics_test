@@ -11,6 +11,6 @@ A separate ROS 2 process publishes `geometry_msgs/msg/Twist` at 10 Hz on the sim
 
 ![Measured pose and chassis height versus integrated twist and nominal height](planar-cmd-vel.png)
 
-The reference integrates the commanded body-frame twist. The straight trial ends at 1.665 m against a 2.000 m prediction. With friction at 0.5, both position errors exceed the original 25 mm tracking bound, and the arc heading error exceeds its 0.02 rad bound. The JSON preserves those failed tracking comparisons alongside the passing ground and publishing checks. Both trials recorded 40 commands, with publication intervals within 4 ns of 100 ms. [Result JSON](../../../test/results/planar-cmd-vel.json)
+The grounded Gazebo run fails the integrated-twist tracking laws. The straight trial ends at 1.665 m against a 2.000 m prediction. Both position errors exceed the 25 mm bound, and the arc heading error exceeds the 0.02 rad bound. The straight heading law passes. All 14 ground and publishing checks pass. Both trials recorded 40 commands, with publication intervals within 4 ns of 100 ms. The driver writes `pass: false` and exits 1. [Result JSON](../../../test/results/planar-cmd-vel.json)
 
 See the [reproduction commands](../REPRODUCE.md#planar-chassis-via-ros-2) for the experiment and 60 fps Gazebo recording.

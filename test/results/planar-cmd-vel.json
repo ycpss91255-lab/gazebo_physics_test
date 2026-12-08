@@ -3,14 +3,14 @@
   "item": "planar-cmd-vel",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
+    "gz_sim": "8.15.0",
     "gz_physics": "7.6.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_planar_cmd_vel.py",
-  "git_sha": "d9d55f136087ff006088e4b5ebe4a20ef94fc6a7",
-  "image": "osrf/ros:jazzy-desktop-full",
-  "timestamp_utc": "2026-12-08T16:57:07.227382+00:00",
+  "git_sha": "ef4370599b869b5b7af19befcae3e433b43a92cf",
+  "image": "gazebo-issue-115:ci",
+  "timestamp_utc": "2026-12-08T17:24:45.889266+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -3886,8 +3886,8 @@
         "position_error_m": 0.3346167468703598,
         "heading_error_rad": 7.395765131728041e-20,
         "max_height_error_m": 0.0014194134195263386,
-        "ros_domain_id": 58,
-        "gz_partition": "planar-e228c3e1defd42289cd8beae175dc04a",
+        "ros_domain_id": 43,
+        "gz_partition": "planar-c63e372ecb3b46f9945b4c55438ddf32",
         "publish_sim_time_ns": [
           999999960,
           1099999956,
@@ -3929,22 +3929,6 @@
           4699999812,
           4799999808,
           4899999804
-        ],
-        "tracking_checks": [
-          {
-            "id": "straight position",
-            "predicted": 0.025,
-            "observed": 0.3346167468703598,
-            "tolerance": "strict upper bound",
-            "pass": false
-          },
-          {
-            "id": "straight heading",
-            "predicted": 0.02,
-            "observed": 7.395765131728041e-20,
-            "tolerance": "strict upper bound",
-            "pass": true
-          }
         ]
       },
       {
@@ -7806,8 +7790,8 @@
         "position_error_m": 0.34643737651753526,
         "heading_error_rad": 0.02342758051339633,
         "max_height_error_m": 0.0014194134195263386,
-        "ros_domain_id": 9,
-        "gz_partition": "planar-d0ba1c73ccfc4dd49bcc818b94fe79ee",
+        "ros_domain_id": 59,
+        "gz_partition": "planar-2bbb6ccbcddf476e9115edfe34e31dbb",
         "publish_sim_time_ns": [
           999999960,
           1099999956,
@@ -7849,27 +7833,40 @@
           4699999812,
           4799999808,
           4899999804
-        ],
-        "tracking_checks": [
-          {
-            "id": "arc position",
-            "predicted": 0.025,
-            "observed": 0.34643737651753526,
-            "tolerance": "strict upper bound",
-            "pass": false
-          },
-          {
-            "id": "arc heading",
-            "predicted": 0.02,
-            "observed": 0.02342758051339633,
-            "tolerance": "strict upper bound",
-            "pass": false
-          }
         ]
       }
     ]
   },
-  "laws": [],
+  "laws": [
+    {
+      "id": "straight position",
+      "predicted": 0.025,
+      "observed": 0.3346167468703598,
+      "tolerance": "strict upper bound",
+      "pass": false
+    },
+    {
+      "id": "straight heading",
+      "predicted": 0.02,
+      "observed": 7.395765131728041e-20,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "arc position",
+      "predicted": 0.025,
+      "observed": 0.34643737651753526,
+      "tolerance": "strict upper bound",
+      "pass": false
+    },
+    {
+      "id": "arc heading",
+      "predicted": 0.02,
+      "observed": 0.02342758051339633,
+      "tolerance": "strict upper bound",
+      "pass": false
+    }
+  ],
   "checks": [
     {
       "id": "straight settled contact samples",
@@ -7977,5 +7974,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": false
 }

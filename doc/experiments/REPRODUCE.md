@@ -233,6 +233,8 @@ in_gazebo python3 src/script/record_law_videos.py --out .demo-artifacts/planar -
 
 Use a Jazzy image with Gazebo Harmonic, `ros-jazzy-ros-gz-bridge`, and the probe built as above. The recording also requires ogre2 headless rendering, FFmpeg, Pillow and DejaVu Sans. Each trial allocates a nonzero ROS domain, uses localhost discovery, and assigns a unique Gazebo partition. Its result records both identifiers and the publisher timestamps.
 
+The experiment writes the result JSON and exits 1 when any graded law or check fails. The recorded grounded trials exceed the integrated-twist tracking bounds, so the experiment command is expected to exit 1 for that result.
+
 The 0.15 m tall box drops under gravity from a center height of 0.100 m onto the floor. The external publisher waits at least one simulated second and sends the trial twist at 10 Hz. Both surfaces use `mu=mu2=0.5`. The probe checks ground contact and center height in the final 0.25 s before the command and throughout the four-second command interval. [Results and chart](charts/planar-cmd-vel.md)
 
 ## Verification and comparison
