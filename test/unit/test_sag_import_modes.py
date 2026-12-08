@@ -8,12 +8,15 @@ def test_archived_sag_protocol_matches_across_import_and_stream_modes():
     for scene, live in cases():
         world = build_world(scene, live, import_urdf=lambda fixture: ET.fromstring(
             '<model name="lift"><link name="base"/><link name="arm"/>'
-            '<joint name="drive" type="prismatic"><axis/></joint></model>'))
+            '<joint name="drive" type="prismatic"><axis><dynamics><damping>0</damping></dynamics></axis></joint></model>'))
         assert world.dt == 1 / 60
         assert world.steps == 400
         assert bool(world.systems) == live
         assert world.real_time_factor == float(live)
-        _, (drive,) = world.drive_scene()
+        (model,), (drive,) = world.drive_scene()
+        dynamics = ET.fromstring(model).findall('joint[@name="drive"]/axis/dynamics')
+        assert len(dynamics) == 1
+        assert float(dynamics[0].findtext("spring_stiffness")) == 100000
         assert drive["mode"] == "spring_target"
         assert drive["k"] == 100000 and drive["d"] == 2000
         assert drive["target"]["offset"] == .3

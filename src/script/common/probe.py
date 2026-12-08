@@ -89,10 +89,15 @@ class World:
                 continue
             reference = command["target"]["offset"]
             axis = axes[command["model"], command["joint"]]
-            dynamics = ET.SubElement(axis, "dynamics")
+            dynamics = axis.find("dynamics")
+            if dynamics is None:
+                dynamics = ET.SubElement(axis, "dynamics")
             for key, value in (("spring_reference", reference), ("spring_stiffness", command["k"]),
                                ("damping", command["d"])):
-                ET.SubElement(dynamics, key).text = str(value)
+                field = dynamics.find(key)
+                if field is None:
+                    field = ET.SubElement(dynamics, key)
+                field.text = str(value)
             command.update(mode="spring_target", spring_reference=reference, implicit_mass=0)
         return [ET.tostring(model, encoding="unicode") for model in models], commands
 
