@@ -22,7 +22,7 @@ class PlotResultsTest(unittest.TestCase):
         document = json.loads((ROOT / "test/results/D1-viz.json").read_text())
         command, actual, error = load_series(
             document, "measurements.frames", "t_s",
-            ["Command=cmd_x_m", "Actual=actual_x_m", "Error=cmd_x_m-actual_x_m"],
+            ["Command=cmd_x_m", "Actual=actual_x_m", "Error=cmd_x_m - actual_x_m"],
             ["k=10000"],
         )
         self.assertEqual(len(command.x), 32)
