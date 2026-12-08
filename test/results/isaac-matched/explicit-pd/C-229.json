@@ -1,0 +1,43 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-229",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_base_carries_arm.py",
+  "git_sha": "40882e69c65fd698826765ce59184fe7f7a9fcd9",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:20:41.085872+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "matched_drive": "explicit-pd",
+    "dt_s": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "solver_failure": "DART/ODE collision AABB overflow (aabbBound assertion)"
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

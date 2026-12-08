@@ -1,0 +1,105 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-227",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_multijoint_sag.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:23.941683+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 1900,
+    "sim_time_s": 31.666666666666668,
+    "settle_steps": 800,
+    "coupling_steps": 1100,
+    "masses_kg": [
+      5,
+      5,
+      5
+    ],
+    "stiffness_N_per_m": 5000,
+    "target_velocity_mps": 0,
+    "matched_drive": "explicit-pd",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chain": {
+      "per_joint": [
+        {
+          "joint": "joint_0",
+          "supported_mass_kg": 15,
+          "settled_position_m": -23904.084986494665,
+          "sag_mm": 23904084.986494664,
+          "predicted_mm": 29.43,
+          "drift_mm": 133216058.50520983
+        },
+        {
+          "joint": "joint_1",
+          "supported_mass_kg": 10,
+          "settled_position_m": -23442.031164061875,
+          "sag_mm": 23442031.164061874,
+          "predicted_mm": 19.62,
+          "drift_mm": 246947027.8165008
+        },
+        {
+          "joint": "joint_2",
+          "supported_mass_kg": 5,
+          "settled_position_m": 48342.340043024655,
+          "sag_mm": -48342340.04302465,
+          "predicted_mm": 9.81,
+          "drift_mm": 162665694.88599512
+        }
+      ],
+      "cumulative_tip_error_mm": -996223.8924681135,
+      "sum_of_predicted_mm": 58.86,
+      "accumulation_ratio": -16925.312478221433
+    },
+    "coupling": {
+      "moved_target_m": 0.5,
+      "moved_settled_m": 56431.654475390635,
+      "moved_reached_mm_short": -56431154.475390635,
+      "held_joints": [
+        {
+          "joint": "joint_1",
+          "resting_position_m": -23442.031164061875,
+          "peak_transient_deviation_mm": 158273177.35789192,
+          "peak_at_time_s": 7.383333333333333,
+          "residual_deviation_mm": 77166253.4237808
+        },
+        {
+          "joint": "joint_2",
+          "resting_position_m": 48342.340043024655,
+          "peak_transient_deviation_mm": 156992845.02366894,
+          "peak_at_time_s": 5.35,
+          "residual_deviation_mm": 39347077.711139135
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-221",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_loop_joint_boundary.py",
+  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:40.347851+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "warmup_s": 1.5,
+    "steps": 330,
+    "spring_stiffness_N_per_m": 10000.0,
+    "isaac_matched": true,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.016666666666666666
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.016666666666666666
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.016666666666666666
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 1000,
+        "solver_params": {
+          "dt_s": 0.016666666666666666
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      }
+    ],
+    "mass_independence_ratio": {
+      "loop_impulse": null
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

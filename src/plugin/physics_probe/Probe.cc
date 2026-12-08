@@ -4,17 +4,27 @@
 #include <functional>
 #include <iomanip>
 #include <memory>
+#include <set>
+#include <tuple>
 #include <string>
 #include <vector>
 
 #include <boost/property_tree/json_parser.hpp>
+#include <sdf/Box.hh>
 #include <gz/msgs/image.pb.h>
 #include <gz/plugin/Register.hh>
 #include <gz/transport/Node.hh>
 #include <gz/sim/Link.hh>
 #include <gz/sim/Model.hh>
 #include <gz/sim/System.hh>
+#include <gz/sim/Util.hh>
 #include <gz/sim/components/Collision.hh>
+#include <gz/sim/components/Camera.hh>
+#include <gz/sim/components/Geometry.hh>
+#include <gz/sim/components/Light.hh>
+#include <gz/sim/components/Material.hh>
+#include <gz/sim/components/Visual.hh>
+#include <gz/sim/components/Pose.hh>
 #include <gz/sim/components/ContactSensorData.hh>
 #include <gz/sim/components/JointForceCmd.hh>
 #include <gz/sim/components/JointPosition.hh>
@@ -37,20 +47,40 @@ struct Profile {
       : offset(data.get<double>("offset")), start(data.get("start", 0.0)),
         duration(data.get("duration", 1e9)), speed(data.get("speed", 0.0)),
         amplitude(data.get("amplitude", 0.0)), omega(data.get("omega", 0.0)),
-        step(data.get("step", 0.0)), end(data.get("end", 1e9)) {
+        step(data.get("step", 0.0)), acceleration(data.get("acceleration", 0.0)), end(data.get("end", 1e9)) {
+    period = data.get("period", 0.0);
+    if (const auto values = data.get_child_optional("samples"))
+      for (const auto &value : *values) samples.push_back(value.second.get_value<double>());
     if (const auto segment = data.get_child_optional("next"))
       next = std::make_unique<Profile>(*segment);
   }
 
   double At(double time) const {
+    if (!samples.empty()) {
+      const double index = std::clamp(time / period, 0.0, static_cast<double>(samples.size() - 1));
+      const auto lo = static_cast<std::size_t>(index);
+      const auto hi = std::min(lo + 1, samples.size() - 1);
+      return samples[lo] + (index - lo) * (samples[hi] - samples[lo]);
+    }
     if (time >= end) return next ? next->At(time) : offset;
     if (time < start) return offset;
     const double local = time - start;
-    return offset + step + speed * std::min(local, duration) +
+    const double elapsed = std::min(local, duration);
+    return offset + step + speed * elapsed + 0.5 * acceleration * elapsed * elapsed +
            amplitude * std::sin(omega * local);
   }
 
-  double offset, start, duration, speed, amplitude, omega, step, end;
+  double Rate(double time) const {
+    if (time >= end) return next ? next->Rate(time) : 0;
+    if (time < start) return 0;
+    const double local = time - start;
+    const double ramp = local < duration ? speed + acceleration * local : 0;
+    return ramp + amplitude * omega * std::cos(omega * local);
+  }
+
+  double offset, start, duration, speed, amplitude, omega, step, acceleration, end;
+  double period;
+  std::vector<double> samples;
   std::unique_ptr<Profile> next;
 };
 
@@ -58,7 +88,8 @@ struct Joint {
   Entity entity;
   Profile target;
   std::string mode;
-  double stiffness, damping, targetVelocity, load, effort;
+  bool feedForward;
+  double stiffness, damping, targetVelocity, load, effort, implicitMass, springReference;
   double requested = 0;
   double applied = 0;
 };
@@ -68,6 +99,7 @@ struct Body {
   std::string mode;
   std::vector<Profile> motion;
   Entity partner;
+  double linearDrag;
 };
 
 template<class Component, class Data>
@@ -110,19 +142,23 @@ class Probe final : public System, public ISystemConfigure,
       ecm.CreateComponent(entity, c::JointPosition());
       ecm.CreateComponent(entity, c::JointVelocity());
       joints.push_back({entity, Profile(data.get_child("target")),
-                        data.get<std::string>("mode"), data.get("k", 0.0),
+                        data.get<std::string>("mode"), data.get("feed_forward", false), data.get("k", 0.0),
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
-                        data.get("load", 0.0), data.get("effort", 1e9)});
+                        data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0),
+                        data.get("spring_reference", 0.0)});
     }
     for (const auto &entry : spec.get_child("bodies")) {
       const auto &data = entry.second;
-      const auto model = getModel(data.get<std::string>("model"));
-      const auto link = model.LinkByName(ecm, "body");
+      auto model = getModel(data.get<std::string>("model"));
+      if (const auto nested = data.get_optional<std::string>("nested")) {
+        model = Model(ecm.EntityByComponents(c::Model(), c::Name(*nested), c::ParentEntity(model.Entity())));
+      }
+      const auto link = model.LinkByName(ecm, data.get("link", std::string("body")));
       if (link == kNullEntity) throw std::runtime_error("probe body not found");
       Link(link).EnableVelocityChecks(ecm);
       const auto collision = ecm.EntityByComponents(c::Collision(), c::ParentEntity(link));
       Body body{model.Entity(), link, collision, data.get("mode", std::string()),
-                {}, kNullEntity};
+                {}, kNullEntity, data.get("linear_drag_N_s_per_m", 0.0)};
       if (const auto motion = data.get_child_optional("motion"))
         for (const auto &axis : *motion) body.motion.emplace_back(axis.second);
       if (const auto partner = data.get_optional<std::string>("partner")) {
@@ -141,6 +177,7 @@ class Probe final : public System, public ISystemConfigure,
       resolved = true;
     }
     const double time = dt * info.iterations;
+    const double commandTime = dt * (info.iterations - 1);
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
       if (joint.mode == "servo") {
@@ -148,14 +185,30 @@ class Probe final : public System, public ISystemConfigure,
         Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
       } else {
         const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
+        const double targetVelocity = joint.feedForward
+          ? joint.target.Rate(commandTime) : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
-                          joint.damping * (joint.targetVelocity - velocity) + joint.load;
+                          joint.damping * (targetVelocity - velocity) + joint.load;
+        if (joint.mode == "spring_target") {
+          // The native spring and damper supply all state feedback inside DART.
+          joint.requested = joint.stiffness * (joint.target.At(commandTime) - joint.springReference) +
+                            joint.damping * targetVelocity + joint.load;
+        } else if (joint.implicitMass > 0) {
+          joint.requested = (joint.stiffness * (joint.target.At(commandTime) - position - dt * velocity) +
+                             joint.damping * (targetVelocity - velocity) + joint.load) /
+                            (1 + dt * (joint.damping + dt * joint.stiffness) / joint.implicitMass);
+        }
         joint.applied = std::clamp(joint.requested, -joint.effort, joint.effort);
         // DART applies the SDF joint effort limit itself.
         Set<c::JointForceCmd>(ecm, joint.entity, std::vector<double>{joint.requested});
       }
     }
     for (const auto &body : bodies) {
+      if (body.linearDrag != 0) {
+        const Link link(body.link);
+        const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
+        link.AddWorldWrench(ecm, -body.linearDrag * velocity, gz::math::Vector3d::Zero);
+      }
       if (body.motion.empty()) continue;
       const double sample = body.mode == "teleport" ? time : time - dt;
       const auto &motion = body.motion;
@@ -177,6 +230,9 @@ class Probe final : public System, public ISystemConfigure,
 
   void PostUpdate(const UpdateInfo &info, const EntityComponentManager &ecm) override {
     if (info.paused) return;
+    if (info.iterations == 1) {
+      if (const auto path = spec.get_optional<std::string>("inventory")) WriteInventory(ecm, *path);
+    }
     out << '[' << info.iterations << ",[";
     const char *separator = "";
     for (const auto &joint : joints) {
@@ -200,13 +256,49 @@ class Probe final : public System, public ISystemConfigure,
       }
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
-          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ']';
+          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ']';
       separator = ",";
     }
     out << "]]\n";
   }
 
  private:
+  void WriteInventory(const EntityComponentManager &ecm, const std::string &path) {
+    std::ofstream manifest(path);
+    manifest << std::setprecision(17);
+    std::size_t cameras = 0;
+    std::size_t lights = 0;
+    ecm.Each<c::Camera>([&](const Entity &, const c::Camera *) { ++cameras; return true; });
+    ecm.Each<c::Light>([&](const Entity &, const c::Light *) { ++lights; return true; });
+    std::set<std::tuple<float, float, float, float>> colors;
+    ecm.Each<c::Visual, c::Material>(
+      [&](const Entity &, const c::Visual *, const c::Material *material) {
+        const auto color = material->Data().Diffuse();
+        colors.emplace(color.R(), color.G(), color.B(), color.A());
+        return true;
+      });
+    manifest << "{\"cameras\":" << cameras << ",\"lights\":" << lights
+             << ",\"materials\":" << colors.size()
+             << ",\"boxes\":[";
+    const char *separator = "";
+    ecm.Each<c::Visual, c::Geometry, c::ParentEntity>(
+      [&](const Entity &entity, const c::Visual *, const c::Geometry *geometry,
+          const c::ParentEntity *parent) {
+        const auto *box = geometry->Data().BoxShape();
+        if (!box) return true;
+        const auto model = ecm.Component<c::ParentEntity>(parent->Data());
+        const auto name = ecm.Component<c::Name>(model->Data())->Data();
+        const auto center = gz::sim::worldPose(entity, ecm).Pos();
+        const auto size = box->Size();
+        manifest << separator << "[\"" << name << "\"," << center.X() << ','
+                 << center.Y() << ',' << center.Z() << ',' << size.X() << ','
+                 << size.Y() << ',' << size.Z() << ']';
+        separator = ",";
+        return true;
+      });
+    manifest << "]}";
+  }
+
   std::vector<Joint> joints;
   std::vector<Body> bodies;
   std::ofstream out;

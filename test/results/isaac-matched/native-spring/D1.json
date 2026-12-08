@@ -1,0 +1,149 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:50.176467+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "slider_mass_kg": 1,
+    "cube_mass_kg": 1,
+    "speed_mps": 0.4,
+    "acceleration_mps2": 0.75,
+    "mu": 0.5,
+    "cube_damping_N_s_per_m": 0.2,
+    "isaac_matched": true,
+    "matched_drive": "native-spring",
+    "dt_s": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": 3.2000002497661733e-07,
+          "max_lag_mm": 3.125000226249952,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 3.545042223437507,
+          "max_lag_mm": 6.943009012954748,
+          "max_contact_lag_mm": 6.943009012954748,
+          "settle_lag_mm": 0.7119780434615253,
+          "contact_backoff_mm": 3.545041903437482,
+          "predicted_backoff_mm": 0.4905,
+          "contact_frames": 298,
+          "displacement_m": 1.1990664999940543,
+          "peak_speed_mps": 0.4548434639771614,
+          "final_z_m": 0.14997103136805404
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": 1.0119280188566668e-07,
+          "max_lag_mm": 1.7872623981978197,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 1.9601128615142431,
+          "max_lag_mm": 5.350124286597202,
+          "max_contact_lag_mm": 5.350124286597202,
+          "settle_lag_mm": 0.03111317549357266,
+          "contact_backoff_mm": 1.9601127603214412,
+          "predicted_backoff_mm": 0.04905,
+          "contact_frames": 181,
+          "displacement_m": 1.202846158220682,
+          "peak_speed_mps": 0.47776350909305443,
+          "final_z_m": 0.1499710767726724
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": 3.200000174751104e-08,
+          "max_lag_mm": 0.7119971807871828,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 1.5559279673178374,
+          "max_lag_mm": 4.936271224117217,
+          "max_contact_lag_mm": 4.936271224117217,
+          "settle_lag_mm": 0.01773109601856208,
+          "contact_backoff_mm": 1.5559279353178357,
+          "predicted_backoff_mm": 0.004905,
+          "contact_frames": 181,
+          "displacement_m": 1.2059202545766081,
+          "peak_speed_mps": 0.49470624723272616,
+          "final_z_m": 0.14997109525169325
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": 1.011932279712599e-08,
+          "max_lag_mm": 0.24364869164039682,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 1.4378197925082115,
+          "max_lag_mm": 4.783467461372259,
+          "max_contact_lag_mm": 4.783467461372259,
+          "settle_lag_mm": 0.013506756301725117,
+          "contact_backoff_mm": 1.4378197823888887,
+          "predicted_backoff_mm": 0.0004905,
+          "contact_frames": 181,
+          "displacement_m": 1.2072018221214718,
+          "peak_speed_mps": 0.49891795957294005,
+          "final_z_m": 0.14997107585204505
+        }
+      }
+    ],
+    "backoff_loglog_slope": {
+      "noFF": null,
+      "FF": -0.1276042333000721
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

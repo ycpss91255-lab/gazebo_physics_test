@@ -4,8 +4,17 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
+import xml.etree.ElementTree as ET
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+
+MATCHED_DRIVES = ("native-spring", "explicit-pd")
+
+
+class UnstableDrive(RuntimeError):
+    """A coarse matched run emitted non-finite physics samples."""
+
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -41,8 +50,9 @@ def joint(name, parent, child, axis="0 0 1", kind="prismatic", lower=-1e6, upper
 
 
 class World:
-    def __init__(self, dt, duration):
+    def __init__(self, dt, duration, *, matched_drive=None):
         self.dt = dt
+        self.matched_drive = matched_drive
         self.steps = round(duration / dt)
         self.models = []
         self.joints = []
@@ -50,17 +60,44 @@ class World:
         self.systems = []
         self.real_time_factor = 0
         self.camera_topic = None
+        self.inventory_path = None
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
         self.models.append(f'<model name="{name}"><static>{str(static).lower()}</static>'
                            f"<pose>{pose}</pose>{content}</model>")
 
+    def drive_scene(self):
+        if self.matched_drive is None:
+            return self.models, self.joints
+        commands = [dict(command) for command in self.joints]
+        if self.matched_drive == "explicit-pd":
+            for command in commands:
+                command["implicit_mass"] = 0
+            return self.models, commands
+        models = [ET.fromstring(model) for model in self.models]
+        axes = {(model.attrib["name"], joint.attrib["name"]): joint.find("axis")
+                for model in models for joint in model.findall("joint")}
+        for command in commands:
+            if command["mode"] != "force":
+                continue
+            reference = command["target"]["offset"]
+            axis = axes[command["model"], command["joint"]]
+            dynamics = ET.SubElement(axis, "dynamics")
+            for key, value in (("spring_reference", reference), ("spring_stiffness", command["k"]),
+                               ("damping", command["d"])):
+                ET.SubElement(dynamics, key).text = str(value)
+            command.update(mode="spring_target", spring_reference=reference, implicit_mass=0)
+        return [ET.tostring(model, encoding="unicode") for model in models], commands
+
     def write(self, directory):
         spec = directory / "spec.json"
-        settings = {"joints": self.joints, "bodies": self.bodies,
+        models, joints = self.drive_scene()
+        settings = {"joints": joints, "bodies": self.bodies,
                     "out": str(directory / "samples"), "dt": self.dt}
         if self.camera_topic:
             settings["camera_topic"] = self.camera_topic
+        if self.inventory_path:
+            settings["inventory"] = str(self.inventory_path)
         spec.write_text(json.dumps(settings))
         world = directory / "world.sdf"
         world.write_text(f"""<sdf version="1.10"><world name="physics_test">
@@ -70,7 +107,7 @@ class World:
           <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
           <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
           <plugin filename="libphysics_probe.so" name="physics_test::Probe"><spec>{spec}</spec></plugin>
-          {''.join(self.systems)}{''.join(self.models)}</world></sdf>""")
+          {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
     def run(self, *, headless_rendering=False):
@@ -82,9 +119,25 @@ class World:
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps)]
             if headless_rendering:
                 command.append("--headless-rendering")
-            subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
+            if self.matched_drive == "explicit-pd":
+                process = subprocess.run([*command, str(world)], env=env, check=False, timeout=300,
+                                         stderr=subprocess.PIPE, text=True)
+                if process.returncode and "ODE INTERNAL ERROR" in process.stderr and "aabbBound" in process.stderr:
+                    raise UnstableDrive("DART/ODE collision AABB overflow (aabbBound assertion)")
+                if process.stderr:
+                    print(process.stderr, end="", file=sys.stderr)
+                process.check_returncode()
+            else:
+                subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
             with (directory / "samples").open() as samples:
-                rows = [json.loads(line) for line in samples]
+                rows = []
+                for line in samples:
+                    try:
+                        rows.append(json.loads(line))
+                    except json.JSONDecodeError as error:
+                        if self.matched_drive and any(token in line.lower() for token in ("nan", "inf")):
+                            raise UnstableDrive(f"Non-finite solver sample at step {len(rows)+1}/{self.steps}") from error
+                        raise
             if len(rows) != self.steps:
                 raise RuntimeError(f"expected {self.steps} probe samples, received {len(rows)}")
             return rows

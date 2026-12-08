@@ -1,0 +1,243 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#209",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_visual_metric_acceptance.py",
+  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:05:03.313316+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 2000,
+    "isaac_matched": false
+  },
+  "measurements": {
+    "inventory": {
+      "cubes": 148,
+      "lights": 2,
+      "cameras": 1,
+      "materials": 5
+    },
+    "parts": [
+      {
+        "name": "base",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          -0.02837966640782542,
+          -0.0856451430029232
+        ]
+      },
+      {
+        "name": "mast",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.010775999906259034,
+          0.047814494844356785
+        ]
+      },
+      {
+        "name": "fork_left",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.028177355547307433,
+          -0.16562917258529633
+        ]
+      },
+      {
+        "name": "fork_right",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.054504170647008396,
+          -0.1437475512729398
+        ]
+      }
+    ],
+    "frame": {
+      "mean_lum": 161.98555555555555,
+      "nonblack_frac": 1.0,
+      "channel_std": 26.73141764436805,
+      "lum_span": 137
+    },
+    "png": "test/results/artifacts/209-frame.png",
+    "artifacts": {
+      "png": [
+        "test/results/artifacts/209-frame.png"
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "inventory",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_base",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_base",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_base",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_mast",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_mast",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_mast",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_fork_left",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_fork_left",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_fork_left",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_fork_right",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_fork_right",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_fork_right",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "mean_lum",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 161.98555555555555,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std",
+      "predicted": 10,
+      "observed": 26.73141764436805,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 137,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [
+      "test/results/artifacts/209-frame.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

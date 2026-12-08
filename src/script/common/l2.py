@@ -37,11 +37,11 @@ def carrier(world, name, geometry, origin, motion, recipe, partner, mu=0.5):
     world.bodies.append(body)
 
 
-def payload(world, name, side, mass, origin, mu=0.5):
+def payload(world, name, side, mass, origin, mu=0.5, damping=0):
     world.model(name, link("body", mass, inertia=mass * side**2 / 6,
                            geometry=box(f"{side} {side} {side}"), mu=mu, bits=3),
                 " ".join(map(str, (*origin, 0, 0, 0))))
-    world.bodies.append({"model": name})
+    world.bodies.append(dict(model=name, linear_drag_N_s_per_m=mass*damping))
 
 
 def ground(world, mu=0.5):
@@ -55,10 +55,14 @@ def linear(speed, warmup, duration):
 
 def target(command, t):
     local = t - command.get("start", 0)
+    if t >= command.get("end", math.inf) and "next" in command:
+        return target(command["next"], t)
     if local < 0 or t >= command.get("end", math.inf):
         return command["offset"]
+    elapsed = min(local, command.get("duration", math.inf))
     return (command["offset"] + command.get("step", 0)
-            + command.get("speed", 0) * min(local, command.get("duration", math.inf))
+            + command.get("speed", 0) * elapsed
+            + 0.5 * command.get("acceleration", 0) * elapsed**2
             + command.get("amplitude", 0) * math.sin(command.get("omega", 0) * local))
 
 

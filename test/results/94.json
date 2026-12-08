@@ -1,0 +1,235 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:55.116096+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 42000,
+    "warmup_s": 2,
+    "pallet_mass_kg": 15,
+    "mu": 0.5,
+    "velocity_recipe": "world_joint_velocity_servo",
+    "isaac_matched": false
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 5.489476358144527e-12,
+      "track_ang_max_deg": 1.619268000228175e-05,
+      "link_pose_track_pos_max_m": 1.1304623225089109e-06,
+      "z_drift_m": 0,
+      "roll_max_deg": 0.0,
+      "pitch_max_deg": 0.0
+    },
+    "bodies": [
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 4.186026808961386,
+        "settle_speed_mps": 4.169046162190729e-05,
+        "settled": true
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.9574938198897566,
+        "settle_speed_mps": 0.0016356999018391546,
+        "settled": true
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 9.230027202267177e-06,
+        "settle_speed_mps": 5.759220766590051e-06,
+        "settled": true
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.47208848598023523,
+        "settle_speed_mps": 0.004517256454092072,
+        "settled": true
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 0.0,
+        "settle_speed_mps": 1.229019990136443e-07,
+        "settled": true
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 0.8499910468221962,
+        "settle_speed_mps": 8.555679622096815e-06,
+        "settled": true
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.0999903098521673,
+        "settle_speed_mps": 1.111537157530082e-06,
+        "settled": true
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 0.7249903098838499,
+        "settle_speed_mps": 1.111857184205381e-06,
+        "settled": true
+      },
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.691094144961589,
+        "settle_speed_mps": 0.0003007161373444989,
+        "settled": true
+      }
+    ],
+    "pallet_displacement_m": 4.691094144961589,
+    "max_abs_coord_m": 6.751676385236743,
+    "stable": true
+  },
+  "laws": [
+    {
+      "id": "track_pos_max_m",
+      "predicted": 1e-06,
+      "observed": 5.489476358144527e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "track_ang_max_deg",
+      "predicted": 0.0001,
+      "observed": 1.619268000228175e-05,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "z_drift_m",
+      "predicted": 1e-06,
+      "observed": 0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "roll_max_deg",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "pitch_max_deg",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "light_a",
+      "predicted": 0.05,
+      "observed": 4.169046162190729e-05,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "light_b",
+      "predicted": 0.05,
+      "observed": 0.0016356999018391546,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "medium_a",
+      "predicted": 0.05,
+      "observed": 5.759220766590051e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "heavy_backstop",
+      "predicted": 0.05,
+      "observed": 0.004517256454092072,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "baffle_wall",
+      "predicted": 0.05,
+      "observed": 1.229019990136443e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_a",
+      "predicted": 0.05,
+      "observed": 8.555679622096815e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_b",
+      "predicted": 0.05,
+      "observed": 1.111537157530082e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_c",
+      "predicted": 0.05,
+      "observed": 1.111857184205381e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "pallet",
+      "predicted": 0.05,
+      "observed": 0.0003007161373444989,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "max_abs_coord",
+      "predicted": [
+        0,
+        1000
+      ],
+      "observed": 6.751676385236743,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "pallet_displacement",
+      "predicted": 0.5,
+      "observed": 4.691094144961589,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "stable",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

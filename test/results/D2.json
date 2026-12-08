@@ -1,0 +1,448 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D2",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "9f5b99ff9d48252eb0f025bc6c880041793d1a46",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:07:16.417530+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "slider_mass_kg": 1,
+    "cube_mass_kg": 1,
+    "speed_mps": 0.4,
+    "acceleration_mps2": 0.75,
+    "mu": 0.5,
+    "cube_damping_N_s_per_m": 0,
+    "isaac_matched": false
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "noFF",
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 37.42052742179691,
+          "err_plateau_mean_mm": 20.47500000000036,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 37.42783473998102,
+          "err_peak_time_s": 3.511
+        },
+        "payload": {
+          "travel_m": 4.687499886382654,
+          "lag_mm": 0.0001136173377602745,
+          "final_z_m": 0.7999999901899945,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 0.15287318305379216,
+          "err_plateau_mean_mm": 0.14250000000026208,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 0.16296326425143776,
+          "err_peak_time_s": 3.563
+        },
+        "payload": {
+          "travel_m": 4.687500137545093,
+          "lag_mm": -0.0001375451006424555,
+          "final_z_m": 0.7999999901899945,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.000316228,
+        "drive_lane": "noFF",
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 11.850593145234178,
+          "err_plateau_mean_mm": 6.507341845498076,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 11.851356723121038,
+          "err_peak_time_s": 3.503490012
+        },
+        "payload": {
+          "travel_m": 4.687500548769636,
+          "lag_mm": -0.0005487696439487877,
+          "final_z_m": 0.799999999018993,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.000316228,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 0.015287293890331455,
+          "err_plateau_mean_mm": 0.014249999445044546,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 0.01629632637475519,
+          "err_peak_time_s": 3.519933868
+        },
+        "payload": {
+          "travel_m": 4.6875002222961015,
+          "lag_mm": -0.00022229610951995937,
+          "final_z_m": 0.799999999018993,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "noFF",
+        "carrier": {
+          "travel_m": 4.687499999999994,
+          "err_max_mm": 3.7492052742176263,
+          "err_plateau_mean_mm": 2.0610000000001776,
+          "err_settle_mm": 6.217248937900877e-12,
+          "err_ref_max_mm": 3.749278347399805,
+          "err_peak_time_s": 3.5011
+        },
+        "payload": {
+          "travel_m": 4.687499711228075,
+          "lag_mm": 0.00028877191837750615,
+          "final_z_m": 0.7999999999018945,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 4.6875,
+          "err_max_mm": 0.0015287318300138963,
+          "err_plateau_mean_mm": 0.0014250000001769193,
+          "err_settle_mm": 0.0,
+          "err_ref_max_mm": 0.001629632642514379,
+          "err_peak_time_s": 3.5063
+        },
+        "payload": {
+          "travel_m": 4.687500217938355,
+          "lag_mm": -0.00021793835536243478,
+          "final_z_m": 0.7999999999018945,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1623e-05,
+        "drive_lane": "noFF",
+        "carrier": {
+          "travel_m": 4.6875,
+          "err_max_mm": 1.185774634490766,
+          "err_plateau_mean_mm": 0.6520688094767083,
+          "err_settle_mm": 0.0,
+          "err_ref_max_mm": 1.1857825187515039,
+          "err_peak_time_s": 3.50034987
+        },
+        "payload": {
+          "travel_m": 4.687499770715684,
+          "lag_mm": 0.00022928431597790677,
+          "final_z_m": 0.7999999999901843,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1623e-05,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 0.00015287264609753493,
+          "err_plateau_mean_mm": 0.00014249994695936862,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 0.00016296325943487264,
+          "err_peak_time_s": 3.5019942659999996
+        },
+        "payload": {
+          "travel_m": 4.687499920713106,
+          "lag_mm": 7.928688638969561e-05,
+          "final_z_m": 0.7999999999901843,
+          "riding": true,
+          "delivery_ok": true
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "payload_lag_0",
+      "predicted": 1,
+      "observed": 0.0001136173377602745,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_0",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_0",
+      "predicted": 37.42783473998102,
+      "observed": 37.42052742179691,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_1",
+      "predicted": 1,
+      "observed": 0.0001375451006424555,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_1",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_1",
+      "predicted": 0.16296326425143776,
+      "observed": 0.15287318305379216,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_2",
+      "predicted": 1,
+      "observed": 0.0005487696439487877,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_2",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_2",
+      "predicted": 11.851356723121038,
+      "observed": 11.850593145234178,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_3",
+      "predicted": 1,
+      "observed": 0.00022229610951995937,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_3",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_3",
+      "predicted": 0.01629632637475519,
+      "observed": 0.015287293890331455,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_4",
+      "predicted": 1,
+      "observed": 0.00028877191837750615,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_4",
+      "predicted": 0.001,
+      "observed": 6.217248937900877e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_4",
+      "predicted": 3.749278347399805,
+      "observed": 3.7492052742176263,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_5",
+      "predicted": 1,
+      "observed": 0.00021793835536243478,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_5",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_5",
+      "predicted": 0.001629632642514379,
+      "observed": 0.0015287318300138963,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_6",
+      "predicted": 1,
+      "observed": 0.00022928431597790677,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_6",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_6",
+      "predicted": 1.1857825187515039,
+      "observed": 1.185774634490766,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_7",
+      "predicted": 1,
+      "observed": 7.928688638969561e-05,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_7",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_7",
+      "predicted": 0.00016296325943487264,
+      "observed": 0.00015287264609753493,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "monotonic_noFF",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "monotonic_FF",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

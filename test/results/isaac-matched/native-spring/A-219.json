@@ -1,0 +1,100 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-219",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_drive_limits.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:38.213261+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 600,
+    "sim_time_s": 10,
+    "stiffness_N_per_m": 100000,
+    "mass_kg": 10,
+    "target_velocity_mps": 0,
+    "applied_force_method": "Passive spring equilibrium only; SDF effort caps constrain commanded force",
+    "matched_drive": "native-spring",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "effort_clamp": {
+      "predicted_droop_when_held_mm": 0.981,
+      "points": [
+        {
+          "max_force_N": 1000000.0,
+          "max_force_vs_load": 10193.67991845056,
+          "settled_position_m": 0.499019,
+          "droop_mm": 0.9810000000000096,
+          "applied_drive_force_N": null,
+          "requested_drive_force_N": null,
+          "held_target": true,
+          "stalled_at_lower_limit": false,
+          "effort_cap_evaluated": false
+        },
+        {
+          "max_force_N": 117.72,
+          "max_force_vs_load": 1.2,
+          "settled_position_m": 0.499019,
+          "droop_mm": 0.9810000000000096,
+          "applied_drive_force_N": null,
+          "requested_drive_force_N": null,
+          "held_target": true,
+          "stalled_at_lower_limit": false,
+          "effort_cap_evaluated": false
+        }
+      ]
+    },
+    "velocity_clamp": {
+      "supported": true,
+      "reason": null,
+      "high_limit_peak_velocity_mps": 37.50000059999341,
+      "low_limit_peak_velocity_mps": 0.30000003719999313,
+      "low_limit_setting_mps": 0.3,
+      "clamp_confirmed": true
+    },
+    "position_limit": {
+      "upper_limit_m": 0.5,
+      "commanded_target_m": 2,
+      "settled_position_m": 0.5000000005855543,
+      "peak_position_m": 0.5000000006558667,
+      "overshoot_past_limit_mm": 6.558666942879654e-07,
+      "settled_error_from_limit_mm": 5.855542717370099e-07,
+      "limit_params": {
+        "solver": "Dantzig LCP"
+      }
+    },
+    "solver_iterations": {
+      "supported": false,
+      "reason": "DART Dantzig is a direct solver",
+      "points": [],
+      "droop_spread_mm": null
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

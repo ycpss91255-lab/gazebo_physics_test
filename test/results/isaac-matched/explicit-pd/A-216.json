@@ -1,0 +1,152 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-216",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_traj_tracking.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:35.772961+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 450,
+    "sim_time_s": 7.5,
+    "inertia_kg_m2": 0.1,
+    "target_velocity_radps": 0,
+    "matched_drive": "explicit-pd",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "stiffness_sweep": [
+      {
+        "K_Nm_per_rad": 28647.88975654116,
+        "D": 810.2846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": -850883.5623089963,
+          "steady_state_error_rad": 850884.0623089963,
+          "steady_state_error_mrad": 850884062.3089963,
+          "residual_drift_mrad": 2777777888.8888793,
+          "overshoot_rad": 538004.8876909986,
+          "overshoot_frac": 1076009.7753819972,
+          "settle_step": 180,
+          "settle_time_s": 3.0166666666666666,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 1628807875.6170213,
+          "max_tracking_error_mrad": 2239773000.512648,
+          "amplitude_ratio": 2.648157637027696e-10,
+          "phase_lag_deg": -90.45167184347157
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 286478.89756541164,
+        "D": 2562.3451563018375,
+        "zeta": 7.56939756606048,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 1467722.2283849681,
+          "steady_state_error_rad": -1467721.7283849681,
+          "steady_state_error_mrad": -1467721728.384968,
+          "residual_drift_mrad": 2777777888.8888793,
+          "overshoot_rad": 2770898.9729554183,
+          "overshoot_frac": 5541797.945910837,
+          "settle_step": 180,
+          "settle_time_s": 3.0166666666666666,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 1954480439.6171868,
+          "max_tracking_error_mrad": 2764019079.3496146,
+          "amplitude_ratio": 3.701343605309436e-10,
+          "phase_lag_deg": 66.96312684429422
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 2864788.9756541164,
+        "D": 8102.846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 1380442.034056132,
+          "steady_state_error_rad": -1380441.534056132,
+          "steady_state_error_mrad": -1380441534.056132,
+          "residual_drift_mrad": 2777777888.8888793,
+          "overshoot_rad": 2727258.875814611,
+          "overshoot_frac": 5454517.751629222,
+          "settle_step": 180,
+          "settle_time_s": 3.0166666666666666,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 1894087763.850031,
+          "max_tracking_error_mrad": 2676738885.0207787,
+          "amplitude_ratio": 3.7030647545360486e-10,
+          "phase_lag_deg": 67.42855159989455
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      }
+    ],
+    "lane": "primary",
+    "decade_slopes": [
+      0.07916146781979888,
+      -0.013631229918714172
+    ],
+    "repeatability": {
+      "runs": 3,
+      "rms_per_run": [
+        1954480439.6171868,
+        1954480439.6171868,
+        1954480439.6171868
+      ],
+      "ss_per_run": [
+        -1467721728.384968,
+        -1467721728.384968,
+        -1467721728.384968
+      ],
+      "rms_spread_mrad": 0.0,
+      "ss_spread_mrad": 0.0,
+      "deterministic": true
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

@@ -1,0 +1,111 @@
+"""Primitive Model A chassis driving through a field of loose bodies."""
+import math
+from statistics import mean
+
+from .l2 import ground, pose_errors
+from .probe import World, box, joint, link, profile
+
+PARTS = (
+    ("chassis", (0, 0, .5), (1.5, 1, 1)),
+    ("mast_lower", (.85, 0, 1.40), (.15, .4, 1.8)),
+    ("mast_upper", (.85, 0, 1.30), (.13, .35, 1.6)),
+    ("carriage", (.95, 0, .075), (.08, .6, .15)),
+    ("fork_left", (1.50, -.20, .075), (1, .08, .05)),
+    ("fork_right", (1.50, .20, .075), (1, .08, .05)),
+)
+CLUTTER = (
+    ("light_a", "path", (2.4, .55, .12), (.22,)*3, .5),
+    ("light_b", "path", (2.7, -.55, .12), (.22,)*3, .5),
+    ("medium_a", "path", (3.1, .95, .16), (.32,)*3, 5),
+    ("heavy_backstop", "backstop", (5.6, 0, .30), (.5, .5, .6), 50),
+    ("baffle_wall", "baffle", (6.6, 0, .35), (.15, 2, .7), 30),
+    ("drop_a", "drop", (-1.8, 3.2, 1), (.3,)*3, 2),
+    ("drop_b", "drop", (.4, -3.4, 1.25), (.3,)*3, 2),
+    ("drop_c", "drop", (1.6, 4.1, .85), (.25,)*3, 1),
+)
+
+
+def pose(position):
+    return " ".join(map(str, (*position, 0, 0, 0)))
+
+
+def size(dimensions):
+    return box(" ".join(map(str, dimensions)))
+
+
+def path(t):
+    def blend(fraction):
+        u = max(0, min(1, fraction))
+        return u*u*(3-2*u)
+
+    yaw = math.pi / 3 * blend((t - 8) / 20)
+    return (2.5 * blend(t / 8) + 4 * math.sin(yaw), 4 * (1-math.cos(yaw)), yaw)
+
+
+def pallet():
+    pieces = []
+    for z in (-.065, .065):
+        pieces.append(((0, 0, z), (1.2, .8, .03)))
+    for x in (-.5, .5):
+        for y in (-.3, .3):
+            pieces.append(((x, y, 0), (.1, .1, .1)))
+    content = link("body", 15, inertia=2)
+    shapes = []
+    for i, (origin, dimensions) in enumerate(pieces):
+        geometry = size(dimensions)
+        shapes.append(f"""<collision name="piece_{i}"><pose>{pose(origin)}</pose><geometry>{geometry}</geometry>
+        <surface><friction><ode><mu>.5</mu><mu2>.5</mu2></ode></friction></surface></collision>
+        <visual name="piece_{i}"><pose>{pose(origin)}</pose><geometry>{geometry}</geometry></visual>""")
+    return content.replace("</link>", "".join(shapes) + "</link>")
+
+
+def measure(isaac_matched=False):
+    dt = 1/60 if isaac_matched else .001
+    world = World(dt, 42)
+    ground(world)
+    targets = [path(step * dt - 2) for step in range(world.steps + 1)]
+    content = link("body", 1e7, inertia=1e6, gravity=False)
+    parent = "world"
+    for index, (child, axis) in enumerate((("axis_x", "1 0 0"), ("axis_y", "0 1 0"), ("body", "0 0 1"))):
+        if child != "body":
+            content += link(child, 1, gravity=False)
+        name = f"drive_{index}"
+        content += joint(name, parent, child, axis, "revolute" if index == 2 else "prismatic")
+        world.joints.append(dict(model="forklift", joint=name, mode="servo",
+                                 target=profile(0, period=dt, samples=[item[index] for item in targets])))
+        parent = child
+    for name, origin, dimensions in PARTS:
+        content += link(name, 1, geometry=size(dimensions), pose=pose(origin), gravity=False, bits=2)
+        content += joint(f"{name}_mount", "body", name, kind="fixed")
+    world.model("forklift", content)
+    world.bodies.append(dict(model="forklift"))
+    for name, role, origin, dimensions, mass in CLUTTER:
+        world.model(name, link("body", mass, geometry=size(dimensions),
+                               inertia=mass * sum(d*d for d in dimensions) / 18), pose(origin))
+        world.bodies.append(dict(model=name))
+    world.model("pallet", pallet(), pose((3.5, 0, .08)))
+    world.bodies.append(dict(model="pallet"))
+    rows = world.run()
+    errors = [pose_errors(b[0], (targets[step][0], targets[step][1], 0), targets[step][2]) for step, _, b in rows]
+    # DART's generalized coordinates describe this exact SE(2) chain.
+    # ECM world pose publication can quantize translations of order 1 µm.
+    joint_error = max(math.hypot(j[0][0] - targets[step][0], j[1][0] - targets[step][1])
+                      for step, j, _ in rows)
+    chassis = dict(track_pos_max_m=joint_error, track_ang_max_deg=max(a for _, a in errors),
+                   link_pose_track_pos_max_m=max(p for p, _ in errors),
+                   z_drift_m=max(abs(b[0][2]) for _, _, b in rows),
+                   roll_max_deg=max(abs(math.degrees(2*math.asin(b[0][4]))) for _, _, b in rows),
+                   pitch_max_deg=max(abs(math.degrees(2*math.asin(b[0][5]))) for _, _, b in rows))
+    bodies = []
+    initial = [item[:3] for item in rows[0][2]]
+    settle = rows[-round(8/dt):]
+    names = [(name, role) for name, role, *_ in CLUTTER] + [("pallet", "pallet")]
+    for index, (name, role) in enumerate(names, start=1):
+        settled = mean(b[index][7] for _, _, b in settle)
+        bodies.append(dict(name=name, role=role, displacement_m=math.dist(initial[index], rows[-1][2][index][:3]),
+                           settle_speed_mps=settled, settled=settled < .05))
+    bound = max(abs(value) for _, _, b in rows for body in b for value in body[:3])
+    return (dict(dt_s=dt, steps=world.steps, warmup_s=2, pallet_mass_kg=15, mu=.5, velocity_recipe="world_joint_velocity_servo",
+                 isaac_matched=isaac_matched),
+            dict(chassis=chassis, bodies=bodies, pallet_displacement_m=bodies[-1]["displacement_m"],
+                 max_abs_coord_m=bound, stable=math.isfinite(bound) and bound < 1000), [], [])

@@ -1,0 +1,927 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-221",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_loop_joint_boundary.py",
+  "git_sha": "62ed4d5610a61d5f4894637f467d36b28b7264ef",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:02.138471+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "warmup_s": 1.5,
+    "steps": 5500,
+    "spring_stiffness_N_per_m": 10000.0,
+    "isaac_matched": false
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "impulse",
+        "mass_kg": 1000,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "impulse",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "impulse",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "impulse",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "impulse",
+        "mass_kg": 1000,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "impulse",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0009807642507084768,
+        "static_give_max_m": 0.0009807642507084768,
+        "motion_give_max_m": 0.0009809999999998986,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "impulse",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.009809209109028494,
+        "static_give_max_m": 0.009809209109028494,
+        "motion_give_max_m": 0.009809999999999874,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "impulse",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.09809718101934366,
+        "static_give_max_m": 0.09809926736798036,
+        "motion_give_max_m": 0.09809999999999941,
+        "follow_ratio": 1.0,
+        "lag_m": 0,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "ramp",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "ramp",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "ramp",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "ramp",
+        "mass_kg": 1000,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "ramp",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "ramp",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "ramp",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "tree",
+        "lane": "ramp",
+        "mass_kg": 1000,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0,
+        "static_give_max_m": 0.0,
+        "motion_give_max_m": 0.0,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": false,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "ramp",
+        "mass_kg": 1,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.0009807642507084768,
+        "static_give_max_m": 0.0009807642507084768,
+        "motion_give_max_m": 0.0009809999999998986,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "ramp",
+        "mass_kg": 10,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.009809209109028494,
+        "static_give_max_m": 0.009809209109028494,
+        "motion_give_max_m": 0.009809999999999874,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "spring_control",
+        "lane": "ramp",
+        "mass_kg": 100,
+        "solver_params": {
+          "dt_s": 0.001
+        },
+        "static_give_mean_m": 0.09809718101934366,
+        "static_give_max_m": 0.09809926736798036,
+        "motion_give_max_m": 0.09809999999999941,
+        "follow_ratio": 1.0,
+        "lag_m": 0.0,
+        "compliant": true,
+        "stable": true
+      }
+    ],
+    "mass_independence_ratio": {
+      "spring_control_impulse": 100.02116303533798,
+      "tree_impulse": null,
+      "loop_impulse": null,
+      "spring_control_ramp": 100.02116303533798,
+      "tree_ramp": null,
+      "loop_ramp": null
+    }
+  },
+  "laws": [
+    {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_0",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_0",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_1",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_1",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_2",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_2",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_3",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_3",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_4",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_4",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_4",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_5",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_5",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_5",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_6",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_6",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_6",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_7",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_7",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_7",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_8",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_8",
+      "predicted": 0.000981,
+      "observed": 0.0009807642507084768,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "stable_9",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_9",
+      "predicted": 0.009810000000000001,
+      "observed": 0.009809209109028494,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "stable_10",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_10",
+      "predicted": 0.0981,
+      "observed": 0.09809718101934366,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "stable_11",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_11",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_11",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_12",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_12",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_12",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_13",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_13",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_13",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_14",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "loop_static_14",
+      "predicted": 0.001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_follow_14",
+      "predicted": [
+        0.999,
+        1.001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_15",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_15",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_15",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_15",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_16",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_16",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_16",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_16",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_17",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_17",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_17",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_17",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_18",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "tree_static_18",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_motion_18",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "tree_follow_18",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_19",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_19",
+      "predicted": 0.000981,
+      "observed": 0.0009807642507084768,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "stable_20",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_20",
+      "predicted": 0.009810000000000001,
+      "observed": 0.009809209109028494,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "stable_21",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_21",
+      "predicted": 0.0981,
+      "observed": 0.09809718101934366,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "loop_mass_independence_impulse",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "loop_mass_independence_ramp",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "spring_monotonic_impulse",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "spring_monotonic_ramp",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

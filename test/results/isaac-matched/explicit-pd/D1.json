@@ -1,0 +1,149 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "40882e69c65fd698826765ce59184fe7f7a9fcd9",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:20:50.535902+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "slider_mass_kg": 1,
+    "cube_mass_kg": 1,
+    "speed_mps": 0.4,
+    "acceleration_mps2": 0.75,
+    "mu": 0.5,
+    "cube_damping_N_s_per_m": 0.2,
+    "isaac_matched": true,
+    "matched_drive": "explicit-pd",
+    "dt_s": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -16694427.379686866,
+          "max_lag_mm": 204970705.92723167,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": -16694427.379686866,
+          "max_lag_mm": 204970705.92723167,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 70942531.40179074,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.4905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561295
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -49349897.18831904,
+          "max_lag_mm": 1000000760.0914215,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": -49349897.18831904,
+          "max_lag_mm": 1000000760.0914215,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 173231314.61564106,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.04905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561295
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -52208523.84321655,
+          "max_lag_mm": 787918735.2558248,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": -52208523.84321655,
+          "max_lag_mm": 787918735.2558248,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 216949414.06696776,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.004905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561295
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -233486241.22289,
+          "max_lag_mm": 281019938.09288913,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": -233486241.22289,
+          "max_lag_mm": 281019938.09288913,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 137091086.1541167,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.0004905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561295
+        }
+      }
+    ],
+    "backoff_loglog_slope": {
+      "noFF": null,
+      "FF": null
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

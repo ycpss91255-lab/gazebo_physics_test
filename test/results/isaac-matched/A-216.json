@@ -1,0 +1,151 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-216",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_traj_tracking.py",
+  "git_sha": "af856fa2cab3745efc3b0ed5e81f78a4b3713fa6",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:08:33.621023+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 450,
+    "sim_time_s": 7.5,
+    "inertia_kg_m2": 0.1,
+    "target_velocity_radps": 0,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "stiffness_sweep": [
+      {
+        "K_Nm_per_rad": 28647.88975654116,
+        "D": 810.2846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.49999999999999994,
+          "steady_state_error_rad": 5.551115123125783e-17,
+          "steady_state_error_mrad": 5.551115123125783e-14,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": -5.551115123125783e-17,
+          "overshoot_frac": -1.1102230246251565e-16,
+          "settle_step": 8,
+          "settle_time_s": 0.15,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 30.73623096392993,
+          "max_tracking_error_mrad": 44.14766834014285,
+          "amplitude_ratio": 0.993819394440628,
+          "phase_lag_deg": 5.0640844702200285
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 286478.89756541164,
+        "D": 2562.3451563018375,
+        "zeta": 7.56939756606048,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.5,
+          "steady_state_error_rad": 0.0,
+          "steady_state_error_mrad": 0.0,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_step": 3,
+          "settle_time_s": 0.06666666666666667,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 9.84240742081634,
+          "max_tracking_error_mrad": 14.03224814265145,
+          "amplitude_ratio": 0.9988751749678495,
+          "phase_lag_deg": 1.6076447419567461
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 2864788.9756541164,
+        "D": 8102.846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.5,
+          "steady_state_error_rad": 0.0,
+          "steady_state_error_mrad": 0.0,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_step": 2,
+          "settle_time_s": 0.05,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 3.123130931145132,
+          "max_tracking_error_mrad": 4.440507063899233,
+          "amplitude_ratio": 0.9997284095441138,
+          "phase_lag_deg": 0.5087539359845391
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      }
+    ],
+    "lane": "primary",
+    "decade_slopes": [
+      -0.49454927254520686,
+      -0.49851114688432474
+    ],
+    "repeatability": {
+      "runs": 3,
+      "rms_per_run": [
+        9.84240742081634,
+        9.84240742081634,
+        9.84240742081634
+      ],
+      "ss_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_spread_mrad": 0.0,
+      "ss_spread_mrad": 0.0,
+      "deterministic": true
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

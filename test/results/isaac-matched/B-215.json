@@ -1,0 +1,94 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-215",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_kinematic_substitution.py",
+  "git_sha": "705c78d66e0961467beca300a4aac182558ccdd5",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:12:22.153369+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 360,
+    "sim_time_s": 6,
+    "velocity_recipe": "free_link_state_overwrite",
+    "carrier_mass_kg": 1000000.0,
+    "carrier_diagonal_inertia_kg_m2": 100000.0,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "teleport",
+        "shapes": [
+          {
+            "name": "leaf_link",
+            "geometry": "<box><size>0.1 0.1 0.1</size></box>",
+            "max_position_error_m": 1.5700924586837752e-16,
+            "max_angle_error_deg": 4.5870611953734975e-14,
+            "contact_frames": 11,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.04651584896886487,
+            "zero_error": true
+          },
+          {
+            "name": "internal_link",
+            "geometry": "<box><size>0.4 0.1 0.1</size></box>",
+            "max_position_error_m": 9.155133597044475e-16,
+            "max_angle_error_deg": 4.5870611953734975e-14,
+            "contact_frames": 16,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.025700687436082035,
+            "zero_error": true
+          },
+          {
+            "name": "base_link",
+            "geometry": "<box><size>0.6 0.6 0.2</size></box>",
+            "max_position_error_m": 1.9860273225978185e-15,
+            "max_angle_error_deg": 4.5870611953734975e-14,
+            "contact_frames": 33,
+            "pusher_carried": false,
+            "pusher_final_z_m": -0.0045843511686820045,
+            "zero_error": true
+          },
+          {
+            "name": "odd_shape",
+            "geometry": "<cylinder><radius>0.15</radius><length>0.3</length></cylinder>",
+            "max_position_error_m": 3.636721891222372e-15,
+            "max_angle_error_deg": 4.5870611953734975e-14,
+            "contact_frames": 17,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05972753725506862,
+            "zero_error": true
+          }
+        ]
+      }
+    ],
+    "all_zero_error": true
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-189",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_revolute_gain_scaling.py",
+  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:23.028726+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "steps": 0,
+    "dt_s": null,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "cases": [
+      {
+        "joint_kind": "hinge",
+        "path": "import_path",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800,
+        "stored_D": 40
+      },
+      {
+        "joint_kind": "hinge",
+        "path": "runtime_apply_path",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800,
+        "stored_D": 40
+      },
+      {
+        "joint_kind": "hinge",
+        "path": "import_path",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180,
+        "stored_D": 90
+      },
+      {
+        "joint_kind": "hinge",
+        "path": "runtime_apply_path",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180,
+        "stored_D": 90
+      },
+      {
+        "joint_kind": "prismatic",
+        "path": "runtime_apply_path",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800,
+        "stored_D": 40
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}
