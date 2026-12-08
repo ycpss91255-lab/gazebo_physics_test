@@ -28,3 +28,28 @@ def test_explicit_control_disables_previous_backward_euler_approximation(tmp_pat
     drive = json.loads((tmp_path / "spec.json").read_text())["joints"][0]
     assert drive["mode"] == "force"
     assert drive["implicit_mass"] == 0
+
+
+def test_native_drive_is_only_selected_for_supported_matched_items():
+    from common.cli import matched_variant
+
+    assert matched_variant("D1", True, "native-spring") == "native-spring"
+    assert matched_variant("B-218", True, "native-spring") is None
+    assert matched_variant("A-212", False, "native-spring") is None
+
+
+def test_explicit_solver_failure_is_recorded_informationally(tmp_path, monkeypatch):
+    from common import cli
+    from common.probe import UnstableDrive
+
+    def measure():
+        raise UnstableDrive("Non-finite solver sample at step 17/600")
+
+    monkeypatch.setattr(cli, "gazebo_result", lambda *args, **kwargs: {
+        "params": args[2], "measurements": args[3], "error": None, "laws": args[4]})
+    path = tmp_path / "results.json"
+    monkeypatch.setattr(cli, "write", lambda path, result: path.write_text(json.dumps(result)))
+    assert cli.execute("A-212", "driver", measure, path, matched_drive="explicit-pd")
+    result = json.loads(path.read_text())
+    assert result["params"]["matched_drive"] == "explicit-pd"
+    assert "step 17/600" in result["measurements"]["solver_failure"]
