@@ -8,11 +8,12 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_traj_tracking.py",
-  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T00:19:14.331584+00:00",
+  "git_sha": "cf16203b95eb43143bbb2e470ad7182ff08d9f9c",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:07:15.881085+00:00",
   "params": {
     "gravity": 9.81,
+    "isaac_matched": false,
     "dt_s": 0.0001,
     "steps": 75000,
     "sim_time_s": 7.5,
@@ -24,11 +25,17 @@
       {
         "K_Nm_per_rad": 500,
         "D": 14.142135623730951,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "solver_health": "ok",
         "step": {
+          "settled_rad": 0.4999999999999967,
           "steady_state_error_rad": 3.2751579226442118e-15,
+          "steady_state_error_mrad": 3.2751579226442118e-12,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": -3.2751579226442118e-15,
           "overshoot_frac": 0,
+          "settle_step": 827,
           "settle_time_s": 0.0828,
           "has_nan": false
         },
@@ -46,11 +53,17 @@
       {
         "K_Nm_per_rad": 5000,
         "D": 44.721359549995796,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "solver_health": "ok",
         "step": {
+          "settled_rad": 0.4999999999999989,
           "steady_state_error_rad": 1.1102230246251565e-15,
+          "steady_state_error_mrad": 1.1102230246251565e-12,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": -1.1102230246251565e-15,
           "overshoot_frac": 0,
+          "settle_step": 263,
           "settle_time_s": 0.0264,
           "has_nan": false
         },
@@ -68,11 +81,17 @@
       {
         "K_Nm_per_rad": 50000,
         "D": 141.4213562373095,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "solver_health": "ok",
         "step": {
+          "settled_rad": 0.4999999999999996,
           "steady_state_error_rad": 3.885780586188048e-16,
+          "steady_state_error_mrad": 3.885780586188048e-13,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": -3.885780586188048e-16,
           "overshoot_frac": 0,
+          "settle_step": 84,
           "settle_time_s": 0.0085,
           "has_nan": false
         },

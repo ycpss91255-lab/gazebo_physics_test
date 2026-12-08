@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "40882e69c65fd698826765ce59184fe7f7a9fcd9",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:20:59.947892+00:00",
+  "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
+  "image": "unspecified",
+  "timestamp_utc": "2026-12-08T02:08:27.061047+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -33,18 +33,41 @@
         "stiffness": 10000.0,
         "damping": 200.0,
         "dt_s": 0.016666666666666666,
-        "drive_lane": "FF",
+        "drive_lane": "noFF",
+        "solver_health": "unstable",
         "carrier": {
-          "travel_m": -56634.47060846095,
-          "err_max_mm": 204266417.23130524,
-          "err_plateau_mean_mm": 105332802.87176983,
-          "err_settle_mm": 96201212.07070181,
-          "err_ref_max_mm": 0.1625455506646116,
-          "err_peak_time_s": 6.516666666666667
+          "travel_m": 186447.36799342427,
+          "err_max_mm": 196413409.67937058,
+          "err_plateau_mean_mm": 124876878.08114031,
+          "err_settle_mm": 118609642.6944614,
+          "err_ref_max_mm": 37.38684698759131,
+          "err_peak_time_s": 1.8666666666666667
         },
         "payload": {
-          "travel_m": 0.016475670519359692,
-          "lag_mm": -56634487.08413147,
+          "travel_m": 0.08931088726639254,
+          "lag_mm": 186447278.682537,
+          "final_z_m": 0.05308654921427144,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "solver_health": "unstable",
+        "carrier": {
+          "travel_m": 127845.51311034343,
+          "err_max_mm": 204996377.97658318,
+          "err_plateau_mean_mm": 98216531.18646832,
+          "err_settle_mm": 89667960.69903952,
+          "err_ref_max_mm": 0.1625455506646116,
+          "err_peak_time_s": 4.3
+        },
+        "payload": {
+          "travel_m": 0.016471777935976217,
+          "lag_mm": 127845496.63856548,
           "final_z_m": 0.05312164790190552,
           "riding": false,
           "delivery_ok": false
@@ -54,19 +77,64 @@
         "stiffness": 100000.0,
         "damping": 632.4555320336759,
         "dt_s": 0.016666666666666666,
-        "drive_lane": "FF",
+        "drive_lane": "noFF",
+        "solver_health": "unstable",
         "carrier": {
-          "travel_m": 81800.73715520126,
-          "err_max_mm": 861428253.5560089,
-          "err_plateau_mean_mm": 284742804.4183129,
-          "err_settle_mm": 186443067.85377055,
-          "err_ref_max_mm": 0.015839386809388643,
-          "err_peak_time_s": 1.6166666666666667
+          "travel_m": -551254.460677468,
+          "err_max_mm": 868703395.0446248,
+          "err_plateau_mean_mm": 284742520.6917568,
+          "err_settle_mm": 258906948.44216004,
+          "err_ref_max_mm": 11.836328553452452,
+          "err_peak_time_s": 6.566666666666666
         },
         "payload": {
           "travel_m": -8.966098696827629e-12,
-          "lag_mm": 81800737.15520127,
+          "lag_mm": -551254460.677468,
           "final_z_m": 0.0531446864847141,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "solver_health": "unstable",
+        "carrier": {
+          "travel_m": -59865.62974819966,
+          "err_max_mm": 999995470.9504652,
+          "err_plateau_mean_mm": 185916751.19149908,
+          "err_settle_mm": 138888877.777778,
+          "err_ref_max_mm": 0.015839386809388643,
+          "err_peak_time_s": 5.366666666666666
+        },
+        "payload": {
+          "travel_m": 8.9661368607441e-12,
+          "lag_mm": -59865629.748199664,
+          "final_z_m": 0.05314468648471405,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "solver_health": "unstable",
+        "carrier": {
+          "travel_m": -11972.359239100297,
+          "err_max_mm": 431440463.6689605,
+          "err_plateau_mean_mm": 195603962.2495595,
+          "err_settle_mm": 200718753.6129457,
+          "err_ref_max_mm": null,
+          "err_peak_time_s": 7.883333333333333
+        },
+        "payload": {
+          "travel_m": -8.966518499908815e-12,
+          "lag_mm": -11972359.239100287,
+          "final_z_m": 0.0531446864847137,
           "riding": false,
           "delivery_ok": false
         }
@@ -76,18 +144,19 @@
         "damping": 2000.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "solver_health": "unstable",
         "carrier": {
-          "travel_m": -11914.17174418331,
-          "err_max_mm": 431383297.0072877,
-          "err_plateau_mean_mm": 195603721.13846946,
-          "err_settle_mm": 200718559.16851825,
+          "travel_m": 381111.9773867393,
+          "err_max_mm": 291820744.5303665,
+          "err_plateau_mean_mm": 139758972.05679926,
+          "err_settle_mm": 139129502.56281072,
           "err_ref_max_mm": null,
-          "err_peak_time_s": 7.883333333333333
+          "err_peak_time_s": 0.7333333333333333
         },
         "payload": {
-          "travel_m": -8.966518499908815e-12,
-          "lag_mm": -11914171.7441833,
-          "final_z_m": 0.0531446864847137,
+          "travel_m": 8.966494213780152e-12,
+          "lag_mm": 381111977.38673925,
+          "final_z_m": 0.053144686484713724,
           "riding": false,
           "delivery_ok": false
         }
@@ -96,7 +165,8 @@
         "stiffness": 10000000.0,
         "damping": 6324.555320336759,
         "dt_s": 0.016666666666666666,
-        "drive_lane": "FF",
+        "drive_lane": "noFF",
+        "solver_health": "unstable",
         "carrier": {
           "travel_m": 9443.88536442694,
           "err_max_mm": 806235577.4588015,
@@ -109,6 +179,28 @@
           "travel_m": 8.966477625486913e-12,
           "lag_mm": 9443885.364426931,
           "final_z_m": 0.05314468648471355,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "solver_health": "unstable",
+        "carrier": {
+          "travel_m": 155191.86474556118,
+          "err_max_mm": 834569960.1284921,
+          "err_plateau_mean_mm": 335947290.49123394,
+          "err_settle_mm": 335098940.6677345,
+          "err_ref_max_mm": null,
+          "err_peak_time_s": 2.5833333333333335
+        },
+        "payload": {
+          "travel_m": -8.966584419400903e-12,
+          "lag_mm": 155191864.74556118,
+          "final_z_m": 0.053144686484713745,
           "riding": false,
           "delivery_ok": false
         }

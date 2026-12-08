@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "40882e69c65fd698826765ce59184fe7f7a9fcd9",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:20:50.535902+00:00",
+  "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
+  "image": "unspecified",
+  "timestamp_utc": "2026-12-08T02:08:17.814950+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -33,7 +33,33 @@
         "stiffness": 10000.0,
         "damping": 200.0,
         "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "steady_lag_mm": -149928670.81087592,
+          "max_lag_mm": 202889359.59486774,
+          "predicted_lag_mm": 8.0
+        },
+        "cube": {
+          "steady_lag_mm": -149928670.81087592,
+          "max_lag_mm": 202889359.59486774,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 91305871.44955723,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.4905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561295
+        },
+        "solver_health": "unstable"
+      },
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "stable": false,
         "control": {
           "steady_lag_mm": -16694427.379686866,
           "max_lag_mm": 204970705.92723167,
@@ -49,14 +75,41 @@
           "contact_frames": 0,
           "displacement_m": 0,
           "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561292
+        },
+        "solver_health": "unstable"
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "steady_lag_mm": -96522540.42241244,
+          "max_lag_mm": 759425389.2765964,
+          "predicted_lag_mm": 2.529822128134703
+        },
+        "cube": {
+          "steady_lag_mm": -96522540.42241244,
+          "max_lag_mm": 759425389.2765964,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 142383525.80643022,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.04905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
           "final_z_m": 0.14997142905561295
-        }
+        },
+        "solver_health": "unstable"
       },
       {
         "stiffness": 100000.0,
         "damping": 632.4555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "stable": false,
         "control": {
           "steady_lag_mm": -49349897.18831904,
           "max_lag_mm": 1000000760.0914215,
@@ -72,14 +125,41 @@
           "contact_frames": 0,
           "displacement_m": 0,
           "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561292
+        },
+        "solver_health": "unstable"
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "steady_lag_mm": 52710205.27195526,
+          "max_lag_mm": 1000000293.3450575,
+          "predicted_lag_mm": 0.8
+        },
+        "cube": {
+          "steady_lag_mm": 52710205.27195526,
+          "max_lag_mm": 1000000293.3450575,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 220597331.55447608,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.004905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
           "final_z_m": 0.14997142905561295
-        }
+        },
+        "solver_health": "unstable"
       },
       {
         "stiffness": 1000000.0,
         "damping": 2000.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "stable": false,
         "control": {
           "steady_lag_mm": -52208523.84321655,
           "max_lag_mm": 787918735.2558248,
@@ -95,14 +175,41 @@
           "contact_frames": 0,
           "displacement_m": 0,
           "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14997142905561292
+        },
+        "solver_health": "unstable"
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "steady_lag_mm": 722224237.6666666,
+          "max_lag_mm": 1000002000.2222221,
+          "predicted_lag_mm": 0.25298221281347033
+        },
+        "cube": {
+          "steady_lag_mm": 722224237.6666666,
+          "max_lag_mm": 1000002000.2222221,
+          "max_contact_lag_mm": 0,
+          "settle_lag_mm": 711111102.288889,
+          "contact_backoff_mm": 0.0,
+          "predicted_backoff_mm": 0.0004905,
+          "contact_frames": 0,
+          "displacement_m": 0,
+          "peak_speed_mps": 0.16349999346000002,
           "final_z_m": 0.14997142905561295
-        }
+        },
+        "solver_health": "unstable"
       },
       {
         "stiffness": 10000000.0,
         "damping": 6324.555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "stable": false,
         "control": {
           "steady_lag_mm": -233486241.22289,
           "max_lag_mm": 281019938.09288913,
@@ -118,8 +225,9 @@
           "contact_frames": 0,
           "displacement_m": 0,
           "peak_speed_mps": 0.16349999346000002,
-          "final_z_m": 0.14997142905561295
-        }
+          "final_z_m": 0.14997142905561292
+        },
+        "solver_health": "unstable"
       }
     ],
     "backoff_loglog_slope": {

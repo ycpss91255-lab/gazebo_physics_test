@@ -22,6 +22,8 @@ def result(item):
 def test_missing_prescribed_case_fails(item, path):
     record = result(item)
     data = record["measurements"]
+    original = laws.grade(item, record["params"], data, "gazebo")
+    assert all(check["pass"] is not False for check in original)
     rows = data
     for key in path.split("."):
         rows = rows[int(key)] if isinstance(rows, list) else rows[key]
@@ -64,3 +66,12 @@ def test_isaac_adapter_supplies_original_geometry_and_si_gains(item):
     from tools.isaac_adapter import adapt
 
     assert adapt(item)["pass"]
+
+
+def test_visual_grade_uses_segment_edges_and_derives_steady_window():
+    record = result("D1-viz")
+    data = record["measurements"]
+    frame = next(row for row in data["frames"] if row["k"] == 1e4 and 0.5 < row["t_s"] < 1.9)
+    frame.update(steady=False, plate_edge_px=frame["marker_edge_px"])
+    checks = laws.grade("D1-viz", record["params"], data, "gazebo")
+    assert any(check["id"].startswith("gap_") and check["pass"] is False for check in checks)

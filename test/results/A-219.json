@@ -8,18 +8,19 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_drive_limits.py",
-  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T00:19:45.446088+00:00",
+  "git_sha": "cf16203b95eb43143bbb2e470ad7182ff08d9f9c",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:07:20.973920+00:00",
   "params": {
     "gravity": 9.81,
+    "isaac_matched": false,
     "dt_s": 0.001,
     "steps": 10000,
     "sim_time_s": 10,
     "stiffness_N_per_m": 100000,
     "mass_kg": 10,
     "target_velocity_mps": 0,
-    "applied_force_method": "JointForceCmd clipped to native SDF limit"
+    "applied_force_method": "m * (delta_v / dt + g), using free travel or steady hold away from stops"
   },
   "measurements": {
     "effort_clamp": {
@@ -31,6 +32,9 @@
           "settled_position_m": 0.4990189999999997,
           "droop_mm": 0.9810000000002872,
           "applied_drive_force_N": 98.10000000000001,
+          "effort_inference_samples": 999,
+          "effort_cap_evaluated": true,
+          "effort_source": "free_travel_acceleration",
           "requested_drive_force_N": 98.10000000000001,
           "held_target": true,
           "stalled_at_lower_limit": false
@@ -41,6 +45,9 @@
           "settled_position_m": 0.4990189999999997,
           "droop_mm": 0.9810000000002872,
           "applied_drive_force_N": 98.10000000000001,
+          "effort_inference_samples": 999,
+          "effort_cap_evaluated": true,
+          "effort_source": "free_travel_acceleration",
           "requested_drive_force_N": 98.10000000000001,
           "held_target": true,
           "stalled_at_lower_limit": false
@@ -50,7 +57,10 @@
           "max_force_vs_load": 0.49999999999999994,
           "settled_position_m": -2.000000000000005,
           "droop_mm": 2500.000000000005,
-          "applied_drive_force_N": 49.05,
+          "applied_drive_force_N": 49.05000000000044,
+          "effort_inference_samples": 899,
+          "effort_cap_evaluated": true,
+          "effort_source": "free_travel_acceleration",
           "requested_drive_force_N": 250000.00000000052,
           "held_target": false,
           "stalled_at_lower_limit": true
@@ -99,6 +109,13 @@
       "pass": true
     },
     {
+      "id": "effort_source_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "drive_force_0",
       "predicted": 98.10000000000001,
       "observed": 98.10000000000001,
@@ -120,6 +137,13 @@
       "pass": true
     },
     {
+      "id": "effort_source_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "drive_force_1",
       "predicted": 98.10000000000001,
       "observed": 98.10000000000001,
@@ -137,9 +161,16 @@
       "pass": true
     },
     {
+      "id": "effort_source_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "drive_force_2",
       "predicted": 49.05,
-      "observed": 49.05,
+      "observed": 49.05000000000044,
       "tolerance": "rel 0.01",
       "pass": true
     },

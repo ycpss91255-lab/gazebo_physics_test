@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_visual_metric_acceptance.py",
-  "git_sha": "8976dc37eeff58790d3adb96c6f45a451747303a",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:02:42.224347+00:00",
+  "git_sha": "cf16203b95eb43143bbb2e470ad7182ff08d9f9c",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:07:42.185824+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -33,7 +33,8 @@
         "ndc": [
           -0.02837966640782542,
           -0.0856451430029232
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "mast",
@@ -42,7 +43,8 @@
         "ndc": [
           0.010775999906259034,
           0.047814494844356785
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "fork_left",
@@ -51,7 +53,8 @@
         "ndc": [
           0.028177355547307433,
           -0.16562917258529633
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "fork_right",
@@ -60,7 +63,8 @@
         "ndc": [
           0.054504170647008396,
           -0.1437475512729398
-        ]
+        ],
+        "solver_health": "ok"
       }
     ],
     "frame": {

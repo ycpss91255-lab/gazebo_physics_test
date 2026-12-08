@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_traj_tracking.py",
-  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:19:35.774526+00:00",
+  "git_sha": "94d24f2eccb94910377f3d2f3f6450442275cd68",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:06:12.968946+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -29,6 +29,7 @@
         "D": 810.2846845413956,
         "zeta": 7.569397566060481,
         "dt_s": 0.016666666666666666,
+        "solver_health": "ok",
         "step": {
           "settled_rad": 0.5,
           "steady_state_error_rad": 0.0,
@@ -56,6 +57,7 @@
         "D": 2562.3451563018375,
         "zeta": 7.56939756606048,
         "dt_s": 0.016666666666666666,
+        "solver_health": "ok",
         "step": {
           "settled_rad": 0.5,
           "steady_state_error_rad": 0.0,
@@ -83,6 +85,7 @@
         "D": 8102.846845413956,
         "zeta": 7.569397566060481,
         "dt_s": 0.016666666666666666,
+        "solver_health": "ok",
         "step": {
           "settled_rad": 0.5,
           "steady_state_error_rad": 0.0,

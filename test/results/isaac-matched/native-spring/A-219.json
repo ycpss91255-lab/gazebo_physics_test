@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_drive_limits.py",
-  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:19:38.213261+00:00",
+  "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:08:49.112639+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -34,10 +34,13 @@
           "settled_position_m": 0.499019,
           "droop_mm": 0.9810000000000096,
           "applied_drive_force_N": null,
+          "solver_health": "ok",
+          "effort_inference_samples": 59,
+          "effort_cap_evaluated": false,
+          "effort_source": null,
           "requested_drive_force_N": null,
           "held_target": true,
-          "stalled_at_lower_limit": false,
-          "effort_cap_evaluated": false
+          "stalled_at_lower_limit": false
         },
         {
           "max_force_N": 117.72,
@@ -45,10 +48,13 @@
           "settled_position_m": 0.499019,
           "droop_mm": 0.9810000000000096,
           "applied_drive_force_N": null,
+          "solver_health": "ok",
+          "effort_inference_samples": 59,
+          "effort_cap_evaluated": false,
+          "effort_source": null,
           "requested_drive_force_N": null,
           "held_target": true,
-          "stalled_at_lower_limit": false,
-          "effort_cap_evaluated": false
+          "stalled_at_lower_limit": false
         }
       ]
     },
