@@ -234,6 +234,14 @@ def a216(isaac_matched=False, matched_drive=None):
             [], ["Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."])
 
 
+def infer_drive_effort(rows, dt, mass):
+    """Infer actuator effort from acceleration away from either mechanical stop."""
+    samples = [mass * ((current[1] - previous[1]) / dt + laws.G)
+               for previous, current in zip(rows, rows[1:])
+               if max(abs(previous[0]), abs(current[0])) < 1.99]
+    return (mean(samples) if samples else None), len(samples)
+
+
 def a219(isaac_matched=False, matched_drive=None):
     native = matched_drive == "native-spring"
     world = World(1/60 if isaac_matched else .001, 10, matched_drive=matched_drive)
@@ -255,11 +263,13 @@ def a219(isaac_matched=False, matched_drive=None):
     for i, (cap, values) in enumerate(zip(caps, samples)):
         q = values[-1][0]
         droop = (0.5 - q) * 1000
-        applied = mean(abs(row[3]) for row in values[-round(1/world.dt):])
+        window = values[-round(1/world.dt):] if abs(q - .5) < .05 else values
+        applied, sample_count = infer_drive_effort(window, world.dt, mass)
         held = abs(q - 0.5) < 0.05
         stalled = abs(q + 2) <= 0.005
         points.append(dict(max_force_N=cap, max_force_vs_load=cap / (mass * laws.G),
                            settled_position_m=q, droop_mm=droop, applied_drive_force_N=applied,
+                           effort_inference_samples=sample_count, effort_cap_evaluated=not native,
                            requested_drive_force_N=mean(abs(row[2]) for row in values[-round(1/world.dt):]),
                            held_target=held, stalled_at_lower_limit=stalled))
         if native:
@@ -275,7 +285,7 @@ def a219(isaac_matched=False, matched_drive=None):
     return (dict(isaac_matched=isaac_matched, dt_s=world.dt, steps=world.steps, sim_time_s=10, stiffness_N_per_m=k,
                  mass_kg=mass, target_velocity_mps=0,
                  applied_force_method=("Passive spring equilibrium only; SDF effort caps constrain commanded force"
-                                       if native else "JointForceCmd clipped to native SDF limit")),
+                                       if native else "m * (delta_v / dt + g), using free travel or steady hold away from stops")),
             dict(effort_clamp=dict(predicted_droop_when_held_mm=predicted, points=points),
                  velocity_clamp=dict(supported=limited, reason=None if limited else
                                      f"DART force mode measured {low:.6g} vs {high:.6g} m/s",

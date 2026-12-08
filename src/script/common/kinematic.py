@@ -41,20 +41,23 @@ def carry_measure(cases, warmup, duration, dt=DT, damping=0):
                             payload_carried=last[cube][2] > 0.45, payload_final_z_m=last[cube][2],
                             plate_travel_m=plate_travel, payload_travel_m=payload_travel,
                             lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu))
+        trace = carry_trace(moving, plate, dt)
+        pitch = trace["max_abs_payload_pitch_deg"]
+        result.update(travel_history=trace, max_abs_payload_pitch_deg=pitch,
+                      max_payload_pitch_deg=pitch, regime="tip" if pitch > 10 else "slide")
         if recipe == "teleport":
-            trace = teleport_history(moving, plate, dt)
-            result.update(travel_history=trace,
+            result.update(
                           payload_supported_displacement_m=trace["max_abs_payload_travel_with_full_footprint_m"])
         results.append(result)
     return results
 
 
-def teleport_history(samples, plate_index, dt):
+def carry_trace(samples, plate_index, dt):
     """Track horizontal transfer on the top and the subsequent edge and fall events."""
     payload_index = plate_index + 1
     baseline = samples[0][2]
     checkpoints = {}
-    peak_under_support = peak_full_footprint = peak_plate_speed = 0
+    peak_under_support = peak_full_footprint = peak_plate_speed = peak_pitch = 0
     for step, _, bodies in samples:
         plate, cube = bodies[plate_index], bodies[payload_index]
         peak_plate_speed = max(peak_plate_speed, plate[7])
@@ -64,8 +67,12 @@ def teleport_history(samples, plate_index, dt):
                       plate_reports_payload_contact=bool(plate[8]),
                       payload_vx_mps=cube[9] if len(cube) > 9 else None,
                       payload_vz_mps=cube[10] if len(cube) > 10 else None,
-                      payload_pitch_deg=math.degrees(math.asin(max(-1, min(1,
-                          2 * (cube[3] * cube[5] - cube[6] * cube[4]))))))
+                      payload_pitch_deg=math.degrees(math.atan2(
+                          2 * (cube[3] * cube[5] - cube[6] * cube[4]),
+                          1 - 2 * (cube[4]**2 + cube[5]**2))))
+        peak_pitch = max(peak_pitch, abs(sample["payload_pitch_deg"]))
+        if sample["plate_reports_payload_contact"]:
+            checkpoints["last_top_contact"] = sample
         if plate[0] - cube[0] > CARRIER_HALF_LENGTH_M - PAYLOAD_HALF_WIDTH_M:
             checkpoints.setdefault("trailing_edge_overhang", sample)
         if "trailing_edge_overhang" not in checkpoints:
@@ -81,7 +88,11 @@ def teleport_history(samples, plate_index, dt):
             peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
     return dict(max_abs_supported_payload_travel_m=peak_under_support,
                 max_abs_payload_travel_with_full_footprint_m=peak_full_footprint,
-                plate_max_reported_speed_mps=peak_plate_speed, **checkpoints, end=sample)
+                plate_max_reported_speed_mps=peak_plate_speed, max_abs_payload_pitch_deg=peak_pitch,
+                **checkpoints, end=sample)
+
+
+teleport_history = carry_trace
 
 
 def p0():

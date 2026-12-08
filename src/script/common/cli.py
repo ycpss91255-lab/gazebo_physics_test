@@ -14,7 +14,7 @@ DRIVE_ITEMS = frozenset(("A-212", "A-227", "A-216", "A-219", "C-229", "D1", "D2"
 
 
 def matched_variant(item, matched, requested):
-    return requested if matched and item in DRIVE_ITEMS else None
+    return (requested or "native-spring") if matched and item in DRIVE_ITEMS else None
 
 
 def execute(item, driver, measure, out, *, matched_drive=None):

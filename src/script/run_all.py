@@ -53,7 +53,8 @@ def main():
             continue
         options = {"matched_drive": variant} if variant else {}
         experiment = partial(measure, isaac_matched=True, **options) if matched else measure
-        results.append(execute(item, driver, experiment, out / f"{item.lstrip('#')}.json", matched_drive=variant))
+        directory = out / variant if variant and not args.out_dir and not args.matched_drive else out
+        results.append(execute(item, driver, experiment, directory / f"{item.lstrip('#')}.json", matched_drive=variant))
     return 0 if all(results) else 1
 
 
