@@ -1,0 +1,222 @@
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <memory>
+#include <string>
+#include <vector>
+
+#include <boost/property_tree/json_parser.hpp>
+#include <gz/msgs/image.pb.h>
+#include <gz/plugin/Register.hh>
+#include <gz/transport/Node.hh>
+#include <gz/sim/Link.hh>
+#include <gz/sim/Model.hh>
+#include <gz/sim/System.hh>
+#include <gz/sim/components/Collision.hh>
+#include <gz/sim/components/ContactSensorData.hh>
+#include <gz/sim/components/JointForceCmd.hh>
+#include <gz/sim/components/JointPosition.hh>
+#include <gz/sim/components/JointVelocity.hh>
+#include <gz/sim/components/JointVelocityCmd.hh>
+#include <gz/sim/components/LinearVelocityCmd.hh>
+#include <gz/sim/components/AngularVelocityCmd.hh>
+#include <gz/sim/components/Model.hh>
+#include <gz/sim/components/Name.hh>
+#include <gz/sim/components/ParentEntity.hh>
+#include <gz/sim/components/PoseCmd.hh>
+
+namespace physics_test {
+using boost::property_tree::ptree;
+using namespace gz::sim;
+namespace c = gz::sim::components;
+
+struct Profile {
+  explicit Profile(const ptree &data)
+      : offset(data.get<double>("offset")), start(data.get("start", 0.0)),
+        duration(data.get("duration", 1e9)), speed(data.get("speed", 0.0)),
+        amplitude(data.get("amplitude", 0.0)), omega(data.get("omega", 0.0)),
+        step(data.get("step", 0.0)), end(data.get("end", 1e9)) {
+    if (const auto segment = data.get_child_optional("next"))
+      next = std::make_unique<Profile>(*segment);
+  }
+
+  double At(double time) const {
+    if (time >= end) return next ? next->At(time) : offset;
+    if (time < start) return offset;
+    const double local = time - start;
+    return offset + step + speed * std::min(local, duration) +
+           amplitude * std::sin(omega * local);
+  }
+
+  double offset, start, duration, speed, amplitude, omega, step, end;
+  std::unique_ptr<Profile> next;
+};
+
+struct Joint {
+  Entity entity;
+  Profile target;
+  std::string mode;
+  double stiffness, damping, targetVelocity, load, effort;
+  double requested = 0;
+  double applied = 0;
+};
+
+struct Body {
+  Entity model, link, collision;
+  std::string mode;
+  std::vector<Profile> motion;
+  Entity partner;
+};
+
+template<class Component, class Data>
+void Set(EntityComponentManager &ecm, Entity entity, const Data &value) {
+  ecm.SetComponentData<Component>(entity, value);
+}
+
+template<class Component>
+double Read(const EntityComponentManager &ecm, Entity entity) {
+  const auto *component = ecm.Component<Component>(entity);
+  return component && !component->Data().empty() ? component->Data()[0] : 0;
+}
+
+class Probe final : public System, public ISystemConfigure,
+                    public ISystemPreUpdate, public ISystemPostUpdate {
+ public:
+  void Configure(const Entity &world, const std::shared_ptr<const sdf::Element> &sdf,
+                 EntityComponentManager &, EventManager &) override {
+    this->world = world;
+    read_json(sdf->Get<std::string>("spec"), spec);
+    out.open(spec.get<std::string>("out"));
+    out << std::setprecision(17);
+    dt = spec.get<double>("dt");
+    if (const auto topic = spec.get_optional<std::string>("camera_topic")) {
+      // A transport connection keeps the camera active so its SDF frame saver runs.
+      std::function<void(const gz::msgs::Image &)> subscriber = [](const gz::msgs::Image &) {};
+      camera.Subscribe(*topic, subscriber);
+    }
+  }
+
+  void Resolve(EntityComponentManager &ecm) {
+    auto getModel = [&](const std::string &name) {
+      return Model(ecm.EntityByComponents(c::Model(), c::Name(name), c::ParentEntity(world)));
+    };
+    for (const auto &entry : spec.get_child("joints")) {
+      const auto &data = entry.second;
+      const auto entity = getModel(data.get<std::string>("model"))
+                              .JointByName(ecm, data.get<std::string>("joint"));
+      if (entity == kNullEntity) throw std::runtime_error("probe joint not found");
+      ecm.CreateComponent(entity, c::JointPosition());
+      ecm.CreateComponent(entity, c::JointVelocity());
+      joints.push_back({entity, Profile(data.get_child("target")),
+                        data.get<std::string>("mode"), data.get("k", 0.0),
+                        data.get("d", 0.0), data.get("target_velocity", 0.0),
+                        data.get("load", 0.0), data.get("effort", 1e9)});
+    }
+    for (const auto &entry : spec.get_child("bodies")) {
+      const auto &data = entry.second;
+      const auto model = getModel(data.get<std::string>("model"));
+      const auto link = model.LinkByName(ecm, "body");
+      if (link == kNullEntity) throw std::runtime_error("probe body not found");
+      Link(link).EnableVelocityChecks(ecm);
+      const auto collision = ecm.EntityByComponents(c::Collision(), c::ParentEntity(link));
+      Body body{model.Entity(), link, collision, data.get("mode", std::string()),
+                {}, kNullEntity};
+      if (const auto motion = data.get_child_optional("motion"))
+        for (const auto &axis : *motion) body.motion.emplace_back(axis.second);
+      if (const auto partner = data.get_optional<std::string>("partner")) {
+        const auto partnerLink = getModel(*partner).LinkByName(ecm, "body");
+        body.partner = ecm.EntityByComponents(c::Collision(), c::ParentEntity(partnerLink));
+        ecm.CreateComponent(collision, c::ContactSensorData());
+      }
+      bodies.push_back(std::move(body));
+    }
+  }
+
+  void PreUpdate(const UpdateInfo &info, EntityComponentManager &ecm) override {
+    if (info.paused) return;
+    if (!resolved) {
+      Resolve(ecm);
+      resolved = true;
+    }
+    const double time = dt * info.iterations;
+    for (auto &joint : joints) {
+      const double position = Read<c::JointPosition>(ecm, joint.entity);
+      if (joint.mode == "servo") {
+        const double speed = (joint.target.At(time) - position) / dt;
+        Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
+      } else {
+        const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
+        joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
+                          joint.damping * (joint.targetVelocity - velocity) + joint.load;
+        joint.applied = std::clamp(joint.requested, -joint.effort, joint.effort);
+        // DART applies the SDF joint effort limit itself.
+        Set<c::JointForceCmd>(ecm, joint.entity, std::vector<double>{joint.requested});
+      }
+    }
+    for (const auto &body : bodies) {
+      if (body.motion.empty()) continue;
+      const double sample = body.mode == "teleport" ? time : time - dt;
+      const auto &motion = body.motion;
+      const gz::math::Pose3d pose(motion[0].At(sample), motion[1].At(sample),
+                                 motion[2].At(sample), 0, 0, motion[3].At(sample));
+      Set<c::WorldPoseCmd>(ecm, body.model, pose);
+      if (body.mode == "overwrite") {
+        const auto rate = [&](int axis) { return (motion[axis].At(time) - motion[axis].At(sample)) / dt; };
+        // Physics converts link-frame commands using the current ECM link rotation.
+        // The finite differences above describe velocities in world coordinates.
+        const auto rotation = Link(body.link).WorldPose(ecm).value().Rot();
+        Set<c::LinearVelocityCmd>(ecm, body.link,
+            rotation.RotateVectorReverse(gz::math::Vector3d(rate(0), rate(1), rate(2))));
+        Set<c::AngularVelocityCmd>(ecm, body.link,
+            rotation.RotateVectorReverse(gz::math::Vector3d(0, 0, rate(3))));
+      }
+    }
+  }
+
+  void PostUpdate(const UpdateInfo &info, const EntityComponentManager &ecm) override {
+    if (info.paused) return;
+    out << '[' << info.iterations << ",[";
+    const char *separator = "";
+    for (const auto &joint : joints) {
+      out << separator << '[' << Read<c::JointPosition>(ecm, joint.entity) << ','
+          << Read<c::JointVelocity>(ecm, joint.entity) << ',' << joint.requested << ','
+          << joint.applied << ']';
+      separator = ",";
+    }
+    out << "],[";
+    separator = "";
+    for (const auto &body : bodies) {
+      const Link link(body.link);
+      const auto pose = link.WorldPose(ecm).value();
+      const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
+      bool touching = false;
+      if (const auto *contacts = ecm.Component<c::ContactSensorData>(body.collision)) {
+        for (const auto &contact : contacts->Data().contact()) {
+          touching |= contact.collision1().id() == body.partner ||
+                      contact.collision2().id() == body.partner;
+        }
+      }
+      out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
+          << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
+          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ']';
+      separator = ",";
+    }
+    out << "]]\n";
+  }
+
+ private:
+  std::vector<Joint> joints;
+  std::vector<Body> bodies;
+  std::ofstream out;
+  double dt = 0;
+  gz::transport::Node camera;
+  ptree spec;
+  Entity world = kNullEntity;
+  bool resolved = false;
+};
+}  // namespace physics_test
+
+GZ_ADD_PLUGIN(physics_test::Probe, gz::sim::System, physics_test::Probe::ISystemConfigure,
+              physics_test::Probe::ISystemPreUpdate, physics_test::Probe::ISystemPostUpdate)

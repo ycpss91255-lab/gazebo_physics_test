@@ -1,0 +1,1102 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-218",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_carry_speed_limit.py",
+  "git_sha": "b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T00:35:46.430522+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 6000,
+    "sim_time_s": 6,
+    "warmup_s": 1,
+    "half_length_m": 1.1,
+    "velocity_recipe": "free_link_state_overwrite",
+    "carrier_mass_kg": 1000000.0,
+    "carrier_diagonal_inertia_kg_m2": 100000.0
+  },
+  "measurements": {
+    "half_length_m": 1.1,
+    "dt_s": 0.001,
+    "pairs": [
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 0.18,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999892083373,
+        "plate_travel_m": 0.8999999999999999,
+        "payload_travel_m": 0.8918329327708264,
+        "lag_m": 0.008167067229173486,
+        "predicted_slip_m": 0.008256880733944953
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999891269614,
+        "plate_travel_m": 3,
+        "payload_travel_m": 2.90855672913075,
+        "lag_m": 0.09144327086925008,
+        "predicted_slip_m": 0.09174311926605504
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.2,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999878922023,
+        "plate_travel_m": 6,
+        "payload_travel_m": 5.633627304312313,
+        "lag_m": 0.36637269568768716,
+        "predicted_slip_m": 0.36697247706422015
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.765955549,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999830264711,
+        "plate_travel_m": 8.829777745000001,
+        "payload_travel_m": 8.035910745219079,
+        "lag_m": 0.7938669997809225,
+        "predicted_slip_m": 0.7947500002660274
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999825354718,
+        "plate_travel_m": 9,
+        "payload_travel_m": 8.175211788971405,
+        "lag_m": 0.8247882110285953,
+        "predicted_slip_m": 0.8256880733944953
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.869835287,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999814373369,
+        "plate_travel_m": 9.349176435,
+        "payload_travel_m": 8.459111451489475,
+        "lag_m": 0.8900649835105252,
+        "predicted_slip_m": 0.8910000001300641
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.973715025,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999793904083,
+        "plate_travel_m": 9.868575125,
+        "payload_travel_m": 8.88079755218656,
+        "lag_m": 0.9877775728134388,
+        "predicted_slip_m": 0.9927499999772553
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 2.077594763,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999975633344847,
+        "plate_travel_m": 10.387973815,
+        "payload_travel_m": 1.470134453865016,
+        "lag_m": 8.917839361134984,
+        "predicted_slip_m": 1.0999999998076009
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 2.181474501,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999995974399523,
+        "plate_travel_m": 10.907372505,
+        "payload_travel_m": 1.6156868313817263,
+        "lag_m": 9.291685673618273,
+        "predicted_slip_m": 1.2127499996211002
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 2.285354239,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999833242015817,
+        "plate_travel_m": 11.426771195,
+        "payload_travel_m": 0.9178646737046076,
+        "lag_m": 10.508906521295392,
+        "predicted_slip_m": 1.3309999994177546
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 2.4,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999995869886363,
+        "plate_travel_m": 12,
+        "payload_travel_m": 0.7808284688994979,
+        "lag_m": 11.219171531100502,
+        "predicted_slip_m": 1.4678899082568806
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 3.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999981219848765,
+        "plate_travel_m": 15,
+        "payload_travel_m": 0.6823483134452755,
+        "lag_m": 14.317651686554724,
+        "predicted_slip_m": 2.2935779816513757
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 3.6,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996816313445,
+        "plate_travel_m": 18,
+        "payload_travel_m": 0.648105684931193,
+        "lag_m": 17.351894315068808,
+        "predicted_slip_m": 3.3027522935779814
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 4.5,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996818214414,
+        "plate_travel_m": 22.5,
+        "payload_travel_m": 0.40121842336025204,
+        "lag_m": 22.098781576639748,
+        "predicted_slip_m": 5.160550458715596
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 6.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996861607137,
+        "plate_travel_m": 30,
+        "payload_travel_m": 0.2372674330191395,
+        "lag_m": 29.762732566980862,
+        "predicted_slip_m": 9.174311926605503
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 12.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.099999968662778,
+        "plate_travel_m": 60,
+        "payload_travel_m": 0.0838051108762582,
+        "lag_m": 59.916194889123744,
+        "predicted_slip_m": 36.69724770642201
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 0.18,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999892088903,
+        "plate_travel_m": 0.8999999999999999,
+        "payload_travel_m": 0.8967867313135445,
+        "lag_m": 0.0032132686864554394,
+        "predicted_slip_m": 0.0033027522935779813
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999891959952,
+        "plate_travel_m": 3,
+        "payload_travel_m": 2.9636022172992478,
+        "lag_m": 0.036397782700752224,
+        "predicted_slip_m": 0.03669724770642201
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 1.2,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999889993378,
+        "plate_travel_m": 6,
+        "payload_travel_m": 5.853810457892718,
+        "lag_m": 0.1461895421072823,
+        "predicted_slip_m": 0.14678899082568805
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999881447212,
+        "plate_travel_m": 9,
+        "payload_travel_m": 8.67062474771553,
+        "lag_m": 0.3293752522844695,
+        "predicted_slip_m": 0.3302752293577982
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 2.4,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999858407707,
+        "plate_travel_m": 12,
+        "payload_travel_m": 11.41404367326054,
+        "lag_m": 0.5859563267394599,
+        "predicted_slip_m": 0.5871559633027522
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 2.79222089,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999830344576,
+        "plate_travel_m": 13.961104449999999,
+        "payload_travel_m": 13.16775036993137,
+        "lag_m": 0.7933540800686281,
+        "predicted_slip_m": 0.7947499998524353
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 2.956469178,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999814468184,
+        "plate_travel_m": 14.782345889999998,
+        "payload_travel_m": 13.89282401653916,
+        "lag_m": 0.8895218734608381,
+        "predicted_slip_m": 0.8910000000472982
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.0,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999815423777,
+        "plate_travel_m": 15,
+        "payload_travel_m": 14.084068607985403,
+        "lag_m": 0.9159313920145973,
+        "predicted_slip_m": 0.9174311926605504
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.120717466,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999977291259846,
+        "plate_travel_m": 15.60358733,
+        "payload_travel_m": 2.684852187864034,
+        "lag_m": 12.918735142135965,
+        "predicted_slip_m": 0.9927500002647768
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.284965753,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999975763179209,
+        "plate_travel_m": 16.424828765,
+        "payload_travel_m": 2.006008258157239,
+        "lag_m": 14.418820506842762,
+        "predicted_slip_m": 1.0999999998351535
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.449214041,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999977242503985,
+        "plate_travel_m": 17.246070205,
+        "payload_travel_m": 1.282154804416488,
+        "lag_m": 15.963915400583511,
+        "predicted_slip_m": 1.2127500000643778
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.6,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999913279313306,
+        "plate_travel_m": 18,
+        "payload_travel_m": 1.208949664024833,
+        "lag_m": 16.791050335975168,
+        "predicted_slip_m": 1.3211009174311927
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 3.613462329,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996691311024,
+        "plate_travel_m": 18.067311645,
+        "payload_travel_m": 1.1976262751149023,
+        "lag_m": 16.869685369885097,
+        "predicted_slip_m": 1.3310000003162183
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 4.5,
+        "payload_carried": false,
+        "payload_final_z_m": 0.0999998853765579,
+        "plate_travel_m": 22.5,
+        "payload_travel_m": 0.9022465041252313,
+        "lag_m": 21.59775349587477,
+        "predicted_slip_m": 2.0642201834862384
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 6.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999983631500602,
+        "plate_travel_m": 30,
+        "payload_travel_m": 0.6268596315866138,
+        "lag_m": 29.373140368413384,
+        "predicted_slip_m": 3.6697247706422016
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 12.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999983654482676,
+        "plate_travel_m": 60,
+        "payload_travel_m": 0.2613198663417148,
+        "lag_m": 59.738680133658285,
+        "predicted_slip_m": 14.678899082568806
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 0.18,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999892089676,
+        "plate_travel_m": 0.8999999999999999,
+        "payload_travel_m": 0.8984375114559795,
+        "lag_m": 0.0015624885440204128,
+        "predicted_slip_m": 0.0016513761467889907
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999892057956,
+        "plate_travel_m": 3,
+        "payload_travel_m": 2.981950712390808,
+        "lag_m": 0.018049287609192,
+        "predicted_slip_m": 0.018348623853211007
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 1.2,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999891570063,
+        "plate_travel_m": 6,
+        "payload_travel_m": 5.927204427862406,
+        "lag_m": 0.07279557213759436,
+        "predicted_slip_m": 0.07339449541284403
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": true,
+        "payload_final_z_m": 0.799999988944383,
+        "plate_travel_m": 9,
+        "payload_travel_m": 8.835761147076877,
+        "lag_m": 0.16423885292312335,
+        "predicted_slip_m": 0.1651376146788991
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 2.4,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999883703871,
+        "plate_travel_m": 12,
+        "payload_travel_m": 11.707620870150306,
+        "lag_m": 0.29237912984969405,
+        "predicted_slip_m": 0.2935779816513761
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 3.0,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999871582479,
+        "plate_travel_m": 15,
+        "payload_travel_m": 14.542783596808004,
+        "lag_m": 0.4572164031919961,
+        "predicted_slip_m": 0.4587155963302752
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 3.6,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999849519184,
+        "plate_travel_m": 18,
+        "payload_travel_m": 17.341249326469057,
+        "lag_m": 0.6587506735309425,
+        "predicted_slip_m": 0.6605504587155964
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 3.948796652,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999830434487,
+        "plate_travel_m": 19.74398326,
+        "payload_travel_m": 18.951206331032136,
+        "lag_m": 0.7927769289678643,
+        "predicted_slip_m": 0.7947499999412033
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 4.181078808,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999999814574972,
+        "plate_travel_m": 20.905394039999997,
+        "payload_travel_m": 20.016483657116904,
+        "lag_m": 0.8889103828830933,
+        "predicted_slip_m": 0.8909999999340824
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 4.413360964,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999990540995506,
+        "plate_travel_m": 22.066804819999998,
+        "payload_travel_m": 2.9116885316341143,
+        "lag_m": 19.155116288365882,
+        "predicted_slip_m": 0.9927499999265549
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 4.5,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999983618940146,
+        "plate_travel_m": 22.5,
+        "payload_travel_m": 2.920894487328379,
+        "lag_m": 19.57910551267162,
+        "predicted_slip_m": 1.0321100917431192
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 4.64564312,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999988139182242,
+        "plate_travel_m": 23.2282156,
+        "payload_travel_m": 1.9935468653936363,
+        "lag_m": 21.234668734606363,
+        "predicted_slip_m": 1.0999999999186203
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 4.877925276,
+        "payload_carried": false,
+        "payload_final_z_m": 0.0999997728738453,
+        "plate_travel_m": 24.38962638,
+        "payload_travel_m": 1.8732360566151145,
+        "lag_m": 22.516390323384886,
+        "predicted_slip_m": 1.212749999910279
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 5.110207432,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999975643842293,
+        "plate_travel_m": 25.55103716,
+        "payload_travel_m": 1.761938394319186,
+        "lag_m": 23.789098765680812,
+        "predicted_slip_m": 1.330999999901531
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 6.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.0999998363926675,
+        "plate_travel_m": 30,
+        "payload_travel_m": 1.3596741467978926,
+        "lag_m": 28.640325853202107,
+        "predicted_slip_m": 1.8348623853211008
+      },
+      {
+        "recipe": "velocity",
+        "mu": 1.0,
+        "commanded_velocity_mps": 12.0,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999991267699548,
+        "plate_travel_m": 60,
+        "payload_travel_m": 0.5321849789881986,
+        "lag_m": 59.4678150210118,
+        "predicted_slip_m": 7.339449541284403
+      }
+    ],
+    "thresholds": [
+      {
+        "mu": 0.2,
+        "predicted_v_crit_mps": 2.0775947631816942,
+        "carried_max_v": 1.973715025,
+        "failed_min_v": 2.077594763,
+        "bracket_contains_prediction_10pct": true
+      },
+      {
+        "mu": 0.5,
+        "predicted_v_crit_mps": 3.2849657532461434,
+        "carried_max_v": 3.0,
+        "failed_min_v": 3.120717466,
+        "bracket_contains_prediction_10pct": true
+      },
+      {
+        "mu": 1.0,
+        "predicted_v_crit_mps": 4.6456431201718456,
+        "carried_max_v": 4.181078808,
+        "failed_min_v": 4.413360964,
+        "bracket_contains_prediction_10pct": true
+      }
+    ],
+    "friction_monotonic": true,
+    "teleport_control": [
+      {
+        "recipe": "teleport",
+        "mu": 0.2,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999975584346828,
+        "plate_travel_m": 3,
+        "payload_travel_m": -0.0853322589893768,
+        "lag_m": 3.085332258989377,
+        "predicted_slip_m": 0.09174311926605504,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 2.501,
+            "plate_travel_m": 0.9005999999999998,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 2.795,
+            "plate_travel_m": 1.077,
+            "payload_travel_m": -0.008779326845257217,
+            "payload_z_m": 0.789987514151483,
+            "payload_speed_mps": 0.34543457201639843,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 3.161,
+            "plate_travel_m": 1.2966,
+            "payload_travel_m": -0.08599180969256982,
+            "payload_z_m": 0.10450898965643904,
+            "payload_speed_mps": 1.282414650110574,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 3,
+            "payload_travel_m": -0.0853322589893768,
+            "payload_z_m": 0.09999975584346828,
+            "payload_speed_mps": 3.3435770993971633e-06,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.028444086329792267,
+        "carried_by_teleport": false
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999983638522525,
+        "plate_travel_m": 9,
+        "payload_travel_m": 0.02964139790089357,
+        "lag_m": 8.970358602099106,
+        "predicted_slip_m": 0.8256880733944953,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 1.5010000000000001,
+            "plate_travel_m": 0.9018000000000003,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 1.6340000000000001,
+            "plate_travel_m": 1.1412000000000002,
+            "payload_travel_m": -0.0027034026314499684,
+            "payload_z_m": 0.7896529592057209,
+            "payload_speed_mps": 0.4296561570947411,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 1.997,
+            "plate_travel_m": 1.7946000000000002,
+            "payload_travel_m": 2.9578534491873365e-05,
+            "payload_z_m": 0.10480295116622176,
+            "payload_speed_mps": 1.007538091432605,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 9,
+            "payload_travel_m": 0.02964139790089357,
+            "payload_z_m": 0.09999983638522525,
+            "payload_speed_mps": 2.1971162055236022e-06,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.0032934886556548414,
+        "carried_by_teleport": false
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.5,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999988060016726,
+        "plate_travel_m": 3,
+        "payload_travel_m": -0.2488459728482737,
+        "lag_m": 3.2488459728482737,
+        "predicted_slip_m": 0.03669724770642201,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 2.501,
+            "plate_travel_m": 0.9005999999999998,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 2.8000000000000003,
+            "plate_travel_m": 1.08,
+            "payload_travel_m": -0.011758824034236146,
+            "payload_z_m": 0.7897322620059116,
+            "payload_speed_mps": 0.36413444327893785,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 3.178,
+            "plate_travel_m": 1.3068,
+            "payload_travel_m": -0.14622987715056804,
+            "payload_z_m": 0.10431191259734467,
+            "payload_speed_mps": 1.5832137449380512,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 3,
+            "payload_travel_m": -0.2488459728482737,
+            "payload_z_m": 0.09999988060016726,
+            "payload_speed_mps": 1.5654930217423455e-06,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.08294865761609123,
+        "carried_by_teleport": false
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.5,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996817031356,
+        "plate_travel_m": 9,
+        "payload_travel_m": 0.037481034155787664,
+        "lag_m": 8.962518965844213,
+        "predicted_slip_m": 0.3302752293577982,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 1.5010000000000001,
+            "plate_travel_m": 0.9018000000000003,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 1.637,
+            "plate_travel_m": 1.1466,
+            "payload_travel_m": -0.004560558603510526,
+            "payload_z_m": 0.7899098038663839,
+            "payload_speed_mps": 0.4258494034476483,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 2.008,
+            "plate_travel_m": 1.8144,
+            "payload_travel_m": 0.004655108273578298,
+            "payload_z_m": 0.10468862602363758,
+            "payload_speed_mps": 1.101703976104097,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 9,
+            "payload_travel_m": 0.037481034155787664,
+            "payload_z_m": 0.09999996817031356,
+            "payload_speed_mps": 3.1444760244284693e-07,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.004164559350643074,
+        "carried_by_teleport": false
+      },
+      {
+        "recipe": "teleport",
+        "mu": 1.0,
+        "commanded_velocity_mps": 0.6,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999988060016726,
+        "plate_travel_m": 3,
+        "payload_travel_m": -0.24884597284827356,
+        "lag_m": 3.2488459728482737,
+        "predicted_slip_m": 0.018348623853211007,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 2.501,
+            "plate_travel_m": 0.9005999999999998,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 2.8000000000000003,
+            "plate_travel_m": 1.08,
+            "payload_travel_m": -0.011758824034236146,
+            "payload_z_m": 0.7897322620059116,
+            "payload_speed_mps": 0.36413444327893785,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 3.178,
+            "plate_travel_m": 1.3068,
+            "payload_travel_m": -0.146229877150568,
+            "payload_z_m": 0.10431191259734461,
+            "payload_speed_mps": 1.5832137449380512,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 3,
+            "payload_travel_m": -0.24884597284827356,
+            "payload_z_m": 0.09999988060016726,
+            "payload_speed_mps": 1.565493021739462e-06,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.08294865761609119,
+        "carried_by_teleport": false
+      },
+      {
+        "recipe": "teleport",
+        "mu": 1.0,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09999996841037112,
+        "plate_travel_m": 9,
+        "payload_travel_m": 0.034673284834162724,
+        "lag_m": 8.965326715165837,
+        "predicted_slip_m": 0.1651376146788991,
+        "travel_history": {
+          "max_abs_payload_travel_with_full_footprint_m": 0,
+          "plate_max_reported_speed_mps": 0,
+          "trailing_edge_overhang": {
+            "time_s": 1.5010000000000001,
+            "plate_travel_m": 0.9018000000000003,
+            "payload_travel_m": 0.0,
+            "payload_z_m": 0.7999994200272028,
+            "payload_speed_mps": 5.759220761175979e-06,
+            "plate_reports_payload_contact": true
+          },
+          "first_below_top_support": {
+            "time_s": 1.6380000000000001,
+            "plate_travel_m": 1.1484000000000003,
+            "payload_travel_m": -0.004988063703267848,
+            "payload_z_m": 0.78968806658423,
+            "payload_speed_mps": 0.43200284843391235,
+            "plate_reports_payload_contact": false
+          },
+          "first_near_ground": {
+            "time_s": 2.004,
+            "plate_travel_m": 1.8072000000000001,
+            "payload_travel_m": -0.0016477319249694128,
+            "payload_z_m": 0.10434210865808023,
+            "payload_speed_mps": 1.1427913395016303,
+            "plate_reports_payload_contact": false
+          },
+          "end": {
+            "time_s": 6.0,
+            "plate_travel_m": 9,
+            "payload_travel_m": 0.034673284834162724,
+            "payload_z_m": 0.09999996841037112,
+            "payload_speed_mps": 3.1112413796940615e-07,
+            "plate_reports_payload_contact": false
+          }
+        },
+        "payload_travel_fraction": 0.003852587203795858,
+        "carried_by_teleport": false
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "critical_speed_mu_0.2",
+      "predicted": 2.0775947631816942,
+      "observed": [
+        1.973715025,
+        2.077594763
+      ],
+      "tolerance": "bracket within 10%",
+      "pass": true
+    },
+    {
+      "id": "critical_speed_mu_0.5",
+      "predicted": 3.2849657532461434,
+      "observed": [
+        3.0,
+        3.120717466
+      ],
+      "tolerance": "bracket within 10%",
+      "pass": true
+    },
+    {
+      "id": "critical_speed_mu_1.0",
+      "predicted": 4.6456431201718456,
+      "observed": [
+        4.181078808,
+        4.413360964
+      ],
+      "tolerance": "bracket within 10%",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_0.6",
+      "predicted": 0.09174311926605504,
+      "observed": 0.09144327086925008,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_1.2",
+      "predicted": 0.36697247706422015,
+      "observed": 0.36637269568768716,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_1.7659555",
+      "predicted": 0.7947500002660274,
+      "observed": 0.7938669997809225,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_1.8",
+      "predicted": 0.8256880733944953,
+      "observed": 0.8247882110285953,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_1.8698353",
+      "predicted": 0.8910000001300641,
+      "observed": 0.8900649835105252,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.2_v_1.973715",
+      "predicted": 0.9927499999772553,
+      "observed": 0.9877775728134388,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_1.2",
+      "predicted": 0.14678899082568805,
+      "observed": 0.1461895421072823,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_1.8",
+      "predicted": 0.3302752293577982,
+      "observed": 0.3293752522844695,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_2.4",
+      "predicted": 0.5871559633027522,
+      "observed": 0.5859563267394599,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_2.7922209",
+      "predicted": 0.7947499998524353,
+      "observed": 0.7933540800686281,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_2.9564692",
+      "predicted": 0.8910000000472982,
+      "observed": 0.8895218734608381,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_0.5_v_3",
+      "predicted": 0.9174311926605504,
+      "observed": 0.9159313920145973,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_1.2",
+      "predicted": 0.07339449541284403,
+      "observed": 0.07279557213759436,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_1.8",
+      "predicted": 0.1651376146788991,
+      "observed": 0.16423885292312335,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_2.4",
+      "predicted": 0.2935779816513761,
+      "observed": 0.29237912984969405,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_3",
+      "predicted": 0.4587155963302752,
+      "observed": 0.4572164031919961,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_3.6",
+      "predicted": 0.6605504587155964,
+      "observed": 0.6587506735309425,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_3.9487967",
+      "predicted": 0.7947499999412033,
+      "observed": 0.7927769289678643,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slip_mu_1.0_v_4.1810788",
+      "predicted": 0.8909999999340824,
+      "observed": 0.8889103828830933,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "friction_monotonic",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "strictly increasing",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.2_v_0.6",
+      "predicted": 0.05,
+      "observed": 0.028444086329792267,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.2_v_1.8",
+      "predicted": 0.05,
+      "observed": 0.0032934886556548414,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.5_v_0.6",
+      "predicted": 0.05,
+      "observed": 0.08294865761609123,
+      "tolerance": "strict upper bound",
+      "pass": false
+    },
+    {
+      "id": "teleport_mu_0.5_v_1.8",
+      "predicted": 0.05,
+      "observed": 0.004164559350643074,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_1.0_v_0.6",
+      "predicted": 0.05,
+      "observed": 0.08294865761609119,
+      "tolerance": "strict upper bound",
+      "pass": false
+    },
+    {
+      "id": "teleport_mu_1.0_v_1.8",
+      "predicted": 0.05,
+      "observed": 0.003852587203795858,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

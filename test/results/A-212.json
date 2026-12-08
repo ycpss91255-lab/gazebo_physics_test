@@ -1,0 +1,218 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-212",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_sag_sweep.py",
+  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T00:19:36.416980+00:00",
+  "params": {
+    "gravity": 9.81,
+    "mass_kg": 10,
+    "target_m": 0.3,
+    "sim_time_s": 10,
+    "target_velocity_mps": 0,
+    "largest_stable_stiffness_N_per_m": 1000000
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness_N_per_m": 5000,
+        "damping_Ns_per_m": 447.21359549995793,
+        "dt_s": 0.001,
+        "steps": 10000,
+        "settled_position_m": 0.2803799999999989,
+        "droop_mm": 19.62000000000108,
+        "predicted_mm": 19.62,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 10000,
+        "damping_Ns_per_m": 632.4555320336759,
+        "dt_s": 0.001,
+        "steps": 10000,
+        "settled_position_m": 0.29018999999999917,
+        "droop_mm": 9.810000000000818,
+        "predicted_mm": 9.81,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 100000,
+        "damping_Ns_per_m": 2000.0,
+        "dt_s": 0.001,
+        "steps": 10000,
+        "settled_position_m": 0.2990189999999997,
+        "droop_mm": 0.9810000000002872,
+        "predicted_mm": 0.981,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 500000,
+        "damping_Ns_per_m": 4472.13595499958,
+        "dt_s": 0.000447213595499958,
+        "steps": 22361,
+        "settled_position_m": 0.2998037999999997,
+        "droop_mm": 0.1962000000003128,
+        "predicted_mm": 0.1962,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 1000000,
+        "damping_Ns_per_m": 6324.555320336759,
+        "dt_s": 0.00031622776601683794,
+        "steps": 31623,
+        "settled_position_m": 0.2999018999999997,
+        "droop_mm": 0.09810000000026742,
+        "predicted_mm": 0.0981,
+        "drift_mm": 0.0
+      }
+    ],
+    "loglog_slope": -0.9999999999995504,
+    "damping_control": {
+      "fixed_stiffness": 1000000,
+      "predicted_mm": 0.0981,
+      "points": [
+        {
+          "damping_factor": 0.25,
+          "damping": 1581.1388300841897,
+          "droop_mm": 0.09810000000004537
+        },
+        {
+          "damping_factor": 0.5,
+          "damping": 3162.2776601683795,
+          "droop_mm": 0.09810000000004537
+        },
+        {
+          "damping_factor": 1,
+          "damping": 6324.555320336759,
+          "droop_mm": 0.09810000000026742
+        },
+        {
+          "damping_factor": 2,
+          "damping": 12649.110640673518,
+          "droop_mm": 0.09810000000098906
+        }
+      ],
+      "droop_spread_mm": 9.43689570931383e-13,
+      "verdict": "droop_is_stiffness_property"
+    }
+  },
+  "laws": [
+    {
+      "id": "droop_5000",
+      "predicted": 19.62,
+      "observed": 19.62000000000108,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_5000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_10000",
+      "predicted": 9.81,
+      "observed": 9.810000000000818,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_10000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_100000",
+      "predicted": 0.981,
+      "observed": 0.9810000000002872,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_100000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_500000",
+      "predicted": 0.1962,
+      "observed": 0.1962000000003128,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_500000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_1000000",
+      "predicted": 0.0981,
+      "observed": 0.09810000000026742,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_1000000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope",
+      "predicted": [
+        -1.02,
+        -0.98
+      ],
+      "observed": -0.9999999999995504,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "damping_independence",
+      "predicted": 0.000981,
+      "observed": 9.43689570931383e-13,
+      "tolerance": "upper bound and verdict",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}
