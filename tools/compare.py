@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
 from common.schema import passes
-from tools.matched import normalize
+from tools.matched import normalize, quantities
 from common.cli import DRIVE_ITEMS
 from common.probe import MATCHED_DRIVES
 from common import laws
@@ -38,15 +38,15 @@ ITEMS = {
 
 NOTES = {
     "P0": "Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and velocity overwrite as B-215, B-218, and B-220.",
-    "A-212": "Isaac artifact (implicit drive, dt = 1/60). See [sag and damping evidence](experiments/REPRODUCE.md#a-212).",
+    "A-212": "Isaac’s fit is −1.156. DART’s implicit spring at 1/60 s still gives mg/k. The PhysX-specific high-gain deviation has an unresolved cause.",
     "A-216": "Isaac's damping ratio is 7.57 at dt = 1/60 s. Its slope describes the discretization regime.",
-    "A-219": "Isaac artifact (implicit drive, dt = 1/60) for hold droop. Isaac's reported force includes the limit reaction. See [drive-limit evidence](experiments/REPRODUCE.md#a-219).",
+    "A-219": "Isaac deviates on hold droop. PhysX drive behavior is a hypothesis. Its reported force includes the limit reaction.",
     "A-189": "Isaac stores angular gains per degree. The table shows SI values after one conversion. The Isaac benchmark was stage-only.",
-    "B-218": "Isaac's high-friction lag is short (friction-patch artifact). Its recording has no teleport lane.",
+    "B-218": "At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.",
     "C-221": "Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.",
     "C-229": "Isaac's absolute joint-angle peaks are unexplained. The [6.0.1 unjointed trace](../test/isaac_ref/C-229-hierarchy-6.0.1.json) provides the hierarchy reference.",
-    "D1": "Isaac artifact (implicit drive, dt = 1/60). Its reported maxima differ from the steady-window load increment. [Reference evidence](experiments/REPRODUCE.md#d1).",
-    "D2": "Isaac artifact (implicit drive, dt = 1/60). The [fine-step control](../test/isaac_ref/D2-fine-dt-6.0.1.json) reduces the 1e5 N/m payload lag to 19 mm.",
+    "D1": "Isaac’s low-gain lag differs and its maxima cannot establish the steady contact increment.",
+    "D2": "Isaac’s fine-step control reduces payload lag at 1e5 and 1e6 N/m, while lag grows at 1e7 N/m. [Fine-step evidence](../test/isaac_ref/D2-fine-dt-6.0.1.json).",
     "D1-viz": "The Isaac source is a 6.0.1 render trace. Compare command, plate, cube and image luminance at the recorded ticks.",
     "#209": "Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend on the renderer.",
     "#94": "The primitive fixed-link assembly models the unavailable Isaac USD. The pallet mass is assumed to be 15 kg.",
@@ -116,7 +116,7 @@ def format_value(value):
 
 
 def observed(row):
-    if row.get("status") == "N/A":
+    if row["pass"] is None:
         return f"N/A ({row['tolerance']})"
     obs, pred = row["observed"], row["predicted"]
     value = format_value(obs)
@@ -124,7 +124,7 @@ def observed(row):
         delta = (obs / pred - 1) * 100 if pred and row["tolerance"].startswith("rel") else obs - pred
         suffix = "%" if pred and row["tolerance"].startswith("rel") else ""
         value = f"{value} (Δ {delta:+.4g}{suffix})"
-    if type(obs) in (int, float) and isinstance(pred, list) and len(pred) == 2:
+    if type(obs) in (int, float) and isinstance(pred, (tuple, list)) and len(pred) == 2 and all(type(p) in (int, float) for p in pred):
         delta = obs - min(max(obs, pred[0]), pred[1])
         value = f"{value} (Δ to band {delta:+.4g})"
     if "full_travel_fraction" in row:
@@ -133,7 +133,7 @@ def observed(row):
 
 
 def status(result):
-    return "N/A (no recording)" if result is None else "PASS" if result["pass"] else "FAIL"
+    return "N/A" if result is None else "PASS" if result["pass"] else "FAIL"
 
 
 def items_by_id(result):
@@ -148,6 +148,9 @@ def items_by_id(result):
             kind = "revolute" if point["joint_kind"] == "hinge" else point["joint_kind"]
             lane = " · import" if point.get("path") == "import_path" else ""
             label = f"{kind} {point['config_K']:g} · gain {quantity}{lane}"
+        if (result["engine"] == "gazebo" and result["item"] == "C-221" and
+                label.startswith(("loop_static_", "tree_static_", "tree_motion_")) and row["observed"] < 1e-6):
+            row = {**row, "observed": "< 1e-6 m (readback floor)"}
         rows[label] = row
     return rows
 
@@ -163,7 +166,10 @@ def carry_rows(gazebo, isaac):
             delta = [(value / prediction - 1) * 100 for value in values]
             return f"{format_value(values)} ({delta[0]:+.1f}%, {delta[1]:+.1f}%)"
 
-        content.append(f"| {gz['mu']} | {prediction:.5f} | {bracket(ix)} | {bracket(gz)} |")
+        if gz["mu"] >= 1:
+            content.append(f"| {gz['mu']} | N/A (tipping regime) | N/A (orientation unavailable) | See pitch cases above |")
+        else:
+            content.append(f"| {gz['mu']} | {prediction:.5f} | {bracket(ix)} | {bracket(gz)} |")
     return [*content, ""]
 
 
@@ -196,7 +202,7 @@ def recording(directory, item):
         return None
     result = json.loads(path.read_text())
     validate(result)
-    if item == "B-218" and directory.name != "isaac-matched":
+    if "isaac-matched" not in directory.parts:
         result["laws"] = laws.grade(item, result["params"], result["measurements"], result["engine"])
         result["pass"] = passes(result)
     return result
@@ -223,7 +229,9 @@ def matched_rows(item, directory, peer, isaac):
     if not any(records):
         return []
     references = normalize(isaac)
-    readings_by_engine = [normalize(result) for result in records]
+    diagnostics = [{} for _ in records]
+    readings_by_engine = [normalize(result, failures)
+                          for result, failures in zip(records, diagnostics)]
     lines = ["<details>", f"<summary>Isaac-matched numeric deviations for {item}</summary>", "",
              f"Isaac dt = {format_value(isaac['params'].get('dt_s'))} s. "
              "Relative deviation is (engine − Isaac) / |Isaac|. An exact zero reference uses absolute delta.",
@@ -241,15 +249,29 @@ def matched_rows(item, directory, peer, isaac):
         if item == "A-219":
             lines.append("The held spring values compare equilibrium droop. The passive drive does not test effort caps.")
         lines.append("")
-    lines.append("| Quantity | Isaac | " + " | ".join(f"{label} (deviation)" for label in labels) + " |")
-    lines.append("|" + "---|" * (2 + len(labels)))
+    lines.append("| Quantity | Isaac | " + " | ".join(f"{label} (deviation)" for label in labels) + " | Diagnostic |")
+    lines.append("|" + "---|" * (3 + len(labels)))
+    raw_diagnostics = [dict((key, value) for case, data in failures.items()
+                            for key, value in quantities(data, "" if case == "whole run" else case,
+                                                         include_unstable=True))
+                       for failures in diagnostics]
     for key, val in references.items():
         observed_values = [group.get(key) for group in readings_by_engine]
-        if all(value is None for value in observed_values):
+        unhealthy = [(label, raw.get(key)) for label, failures, raw in zip(labels, diagnostics, raw_diagnostics)
+                     if any(key == case or key.startswith((case + ".", case + "["))
+                            or case == "whole run" for case in failures)]
+        if all(value is None for value in observed_values) and not unhealthy:
             continue
         readings = ["—" if value is None else f"{format_value(value)} ({deviation(value, val)})"
                     for value in observed_values]
-        lines.append("| " + " | ".join([key, format_value(val), *readings]) + " |")
+        diagnostic = ", ".join(f"{label} unstable / diverged" +
+                               (f" (raw {format_value(value)})" if value is not None else "")
+                               for label, value in unhealthy) or "—"
+        lines.append("| " + " | ".join([key, format_value(val), *readings, diagnostic]) + " |")
+    for label, failures in zip(labels, diagnostics):
+        if failures:
+            lines.append(f"| — | — | " + " | ".join("—" for _ in labels) +
+                         f" | {label} unstable / diverged: {', '.join(failures)} |")
     lines.extend(["", "</details>", ""])
     return lines
 
@@ -318,18 +340,19 @@ def render(peer=None, peer_sha=None):
             lines.extend([NOTES[item], ""])
         if item == "B-220":
             lines.extend([PUSH_INVESTIGATION, ""])
+            if gazebo and "nonstatic_teleport" in gazebo["measurements"]:
+                data = gazebo["measurements"]
+                lines.extend(["| Gazebo recipe | Payload damping (1/s) | Cube travel (m) | Contact-normal impulse magnitude (N·s) | Peak x overlap (m) |",
+                              "|---|---:|---:|---:|---:|"])
+                for lane in (*data["lanes"], *data["damping_control"], data["nonstatic_teleport"], data["servo_control"]):
+                    cells = (lane["recipe"], lane["payload_damping_per_s"], lane["cube"]["displacement_m"],
+                             lane["normal_contact_impulse_Ns"], lane["max_geometric_overlap_m"])
+                    lines.append("| " + " | ".join(map(format_value, cells)) + " |")
+                lines.append("")
         lines.extend(matched_rows(item, directory, peer, isaac))
-        failures = [engine for engine, verdict in zip(engines, statuses) if verdict == "FAIL"]
-        missing = [engine for engine, result in zip(engines, recordings) if result is None]
-        if failures:
-            verb = "deviates" if len(failures) == 1 else "deviate"
-            verdict = f"{', '.join(failures)} {verb} on the failed checks above."
-        else:
-            verdict = "Recorded engines meet the applicable laws."
-        if missing:
-            verdict += f" No recording for {', '.join(missing)}."
-        rollup.append("| " + " | ".join([item, *statuses, verdict]) + " |")
-    return "\n".join([*lines, "## Roll-up", "", "| Item | Isaac | Gazebo | MuJoCo | Agreement |",
+        agreement = laws.agreement_with_isaac(item, bool(gazebo), bool(mujoco))
+        rollup.append("| " + " | ".join([item, *statuses, agreement]) + " |")
+    return "\n".join([*lines, "## Roll-up", "", laws.ROLLUP_HEADER,
                       "|---|---|---|---|---|", *rollup, ""])
 
 

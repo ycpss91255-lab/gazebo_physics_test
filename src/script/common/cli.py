@@ -14,7 +14,19 @@ DRIVE_ITEMS = frozenset(("A-212", "A-227", "A-216", "A-219", "C-229", "D1", "D2"
 
 
 def matched_variant(item, matched, requested):
-    return requested if matched and item in DRIVE_ITEMS else None
+    return (requested or "native-spring") if matched and item in DRIVE_ITEMS else None
+
+
+def record_case_health(data):
+    """Record health for repeated solver cases and retain explicit diagnostics."""
+    if isinstance(data, dict):
+        for child in data.values():
+            record_case_health(child)
+    elif isinstance(data, list):
+        for row in data:
+            record_case_health(row)
+            if isinstance(row, dict):
+                row.setdefault("solver_health", laws.solver_health(row))
 
 
 def execute(item, driver, measure, out, *, matched_drive=None):
@@ -24,12 +36,13 @@ def execute(item, driver, measure, out, *, matched_drive=None):
         if matched_drive is None:
             raise
         params = dict(isaac_matched=True)
-        measurements, checks, differences = {"solver_failure": str(failure)}, [], []
+        measurements, checks, differences = {"solver_failure": str(failure), "solver_health": "unstable"}, [], []
     if matched_drive:
         params.update(matched_drive=matched_drive, dt_s=1/60)
     matched = params.get("isaac_matched", False)
     if matched:
         params["lane"] = "isaac-matched"
+        record_case_health(measurements)
         verdicts = [laws.unavailable("acceptance", "Informational Isaac-matched lane")]
     else:
         verdicts = laws.grade(item, params, measurements, "gazebo")

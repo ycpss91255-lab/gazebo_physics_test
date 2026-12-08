@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_visual_metric_acceptance.py",
-  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:05:03.313316+00:00",
+  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:12:08.013511+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,

@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "9f5b99ff9d48252eb0f025bc6c880041793d1a46",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:07:16.417530+00:00",
+  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:12:01.981619+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -55,14 +55,14 @@
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 0.15287318305379216,
-          "err_plateau_mean_mm": 0.14250000000026208,
+          "err_plateau_mean_mm": 0.14250000000026247,
           "err_settle_mm": 7.993605777301127e-12,
           "err_ref_max_mm": 0.16296326425143776,
           "err_peak_time_s": 3.563
         },
         "payload": {
-          "travel_m": 4.687500137545093,
-          "lag_mm": -0.0001375451006424555,
+          "travel_m": 4.68750013754509,
+          "lag_mm": -0.00013754509797792025,
           "final_z_m": 0.7999999901899945,
           "riding": true,
           "delivery_ok": true
@@ -139,14 +139,14 @@
         "carrier": {
           "travel_m": 4.6875,
           "err_max_mm": 0.0015287318300138963,
-          "err_plateau_mean_mm": 0.0014250000001769193,
+          "err_plateau_mean_mm": 0.0014250000001763995,
           "err_settle_mm": 0.0,
           "err_ref_max_mm": 0.001629632642514379,
           "err_peak_time_s": 3.5063
         },
         "payload": {
-          "travel_m": 4.687500217938355,
-          "lag_mm": -0.00021793835536243478,
+          "travel_m": 4.687500217938356,
+          "lag_mm": -0.0002179383562506132,
           "final_z_m": 0.7999999999018945,
           "riding": true,
           "delivery_ok": true
@@ -181,14 +181,14 @@
         "carrier": {
           "travel_m": 4.687499999999992,
           "err_max_mm": 0.00015287264609753493,
-          "err_plateau_mean_mm": 0.00014249994695936862,
+          "err_plateau_mean_mm": 0.00014249994695938128,
           "err_settle_mm": 7.993605777301127e-12,
           "err_ref_max_mm": 0.00016296325943487264,
           "err_peak_time_s": 3.5019942659999996
         },
         "payload": {
-          "travel_m": 4.687499920713106,
-          "lag_mm": 7.928688638969561e-05,
+          "travel_m": 4.687499920713105,
+          "lag_mm": 7.928688727787403e-05,
           "final_z_m": 0.7999999999901843,
           "riding": true,
           "delivery_ok": true
@@ -206,9 +206,9 @@
     },
     {
       "id": "riding_0",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999901899945,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -228,15 +228,15 @@
     {
       "id": "payload_lag_1",
       "predicted": 1,
-      "observed": 0.0001375451006424555,
+      "observed": 0.00013754509797792025,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "riding_1",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999901899945,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -262,9 +262,9 @@
     },
     {
       "id": "riding_2",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.799999999018993,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -290,9 +290,9 @@
     },
     {
       "id": "riding_3",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.799999999018993,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -318,9 +318,9 @@
     },
     {
       "id": "riding_4",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999999018945,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -340,15 +340,15 @@
     {
       "id": "payload_lag_5",
       "predicted": 1,
-      "observed": 0.00021793835536243478,
+      "observed": 0.0002179383562506132,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "riding_5",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999999018945,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -374,9 +374,9 @@
     },
     {
       "id": "riding_6",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999999901843,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -396,15 +396,15 @@
     {
       "id": "payload_lag_7",
       "predicted": 1,
-      "observed": 7.928688638969561e-05,
+      "observed": 7.928688727787403e-05,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "riding_7",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999999999901843,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {

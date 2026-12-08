@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_revolute_gain_scaling.py",
-  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T00:19:40.723334+00:00",
+  "git_sha": "cf16203b95eb43143bbb2e470ad7182ff08d9f9c",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:07:25.389479+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,

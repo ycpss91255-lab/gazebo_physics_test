@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l2_base_carries_arm.py",
-  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:19:40.600997+00:00",
+  "git_sha": "cf16203b95eb43143bbb2e470ad7182ff08d9f9c",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:06:32.397245+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -31,12 +31,16 @@
         "base_travel_m": 0.9999999999904341,
         "arm_travel_m": 0.9999999852317107,
         "follow_ratio": 0.9999999852412766,
+        "base_joint_track_max_m": 6.679335418091625e-10,
+        "ride_error_report": "< 1e-6 m (readback floor)",
+        "velocity_recipe": "world_joint_velocity_servo",
         "ride_error_max_m": 6.469887228188753e-07,
         "peak_dev_accel_rad": 0.012858720662462757,
         "peak_dev_decel_rad": 0.0128575905242696,
         "peak_ref_rad": null,
         "residual_rad": 1.9036771283325976e-06,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "K": 57295.77951308232,
@@ -47,12 +51,16 @@
         "base_travel_m": 2.4999999999760805,
         "arm_travel_m": 2.5000001515020784,
         "follow_ratio": 1.0000000606103991,
+        "base_joint_track_max_m": 1.6698289417860224e-09,
+        "ride_error_report": "< 1e-6 m (readback floor)",
+        "velocity_recipe": "world_joint_velocity_servo",
         "ride_error_max_m": 7.902060366049568e-07,
         "peak_dev_accel_rad": 0.03210301330543567,
         "peak_dev_decel_rad": 0.032100177619212515,
         "peak_ref_rad": null,
         "residual_rad": 4.7493860578315055e-06,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "K": 572957.7951308233,
@@ -63,12 +71,16 @@
         "base_travel_m": 0.9999999999904319,
         "arm_travel_m": 0.9999997860193188,
         "follow_ratio": 0.999999786028887,
+        "base_joint_track_max_m": 6.679327091418941e-10,
+        "ride_error_report": "< 1e-6 m (readback floor)",
+        "velocity_recipe": "world_joint_velocity_servo",
         "ride_error_max_m": 6.916730102002333e-07,
         "peak_dev_accel_rad": 0.007610535190236479,
         "peak_dev_decel_rad": 0.007611078956130793,
         "peak_ref_rad": null,
         "residual_rad": 6.272586417730138e-07,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "K": 572957.7951308233,
@@ -79,20 +91,26 @@
         "base_travel_m": 2.4999999999760782,
         "arm_travel_m": 2.499999836190738,
         "follow_ratio": 0.9999999344858639,
+        "base_joint_track_max_m": 1.6698303850759544e-09,
+        "ride_error_report": "< 1e-6 m (readback floor)",
+        "velocity_recipe": "world_joint_velocity_servo",
         "ride_error_max_m": 7.855257182498576e-07,
         "peak_dev_accel_rad": 0.019016896068961425,
         "peak_dev_decel_rad": 0.019018243670439063,
         "peak_ref_rad": null,
         "residual_rad": 1.5675670544025293e-06,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       }
     ],
     "accel_monotonic": [
       {
-        "peak_ratio": 2.496594657285849
+        "peak_ratio": 2.496594657285849,
+        "solver_health": "ok"
       },
       {
-        "peak_ratio": 2.4987579001686346
+        "peak_ratio": 2.4987579001686346,
+        "solver_health": "ok"
       }
     ],
     "hierarchy": {
@@ -103,13 +121,15 @@
           "base_driver": "physics",
           "base_travel_m": 2.499999999973611,
           "arm_travel_m": 0,
-          "follow_ratio": 0.0
+          "follow_ratio": 0.0,
+          "solver_health": "ok"
         },
         {
           "base_driver": "teleport",
           "base_travel_m": 2.5,
           "arm_travel_m": 2.5,
-          "follow_ratio": 1.0
+          "follow_ratio": 1.0,
+          "solver_health": "ok"
         }
       ]
     }

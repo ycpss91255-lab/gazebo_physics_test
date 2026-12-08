@@ -124,8 +124,16 @@ class Probe final : public System, public ISystemConfigure,
     out << std::setprecision(17);
     dt = spec.get<double>("dt");
     if (const auto topic = spec.get_optional<std::string>("camera_topic")) {
-      // A transport connection keeps the camera active so its SDF frame saver runs.
-      std::function<void(const gz::msgs::Image &)> subscriber = [](const gz::msgs::Image &) {};
+      const auto directory = spec.get_optional<std::string>("camera_output");
+      std::function<void(const gz::msgs::Image &)> subscriber =
+          [directory](const gz::msgs::Image &image) {
+        if (!directory || !image.has_header() || image.step() != image.width() * 3) return;
+        const auto &stamp = image.header().stamp();
+        const auto nanos = 1000000000LL * stamp.sec() + stamp.nsec();
+        std::ofstream frame(*directory + "/" + std::to_string(nanos) + ".ppm", std::ios::binary);
+        frame << "P6\n" << image.width() << ' ' << image.height() << "\n255\n";
+        frame.write(image.data().data(), image.data().size());
+      };
       camera.Subscribe(*topic, subscriber);
     }
   }
@@ -210,12 +218,12 @@ class Probe final : public System, public ISystemConfigure,
         link.AddWorldWrench(ecm, -body.linearDrag * velocity, gz::math::Vector3d::Zero);
       }
       if (body.motion.empty()) continue;
-      const double sample = body.mode == "teleport" ? time : time - dt;
+      const double sample = body.mode == "overwrite" ? time - dt : time;
       const auto &motion = body.motion;
       const gz::math::Pose3d pose(motion[0].At(sample), motion[1].At(sample),
                                  motion[2].At(sample), 0, 0, motion[3].At(sample));
       Set<c::WorldPoseCmd>(ecm, body.model, pose);
-      if (body.mode == "overwrite") {
+      if (body.mode == "overwrite" || body.mode == "nonstatic_teleport") {
         const auto rate = [&](int axis) { return (motion[axis].At(time) - motion[axis].At(sample)) / dt; };
         // Physics converts link-frame commands using the current ECM link rotation.
         // The finite differences above describe velocities in world coordinates.
@@ -248,15 +256,23 @@ class Probe final : public System, public ISystemConfigure,
       const auto pose = link.WorldPose(ecm).value();
       const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
       bool touching = false;
+      double normalForce = 0;
       if (const auto *contacts = ecm.Component<c::ContactSensorData>(body.collision)) {
         for (const auto &contact : contacts->Data().contact()) {
-          touching |= contact.collision1().id() == body.partner ||
-                      contact.collision2().id() == body.partner;
+          if (contact.collision1().id() != body.partner &&
+              contact.collision2().id() != body.partner) continue;
+          touching = true;
+          for (int i = 0; i < std::min(contact.normal_size(), contact.wrench_size()); ++i) {
+            const auto &normal = contact.normal(i);
+            const auto &force = contact.wrench(i).body_1_wrench().force();
+            normalForce += std::abs(normal.x() * force.x() + normal.y() * force.y() +
+                                    normal.z() * force.z());
+          }
         }
       }
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
-          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ']';
+          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce << ']';
       separator = ",";
     }
     out << "]]\n";

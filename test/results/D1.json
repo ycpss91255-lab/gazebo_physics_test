@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:04:56.855335+00:00",
+  "git_sha": "76b2dc6ce2fdd703a7eecc40899f9fe1eb8133ab",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:09:58.868043+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -31,6 +31,7 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "noFF",
+        "stable": true,
         "control": {
           "steady_lag_mm": 8.000000000001405,
           "max_lag_mm": 8.000000000001783,
@@ -54,6 +55,7 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "FF",
+        "stable": true,
         "control": {
           "steady_lag_mm": 1.3912662760768868e-12,
           "max_lag_mm": 1.1998934314605414,
@@ -77,6 +79,7 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "noFF",
+        "stable": true,
         "control": {
           "steady_lag_mm": 2.5298165449740284,
           "max_lag_mm": 2.5298221281353506,
@@ -100,6 +103,7 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "FF",
+        "stable": true,
         "control": {
           "steady_lag_mm": -5.569036826485963e-06,
           "max_lag_mm": 0.44743185490417187,
@@ -123,6 +127,7 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "noFF",
+        "stable": true,
         "control": {
           "steady_lag_mm": 0.7999999999985745,
           "max_lag_mm": 0.800000000000467,
@@ -146,6 +151,7 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "FF",
+        "stable": true,
         "control": {
           "steady_lag_mm": -1.4356071886822973e-12,
           "max_lag_mm": 0.11998934314716436,
@@ -169,6 +175,7 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "noFF",
+        "stable": true,
         "control": {
           "steady_lag_mm": 0.25298221281329747,
           "max_lag_mm": 0.25298221281455646,
@@ -192,6 +199,7 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "FF",
+        "stable": true,
         "control": {
           "steady_lag_mm": -1.7081953023591573e-13,
           "max_lag_mm": 0.04367014198169983,
@@ -217,6 +225,13 @@
     }
   },
   "laws": [
+    {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
     {
       "id": "control_lag_0",
       "predicted": 8.0,
@@ -255,8 +270,15 @@
       "pass": true
     },
     {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_1",
-      "predicted": 0.001,
+      "predicted": 0.08,
       "observed": 1.3912662760768868e-12,
       "tolerance": "strict upper bound",
       "pass": true
@@ -292,8 +314,15 @@
       "pass": true
     },
     {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_2",
-      "predicted": 2.529822128134703,
+      "predicted": 2.5298221281347035,
       "observed": 2.5298165449740284,
       "tolerance": "rel 0.03",
       "pass": true
@@ -329,8 +358,15 @@
       "pass": true
     },
     {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_3",
-      "predicted": 0.001,
+      "predicted": 0.025298221281347035,
       "observed": 5.569036826485963e-06,
       "tolerance": "strict upper bound",
       "pass": true
@@ -363,6 +399,13 @@
       ],
       "observed": 0.049048262465288435,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -403,8 +446,15 @@
       "pass": true
     },
     {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_5",
-      "predicted": 0.001,
+      "predicted": 0.008,
       "observed": 1.4356071886822973e-12,
       "tolerance": "strict upper bound",
       "pass": true
@@ -437,6 +487,13 @@
       ],
       "observed": 0.004904835153924613,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -477,8 +534,15 @@
       "pass": true
     },
     {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_7",
-      "predicted": 0.001,
+      "predicted": 0.0025298221281347035,
       "observed": 1.7081953023591573e-13,
       "tolerance": "strict upper bound",
       "pass": true

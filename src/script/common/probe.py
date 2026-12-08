@@ -19,6 +19,10 @@ class UnstableDrive(RuntimeError):
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def readback_m(residual):
+    return "< 1e-6 m (readback floor)" if residual < 1e-6 else residual
+
+
 def profile(offset, **parameters):
     return {"offset": offset, **parameters}
 
@@ -60,6 +64,7 @@ class World:
         self.systems = []
         self.real_time_factor = 0
         self.camera_topic = None
+        self.camera_output = None
         self.inventory_path = None
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
@@ -96,6 +101,8 @@ class World:
                     "out": str(directory / "samples"), "dt": self.dt}
         if self.camera_topic:
             settings["camera_topic"] = self.camera_topic
+        if self.camera_output:
+            settings["camera_output"] = str(self.camera_output)
         if self.inventory_path:
             settings["inventory"] = str(self.inventory_path)
         spec.write_text(json.dumps(settings))

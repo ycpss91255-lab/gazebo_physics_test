@@ -3,7 +3,7 @@ import math
 from statistics import mean
 
 from .l2 import ground, pose_errors
-from .probe import World, box, joint, link, profile
+from .probe import World, box, joint, link, profile, readback_m
 
 PARTS = (
     ("chassis", (0, 0, .5), (1.5, 1, 1)),
@@ -91,7 +91,12 @@ def measure(isaac_matched=False):
     # ECM world pose publication can quantize translations of order 1 µm.
     joint_error = max(math.hypot(j[0][0] - targets[step][0], j[1][0] - targets[step][1])
                       for step, j, _ in rows)
-    chassis = dict(track_pos_max_m=joint_error, track_ang_max_deg=max(a for _, a in errors),
+    joint_angle_error = max(math.degrees(abs(j[2][0] - targets[step][2]))
+                            for step, j, _ in rows)
+    chassis = dict(track_pos_max_m=joint_error, track_ang_max_deg=joint_angle_error,
+                   tracking_source="DART generalized x, y and yaw",
+                   link_pose_track_ang_max_deg=max(a for _, a in errors),
+                   z_drift_report=readback_m(max(abs(b[0][2]) for _, _, b in rows)),
                    link_pose_track_pos_max_m=max(p for p, _ in errors),
                    z_drift_m=max(abs(b[0][2]) for _, _, b in rows),
                    roll_max_deg=max(abs(math.degrees(2*math.asin(b[0][4]))) for _, _, b in rows),

@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:04:55.116096+00:00",
+  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:12:34.513370+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -24,7 +24,10 @@
   "measurements": {
     "chassis": {
       "track_pos_max_m": 5.489476358144527e-12,
-      "track_ang_max_deg": 1.619268000228175e-05,
+      "track_ang_max_deg": 3.560581097024705e-09,
+      "tracking_source": "DART generalized x, y and yaw",
+      "link_pose_track_ang_max_deg": 1.619268000228175e-05,
+      "z_drift_report": "< 1e-6 m (readback floor)",
       "link_pose_track_pos_max_m": 1.1304623225089109e-06,
       "z_drift_m": 0,
       "roll_max_deg": 0.0,
@@ -34,15 +37,15 @@
       {
         "name": "light_a",
         "role": "path",
-        "displacement_m": 4.186026808961386,
-        "settle_speed_mps": 4.169046162190729e-05,
+        "displacement_m": 4.186026808961376,
+        "settle_speed_mps": 4.1690461618781464e-05,
         "settled": true
       },
       {
         "name": "light_b",
         "role": "path",
-        "displacement_m": 0.9574938198897566,
-        "settle_speed_mps": 0.0016356999018391546,
+        "displacement_m": 0.9574938198895708,
+        "settle_speed_mps": 0.0016356999005510801,
         "settled": true
       },
       {
@@ -55,8 +58,8 @@
       {
         "name": "heavy_backstop",
         "role": "backstop",
-        "displacement_m": 0.47208848598023523,
-        "settle_speed_mps": 0.004517256454092072,
+        "displacement_m": 0.4720884859751637,
+        "settle_speed_mps": 0.004517256431429366,
         "settled": true
       },
       {
@@ -91,7 +94,7 @@
         "name": "pallet",
         "role": "pallet",
         "displacement_m": 4.691094144961589,
-        "settle_speed_mps": 0.0003007161373444989,
+        "settle_speed_mps": 0.0003007161373445002,
         "settled": true
       }
     ],
@@ -110,7 +113,7 @@
     {
       "id": "track_ang_max_deg",
       "predicted": 0.0001,
-      "observed": 1.619268000228175e-05,
+      "observed": 3.560581097024705e-09,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -138,14 +141,14 @@
     {
       "id": "light_a",
       "predicted": 0.05,
-      "observed": 4.169046162190729e-05,
+      "observed": 4.1690461618781464e-05,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "light_b",
       "predicted": 0.05,
-      "observed": 0.0016356999018391546,
+      "observed": 0.0016356999005510801,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -159,7 +162,7 @@
     {
       "id": "heavy_backstop",
       "predicted": 0.05,
-      "observed": 0.004517256454092072,
+      "observed": 0.004517256431429366,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -194,7 +197,7 @@
     {
       "id": "pallet",
       "predicted": 0.05,
-      "observed": 0.0003007161373444989,
+      "observed": 0.0003007161373445002,
       "tolerance": "strict upper bound",
       "pass": true
     },

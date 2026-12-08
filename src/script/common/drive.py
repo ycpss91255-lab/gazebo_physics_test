@@ -51,15 +51,17 @@ def a212(isaac_matched=False, matched_drive=None):
         for factor, samples in zip(test_factors, columns(world.run())):
             q = [row[0] for row in samples]
             droop = (0.3 - q[-1]) * 1000
+            window = q[-round(1 / dt):]
+            drift = (max(window) - min(window)) * 1000
+            health = "unstable" if drift > 1 else "ok"
             if k == stiffnesses[-1]:
-                controls.append(dict(damping_factor=factor, damping=factor * damping, droop_mm=droop))
+                controls.append(dict(damping_factor=factor, damping=factor * damping, droop_mm=droop,
+                                     drift_mm=drift, solver_health=health))
             if factor == 1:
-                window = q[-round(1 / dt):]
-                drift = (max(window) - min(window)) * 1000
                 predicted = laws.sag_mm(10, k)
                 points.append(dict(stiffness_N_per_m=k, damping_Ns_per_m=damping, dt_s=dt,
                                    steps=world.steps, settled_position_m=q[-1], droop_mm=droop,
-                                   predicted_mm=predicted, drift_mm=drift))
+                                   predicted_mm=predicted, drift_mm=drift, solver_health=health))
     droops = [p["droop_mm"] for p in points]
     slope = laws.slope(stiffnesses, droops) if min(droops) > 0 else None
     spread = max(p["droop_mm"] for p in controls) - min(p["droop_mm"] for p in controls)
@@ -71,6 +73,7 @@ def a212(isaac_matched=False, matched_drive=None):
                  largest_stable_stiffness_N_per_m=largest_stable),
             dict(points=points, loglog_slope=slope,
                  damping_control=dict(fixed_stiffness=stiffnesses[-1], predicted_mm=predicted,
+                     solver_health="unstable" if any(p["solver_health"] == "unstable" for p in controls) else "ok",
                      points=controls, droop_spread_mm=spread,
                      verdict="droop_is_stiffness_property" if independent else "droop_depends_on_damping")),
             [], [])
@@ -102,7 +105,7 @@ def a227(isaac_matched=False, matched_drive=None):
         drift_window = q[settle - round(1/dt):settle]
         drift = (max(drift_window) - min(drift_window)) * 1000
         drift_rows.append(dict(joint=f"joint_{i}", supported_mass_kg=mass, settled_position_m=rest,
-                               sag_mm=-rest * 1000, predicted_mm=predicted, drift_mm=drift))
+                               sag_mm=-rest * 1000, predicted_mm=predicted, drift_mm=drift, solver_health="ok" if drift <= 1 else "unstable"))
         if i:
             deviations = [abs(p - rest) * 1000 for p in after]
             index = max(range(len(deviations)), key=deviations.__getitem__)
@@ -115,11 +118,12 @@ def a227(isaac_matched=False, matched_drive=None):
     tip = sum(p["sag_mm"] for p in drift_rows)
     expected = sum(p["predicted_mm"] for p in drift_rows)
     ratio = tip / expected
+    health = "unstable" if any(row["solver_health"] == "unstable" for row in drift_rows) else "ok"
     return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps, sim_time_s=world.steps * dt, settle_steps=settle,
                  coupling_steps=coupling, masses_kg=[5, 5, 5], stiffness_N_per_m=k, target_velocity_mps=0),
             dict(chain=dict(per_joint=drift_rows, cumulative_tip_error_mm=tip,
                             sum_of_predicted_mm=expected, accumulation_ratio=ratio),
-                 coupling=dict(moved_target_m=0.5, moved_settled_m=moved,
+                 coupling=dict(moved_target_m=0.5, moved_settled_m=moved, solver_health=health,
                                moved_reached_mm_short=short, held_joints=held)),
             [], [])
 
@@ -204,6 +208,7 @@ def tracking_run(stored, isaac_matched=False, matched_drive=None):
     steady = mean(tail)
     overshoot = max(step) - .5
     return dict(K_Nm_per_rad=k, D=d, zeta=d/critical(k, inertia), dt_s=dt,
+                solver_health="unstable" if max(map(abs, sample)) > math.pi + .01 else "ok",
                 step=dict(settled_rad=steady, steady_state_error_rad=.5-steady,
                           steady_state_error_mrad=1000*(.5-steady),
                           residual_drift_mrad=1000*(max(tail)-min(tail)),
@@ -234,6 +239,14 @@ def a216(isaac_matched=False, matched_drive=None):
             [], ["Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."])
 
 
+def infer_drive_effort(rows, dt, mass):
+    """Infer actuator effort from acceleration away from either mechanical stop."""
+    samples = [mass * ((current[1] - previous[1]) / dt + laws.G)
+               for previous, current in zip(rows, rows[1:])
+               if max(abs(previous[0]), abs(current[0])) < 1.99]
+    return (mean(samples) if samples else None), len(samples)
+
+
 def a219(isaac_matched=False, matched_drive=None):
     native = matched_drive == "native-spring"
     world = World(1/60 if isaac_matched else .001, 10, matched_drive=matched_drive)
@@ -255,11 +268,15 @@ def a219(isaac_matched=False, matched_drive=None):
     for i, (cap, values) in enumerate(zip(caps, samples)):
         q = values[-1][0]
         droop = (0.5 - q) * 1000
-        applied = mean(abs(row[3]) for row in values[-round(1/world.dt):])
+        window = values[-round(1/world.dt):] if abs(q - .5) < .05 else values
+        applied, sample_count = infer_drive_effort(window, world.dt, mass)
         held = abs(q - 0.5) < 0.05
         stalled = abs(q + 2) <= 0.005
         points.append(dict(max_force_N=cap, max_force_vs_load=cap / (mass * laws.G),
                            settled_position_m=q, droop_mm=droop, applied_drive_force_N=applied,
+                           solver_health="unstable" if abs(q) > 2.005 else "ok",
+                           effort_inference_samples=sample_count, effort_cap_evaluated=not native,
+                           effort_source=None if native else "free_travel_acceleration",
                            requested_drive_force_N=mean(abs(row[2]) for row in values[-round(1/world.dt):]),
                            held_target=held, stalled_at_lower_limit=stalled))
         if native:
@@ -275,7 +292,7 @@ def a219(isaac_matched=False, matched_drive=None):
     return (dict(isaac_matched=isaac_matched, dt_s=world.dt, steps=world.steps, sim_time_s=10, stiffness_N_per_m=k,
                  mass_kg=mass, target_velocity_mps=0,
                  applied_force_method=("Passive spring equilibrium only; SDF effort caps constrain commanded force"
-                                       if native else "JointForceCmd clipped to native SDF limit")),
+                                       if native else "m * (delta_v / dt + g), using free travel or steady hold away from stops")),
             dict(effort_clamp=dict(predicted_droop_when_held_mm=predicted, points=points),
                  velocity_clamp=dict(supported=limited, reason=None if limited else
                                      f"DART force mode measured {low:.6g} vs {high:.6g} m/s",

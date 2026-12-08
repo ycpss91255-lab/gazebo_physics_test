@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_multijoint_sag.py",
-  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
-  "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T01:19:23.941683+00:00",
+  "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
+  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "timestamp_utc": "2026-12-08T02:08:56.601686+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -38,7 +38,8 @@
           "settled_position_m": -23904.084986494665,
           "sag_mm": 23904084.986494664,
           "predicted_mm": 29.43,
-          "drift_mm": 133216058.50520983
+          "drift_mm": 133216058.50520983,
+          "solver_health": "unstable"
         },
         {
           "joint": "joint_1",
@@ -46,7 +47,8 @@
           "settled_position_m": -23442.031164061875,
           "sag_mm": 23442031.164061874,
           "predicted_mm": 19.62,
-          "drift_mm": 246947027.8165008
+          "drift_mm": 246947027.8165008,
+          "solver_health": "unstable"
         },
         {
           "joint": "joint_2",
@@ -54,7 +56,8 @@
           "settled_position_m": 48342.340043024655,
           "sag_mm": -48342340.04302465,
           "predicted_mm": 9.81,
-          "drift_mm": 162665694.88599512
+          "drift_mm": 162665694.88599512,
+          "solver_health": "unstable"
         }
       ],
       "cumulative_tip_error_mm": -996223.8924681135,
@@ -64,6 +67,7 @@
     "coupling": {
       "moved_target_m": 0.5,
       "moved_settled_m": 56431.654475390635,
+      "solver_health": "unstable",
       "moved_reached_mm_short": -56431154.475390635,
       "held_joints": [
         {
@@ -71,14 +75,16 @@
           "resting_position_m": -23442.031164061875,
           "peak_transient_deviation_mm": 158273177.35789192,
           "peak_at_time_s": 7.383333333333333,
-          "residual_deviation_mm": 77166253.4237808
+          "residual_deviation_mm": 77166253.4237808,
+          "solver_health": "ok"
         },
         {
           "joint": "joint_2",
           "resting_position_m": 48342.340043024655,
           "peak_transient_deviation_mm": 156992845.02366894,
           "peak_at_time_s": 5.35,
-          "residual_deviation_mm": 39347077.711139135
+          "residual_deviation_mm": 39347077.711139135,
+          "solver_health": "ok"
         }
       ]
     }

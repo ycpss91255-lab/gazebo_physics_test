@@ -9,3 +9,5 @@ Drive, contact, attachment and visual experiments for Gazebo Harmonic with DART.
 - [Gazebo recordings](test/results/) and [pinned Isaac recordings](test/isaac_ref/)
 
 The result files record deviations from the physical laws and include engine versions and source revisions. CI verifies the shared law checksum, Python tests, and the probe build.
+
+For a PR with visual changes, record and attach the D1 demo with `script/ci/record_demo.sh d1`. The [reproduction guide](doc/experiments/REPRODUCE.md#d1-visualization) covers the encoder and video path.
