@@ -36,6 +36,8 @@
 #include <gz/sim/components/Name.hh>
 #include <gz/sim/components/ParentEntity.hh>
 #include <gz/sim/components/PoseCmd.hh>
+#include <gz/sim/components/RaycastData.hh>
+#include <gz/sim/components/Pose.hh>
 
 namespace physics_test {
 using boost::property_tree::ptree;
@@ -154,6 +156,21 @@ class Probe final : public System, public ISystemConfigure,
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
                         data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0),
                         data.get("spring_reference", 0.0)});
+    }
+    if (const auto raySpecs = spec.get_child_optional("rays")) {
+      c::RaycastDataInfo data;
+      for (const auto &entry : *raySpecs) {
+        const auto &ray = entry.second;
+        gz::math::Vector3d start(ray.get<double>("x"), ray.get<double>("y"), ray.get<double>("z"));
+        auto end = start;
+        end.X(start.X() + ray.get<double>("length"));
+        data.rays.push_back({start, end});
+      }
+      ecm.CreateComponent(world, c::RaycastData(data));
+      if (!ecm.Component<c::Pose>(world))
+        ecm.CreateComponent(world, c::Pose());
+      if (!ecm.Component<c::WorldPose>(world))
+        ecm.CreateComponent(world, c::WorldPose());
     }
     for (const auto &entry : spec.get_child("bodies")) {
       const auto &data = entry.second;
@@ -275,7 +292,21 @@ class Probe final : public System, public ISystemConfigure,
           << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce << ']';
       separator = ",";
     }
-    out << "]]\n";
+    out << ']';
+    if (const auto rays = ecm.Component<c::RaycastData>(world)) {
+      out << ",[";
+      separator = "";
+      for (const auto &hit : rays->Data().results) {
+        out << separator;
+        if (std::isfinite(hit.fraction))
+          out << hit.point.X();
+        else
+          out << "null";
+        separator = ",";
+      }
+      out << ']';
+    }
+    out << "]\n";
   }
 
  private:
