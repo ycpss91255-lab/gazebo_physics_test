@@ -1,0 +1,26 @@
+{
+  "ros_domain_id": 231,
+  "gz_partition": "vlp16-48c35b020d784d3ba855bf6ee79c0182",
+  "discovery": "LOCALHOST",
+  "capture": "X11 screen pixels from the live scan window",
+  "software_requested": false,
+  "fps": 60,
+  "frames": 360,
+  "scene": "Isaac S4 LiDAR-only room from bench_lidar.py (Isaac #35, part 6)",
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "6.000000",
+    "nb_read_frames": "360"
+  },
+  "mpdecimate": {
+    "filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "frames_retained": 360
+  },
+  "source_sha256_unique": 360,
+  "source_timestamp_span_seconds": 5.981792802,
+  "average_source_fps": 60.01545220355494,
+  "median_source_frame_spacing_ms": 16.717113,
+  "distinct_live_scan_stamps": 62,
+  "video_sha256": "59b5fbd946ebe6e9df541d577839a56ac0b3cc1e0f1a3e4e49da7fbbe7c99ca1"
+}
