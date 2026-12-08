@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
   "git_sha": "d5662f8fc5597dc556d67e1c8eaa4d32dbdf8eed",
-  "image": "claude-r5verify/gazebo:headless",
+  "image": "local/gazebo:headless",
   "timestamp_utc": "2026-12-08T03:54:53.391913+00:00",
   "params": {
     "gravity": 9.81,

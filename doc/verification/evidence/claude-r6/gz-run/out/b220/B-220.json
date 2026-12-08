@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
   "git_sha": "a40797f39344fe22a63a4f454eb611403a8f2e1e",
-  "image": "claude-r6verify/gazebo:headless",
+  "image": "local/gazebo:headless",
   "timestamp_utc": "2026-12-08T04:15:40.549945+00:00",
   "params": {
     "gravity": 9.81,

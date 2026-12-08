@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
   "git_sha": "3208793aca8e1a5ae3ebd366f16de7c53a0a4b63",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:48:10.101939+00:00",
   "params": {
     "gravity": 9.81,

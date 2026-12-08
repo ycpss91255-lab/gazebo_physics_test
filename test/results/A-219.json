@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_drive_limits.py",
   "git_sha": "a138d9f5ce5590b372ae367f71dcc4c271f501a5",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:45:40.755886+00:00",
   "params": {
     "gravity": 9.81,

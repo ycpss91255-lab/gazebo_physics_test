@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
   "git_sha": "cb639475a40f5c131d623431668ee55d028366b4",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:05:58.590108+00:00",
   "params": {
     "gravity": 9.81,

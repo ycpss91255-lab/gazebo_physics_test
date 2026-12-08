@@ -81,9 +81,9 @@
 #24 exporting attestation manifest sha256:f14531d7dd5bed7831192487e2283635b6ae59d29a5afafcad6af0517f0f5795 0.0s done
 #24 exporting manifest list sha256:71324583f746746b209976bc6f8692bf06c4018c69abf4d86b83240f42384ec0
 #24 exporting manifest list sha256:71324583f746746b209976bc6f8692bf06c4018c69abf4d86b83240f42384ec0 0.0s done
-#24 naming to docker.io/claude-r5verify/gazebo:headless done
-#24 unpacking to docker.io/claude-r5verify/gazebo:headless
-#24 unpacking to docker.io/claude-r5verify/gazebo:headless 0.5s done
+#24 naming to docker.io/local/gazebo:headless done
+#24 unpacking to docker.io/local/gazebo:headless
+#24 unpacking to docker.io/local/gazebo:headless 0.5s done
 #24 DONE 0.6s
 
  [33m1 warning found (use docker --debug to expand):

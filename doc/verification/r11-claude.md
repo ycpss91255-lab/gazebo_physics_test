@@ -45,7 +45,7 @@ Ranked gaps across repos (fix first at the top)
 
 ## Physics re-run: gazebo_physics_test (Claude verifier, R11)
 
-Host `cyc-nuc-001`. Clone `ycpss91255-lab/gazebo_physics_test@b0af414` (main). Image built from `ycpss91255-lab/gazebo@a06b061` with the sim README flow (`./script/checkout_identity.sh isolate && just docker build -t test`), giving `<user>/gazebo-phys-gz-sim-bacc7fcf:test` (Gazebo Sim 8.11.0, gz-physics 7.6.0, DART). The probe was built and every item run with the REPRODUCE.md `in_gazebo` wrapper. The only change was that each container was labelled `owner=verify-r11-claude`. A wrapper saved the probe rows of each `World.run()` so I could recompute from the raw time series.
+Host `core.cyc-nuc-001`. Clone `ycpss91255-lab/gazebo_physics_test@b0af414` (main). Image built from `ycpss91255-lab/gazebo@a06b061` with the sim README flow (`./script/checkout_identity.sh isolate && just docker build -t test`), giving `local/gazebo-phys-gz-sim-bacc7fcf:test` (Gazebo Sim 8.11.0, gz-physics 7.6.0, DART). The probe was built and every item run with the REPRODUCE.md `in_gazebo` wrapper. The only change was that each container was labelled `owner=verify-r11-claude`. A wrapper saved the probe rows of each `World.run()` so I could recompute from the raw time series.
 
 ```bash
 in_gazebo cmake -S src/plugin/physics_probe -B build && in_gazebo cmake --build build --parallel 4
@@ -86,7 +86,7 @@ The Isaac numbers are from `isaac_physics_test@30e8324`, in `test/.reval-6.2.0/<
 
 ### Video checks
 
-I checked the clips attached to the PRs with ffprobe and default `mpdecimate` on `cyc-nuc-001` (`jrottenberg/ffmpeg:7.1-ubuntu`). I checked real time by tiling one frame per video second and reading the burned-in simulation clock.
+I checked the clips attached to the PRs with ffprobe and default `mpdecimate` on `core.cyc-nuc-001` (`jrottenberg/ffmpeg:7.1-ubuntu`). I checked real time by tiling one frame per video second and reading the burned-in simulation clock.
 
 | Clip | avg_frame_rate | frames / duration | distinct (default mpdecimate) | Real time? | Verdict |
 |---|---|---|---|---|---|
@@ -202,7 +202,7 @@ Status codes are as in inventory-sim.md: CODE means the code exists but I did no
 
 ## Process rules on recent PRs (step 4)
 
-Range: sims #8 onward, viewers #6 onward, physics #11 onward (all states). Sources: `gh pr list --json closingIssuesReferences,body`, `gh api pulls/N/commits`, `gh pr diff` filtered for added comment lines in code files (md/json/yaml/sdf/xml/evidence excluded, shebang/SPDX excluded). Videos downloaded from the PR bodies and checked on cyc-nuc-001 with `ffprobe` (`avg_frame_rate`) and `ffmpeg -vf mpdecimate` (default thresholds).
+Range: sims #8 onward, viewers #6 onward, physics #11 onward (all states). Sources: `gh pr list --json closingIssuesReferences,body`, `gh api pulls/N/commits`, `gh pr diff` filtered for added comment lines in code files (md/json/yaml/sdf/xml/evidence excluded, shebang/SPDX excluded). Videos downloaded from the PR bodies and checked on core.cyc-nuc-001 with `ffprobe` (`avg_frame_rate`) and `ffmpeg -vf mpdecimate` (default thresholds).
 
 | Repo | PR | Linked issue | Commits | Added code comments | Video on PR | 60 fps proof | Tables + charts | Verdict |
 |---|---|---|---:|---:|---|---|---|---|
