@@ -88,17 +88,10 @@ def summarize(world, samples, *, isaac_displacement):
     return lanes
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--configuration", choices=CONFIGURATIONS)
-    parser.add_argument("--trace", type=Path, help="Write probe samples for one configuration")
-    args = parser.parse_args()
-    if args.trace and not args.configuration:
-        parser.error("--trace requires --configuration")
+def record(out, *, configuration=None, trace=None):
     reference = json.loads((ROOT / "test/isaac_ref/B-220-push.json").read_text())
     isaac_displacement = reference["cube"]["displacement_x_m"]
-    names = (args.configuration,) if args.configuration else CONFIGURATIONS
+    names = (configuration,) if configuration else CONFIGURATIONS
     trials = []
     versions = gazebo_version()
     del versions["physics_plugin"]
@@ -110,11 +103,23 @@ def main():
                            steps=world.steps, collision_detector=world.detector, solver=world.solver,
                            contact_surface=dict(ode=ODE_SURFACE, bullet=SURFACE) if world.contact_tuning else None,
                            lanes=summarize(world, rows, isaac_displacement=isaac_displacement)))
-        if args.trace:
-            args.trace.write_text(json.dumps(rows, allow_nan=False))
+        if trace:
+            trace.write_text(json.dumps(rows, allow_nan=False))
     result = dict(engine_version=versions, image=os.environ.get("PHYSICS_IMAGE"),
                   isaac_displacement_m=isaac_displacement, trials=trials)
-    args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--configuration", choices=CONFIGURATIONS)
+    parser.add_argument("--trace", type=Path, help="Write probe samples for one configuration")
+    args = parser.parse_args()
+    if args.trace and not args.configuration:
+        parser.error("--trace requires --configuration")
+    record(args.out, configuration=args.configuration, trace=args.trace)
 
 
 if __name__ == "__main__":

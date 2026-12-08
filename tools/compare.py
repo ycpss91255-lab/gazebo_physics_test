@@ -256,8 +256,14 @@ def push_teleport_report(evidence):
         return lines, None
     trial, lane = min(matches, key=lambda match: abs(match[1]["relative_displacement_error"]))
     name = "Bullet Featherstone" if trial["configuration"].startswith("bullet-featherstone") else "DART"
-    agreement = (f"Gazebo {name} {lane['carrier']} pose teleport matches Isaac displacement "
+    agreement = (f"Gazebo {name} {lane['carrier']} pose-only teleport matches Isaac displacement "
                  f"within 5% at {trial['dt_s'] * 1000:.6g} ms.")
+    dart = next((entry for entry in trials if entry["configuration"] == "dart-1ms"), None)
+    if dart:
+        static = next(lane for lane in dart["lanes"] if lane["carrier"] == "static")
+        displacement_um = static["cube_displacement_m"] * 1e6
+        agreement += (f" The default DART pose-only lane moves the cube ~{displacement_um:.0f} µm "
+                      "(engine/solver dependent).")
     if any(entry["configuration"].endswith("-60hz") for entry in trials) and not any(
         entry["configuration"].endswith("-60hz") for entry, _ in matches
     ):
@@ -342,7 +348,7 @@ def render(peer=None, peer_sha=None):
                     lines.append("| " + " | ".join(map(format_value, cells)) + " |")
                 lines.append("")
             attempts = directory / "B-220-teleport.json"
-            evidence = json.loads(attempts.read_text()) if attempts.is_file() else None
+            evidence = json.loads(attempts.read_text())
             extra_rows, measured_agreement = push_teleport_report(evidence)
             lines.extend(extra_rows)
             agreement = measured_agreement or agreement

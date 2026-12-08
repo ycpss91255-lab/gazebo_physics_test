@@ -3,7 +3,7 @@ import argparse
 from functools import partial
 from pathlib import Path
 
-from common import attachments, drive, interaction, kinematic, modela, visual
+from common import attachments, b220_teleport, drive, interaction, kinematic, modela, visual
 from common.cli import DRIVE_ITEMS, execute, matched_variant
 from common.probe import MATCHED_DRIVES
 
@@ -55,6 +55,8 @@ def main():
         experiment = partial(measure, isaac_matched=True, **options) if matched else measure
         directory = out / variant if variant and not args.out_dir and not args.matched_drive else out
         results.append(execute(item, driver, experiment, directory / f"{item.lstrip('#')}.json", matched_drive=variant))
+        if item == "B-220" and not matched:
+            b220_teleport.record(directory / "B-220-teleport.json")
     return 0 if all(results) else 1
 
 
