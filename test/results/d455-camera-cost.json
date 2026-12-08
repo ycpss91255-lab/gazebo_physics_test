@@ -1,0 +1,405 @@
+{
+  "experiment": "D455 depth and RGB cost",
+  "isaac_reference": {
+    "issues": [
+      "https://github.com/ycpss91255-lab/isaac_physics_test/issues/31",
+      "https://github.com/ycpss91255-lab/isaac_physics_test/issues/35"
+    ],
+    "configuration": "S1, RTX 5090, four depth+RGB pairs",
+    "peak_vram_mib": 4738,
+    "first_pair_increment_mib": 2145.2,
+    "app_wall_hz": 59.77,
+    "distinct_wall_captures_hz_per_stream": 29.99
+  },
+  "renderer": "ogre2 EGL / AMD Radeon RX Vega M GH",
+  "target_sim_capture_hz": 30,
+  "cadence_law": "Wall capture Hz = 30 \u00d7 RTF with full delivery",
+  "sensor_profiles": {
+    "depth": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "fov_deg": [
+        87,
+        58
+      ],
+      "clip_m": [
+        0.6,
+        6
+      ],
+      "effective_fov_deg": [
+        87,
+        56.185936694665564
+      ]
+    },
+    "rgb": {
+      "resolution": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        65
+      ],
+      "clip_m": [
+        0.1,
+        20
+      ],
+      "offset_from_depth_x_m": 0.095
+    }
+  },
+  "physics_step_ns": 16666667,
+  "warmup_steps": 120,
+  "measurement_steps": 600,
+  "runs": [
+    {
+      "mode": "depth",
+      "pairs": 0,
+      "ros_domain_id": 181,
+      "gz_partition": "d455-fb0a73e20653489cba17ceb75f11e8a8",
+      "wall_s": 9.996809698001016,
+      "sim_s": 10.0000002,
+      "rtf": 1.0003191520190309,
+      "physics_wall_hz": 60.01914792075889,
+      "gazebo_mean_cpu_cores": 0.04001276528050593,
+      "render_vram_peak_sample_mib": null,
+      "render_vram_samples": 0,
+      "render_vram_na_reason": "No render client in the simulator",
+      "streams": {}
+    },
+    {
+      "mode": "depth",
+      "pairs": 1,
+      "ros_domain_id": 182,
+      "gz_partition": "d455-eef111bfaa174687b9666bfdc880883e",
+      "wall_s": 9.997165775974281,
+      "sim_s": 10.0000002,
+      "rtf": 1.0002835227592735,
+      "physics_wall_hz": 60.017010165216206,
+      "gazebo_mean_cpu_cores": 0.30508646833984904,
+      "render_vram_peak_sample_mib": 236.96875,
+      "render_vram_samples": 40,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 30.308590133434183,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 299.91497327922843,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 30.008505682778203
+        }
+      }
+    },
+    {
+      "mode": "depth",
+      "pairs": 2,
+      "ros_domain_id": 183,
+      "gz_partition": "d455-2ce21dcb26e94a3496be7054dcd54e98",
+      "wall_s": 9.999979931017151,
+      "sim_s": 10.0000002,
+      "rtf": 1.0000020269023526,
+      "physics_wall_hz": 60.00012041413875,
+      "gazebo_mean_cpu_cores": 0.5060010154925701,
+      "render_vram_peak_sample_mib": 318.0703125,
+      "render_vram_samples": 40,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 30.30006080914007,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 299.99939793051453,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 30.00006080707058
+        },
+        "/d455/depth_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 30.30006080914007,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 299.99939793051453,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 30.00006080707058
+        }
+      }
+    },
+    {
+      "mode": "depth",
+      "pairs": 4,
+      "ros_domain_id": 184,
+      "gz_partition": "d455-97f4aa4baed44d85aa6441e610ffe1ad",
+      "wall_s": 17.98639401901164,
+      "sim_s": 10.0000002,
+      "rtf": 0.555975822025804,
+      "physics_wall_hz": 33.35854865437726,
+      "gazebo_mean_cpu_cores": 0.8372995712248692,
+      "render_vram_peak_sample_mib": 479.0234375,
+      "render_vram_samples": 72,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 16.846067070460517,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 539.5918205703492,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 16.679274660774116
+        },
+        "/d455/depth_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 16.846067070460517,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 539.5918205703492,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 16.679274660774116
+        },
+        "/d455/depth_2": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 16.846067070460517,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 539.5918205703492,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 16.679274660774116
+        },
+        "/d455/depth_3": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 16.846067070460517,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 539.5918205703492,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 16.679274660774116
+        }
+      }
+    },
+    {
+      "mode": "depth-rgb",
+      "pairs": 0,
+      "ros_domain_id": 185,
+      "gz_partition": "d455-cd91091d7f9b48799e3fc3488979b414",
+      "wall_s": 9.995938203006517,
+      "sim_s": 10.0000002,
+      "rtf": 1.000406364756463,
+      "physics_wall_hz": 60.02438068490016,
+      "gazebo_mean_cpu_cores": 0.03801544110043677,
+      "render_vram_peak_sample_mib": null,
+      "render_vram_samples": 0,
+      "render_vram_na_reason": "No render client in the simulator",
+      "streams": {}
+    },
+    {
+      "mode": "depth-rgb",
+      "pairs": 1,
+      "ros_domain_id": 186,
+      "gz_partition": "d455-ed3b317d1c5b489fa3aa040aa4489f23",
+      "wall_s": 10.008807782985969,
+      "sim_s": 10.0000002,
+      "rtf": 0.999120016771534,
+      "physics_wall_hz": 59.947199807348035,
+      "gazebo_mean_cpu_cores": 0.5704975181665954,
+      "render_vram_peak_sample_mib": 336.12890625,
+      "render_vram_samples": 40,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 30.27333590271076,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 300.26423348957906,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 29.973600503146017
+        },
+        "/d455/rgb_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 30.27333590271076,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 300.26423348957906,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 29.973600503146017
+        }
+      }
+    },
+    {
+      "mode": "depth-rgb",
+      "pairs": 2,
+      "ros_domain_id": 187,
+      "gz_partition": "d455-3cdfb1cc670340eb95b3d13e74db9c85",
+      "wall_s": 11.34289601398632,
+      "sim_s": 10.016666867,
+      "rtf": 0.8830784355819697,
+      "physics_wall_hz": 52.984705075224085,
+      "gazebo_mean_cpu_cores": 0.9327423955006169,
+      "render_vram_peak_sample_mib": 483.5625,
+      "render_vram_samples": 46,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 26.712754804979863,
+          "sim_capture_hz": 30.24958342163063,
+          "target_wall_captures": 340.2868804195896,
+          "target_sim_captures": 300.50000601,
+          "expected_wall_hz_at_measured_rtf": 26.492353067459092
+        },
+        "/d455/rgb_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 26.712754804979863,
+          "sim_capture_hz": 30.24958342163063,
+          "target_wall_captures": 340.2868804195896,
+          "target_sim_captures": 300.50000601,
+          "expected_wall_hz_at_measured_rtf": 26.492353067459092
+        },
+        "/d455/depth_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 26.712754804979863,
+          "sim_capture_hz": 30.24958342163063,
+          "target_wall_captures": 340.2868804195896,
+          "target_sim_captures": 300.50000601,
+          "expected_wall_hz_at_measured_rtf": 26.492353067459092
+        },
+        "/d455/rgb_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 26.712754804979863,
+          "sim_capture_hz": 30.24958342163063,
+          "target_wall_captures": 340.2868804195896,
+          "target_sim_captures": 300.50000601,
+          "expected_wall_hz_at_measured_rtf": 26.492353067459092
+        }
+      }
+    },
+    {
+      "mode": "depth-rgb",
+      "pairs": 4,
+      "ros_domain_id": 188,
+      "gz_partition": "d455-adb805a8c60240e88a2bbd6f6b36ff15",
+      "wall_s": 28.73563045798801,
+      "sim_s": 10.0000002,
+      "rtf": 0.3480000278615837,
+      "physics_wall_hz": 20.880001254094996,
+      "gazebo_mean_cpu_cores": 0.9472560568941095,
+      "render_vram_peak_sample_mib": 795.7421875,
+      "render_vram_samples": 115,
+      "render_vram_na_reason": null,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/rgb_0": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/depth_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/rgb_1": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/depth_2": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/rgb_2": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/depth_3": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        },
+        "/d455/rgb_3": {
+          "distinct_captures": 303,
+          "distinct_payloads": 1,
+          "wall_capture_hz": 10.544400633317974,
+          "sim_capture_hz": 30.29999939400001,
+          "target_wall_captures": 862.0689137396403,
+          "target_sim_captures": 300.000006,
+          "expected_wall_hz_at_measured_rtf": 10.44000083584751
+        }
+      }
+    }
+  ],
+  "environment": {
+    "host": "core.cyc-nuc-001",
+    "cpu": "Intel Core i7-8809G",
+    "image_id": "sha256:161e4d003714c8aeace3966d5691df2d5cf6aca8f800913bd9d43c362389057a",
+    "gazebo_sim": "8.11.0",
+    "gz_sensors": "8.2.2",
+    "gz_rendering": "8.2.3",
+    "mesa": "25.2.8",
+    "gl_renderer": "AMD Radeon RX Vega M GH Graphics (radeonsi, vegam, ACO)",
+    "render_device": "/dev/dri/renderD128"
+  },
+  "cadence_observation": "Gazebo Sensors 8.2.2 rounds the period down to 33 ms (30.303 Hz).",
+  "preview": {
+    "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
+    "ros_domain_id": 190,
+    "gz_partition": "d455-06ec427005f54144a875e24b3227b047",
+    "capture_window": "Continuous 2.8 s segment at wall-clock speed",
+    "sha256_mp4": "d66ee9e669740c114a2eac6981dbb7632d660955a6510e409779d3cda6887513",
+    "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration": "2.800000",
+      "nb_read_frames": "168"
+    },
+    "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "mpdecimate_retained_frames": 168,
+    "desktop_source_frames": 168,
+    "unique_desktop_source_sha256": 168,
+    "desktop_source_hashes": "artifacts/d455-proof/desktop-frame-sha256.txt",
+    "preview_sensor_source_hashes": "artifacts/d455-proof/preview-sources.jsonl"
+  }
+}

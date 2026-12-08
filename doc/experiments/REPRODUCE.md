@@ -258,3 +258,41 @@ vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
+
+## Issue 125 D455 camera cost
+
+Use the Jazzy Gazebo stream image with the NUC render node passed through as
+`--device /dev/dri/renderD128`. Reserve eight consecutive nonzero ROS domains for
+the sweep. The driver sets one domain and Gazebo partition per case and binds Gazebo
+Transport to loopback.
+
+```bash
+in_gazebo cmake -S src/plugin/d455_capture -B build/d455
+in_gazebo cmake --build build/d455 --parallel 2
+in_gazebo python3 src/script/exp_d455_camera_cost.py \
+  --collector build/d455/d455_capture --domain-start 181 --renderer 'ogre2 EGL / AMD Radeon RX Vega M GH' \
+  --out test/results/d455-camera-cost.json
+```
+
+The driver generates the staged Isaac recipe's room geometry from primitives.
+The camera profiles require no external models. Each case lets the streams
+initialize, warms up for 120 physics steps, and measures over 600 steps at 60 Hz
+simulation time. The native subscriber hashes each full pixel payload and counts
+unique sensor timestamps. A static scene can produce identical pixel payloads
+across fresh captures. At full delivery, the 30 Hz simulation-time target predicts
+`30 × RTF` wall captures per second per stream. CPU covers the Gazebo server's
+process group. VRAM is sampled per DRM client in that process group during the
+measurement window. The zero-camera baselines have no render client.
+
+Use `--preview` and a fresh domain to open the live depth and RGB panels on an
+X11 display. This is a separate one-pair run. Capture that display with FFmpeg's
+`x11grab` at 60 fps. The preview directory contains the hashes and timestamps of
+sensor frames shown on screen.
+[Result](../../test/results/d455-camera-cost.json)
+
+Gazebo Sensors 8.2.2 applies the authored RGB intrinsics. Its depth sensor uses
+horizontal FOV and image aspect ratio to derive a 56.19° vertical FOV for this
+profile. That release also rounds the sensor period down to 33 ms, so a fully
+delivered 30 Hz profile gives about 30.3 captures per simulation second.
+[Depth camera implementation](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/DepthCameraSensor.cc#L310)
+[Sensor scheduler](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/Sensor.cc#L485)
