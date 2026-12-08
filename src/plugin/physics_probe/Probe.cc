@@ -2,6 +2,7 @@
 #include <cmath>
 #include <fstream>
 #include <iomanip>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -33,16 +34,21 @@ struct Profile {
       : offset(data.get<double>("offset")), start(data.get("start", 0.0)),
         duration(data.get("duration", 1e9)), speed(data.get("speed", 0.0)),
         amplitude(data.get("amplitude", 0.0)), omega(data.get("omega", 0.0)),
-        step(data.get("step", 0.0)), end(data.get("end", 1e9)) {}
+        step(data.get("step", 0.0)), end(data.get("end", 1e9)) {
+    if (const auto segment = data.get_child_optional("next"))
+      next = std::make_unique<Profile>(*segment);
+  }
 
   double At(double time) const {
-    if (time < start || time >= end) return offset;
+    if (time >= end) return next ? next->At(time) : offset;
+    if (time < start) return offset;
     const double local = time - start;
     return offset + step + speed * std::min(local, duration) +
            amplitude * std::sin(omega * local);
   }
 
   double offset, start, duration, speed, amplitude, omega, step, end;
+  std::unique_ptr<Profile> next;
 };
 
 struct Joint {
@@ -76,12 +82,15 @@ class Probe final : public System, public ISystemConfigure,
                     public ISystemPreUpdate, public ISystemPostUpdate {
  public:
   void Configure(const Entity &world, const std::shared_ptr<const sdf::Element> &sdf,
-                 EntityComponentManager &ecm, EventManager &) override {
-    ptree spec;
+                 EntityComponentManager &, EventManager &) override {
+    this->world = world;
     read_json(sdf->Get<std::string>("spec"), spec);
     out.open(spec.get<std::string>("out"));
     out << std::setprecision(17);
     dt = spec.get<double>("dt");
+  }
+
+  void Resolve(EntityComponentManager &ecm) {
     auto getModel = [&](const std::string &name) {
       return Model(ecm.EntityByComponents(c::Model(), c::Name(name), c::ParentEntity(world)));
     };
@@ -119,6 +128,10 @@ class Probe final : public System, public ISystemConfigure,
 
   void PreUpdate(const UpdateInfo &info, EntityComponentManager &ecm) override {
     if (info.paused) return;
+    if (!resolved) {
+      Resolve(ecm);
+      resolved = true;
+    }
     const double time = dt * info.iterations;
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
@@ -185,6 +198,9 @@ class Probe final : public System, public ISystemConfigure,
   std::vector<Body> bodies;
   std::ofstream out;
   double dt = 0;
+  ptree spec;
+  Entity world = kNullEntity;
+  bool resolved = false;
 };
 }  // namespace physics_test
 
