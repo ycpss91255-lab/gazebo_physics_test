@@ -45,3 +45,35 @@ def test_world_uses_single_return_snapshot_profile():
         horizontal = sensor.find("lidar/scan/horizontal")
         span = float(horizontal.findtext("max_angle")) - float(horizontal.findtext("min_angle"))
         assert span / 1809 == pytest.approx(2 * math.pi / 1810)
+
+
+@pytest.mark.parametrize("host", ["core.cyc-nuc-003", "core.cyc-nuc-005", "cyc-nuc-003", None])
+def test_benchmark_records_validated_host(tmp_path, monkeypatch, host):
+    import json
+    import sys
+
+    import exp_vlp16_lidar_cost as benchmark
+
+    profile = tmp_path / benchmark.PROFILE
+    profile.parent.mkdir(parents=True)
+    profile.touch()
+    output = tmp_path / "result.json"
+    monkeypatch.setenv("ISAAC_TEST_MODELS", str(tmp_path))
+    command = ["benchmark", "--observer", str(profile), "--out", str(output),
+               "--counts", "0", "--repeats", "1"]
+    if host is not None:
+        command.extend(("--host", host))
+    monkeypatch.setattr(sys, "argv", command)
+    monkeypatch.setattr(benchmark, "read_profile", lambda path: {})
+    monkeypatch.setattr(benchmark.subprocess, "check_output", lambda *args, **kwargs: "8.11.0")
+    monkeypatch.setattr(benchmark, "run_arm", lambda *args: {})
+    monkeypatch.setattr(benchmark, "aggregate", lambda runs: [{"count": 0}])
+
+    if host == "core.cyc-nuc-003":
+        benchmark.main()
+        assert json.loads(output.read_text())["host"] == host
+    else:
+        with pytest.raises(SystemExit) as error:
+            benchmark.main()
+        assert error.value.code == 2
+        assert not output.exists()

@@ -55,7 +55,7 @@
     "ros_discovery": "LOCALHOST",
     "gz_ip": "127.0.0.1"
   },
-  "cadence_law": "per sensor: 10 sweeps/sim s; wall prediction = 10 Hz × measured RTF",
+  "cadence_law": "per sensor: 10 sweeps/sim s; wall prediction = 10 Hz \u00d7 measured RTF",
   "scan_identity": "sensor plus simulation timestamp; SHA-256 over native range doubles tracks equal geometry",
   "scene": "static ground, box and wall workload reconstructed from Isaac #30 and #35",
   "isaac_reference": {
@@ -92,35 +92,35 @@
   },
   "runs": [
     {
-      "wall_seconds": 10.100062602,
+      "wall_seconds": 10.099983132,
       "sim_seconds": 10.099999596,
-      "rtf": 0.9999937618208439,
-      "cpu_cores": 0.06806274644910365,
+      "rtf": 1.0000016301017323,
+      "cpu_cores": 0.07075516767308597,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999937618208438,
+      "wall_target_scans_hz": 10.000016301017322,
       "sensors": [],
-      "physics_hz": 59.99962810923576,
+      "physics_hz": 60.000100206107945,
       "count": 0,
-      "ros_domain_id": 6,
-      "gz_partition": "vlp16-5d3aa074313347929e4684e613a20b2b",
+      "ros_domain_id": 16,
+      "gz_partition": "vlp16-085bf635c0c642798e1398e328331bb4",
       "sampled_peak_drm_memory_mib": null,
       "drm_memory_reason": "No per-client DRM memory counters sampled for Gazebo",
       "gl_renderers": [],
       "trial": 1
     },
     {
-      "wall_seconds": 10.100050768,
+      "wall_seconds": 10.099981193,
       "sim_seconds": 10.099999596,
-      "rtf": 0.9999949334908136,
-      "cpu_cores": 0.13539179469597692,
+      "rtf": 1.0000018220826008,
+      "cpu_cores": 0.13526470731914364,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999949334908136,
+      "wall_target_scans_hz": 10.000018220826007,
       "sensors": [
         {
           "sensor": 0,
           "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.999949734906126,
+          "distinct_wall_scans_hz": 10.000018620826753,
           "distinct_sim_scans_hz": 10.000000400000015,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
@@ -532,10 +532,10 @@
           ]
         }
       ],
-      "physics_hz": 59.99969840943675,
+      "physics_hz": 60.00011172496052,
       "count": 1,
-      "ros_domain_id": 81,
-      "gz_partition": "vlp16-fe5da37d2cbb4fb5b5f0528cb5f0b2db",
+      "ros_domain_id": 101,
+      "gz_partition": "vlp16-5309d0aa356f4ed99519fd57fd5aafe6",
       "sampled_peak_drm_memory_mib": 149.69140625,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -543,19 +543,19 @@
       "trial": 1
     },
     {
-      "wall_seconds": 10.066637035,
-      "sim_seconds": 10.066666264,
-      "rtf": 1.0000029035515932,
-      "cpu_cores": 0.1831674265784234,
+      "wall_seconds": 10.016162095,
+      "sim_seconds": 10.016666266,
+      "rtf": 1.0000503357468877,
+      "cpu_cores": 0.19024342676634765,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.000029035515931,
+      "wall_target_scans_hz": 10.000503357468878,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.033142115767166,
-          "distinct_sim_scans_hz": 10.033112984105976,
+          "distinct_wall_scans_hz": 9.983863984182056,
+          "distinct_sim_scans_hz": 9.983361464226306,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -957,20 +957,16 @@
             ],
             [
               18116665942,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
-            [
-              18216665938,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
             ]
           ]
         },
         {
           "sensor": 1,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.033142115767166,
-          "distinct_sim_scans_hz": 10.033112984105976,
+          "distinct_wall_scans_hz": 9.983863984182056,
+          "distinct_sim_scans_hz": 9.983361464226306,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -1373,18 +1369,14 @@
             [
               18116665942,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
-            ],
-            [
-              18216665938,
-              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
             ]
           ]
         }
       ],
-      "physics_hz": 60.00017661310265,
+      "physics_hz": 60.00302254493416,
       "count": 2,
-      "ros_domain_id": 43,
-      "gz_partition": "vlp16-ef42460b2b394901928460efb409776c",
+      "ros_domain_id": 17,
+      "gz_partition": "vlp16-ff5945a156a14f89bbae20f512c41315",
       "sampled_peak_drm_memory_mib": 170.29296875,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -1392,26 +1384,22 @@
       "trial": 1
     },
     {
-      "wall_seconds": 10.116740096,
-      "sim_seconds": 10.116666262,
-      "rtf": 0.9999927017992656,
-      "cpu_cores": 0.29200058239788157,
+      "wall_seconds": 10.067351896,
+      "sim_seconds": 10.066666264,
+      "rtf": 0.9999318954967421,
+      "cpu_cores": 0.296747052339254,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999927017992656,
+      "wall_target_scans_hz": 9.999318954967421,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 102,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.08229914301438,
-          "distinct_sim_scans_hz": 10.082372726194414,
+          "distinct_wall_scans_hz": 10.032429683930063,
+          "distinct_sim_scans_hz": 10.033112984105976,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
             [
               8216666338,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
@@ -1820,17 +1808,13 @@
         },
         {
           "sensor": 1,
-          "distinct_sweeps": 102,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.08229914301438,
-          "distinct_sim_scans_hz": 10.082372726194414,
+          "distinct_wall_scans_hz": 10.032429683930063,
+          "distinct_sim_scans_hz": 10.033112984105976,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
-            ],
             [
               8216666338,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
@@ -2239,17 +2223,13 @@
         },
         {
           "sensor": 2,
-          "distinct_sweeps": 102,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.08229914301438,
-          "distinct_sim_scans_hz": 10.082372726194414,
+          "distinct_wall_scans_hz": 10.032429683930063,
+          "distinct_sim_scans_hz": 10.033112984105976,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
-            ],
             [
               8216666338,
               "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
@@ -2658,17 +2638,13 @@
         },
         {
           "sensor": 3,
-          "distinct_sweeps": 102,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.08229914301438,
-          "distinct_sim_scans_hz": 10.082372726194414,
+          "distinct_wall_scans_hz": 10.032429683930063,
+          "distinct_sim_scans_hz": 10.033112984105976,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
-            ],
             [
               8216666338,
               "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
@@ -3076,10 +3052,10 @@
           ]
         }
       ],
-      "physics_hz": 59.99956450793851,
+      "physics_hz": 59.99591612964117,
       "count": 4,
-      "ros_domain_id": 83,
-      "gz_partition": "vlp16-3db7ef008ae44d62a92f5c73907174e9",
+      "ros_domain_id": 4,
+      "gz_partition": "vlp16-34342269477a40e6bd0f88dc8b13d606",
       "sampled_peak_drm_memory_mib": 213.375,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -3087,35 +3063,35 @@
       "trial": 1
     },
     {
-      "wall_seconds": 10.015776678,
-      "sim_seconds": 10.016666266,
-      "rtf": 1.0000888186736385,
-      "cpu_cores": 0.0700650606099706,
+      "wall_seconds": 10.033021808,
+      "sim_seconds": 10.033332932,
+      "rtf": 1.0000310099993754,
+      "cpu_cores": 0.07127523628323006,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.000888186736386,
+      "wall_target_scans_hz": 10.000310099993754,
       "sensors": [],
-      "physics_hz": 60.00533152063157,
+      "physics_hz": 60.00186300003704,
       "count": 0,
-      "ros_domain_id": 46,
-      "gz_partition": "vlp16-0e46cf3ba0f8442f99a360e1a8f3cf09",
+      "ros_domain_id": 41,
+      "gz_partition": "vlp16-a3b82a0ee2f446fdb86bc6d9b5151ef9",
       "sampled_peak_drm_memory_mib": null,
       "drm_memory_reason": "No per-client DRM memory counters sampled for Gazebo",
       "gl_renderers": [],
       "trial": 2
     },
     {
-      "wall_seconds": 10.066678456,
+      "wall_seconds": 10.066708604,
       "sim_seconds": 10.066666264,
-      "rtf": 0.9999987888755906,
-      "cpu_cores": 0.14900197781781616,
+      "rtf": 0.9999957940572569,
+      "cpu_cores": 0.140438156662074,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999987888755905,
+      "wall_target_scans_hz": 9.99995794057257,
       "sensors": [
         {
           "sensor": 0,
           "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.933763200750434,
+          "distinct_wall_scans_hz": 9.933733450898247,
           "distinct_sim_scans_hz": 9.933775231788095,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
@@ -3523,10 +3499,10 @@
           ]
         }
       ],
-      "physics_hz": 59.99992973253262,
+      "physics_hz": 59.999750043425415,
       "count": 1,
-      "ros_domain_id": 14,
-      "gz_partition": "vlp16-9ec7e83577ae401298a507de9a4cb424",
+      "ros_domain_id": 63,
+      "gz_partition": "vlp16-072896d5ae974232bab21e1970365a67",
       "sampled_peak_drm_memory_mib": 149.69140625,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -3534,19 +3510,19 @@
       "trial": 2
     },
     {
-      "wall_seconds": 10.115210027,
-      "sim_seconds": 10.116666262,
-      "rtf": 1.0001439648802264,
-      "cpu_cores": 0.18787172929948695,
+      "wall_seconds": 10.050314534,
+      "sim_seconds": 10.049999598,
+      "rtf": 0.9999686640652952,
+      "cpu_cores": 0.1954774642478866,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.001439648802265,
+      "wall_target_scans_hz": 9.999686640652952,
       "sensors": [
         {
           "sensor": 0,
           "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.98496321187657,
-          "distinct_sim_scans_hz": 9.983525934761136,
+          "distinct_wall_scans_hz": 10.04943672740979,
+          "distinct_sim_scans_hz": 10.049751645771162,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -3960,8 +3936,8 @@
           "sensor": 1,
           "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.98496321187657,
-          "distinct_sim_scans_hz": 9.983525934761136,
+          "distinct_wall_scans_hz": 10.04943672740979,
+          "distinct_sim_scans_hz": 10.049751645771162,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -4372,10 +4348,10 @@
           ]
         }
       ],
-      "physics_hz": 60.00864029315918,
+      "physics_hz": 59.9981222438426,
       "count": 2,
-      "ros_domain_id": 13,
-      "gz_partition": "vlp16-a46d2c2d3bdb41d481b257d922b37531",
+      "ros_domain_id": 31,
+      "gz_partition": "vlp16-212e5188500f4022aeb3e8f4d47d93bd",
       "sampled_peak_drm_memory_mib": 170.29296875,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -4383,19 +4359,19 @@
       "trial": 2
     },
     {
-      "wall_seconds": 10.017328724,
-      "sim_seconds": 10.016666266,
-      "rtf": 0.9999338687969365,
-      "cpu_cores": 0.2997978885134168,
+      "wall_seconds": 10.099998994,
+      "sim_seconds": 10.099999596,
+      "rtf": 1.0000000596039664,
+      "cpu_cores": 0.2932103262346127,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999338687969365,
+      "wall_target_scans_hz": 10.000000596039664,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 100,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.982701252522059,
-          "distinct_sim_scans_hz": 9.983361464226306,
+          "distinct_wall_scans_hz": 10.000000996039704,
+          "distinct_sim_scans_hz": 10.000000400000015,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -4797,16 +4773,20 @@
             ],
             [
               18116665942,
+              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
+            ],
+            [
+              18216665938,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
             ]
           ]
         },
         {
           "sensor": 1,
-          "distinct_sweeps": 100,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.982701252522059,
-          "distinct_sim_scans_hz": 9.983361464226306,
+          "distinct_wall_scans_hz": 10.000000996039704,
+          "distinct_sim_scans_hz": 10.000000400000015,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -5208,16 +5188,20 @@
             ],
             [
               18116665942,
+              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
+            ],
+            [
+              18216665938,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
             ]
           ]
         },
         {
           "sensor": 2,
-          "distinct_sweeps": 100,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.982701252522059,
-          "distinct_sim_scans_hz": 9.983361464226306,
+          "distinct_wall_scans_hz": 10.000000996039704,
+          "distinct_sim_scans_hz": 10.000000400000015,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -5619,16 +5603,20 @@
             ],
             [
               18116665942,
+              "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
+            ],
+            [
+              18216665938,
               "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
             ]
           ]
         },
         {
           "sensor": 3,
-          "distinct_sweeps": 100,
+          "distinct_sweeps": 101,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.982701252522059,
-          "distinct_sim_scans_hz": 9.983361464226306,
+          "distinct_wall_scans_hz": 10.000000996039704,
+          "distinct_sim_scans_hz": 10.000000400000015,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -6031,14 +6019,18 @@
             [
               18116665942,
               "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
+            ],
+            [
+              18216665938,
+              "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
             ]
           ]
         }
       ],
-      "physics_hz": 59.99603452765757,
+      "physics_hz": 60.00000597623822,
       "count": 4,
-      "ros_domain_id": 21,
-      "gz_partition": "vlp16-0bdd334e775540529dffe6cdd92341ee",
+      "ros_domain_id": 33,
+      "gz_partition": "vlp16-5f966a6b050e4982996bd747740d3ab5",
       "sampled_peak_drm_memory_mib": 213.375,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -6046,36 +6038,36 @@
       "trial": 2
     },
     {
-      "wall_seconds": 10.032451035,
-      "sim_seconds": 10.033332932,
-      "rtf": 1.000087904440991,
-      "cpu_cores": 0.07003094234389155,
+      "wall_seconds": 10.116631864,
+      "sim_seconds": 10.116666262,
+      "rtf": 1.0000034001434928,
+      "cpu_cores": 0.0766405272449479,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.00087904440991,
+      "wall_target_scans_hz": 10.000034001434928,
       "sensors": [],
-      "physics_hz": 60.005276666670525,
+      "physics_hz": 60.000206408617814,
       "count": 0,
-      "ros_domain_id": 71,
-      "gz_partition": "vlp16-01cedad3a5f44e7b9cf9f41f6984bd84",
+      "ros_domain_id": 8,
+      "gz_partition": "vlp16-c2adce9981d84a28a607de8e6430fdb6",
       "sampled_peak_drm_memory_mib": null,
       "drm_memory_reason": "No per-client DRM memory counters sampled for Gazebo",
       "gl_renderers": [],
       "trial": 3
     },
     {
-      "wall_seconds": 10.066604787,
+      "wall_seconds": 10.066688303,
       "sim_seconds": 10.066666264,
-      "rtf": 1.000006107024295,
-      "cpu_cores": 0.14635868112182798,
+      "rtf": 0.9999978107000698,
+      "cpu_cores": 0.1363236805088153,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.00006107024295,
+      "wall_target_scans_hz": 9.999978107000697,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.033174256570723,
-          "distinct_sim_scans_hz": 10.033112984105976,
+          "distinct_wall_scans_hz": 9.933753483774673,
+          "distinct_sim_scans_hz": 9.933775231788095,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
@@ -6478,18 +6470,14 @@
             [
               18116665942,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
-            [
-              18216665938,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
             ]
           ]
         }
       ],
-      "physics_hz": 60.00036882147244,
+      "physics_hz": 59.99987104199903,
       "count": 1,
-      "ros_domain_id": 10,
-      "gz_partition": "vlp16-952598198d3647918639a41cecdc7531",
+      "ros_domain_id": 1,
+      "gz_partition": "vlp16-0083a1056dc04e43aa9fd7e1b32140a9",
       "sampled_peak_drm_memory_mib": 149.69140625,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -6497,22 +6485,26 @@
       "trial": 3
     },
     {
-      "wall_seconds": 10.100010943,
-      "sim_seconds": 10.099999596,
-      "rtf": 0.9999988765358708,
-      "cpu_cores": 0.19972215984558467,
+      "wall_seconds": 10.016652168,
+      "sim_seconds": 10.016666266,
+      "rtf": 1.0000014074562802,
+      "cpu_cores": 0.18729691003881527,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 9.999988765358708,
+      "wall_target_scans_hz": 10.000014074562802,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.999989165358274,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.983375515371096,
+          "distinct_sim_scans_hz": 9.983361464226306,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
+            [
+              8116666342,
+              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
+            ],
             [
               8216666338,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
@@ -6907,27 +6899,23 @@
             ],
             [
               18016665946,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
-            [
-              18116665942,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
-            [
-              18216665938,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
             ]
           ]
         },
         {
           "sensor": 1,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 9.999989165358274,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.983375515371096,
+          "distinct_sim_scans_hz": 9.983361464226306,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
+            [
+              8116666342,
+              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
+            ],
             [
               8216666338,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
@@ -7323,22 +7311,14 @@
             [
               18016665946,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
-            ],
-            [
-              18116665942,
-              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
-            ],
-            [
-              18216665938,
-              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
             ]
           ]
         }
       ],
-      "physics_hz": 59.99993499214965,
+      "physics_hz": 60.00008684738028,
       "count": 2,
-      "ros_domain_id": 34,
-      "gz_partition": "vlp16-0b25f5de3350470b84862be5cd349d93",
+      "ros_domain_id": 28,
+      "gz_partition": "vlp16-9c3ddbabaa39498e98ee8eef001ee9d3",
       "sampled_peak_drm_memory_mib": 170.29296875,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -7346,26 +7326,22 @@
       "trial": 3
     },
     {
-      "wall_seconds": 10.099995089,
-      "sim_seconds": 10.099999596,
-      "rtf": 1.0000004462378407,
-      "cpu_cores": 0.2910997455040446,
+      "wall_seconds": 10.049939434,
+      "sim_seconds": 10.049999598,
+      "rtf": 1.000005986503739,
+      "cpu_cores": 0.2849765432725691,
       "sim_target_scans_hz": 10,
-      "wall_target_scans_hz": 10.000004462378406,
+      "wall_target_scans_hz": 10.00005986503739,
       "sensors": [
         {
           "sensor": 0,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.000004862378601,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.950308721432638,
+          "distinct_sim_scans_hz": 9.950249154228873,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
-            ],
             [
               8216666338,
               "5e8b9b11eea4b4cce6cdee4c1c2564d3ca07ba73906aa3d32ce7d4f2aef7cf54"
@@ -7770,17 +7746,13 @@
         },
         {
           "sensor": 1,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.000004862378601,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.950308721432638,
+          "distinct_sim_scans_hz": 9.950249154228873,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
-            ],
             [
               8216666338,
               "fe1d96f5c7c42fcde60c7a503cfe0c22e09983f25928591f42ce9be83db16e0a"
@@ -8185,17 +8157,13 @@
         },
         {
           "sensor": 2,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.000004862378601,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.950308721432638,
+          "distinct_sim_scans_hz": 9.950249154228873,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
-            ],
             [
               8216666338,
               "c6002cca838b754a70ec19cb61832f40b6f3e8656b1708fd25f77409768e15a0"
@@ -8600,17 +8568,13 @@
         },
         {
           "sensor": 3,
-          "distinct_sweeps": 101,
+          "distinct_sweeps": 100,
           "distinct_range_hashes": 1,
-          "distinct_wall_scans_hz": 10.000004862378601,
-          "distinct_sim_scans_hz": 10.000000400000015,
+          "distinct_wall_scans_hz": 9.950308721432638,
+          "distinct_sim_scans_hz": 9.950249154228873,
           "median_sim_period_s": 0.099999996,
           "max_sim_period_s": 0.099999996,
           "sweeps": [
-            [
-              8116666342,
-              "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
-            ],
             [
               8216666338,
               "24af396d641080c608d90003b8236a17e92fae9d6813dceb0609fd46f9f0141b"
@@ -9014,10 +8978,10 @@
           ]
         }
       ],
-      "physics_hz": 60.00002917427161,
+      "physics_hz": 60.00036159023881,
       "count": 4,
-      "ros_domain_id": 16,
-      "gz_partition": "vlp16-991a5c493eb34e38a9d4c81f644300f7",
+      "ros_domain_id": 27,
+      "gz_partition": "vlp16-8dde674fda564b61a74989df8a967248",
       "sampled_peak_drm_memory_mib": 213.375,
       "gl_renderers": [
         "Mesa Intel(R) HD Graphics 630 (KBL GT2)"
@@ -9029,10 +8993,10 @@
     {
       "count": 0,
       "launches": 3,
-      "rtf": 1.000087904440991,
-      "cpu_cores": 0.07003094234389155,
-      "physics_hz": 60.005276666670525,
-      "wall_target_scans_hz": 10.00087904440991,
+      "rtf": 1.0000034001434928,
+      "cpu_cores": 0.07127523628323006,
+      "physics_hz": 60.000206408617814,
+      "wall_target_scans_hz": 10.000034001434928,
       "sampled_peak_drm_memory_mib": null,
       "median_wall_scans_hz": null,
       "wall_scans_hz_range": null
@@ -9040,43 +9004,43 @@
     {
       "count": 1,
       "launches": 3,
-      "rtf": 0.9999987888755906,
-      "cpu_cores": 0.14635868112182798,
-      "physics_hz": 59.99992973253262,
-      "wall_target_scans_hz": 9.999987888755905,
+      "rtf": 0.9999978107000698,
+      "cpu_cores": 0.1363236805088153,
+      "physics_hz": 59.99987104199903,
+      "wall_target_scans_hz": 9.999978107000697,
       "sampled_peak_drm_memory_mib": 149.69140625,
-      "median_wall_scans_hz": 9.999949734906126,
+      "median_wall_scans_hz": 9.933753483774673,
       "wall_scans_hz_range": [
-        9.933763200750434,
-        10.033174256570723
+        9.933733450898247,
+        10.000018620826753
       ]
     },
     {
       "count": 2,
       "launches": 3,
-      "rtf": 1.0000029035515932,
-      "cpu_cores": 0.18787172929948695,
-      "physics_hz": 60.00017661310265,
-      "wall_target_scans_hz": 10.000029035515931,
+      "rtf": 1.0000014074562802,
+      "cpu_cores": 0.19024342676634765,
+      "physics_hz": 60.00008684738028,
+      "wall_target_scans_hz": 10.000014074562802,
       "sampled_peak_drm_memory_mib": 170.29296875,
-      "median_wall_scans_hz": 9.999989165358274,
+      "median_wall_scans_hz": 9.983863984182056,
       "wall_scans_hz_range": [
-        9.98496321187657,
-        10.033142115767166
+        9.983375515371096,
+        10.04943672740979
       ]
     },
     {
       "count": 4,
       "launches": 3,
-      "rtf": 0.9999927017992656,
-      "cpu_cores": 0.29200058239788157,
-      "physics_hz": 59.99956450793851,
-      "wall_target_scans_hz": 9.999927017992656,
+      "rtf": 1.0000000596039664,
+      "cpu_cores": 0.2932103262346127,
+      "physics_hz": 60.00000597623822,
+      "wall_target_scans_hz": 10.000000596039664,
       "sampled_peak_drm_memory_mib": 213.375,
-      "median_wall_scans_hz": 10.000004862378601,
+      "median_wall_scans_hz": 10.000000996039704,
       "wall_scans_hz_range": [
-        9.982701252522059,
-        10.08229914301438
+        9.950308721432638,
+        10.032429683930063
       ]
     }
   ]

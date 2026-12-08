@@ -6,7 +6,6 @@ import json
 import math
 import os
 from pathlib import Path
-import platform
 from queue import Empty, Queue
 import re
 import secrets
@@ -20,6 +19,7 @@ from uuid import uuid4
 
 PROFILE = Path("local/isaac_physics_test_ws/data/lidar-vlp16-bench/scripts/vlp16.usda")
 COUNTS = (0, 1, 2, 4)
+HOSTS = tuple(f"core.cyc-nuc-{number:03d}" for number in range(1, 5))
 ISAAC = {
     "suite": "S4",
     "gpu": "RTX 5090",
@@ -308,6 +308,7 @@ def aggregate(runs):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--host", choices=HOSTS, help="NUC running the benchmark")
     parser.add_argument("--observer", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--counts", type=int, choices=COUNTS, nargs="+", default=COUNTS)
@@ -323,6 +324,8 @@ def main():
         args.out.write_text(json.dumps({"status": "skipped", "reason": message}, indent=2) + "\n")
         print(message)
         return
+    if args.host is None:
+        parser.error("--host is required when the staged profile is available")
     if args.observer is None or not args.observer.is_file():
         parser.error("--observer must point to the built vlp16_observer")
     if args.repeats <= 0 or args.duration <= 0 or args.settle < 0:
@@ -336,7 +339,7 @@ def main():
     profile = read_profile(root / PROFILE)
     result = {
         "status": "completed",
-        "host": platform.node().split(".")[0] if platform.node().startswith("core.cyc-nuc-") else None,
+        "host": args.host,
         "cpu_model": next((line.split(":", 1)[1].strip()
                            for line in Path("/proc/cpuinfo").read_text().splitlines()
                            if line.startswith("model name")), None),

@@ -265,6 +265,7 @@ Run on the NUC in the Gazebo Sim 8 stream image with the Intel render node
 available and a private container cgroup. Use the staged VLP-16 profile under
 `ISAAC_TEST_MODELS` (default `~/isaac_test_models`). The driver reads the
 profile from the local model root and reports `needs local models` when it is absent.
+Pass the NUC's SSH alias via `--host` to record it in the result JSON.
 
 ```bash
 lidar_gazebo() {
@@ -278,7 +279,8 @@ lidar_gazebo() {
 lidar_gazebo cmake -S src/plugin/vlp16_observer -B build/vlp16
 lidar_gazebo cmake --build build/vlp16 --parallel 2
 lidar_gazebo python3 src/script/exp_vlp16_lidar_cost.py \
-  --observer build/vlp16/vlp16_observer --out test/results/vlp16-lidar-cost.json
+  --host "core.$(hostname -s)" --observer build/vlp16/vlp16_observer \
+  --out test/results/vlp16-lidar-cost.json
 lidar_gazebo python3 tools/plot_vlp16_lidar_cost.py \
   test/results/vlp16-lidar-cost.json test/results/artifacts/vlp16-lidar-cost.png
 ```
