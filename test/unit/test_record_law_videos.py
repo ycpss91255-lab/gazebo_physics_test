@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
 
-from record_law_videos import ITEMS, interaction_case, playback_frames, sample_for_stamp, selected_shots
+from record_law_videos import ITEMS, frame_review_times, interaction_case, playback_frames, sample_for_stamp, selected_shots
 
 
 class RecorderTest(unittest.TestCase):
@@ -29,6 +29,12 @@ class RecorderTest(unittest.TestCase):
             self.assertEqual(interaction_case("push"), {"points": [{"contact_backoff_mm": .49}]})
             setup.assert_called_once_with(10000, "push", lanes=("noFF",))
             grade.assert_called_once_with(world[0].run.return_value, [0], ["cases"], 10000, .001, 1)
+
+    def test_review_frames_show_both_chapters_after_motion(self):
+        for item in ("P0", "B-218", "B-220-engines", "C-221"):
+            self.assertEqual(frame_review_times(item, 8, False), (3, 7))
+        self.assertEqual(frame_review_times("B-218", 8, True), (2, 6))
+        self.assertEqual(frame_review_times("A-212", 8, False), (2, 6))
 
     def test_camera_stamp_selects_post_step_sample(self):
         rows = [(i, [], []) for i in range(1, 5)]
