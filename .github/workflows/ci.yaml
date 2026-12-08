@@ -49,6 +49,11 @@ jobs:
         env:
           ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vendor-fixtures
 
+      - name: Report the cartpole run as skipped without local models
+        run: python src/script/exp_cartpole_engine_pair.py --out "$RUNNER_TEMP/cartpole-engine-pair.json"
+        env:
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/no-cartpole-models
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
