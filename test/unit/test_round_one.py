@@ -72,3 +72,11 @@ def test_p0_checks_g2_against_the_same_payload_law():
              plate_travel_m=1, payload_travel_m=0),
     ]}
     assert [check["pass"] for check in overwrite_checks(data)] == [True, False]
+
+
+def test_teleport_backward_slide_fails_travel_limit_without_carrying():
+    from common.kinematic import annotate_teleport
+
+    result = annotate_teleport(dict(payload_carried=False, payload_travel_m=-0.249, plate_travel_m=3))
+    assert not result["carried_by_teleport"]
+    assert result["payload_travel_fraction"] == pytest.approx(0.083)
