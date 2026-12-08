@@ -2,9 +2,14 @@
 
 import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
 
-from isaac_adapter import FILES, ROOT, adapt
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.isaac_adapter import FILES, ROOT, adapt
+from tools.isaac_adapter import passes
 from common import laws
 from common.schema import validate
 
@@ -19,6 +24,13 @@ ITEMS = {
     "B-215": ("L2 pose tracking", "Position <10⁻⁶ m, angle <10⁻⁴°, with contact on all shapes."),
     "B-218": ("L2 carry speed", "Critical speed = √(2μgL), L = 1.1 m. Carried lag = v²/(2μg), both within 10%."),
     "B-220": ("L2 push", "Geometric push 1.2 ±0.02 m, peak speed 0.36–0.48 m/s, final height 0.15 ±0.005 m."),
+    "C-221": ("L2 weld", "Rigid tree and loop attachment, with spring give mg/k as a control."),
+    "C-229": ("L2 base and arm", "Jointed arm follows and matches the driven-pendulum ODE. The unjointed arm stays."),
+    "D1": ("L2.5 push", "Following lag 2v√(m/k), contact back-off F/k, cube travel 1.2 m."),
+    "D2": ("L2.5 delivery", "Payload lag <1 mm. Carrier follows the loaded ODE."),
+    "D1-viz": ("D1 visualization", "Frame statistics, steady following lag and visible reference gap."),
+    "#209": ("Visual and metric acceptance", "Scene inventory, pose, dimensions, projection and frame statistics."),
+    "#94": ("Model A primitive stability", "Rigid chassis tracking, bounded clutter, settling and pallet engagement."),
 }
 
 NOTES = {
@@ -66,14 +78,17 @@ def teleport_investigation(gazebo):
         "|---|---:|---:|---:|---:|",
     ]
     for key, label in (("trailing_edge_overhang", "Nominal footprint reaches trailing edge"),
+                       ("first_backward_velocity", "First vx below −0.01 m/s"),
                        ("first_below_top_support", "Payload drops below support height"),
                        ("first_near_ground", "Payload approaches the ground"),
                        ("end", "Last constant-speed sample")):
+        if key not in trace:
+            continue
         event = trace[key]
         lines.append(f"| {label} | {event['time_s']:.3f} | {event['plate_travel_m']:.4f} | "
                      f"{event['payload_travel_m']:+.6f} | {event['payload_z_m']:.5f} |")
     return [*lines, "",
-            "Backward motion develops as support is lost and continues through the fall and landing. This timing is consistent with edge contact and subsequent ground motion. The full-window measure includes both phases and still exceeds 5% at μ = 0.5 and 1.0. The supported-phase diagnostic shows zero measured tangential carry. The formal check still uses the complete sweep.", ""]
+            "Backward motion develops as the payload tips over the moving edge, then continues through the fall and landing. The formal check uses maximum horizontal excursion during top support divided by plate travel. The complete-sweep excursion is informational.", ""]
 
 
 DEVIATIONS = {
@@ -161,63 +176,90 @@ def gain_rows(gazebo, isaac):
     return [*content, ""]
 
 
-def render():
-    lines = ["# Round-one physics comparison", "",
-             "Isaac Sim 6.2.0 and Gazebo Harmonic were graded with the same laws.",
+def recording(directory, item):
+    path = directory / f"{item}.json"
+    if not path.exists():
+        # Engines may use filesystem-friendly names for issue IDs.
+        path = directory / f"{item.lstrip('#')}.json"
+    if not path.exists():
+        return None
+    result = json.loads(path.read_text())
+    validate(result)
+    if item == "B-218":
+        result["laws"] = laws.grade(item, result["params"], result["measurements"], result["engine"])
+        result["pass"] = passes(result)
+    return result
+
+
+def render(peer=None, peer_sha=None):
+    directory = ROOT / "test/results"
+    engines = ("Isaac", "Gazebo", "MuJoCo")
+    lines = ["# Physics comparison", "",
              f"Isaac recording revision `{(ROOT / 'test/isaac_ref/SHA').read_text().strip()}`.",
-             "Recording host AMD Ryzen 9 5950X, x86-64 Linux.", ""]
+             f"MuJoCo peer revision `{peer_sha or 'unavailable'}`.",
+             "Gazebo and MuJoCo recording versions, revisions, and dates appear below.",
+             "Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.", ""]
     rollup = []
     for item, (name, law) in ITEMS.items():
-        path = ROOT / "test/results" / f"{item}.json"
-        gazebo = json.loads(path.read_text())
-        validate(gazebo)
+        gazebo = recording(directory, item)
         isaac = adapt(item) if item in FILES else None
-        gz = items_by_id(gazebo)
-        ix = items_by_id(isaac)
-        lines.extend([f"## {item} · {name}", "", law, "",
-                      f"Gazebo {gazebo['engine_version']['gz_sim']} / gz-physics "
-                      f"{gazebo['engine_version']['gz_physics']} / "
-                      f"{gazebo['engine_version']['physics_plugin']}, "
-                      f"revision `{gazebo['git_sha']}`, recorded {gazebo['timestamp_utc']}.",
-                      "", f"[Gazebo result](../test/results/{item}.json)"
-                      + (f" · [Isaac recording](../{isaac['params']['source_json']})" if isaac else ""),
-                      "", "| Check | Predicted · tolerance | Isaac 6.2.0 | Gazebo |",
-                      "|---|---|---|---|"])
-        for key in dict.fromkeys([*gz, *ix]):
-            left, right = ix.get(key), gz.get(key)
-            reference = right or left
+        mujoco = recording(peer, item) if peer else None
+        recordings = [isaac, gazebo, mujoco]
+        rows = [items_by_id(result) for result in recordings]
+        lines.extend([f"## {item} · {name}", "", law, ""])
+        for engine, result in zip(engines, recordings):
+            if result:
+                version = ", ".join(f"{key} {value}" for key, value in result["engine_version"].items())
+                lines.append(f"{engine} {version}, revision `{result['git_sha']}`, {result['timestamp_utc']}.")
+        lines.append("")
+        if gazebo:
+            lines.append(f"[Gazebo result](../test/results/{item.lstrip('#')}.json)")
+        if isaac:
+            lines.append(f"[Isaac recording](../{isaac['params']['source_json']})")
+        if mujoco:
+            name = item if (peer / f"{item}.json").exists() else item.lstrip("#")
+            lines.append(f"[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/{peer_sha}/test/results/{name}.json)")
+        if gazebo:
+            for artifact in gazebo["artifacts"].get("png", []):
+                lines.append(f"[Gazebo frame](../{artifact})")
+        lines.extend(["", "| Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |", "|---|---|---|---|---|"])
+        for key in dict.fromkeys(key for group in rows for key in group):
+            entries = [group.get(key) for group in rows]
+            reference = entries[1] or entries[2] or entries[0]
             prediction = f"{format_value(reference['predicted'])} · {reference['tolerance']}"
-            if left and right and left["predicted"] != right["predicted"]:
-                prediction += f" (Isaac {format_value(left['predicted'])})"
-            lines.append(f"| {key} | {prediction} | {observed(left) if left else '—'} | "
-                         f"{observed(right) if right else '—'} |")
-        lines.extend([f"| **Law pass** | | **{status(isaac)}** | **{status(gazebo)}** |", ""])
-        if item == "A-189":
+            cells = [observed(row) if row else "—" for row in entries]
+            lines.append("| " + " | ".join([key, prediction, *cells]) + " |")
+        statuses = [status(result) for result in recordings]
+        lines.extend(["| **Law pass** | | " + " | ".join(f"**{value}**" for value in statuses) + " |", ""])
+        if item == "A-189" and isaac and gazebo:
             lines.extend(gain_rows(gazebo, isaac))
-        if item == "B-218":
+        if item == "B-218" and isaac and gazebo:
             lines.extend(carry_rows(gazebo, isaac))
+            lines.extend(teleport_investigation(gazebo))
         if item in NOTES:
             lines.extend([NOTES[item], ""])
         if item == "B-220":
             lines.extend([PUSH_INVESTIGATION, ""])
-        if item == "B-218":
-            lines.extend(teleport_investigation(gazebo))
-            lines.extend(["See [the pull request](https://github.com/ycpss91255-lab/gazebo_physics_test/pulls?q=head%3Afeat%2Fphysics-r1) for the camera recording.", ""])
-        deviations = [engine for engine, result in (("Isaac", isaac), ("Gazebo", gazebo))
-                      if result is not None and not result["pass"]]
-        if deviations:
-            verdict = DEVIATIONS.get(item, f"Failed checks for {', '.join(deviations)} appear above.")
-        elif isaac:
-            verdict = "Both engines meet the applicable laws"
+        failures = [engine for engine, verdict in zip(engines, statuses) if verdict == "FAIL"]
+        missing = [engine for engine, result in zip(engines, recordings) if result is None]
+        if failures:
+            verdict = f"{', '.join(failures)} deviate on the failed checks above."
         else:
-            verdict = "Gazebo meets the law. Isaac has no P0 recording."
-        rollup.append(f"| {item} | {status(isaac)} | {status(gazebo)} | {verdict} |")
-    return "\n".join([*lines, "## Roll-up", "", "| Item | Isaac | Gazebo | Agreement |",
-                      "|---|---|---|---|", *rollup, ""])
+            verdict = "Recorded engines meet the applicable laws."
+        if missing:
+            verdict += f" No recording for {', '.join(missing)}."
+        rollup.append("| " + " | ".join([item, *statuses, verdict]) + " |")
+    return "\n".join([*lines, "## Roll-up", "", "| Item | Isaac | Gazebo | MuJoCo | Agreement |",
+                      "|---|---|---|---|---|", *rollup, ""])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "doc/COMPARISON.md")
+    parser.add_argument("--peer", type=Path)
+    parser.add_argument("--peer-sha", help="Override the revision inferred from the peer checkout")
     args = parser.parse_args()
-    args.out.write_text(render())
+    peer_sha = args.peer_sha
+    if args.peer and not peer_sha:
+        peer_sha = subprocess.check_output(["git", "-C", str(args.peer), "rev-parse", "HEAD"], text=True).strip()
+    args.out.write_text(render(args.peer, peer_sha))

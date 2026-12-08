@@ -37,7 +37,7 @@ struct Profile {
       : offset(data.get<double>("offset")), start(data.get("start", 0.0)),
         duration(data.get("duration", 1e9)), speed(data.get("speed", 0.0)),
         amplitude(data.get("amplitude", 0.0)), omega(data.get("omega", 0.0)),
-        step(data.get("step", 0.0)), end(data.get("end", 1e9)) {
+        step(data.get("step", 0.0)), acceleration(data.get("acceleration", 0.0)), end(data.get("end", 1e9)) {
     if (const auto segment = data.get_child_optional("next"))
       next = std::make_unique<Profile>(*segment);
   }
@@ -46,11 +46,12 @@ struct Profile {
     if (time >= end) return next ? next->At(time) : offset;
     if (time < start) return offset;
     const double local = time - start;
-    return offset + step + speed * std::min(local, duration) +
+    const double elapsed = std::min(local, duration);
+    return offset + step + speed * elapsed + 0.5 * acceleration * elapsed * elapsed +
            amplitude * std::sin(omega * local);
   }
 
-  double offset, start, duration, speed, amplitude, omega, step, end;
+  double offset, start, duration, speed, amplitude, omega, step, acceleration, end;
   std::unique_ptr<Profile> next;
 };
 
@@ -58,7 +59,8 @@ struct Joint {
   Entity entity;
   Profile target;
   std::string mode;
-  double stiffness, damping, targetVelocity, load, effort;
+  bool feedForward;
+  double stiffness, damping, targetVelocity, load, effort, implicitMass;
   double requested = 0;
   double applied = 0;
 };
@@ -110,14 +112,17 @@ class Probe final : public System, public ISystemConfigure,
       ecm.CreateComponent(entity, c::JointPosition());
       ecm.CreateComponent(entity, c::JointVelocity());
       joints.push_back({entity, Profile(data.get_child("target")),
-                        data.get<std::string>("mode"), data.get("k", 0.0),
+                        data.get<std::string>("mode"), data.get("feed_forward", false), data.get("k", 0.0),
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
-                        data.get("load", 0.0), data.get("effort", 1e9)});
+                        data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0)});
     }
     for (const auto &entry : spec.get_child("bodies")) {
       const auto &data = entry.second;
-      const auto model = getModel(data.get<std::string>("model"));
-      const auto link = model.LinkByName(ecm, "body");
+      auto model = getModel(data.get<std::string>("model"));
+      if (const auto nested = data.get_optional<std::string>("nested")) {
+        model = Model(ecm.EntityByComponents(c::Model(), c::Name(*nested), c::ParentEntity(model.Entity())));
+      }
+      const auto link = model.LinkByName(ecm, data.get("link", std::string("body")));
       if (link == kNullEntity) throw std::runtime_error("probe body not found");
       Link(link).EnableVelocityChecks(ecm);
       const auto collision = ecm.EntityByComponents(c::Collision(), c::ParentEntity(link));
@@ -148,8 +153,15 @@ class Probe final : public System, public ISystemConfigure,
         Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
       } else {
         const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
+        const double targetVelocity = joint.feedForward
+          ? (joint.target.At(time) - joint.target.At(time - dt)) / dt : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
-                          joint.damping * (joint.targetVelocity - velocity) + joint.load;
+                          joint.damping * (targetVelocity - velocity) + joint.load;
+        if (joint.implicitMass > 0) {
+          joint.requested = (joint.stiffness * (joint.target.At(time) - position - dt * velocity) +
+                             joint.damping * (targetVelocity - velocity) + joint.load) /
+                            (1 + dt * (joint.damping + dt * joint.stiffness) / joint.implicitMass);
+        }
         joint.applied = std::clamp(joint.requested, -joint.effort, joint.effort);
         // DART applies the SDF joint effort limit itself.
         Set<c::JointForceCmd>(ecm, joint.entity, std::vector<double>{joint.requested});
@@ -200,7 +212,7 @@ class Probe final : public System, public ISystemConfigure,
       }
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
-          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ']';
+          << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ']';
       separator = ",";
     }
     out << "]]\n";

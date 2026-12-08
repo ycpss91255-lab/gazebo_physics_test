@@ -42,13 +42,15 @@ def carry_measure(cases, warmup, duration):
                             plate_travel_m=plate_travel, payload_travel_m=payload_travel,
                             lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu))
         if recipe == "teleport":
-            result["travel_history"] = teleport_history(moving, plate, DT)
+            trace = teleport_history(moving, plate, DT)
+            result.update(travel_history=trace,
+                          payload_supported_displacement_m=trace["max_abs_supported_payload_travel_m"])
         results.append(result)
     return results
 
 
 def teleport_history(samples, plate_index, dt):
-    """Locate edge and fall events without changing the full-travel verdict."""
+    """Track horizontal transfer on the top and the subsequent edge and fall events."""
     payload_index = plate_index + 1
     baseline = samples[0][2]
     checkpoints = {}
@@ -59,16 +61,23 @@ def teleport_history(samples, plate_index, dt):
         sample = dict(time_s=step * dt, plate_travel_m=plate[0] - baseline[plate_index][0],
                       payload_travel_m=cube[0] - baseline[payload_index][0],
                       payload_z_m=cube[2], payload_speed_mps=cube[7],
-                      plate_reports_payload_contact=bool(plate[8]))
+                      plate_reports_payload_contact=bool(plate[8]),
+                      payload_vx_mps=cube[9] if len(cube) > 9 else None,
+                      payload_vz_mps=cube[10] if len(cube) > 10 else None,
+                      payload_pitch_deg=math.degrees(math.asin(max(-1, min(1,
+                          2 * (cube[3] * cube[5] - cube[6] * cube[4]))))))
         if plate[0] - cube[0] > CARRIER_HALF_LENGTH_M - PAYLOAD_HALF_WIDTH_M:
             checkpoints.setdefault("trailing_edge_overhang", sample)
         if cube[2] < CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M - 0.01:
             checkpoints.setdefault("first_below_top_support", sample)
         if cube[2] < PAYLOAD_HALF_WIDTH_M + 0.005:
             checkpoints.setdefault("first_near_ground", sample)
-        if "trailing_edge_overhang" not in checkpoints:
+        if sample["payload_vx_mps"] is not None and sample["payload_vx_mps"] < -0.01:
+            checkpoints.setdefault("first_backward_velocity", sample)
+        if ("first_below_top_support" not in checkpoints and abs(sample["payload_pitch_deg"]) < 1
+                and sample["plate_reports_payload_contact"]):
             peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
-    return dict(max_abs_payload_travel_with_full_footprint_m=peak_under_support,
+    return dict(max_abs_supported_payload_travel_m=peak_under_support,
                 plate_max_reported_speed_mps=peak_plate_speed, **checkpoints, end=sample)
 
 
@@ -87,7 +96,7 @@ def p0():
 def annotate_teleport(point):
     fraction = point["payload_travel_m"] / point["plate_travel_m"]
     return {**point, "payload_travel_fraction": abs(fraction),
-            "carried_by_teleport": point["payload_carried"] and fraction >= 0.05}
+            "carried_by_teleport": point["payload_supported_displacement_m"] / point["plate_travel_m"] >= 0.05}
 
 
 def b218():

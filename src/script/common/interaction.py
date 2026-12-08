@@ -1,0 +1,126 @@
+"""Finite-drive pushing and frictional delivery on a world-prismatic slider."""
+import math
+from statistics import mean
+
+from . import laws
+from .l2 import ground, payload, target
+from .probe import World, box, joint, link, profile
+
+STIFFNESSES = (1e4, 1e5, 1e6, 1e7)
+SPEED = 0.4
+ACCELERATION = 0.75
+WARMUP = 1
+
+
+def triangular(time):
+    elapsed = min(abs(time - 2.5), 2.5)
+    distance = ACCELERATION * elapsed**2 / 2
+    return (ACCELERATION * (2.5 - elapsed)**2 / 2 if time <= 2.5 else 4.6875 - distance,
+            ACCELERATION * (2.5 - elapsed))
+
+
+def motion(push):
+    if push:
+        return profile(0, start=WARMUP, speed=SPEED, duration=5)
+    return profile(0, start=WARMUP, acceleration=ACCELERATION, end=3.5,
+                   next=profile(2.34375, start=3.5, speed=1.875,
+                                acceleration=-ACCELERATION, duration=2.5))
+
+
+def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF")):
+    push = mode == "push"
+    dt = 1/60 if isaac_matched else round(min(.001, .1 / math.sqrt(k)), 9)
+    world = World(dt, 8)
+    ground(world)
+    command = motion(push)
+    damping = 2 * math.sqrt(k)
+    points = []
+    for lane in lanes:
+        for with_cube in ((True, False) if push else (True,)):
+            index = len(points)
+            y = 4 * index
+            plate, cube = f"plate_{index}", f"cube_{index}"
+            z, dimensions = (.32, "0.1 1 0.6") if push else (.6, "2 0.6 0.2")
+            world.model(plate, link("body", 1, geometry=box(dimensions), gravity=False, bits=2)
+                        + joint("slide", "world", "body", "1 0 0"), f"0 {y} {z} 0 0 0")
+            world.bodies.append(dict(model=plate, **({"partner": cube} if with_cube else {})))
+            world.joints.append(dict(model=plate, joint="slide", mode="force", target=command,
+                                     k=k, d=damping, feed_forward=lane == "FF",
+                                     implicit_mass=1 if isaac_matched else 0))
+            points.append((lane, with_cube, len(world.bodies) - 1))
+            if with_cube:
+                payload(world, cube, .3 if push else .2, 1,
+                        (1, y, .15) if push else (0, y, .8))
+    return world, command, points
+
+
+def push_points(samples, commands, points, k, dt, start):
+    results = []
+    for contact, control in zip(points[::2], points[1::2]):
+        lane, _, index = contact
+        plate = [row[2][index] for row in samples]
+        cube = [row[2][index + 1] for row in samples]
+        contacts = [i for i, body in enumerate(plate) if body[8]]
+        first = next((i for i in contacts if samples[i][0] * dt >= start), len(samples))
+        end = round((start + 5) / dt)
+        window = slice(min(first + round(.5 / dt), end - 1), end)
+        load_lag = [1000 * (cmd - body[0]) for cmd, body in zip(commands, plate)]
+        free_lag = [1000 * (cmd - row[2][control[2]][0]) for cmd, row in zip(commands, samples)]
+        loaded, free = mean(load_lag[window]), mean(free_lag[window])
+        results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
+                            control=dict(steady_lag_mm=free, max_lag_mm=max(free_lag),
+                                         predicted_lag_mm=2000 * SPEED / math.sqrt(k) if lane == "noFF" else 0),
+                            cube=dict(steady_lag_mm=loaded, max_lag_mm=max(load_lag),
+                                      contact_backoff_mm=loaded-free, predicted_backoff_mm=500 * laws.G / k,
+                                      contact_frames=len(contacts), displacement_m=cube[-1][0]-1,
+                                      peak_speed_mps=max(body[7] for body in cube), final_z_m=cube[-1][2])))
+    return results
+
+
+def carry_points(samples, commands, points, k, dt):
+    results = []
+    for lane, _, index in points:
+        plate, cube = ([row[2][index + offset] for row in samples] for offset in (0, 1))
+        errors = [1000 * abs(cmd - body[0]) for cmd, body in zip(commands, plate)]
+        targets = []
+        for row in samples:
+            time = (row[0] - 1) * dt - WARMUP
+            position, velocity = triangular(time)
+            targets.append(position + (2 / math.sqrt(k) * velocity if lane == "FF" else 0))
+        reference = laws.ode_response(targets, 2, k, 2 * math.sqrt(k), dt) if dt * math.sqrt(k) < 10 else []
+        peak = max((1000 * abs(cmd - pos) for cmd, pos in zip(commands, reference)), default=None)
+        start, end = round(1.75 / dt), round(3 / dt)
+        travel = plate[-1][0] - plate[0][0]
+        delivered = cube[-1][0] - cube[0][0]
+        lag = 1000 * (travel - delivered)
+        riding = cube[-1][2] > .45
+        results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
+                            carrier=dict(travel_m=travel, err_max_mm=max(errors),
+                                         err_plateau_mean_mm=mean(errors[start:end]), err_settle_mm=errors[-1],
+                                         err_ref_max_mm=peak),
+                            payload=dict(travel_m=delivered, lag_mm=lag, final_z_m=cube[-1][2],
+                                         riding=riding, delivery_ok=riding and abs(lag) < 1)))
+    return results
+
+
+def measure(mode, isaac_matched=False):
+    all_points = []
+    for k in STIFFNESSES:
+        lanes = ("FF",) if isaac_matched else ("noFF", "FF")
+        world, command, points = setup(k, mode, isaac_matched, lanes)
+        samples = world.run()
+        commands = [target(command, step * world.dt) for step, _, _ in samples]
+        if mode == "push":
+            all_points.extend(push_points(samples, commands, points, k, world.dt, WARMUP))
+        else:
+            all_points.extend(carry_points(samples, commands, points, k, world.dt))
+    data = dict(points=all_points)
+    if mode == "push":
+        slopes = {}
+        for lane in ("noFF", "FF"):
+            backoff = [p["cube"]["contact_backoff_mm"] for p in all_points if p["drive_lane"] == lane]
+            slopes[lane] = laws.slope(STIFFNESSES, backoff) if len(backoff) == 4 and min(backoff) > 0 else None
+        data["backoff_loglog_slope"] = slopes
+    return dict(warmup_s=WARMUP, sweep_s=5, settle_s=2, slider_mass_kg=1, cube_mass_kg=1,
+                speed_mps=SPEED, acceleration_mps2=ACCELERATION, mu=.5, cube_damping_N_s_per_m=0,
+                isaac_matched=isaac_matched), data, [], []

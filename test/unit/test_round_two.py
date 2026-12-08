@@ -25,7 +25,7 @@ def test_triangular_carry_command():
 
 
 def test_report_keeps_peer_sha_and_missing_peer_items(tmp_path):
-    from compare import render
+    from tools.compare import render
 
     report = render(tmp_path, "12345678")
     assert "12345678" in report

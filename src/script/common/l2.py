@@ -55,10 +55,14 @@ def linear(speed, warmup, duration):
 
 def target(command, t):
     local = t - command.get("start", 0)
+    if t >= command.get("end", math.inf) and "next" in command:
+        return target(command["next"], t)
     if local < 0 or t >= command.get("end", math.inf):
         return command["offset"]
+    elapsed = min(local, command.get("duration", math.inf))
     return (command["offset"] + command.get("step", 0)
-            + command.get("speed", 0) * min(local, command.get("duration", math.inf))
+            + command.get("speed", 0) * elapsed
+            + 0.5 * command.get("acceleration", 0) * elapsed**2
             + command.get("amplitude", 0) * math.sin(command.get("omega", 0) * local))
 
 
