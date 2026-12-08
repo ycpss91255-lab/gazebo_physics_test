@@ -13,7 +13,7 @@ class RecorderTest(unittest.TestCase):
     def test_required_scenes_have_distinct_outputs(self):
         self.assertEqual(set(ITEMS), {
             "P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
-            "B-220", "B-220-engines", "C-221", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive",
+            "B-220", "B-220-engines", "C-221", "C-221-artic", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive",
         })
 
     def test_weld_clip_compares_rigid_seam_with_spring_control(self):

@@ -22,7 +22,7 @@ from common.l2 import target
 from common.probe import ROOT, World, box
 
 ITEMS = ("P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
-         "B-220", "B-220-engines", "C-221", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive")
+         "B-220", "B-220-engines", "C-221", "C-221-artic", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive")
 FPS = 60
 SIZE = (864, 486)
 PALETTE = (".08 .44 .95 1", "1 .34 .06 1", ".2 .82 .62 1")
@@ -419,6 +419,13 @@ def selected_shots(item, reference, event_clock=False):
                         body_hud((1, "Cube", 1)), title=config)
             shots.append((shot, ref))
         return shots
+    if item == "C-221-artic":
+        return [(Shot(lambda: attachments.weld(isaac_matched=True, artic=True)[1],
+                      (1, 9, 1.7), (0, -4.4, 1.1),
+                      (metric("Peak seam give", "lanes.3.motion_give_max_m", "m"),
+                       metric("Follow ratio", "lanes.3.follow_ratio", "")),
+                      partial(seam_hud, 3), title="1000 kg floating base and fixed child",
+                      window=(.05, 5.5)), reference)]
     if item == "C-221":
         return [
             (Shot(lambda: attachments.weld()[1], (1, 3 * lane, 1.7), (0, -4.3, 1.5),

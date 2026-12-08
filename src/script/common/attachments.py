@@ -20,7 +20,7 @@ def smooth_weld_motion():
                    next=profile(.25 * ramp, start=1.5 + ramp, speed=.5))
 
 
-def weld(isaac_matched=False):
+def weld(isaac_matched=False, *, artic=False):
     dt = 1/60 if isaac_matched else .001
     world = World(dt, 5.5)
     spring = 1e4
@@ -44,7 +44,11 @@ def weld(isaac_matched=False):
                        <detach_topic>{topic}/detach</detach_topic><attach_topic>{topic}/attach</attach_topic>
                        <output_topic>{topic}/state</output_topic>
                     </plugin>"""
-                    world.model(child, link("body", mass, geometry=box(".3 .3 .3")), f"0 {y} 1.4 0 0 0")
+                    assembly = link("body", mass, geometry=box(".3 .3 .3"))
+                    if artic:
+                        assembly += link("child", .5 * mass, pose=".3 0 0 0 0 0", geometry=box(".3 .3 .3"))
+                        assembly += joint("internal", "body", "child", kind="fixed")
+                    world.model(child, assembly, f"0 {y} 1.4 0 0 0")
                     follower = dict(model=child)
                 else:
                     content += link("child", mass, pose="0 0 -.6 0 0 0", geometry=box(".3 .3 .3"))
@@ -68,6 +72,9 @@ def weld(isaac_matched=False):
         joint_index, command = anchor_joints[index]
         error = max(abs(joints[joint_index][0] - target(command, step * dt))
                     for step, joints, _ in rows)
+        if artic:
+            lane["trace"] = [dict(time_s=step * dt, seam_give_m=gap, anchor_x_m=a[0], base_x_m=b[0])
+                             for (step, _, _), (a, b), gap in zip(rows, pairs, give)]
         static = give[:warmup]
         # Measure spring equilibrium after the damping transient.
         if lane["mechanism"] == "spring_control":
@@ -84,7 +91,7 @@ def weld(isaac_matched=False):
             values = [p["static_give_mean_m"] for p in lanes if p["lane"] == lane and p["mechanism"] == mechanism]
             ratios[f"{mechanism}_{lane}"] = max(values) / min(values) if min(values) > 0 else None
     return dict(dt_s=dt, warmup_s=1.5, steps=world.steps, spring_stiffness_N_per_m=spring,
-                isaac_matched=isaac_matched), dict(lanes=lanes, mass_independence_ratio=ratios), [], []
+                isaac_matched=isaac_matched, **({"artic": True} if artic else {})), dict(lanes=lanes, mass_independence_ratio=ratios), [], []
 
 
 def base_motion(a, warmup=0):
