@@ -31,3 +31,19 @@ def test_drive_fixtures_are_in_isolated_lanes(tmp_path):
     root = ElementTree.parse(world.write(tmp_path))
     origins = [list(map(float, pose.text.split()))[:3] for pose in root.findall(".//model/pose")]
     assert origins == [[0, 0, 0], [0, 4, 0]]
+
+
+def test_velocity_carrier_resets_free_link_pose_and_velocity():
+    from common.l2 import carrier, linear
+    from common.probe import box
+
+    world = World(0.001, 2)
+    carrier(world, "plate", box("2 0.6 0.2"), (0, 4, 0.6),
+            linear(0.4, 1, 1), "velocity", "payload")
+    model = ElementTree.fromstring(world.models[0])
+    assert model.findtext("static") == "false"
+    assert float(model.findtext(".//mass")) == 1e6
+    assert float(model.findtext(".//izz")) == 1e5
+    assert not world.joints
+    assert world.bodies[0]["mode"] == "overwrite"
+    assert world.bodies[0]["motion"][1]["offset"] == 4

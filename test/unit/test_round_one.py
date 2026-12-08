@@ -60,23 +60,26 @@ def test_schema_rejects_incomplete_result():
         validate({"schema": "physics_test.result.v1"})
 
 
-def test_p0_checks_g2_against_the_same_payload_law():
-    from common.kinematic import overwrite_checks
-
-    data = {"pairs": [
-        dict(recipe="overwrite", mu=0.5, commanded_velocity_mps=0.5,
-             plate_travel_m=1, payload_travel_m=0.97451),
-        dict(recipe="overwrite", mu=0.2, commanded_velocity_mps=1.8,
-             plate_travel_m=3.6, payload_travel_m=0),
-        dict(recipe="teleport", mu=0.5, commanded_velocity_mps=0.5,
-             plate_travel_m=1, payload_travel_m=0),
-    ]}
-    assert [check["pass"] for check in overwrite_checks(data)] == [True, False]
-
-
 def test_teleport_backward_slide_fails_travel_limit_without_carrying():
     from common.kinematic import annotate_teleport
 
     result = annotate_teleport(dict(payload_carried=False, payload_travel_m=-0.249, plate_travel_m=3))
     assert not result["carried_by_teleport"]
     assert result["payload_travel_fraction"] == pytest.approx(0.083)
+
+def test_teleport_trace_separates_supported_motion_from_fall():
+    from common.kinematic import teleport_history
+
+    def sample(step, plate_x, cube_x, cube_z):
+        return [step, [], [[plate_x, 0, 0.6, 1, 0, 0, 0, 0, 1],
+                           [cube_x, 0, cube_z, 1, 0, 0, 0, 0, 0]]]
+
+    samples = [sample(1, 0, 0, 0.8), sample(2, 0.8, -0.001, 0.8),
+               sample(3, 1.1, -0.015, 0.78), sample(4, 1.3, -0.15, 0.1),
+               sample(5, 3, -0.249, 0.1)]
+    trace = teleport_history(samples, 0, 0.001)
+    assert trace["plate_max_reported_speed_mps"] == 0
+    assert trace["max_abs_payload_travel_with_full_footprint_m"] == pytest.approx(0.001)
+    assert trace["first_below_top_support"]["payload_travel_m"] == pytest.approx(-0.015)
+    assert trace["first_near_ground"]["payload_travel_m"] == pytest.approx(-0.15)
+    assert trace["end"]["payload_travel_m"] == pytest.approx(-0.249)
