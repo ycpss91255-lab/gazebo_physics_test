@@ -38,11 +38,23 @@ def carry_measure(cases, warmup, duration):
     return results
 
 
+def overwrite_checks(data):
+    # Normalize the G2 diagnostic as a velocity-bearing lane for the same P0 grader.
+    pairs = [{**point, "recipe": "velocity"} for point in data["pairs"]
+             if point["recipe"] == "overwrite"]
+    return [{**check, "id": f"g2_{check['id']}"} for check in laws.grade("P0", {}, {"pairs": pairs}) if check["pass"] is not None]
+
+
 def p0():
     cases = [(recipe, mu, speed) for recipe in ("velocity", "teleport", "overwrite")
              for mu in (0.2, 0.5) for speed in (0.5, 1.8)]
     points = carry_measure(cases, 1, 2)
-    return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1), dict(pairs=points), [], []
+    for point in points:
+        point["predicted_payload_travel_m"] = (
+            0 if point["recipe"] == "teleport" else point["plate_travel_m"] - point["predicted_slip_m"]
+        )
+    data = dict(pairs=points)
+    return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1), data, overwrite_checks(data), []
 
 
 def b218():

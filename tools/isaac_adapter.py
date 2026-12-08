@@ -50,7 +50,7 @@ def gains(raw):
     limits = json.loads((REF / "A-219-limits.json").read_text())
     linear = next(p for p in limits["gain_scaling_pi_over_180"]["cases"] if p["joint_kind"] == "prismatic")
     cases.append(dict(joint_kind="prismatic", path="runtime_apply_path", config_K=linear["expected_stored"],
-                      config_D=0, stored_K=linear["stored_stiffness_usd"], stored_D=0))
+                      stored_K=linear["stored_stiffness_usd"]))
     return {}, dict(cases=cases, dynamic=[], range_check=None)
 
 

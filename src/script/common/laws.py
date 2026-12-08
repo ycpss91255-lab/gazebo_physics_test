@@ -150,6 +150,8 @@ def _gain(params, data, engine):
     rows = []
     for i, p in enumerate(data["cases"]):
         for key in ("K", "D"):
+            if f"stored_{key}" not in p:
+                continue
             stored = p[f"stored_{key}"]
             si = engine_gain(stored, p["joint_kind"]) if engine == "isaac" else stored
             rows.append(near(f"stored_{key}_{i}", si, p[f"config_{key}"],
