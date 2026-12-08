@@ -16,13 +16,14 @@ import xml.etree.ElementTree as ET
 
 import exp_drive_precision_load as loaded_drive
 import exp_planar_drive as planar
+import exp_planar_cmd_vel as planar_cmd_vel
 
 from common import attachments, b220_teleport, drive, interaction, kinematic, modela, visual
 from common.l2 import target
 from common.probe import ROOT, World, box
 
 ITEMS = ("P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
-         "B-220", "B-220-engines", "C-221", "C-221-artic", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive")
+         "B-220", "B-220-engines", "C-221", "C-221-artic", "C-229", "D1", "D2", "D1-viz", "209", "94", "A-212-load", "planar-drive", "planar-cmd-vel")
 FPS = 60
 SIZE = (864, 486)
 PALETTE = (".08 .44 .95 1", "1 .34 .06 1", ".2 .82 .62 1")
@@ -426,6 +427,16 @@ def selected_shots(item, reference, event_clock=False):
                        metric("Follow ratio", "lanes.3.follow_ratio", "")),
                       partial(seam_hud, 3), title="1000 kg floating base and fixed child",
                       window=(.05, 5.5)), reference)]
+    if item == "planar-cmd-vel":
+        return [
+            (Shot(lambda command=command: planar_cmd_vel.run_case(command),
+                  (1, .75, .1), (2, -3.5, 4),
+                  (metric("Position error", "position_error_m", "m"),
+                   metric("Heading error", "heading_error_rad", "rad")),
+                  body_hud((0, "Chassis", 0)), title=f"{name} via ROS 2 /cmd_vel",
+                  window=(.05, 4.55)), reference["cases"][index])
+            for index, (name, command) in enumerate(planar_cmd_vel.CASES)
+        ]
     if item == "C-221":
         return [
             (Shot(lambda: attachments.weld()[1], (1, 3 * lane, 1.7), (0, -4.3, 1.5),
