@@ -118,3 +118,34 @@ def test_video_proof_versions(monkeypatch, tmp_path):
     proof = json.loads((tmp_path / "D1-viz.json").read_text())
     for name, version in packages.items():
         assert proof["run_env"][f"gz_{name}"] == version
+
+
+def test_cartpole_lane_environment(monkeypatch, tmp_path):
+    import exp_cartpole_engine_pair as cartpole
+
+    path = tmp_path / "cartpole.json"
+    monkeypatch.setattr(sys, "argv", ["cartpole", "--out", str(path)])
+    monkeypatch.setattr(cartpole, "gazebo_version", lambda: dict(VERSIONS, physics_plugin="dartsim"))
+    monkeypatch.setattr(cartpole, "load_model", lambda: cartpole.ET.Element("sdf"))
+    monkeypatch.setattr(cartpole, "mass_properties", lambda scene: (8, 1, 0.3, 0.05))
+    observed = {}
+    for key in ("ROS_DOMAIN_ID", "GZ_PARTITION", "ROS_AUTOMATIC_DISCOVERY_RANGE"):
+        monkeypatch.setenv(key, "parent")
+
+    def simulate(world):
+        engine = cartpole.LANES[len(observed)][0]
+        observed[engine] = dict(ros_domain_id=int(cartpole.os.environ["ROS_DOMAIN_ID"]),
+                                gz_partition=world.partition)
+        return [(1, ((0, 0), (1, 0)), [])]
+
+    monkeypatch.setattr(cartpole.World, "run", simulate)
+    assert cartpole.main() == 0
+    result = json.loads(path.read_text())
+    env = result.pop("run_env")
+    assert_separate(result)
+    assert VERSIONS.items() <= env.items()
+    assert env["lanes"] == observed
+    assert env["ros_automatic_discovery_range"] == "LOCALHOST"
+    for key in ("ros_domain_id", "gz_partition"):
+        assert key not in env
+        assert len({lane[key] for lane in observed.values()}) == 2

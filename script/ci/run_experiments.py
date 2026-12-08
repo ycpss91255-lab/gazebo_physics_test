@@ -29,6 +29,7 @@ STANDALONE = {
 }
 MODEL_DRIVERS = {
     "132": "exp_tb3_open_loop",
+    "cartpole-engine-pair": "exp_cartpole_engine_pair",
     "proto-sag": "exp_proto_sag",
     "openbase-fixed-twist": "exp_openbase_fixed_twist",
     "urdf-mesh-collision": "exp_urdf_mesh_collision",
