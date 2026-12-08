@@ -10,6 +10,7 @@ mkdir -p "$output"
 frames=$(mktemp -d "$output/carry.XXXXXX")
 trap 'rm -rf -- "$frames"' EXIT
 chmod a+rwx "$frames"
+install -d -m 0777 "$frames/subcritical" "$frames/supercritical"
 
 docker run --rm --label owner=gazebo-physics-r1 \
   -v "$PWD:/work" -w /work --entrypoint bash "$sim_image" -ec '

@@ -81,7 +81,7 @@ class World:
                        GZ_SIM_SYSTEM_PLUGIN_PATH=os.environ.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps)]
             if headless_rendering:
-                command.extend(["--headless-rendering", "-v", "4"])
+                command.append("--headless-rendering")
             subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
             with (directory / "samples").open() as samples:
                 rows = [json.loads(line) for line in samples]

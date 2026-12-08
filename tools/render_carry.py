@@ -11,6 +11,15 @@ from common.kinematic import carry_world
 from common.laws import critical_speed
 
 
+def order_frames(directory):
+    frames = sorted(directory.glob("evidence_*.png"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
+    if not frames:
+        frames = sorted(directory.glob("*::evidence_*.png"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
+    for index, frame in enumerate(frames):
+        frame.rename(directory / f"frame_{index:06d}.png")
+    return len(frames)
+
+
 def record(directory):
     for label, fraction in (("subcritical", 0.9), ("supercritical", 1.1)):
         frames = (directory / label).resolve()
@@ -42,7 +51,7 @@ def record(directory):
             </sensor></link>
           </model>""")
         world.run(headless_rendering=True)
-        if len(list(frames.glob("*.png"))) < 48:
+        if order_frames(frames) < 48:
             raise RuntimeError(f"camera delivered fewer than 48 frames to {frames}")
 
 
