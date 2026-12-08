@@ -35,3 +35,13 @@ def test_isaac_adapter_grades_pinned_measurements(item, expected):
 def test_ci_rollup_requires_success(outcomes, expected):
     process = subprocess.run(["bash", ROOT / "script/ci/rollup.sh", *outcomes], check=False)
     assert process.returncode == expected
+
+
+def test_camera_frames_are_ordered_numerically(tmp_path):
+    spec = importlib.util.spec_from_file_location("render_carry", ROOT / "tools/render_carry.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for number in (1, 10, 2):
+        (tmp_path / f"evidence_{number}.png").write_text(str(number))
+    module.order_frames(tmp_path)
+    assert [p.read_text() for p in sorted(tmp_path.glob("*.png"))] == ["1", "2", "10"]
