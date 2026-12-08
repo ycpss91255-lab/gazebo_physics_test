@@ -20,6 +20,8 @@ def case_label(point, index):
         profile = point.get("profile", point.get("lane", "default"))
         profile = "impulse" if profile == "default" else profile
         return f"{point['mechanism']}, {profile}, {point['mass_kg']:g} kg"
+    if "iterations" in point:
+        return f"iterations={point['iterations']:g}"
     if "k" in point and "i" in point:
         return f"k={point['k']:g}, frame {point['i']}"
     if "joint_kind" in point:
@@ -42,15 +44,15 @@ def case_label(point, index):
     return str(index)
 
 
-def quantities(data, prefix="", diagnostics=None):
+def quantities(data, prefix="", diagnostics=None, *, include_unstable=False):
     if isinstance(data, dict):
-        unstable = laws.solver_health(data) == "unstable"
+        unstable = not include_unstable and laws.solver_health(data) == "unstable"
         if unstable:
             if diagnostics is not None:
                 diagnostics[prefix or "whole run"] = data
             return
-        incomplete = any(laws.solver_health(row) == "unstable"
-                         for key in ("points", "stiffness_sweep", "revolute")
+        incomplete = not include_unstable and any(laws.solver_health(row) == "unstable"
+                         for key in ("points", "stiffness_sweep", "revolute", "per_joint")
                          for row in data.get(key, ()))
         for key, value in data.items():
             if key.startswith(("predicted", "err_ref")) or key in {
@@ -61,7 +63,7 @@ def quantities(data, prefix="", diagnostics=None):
                 if diagnostics is not None:
                     diagnostics[path] = value
                 continue
-            yield from quantities(value, path, diagnostics)
+            yield from quantities(value, path, diagnostics, include_unstable=include_unstable)
     elif isinstance(data, list):
         seen = set()
         for i, value in enumerate(data):
@@ -69,7 +71,7 @@ def quantities(data, prefix="", diagnostics=None):
             if label in seen:
                 raise ValueError(f"Duplicate case {prefix}[{label}]")
             seen.add(label)
-            yield from quantities(value, f"{prefix}[{label}]", diagnostics)
+            yield from quantities(value, f"{prefix}[{label}]", diagnostics, include_unstable=include_unstable)
     elif type(data) in (int, float) and math.isfinite(data):
         yield prefix, data
 
@@ -84,10 +86,6 @@ def normalize(result, diagnostics=None):
             for key in ("stored_K", "stored_D"):
                 if key in point:
                     point[key] = laws.engine_gain(point[key], point["joint_kind"])
-    if item == "C-229" and engine == "isaac":
-        for point in data["revolute"]:
-            for key in ("K", "D"):
-                point[key] = laws.engine_gain(point[key], "hinge")
     if item == "D1-viz":
         for i, frame in enumerate(data.get("frames", [])):
             if engine == "gazebo":

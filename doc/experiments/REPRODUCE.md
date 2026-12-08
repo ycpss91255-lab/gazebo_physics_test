@@ -1,19 +1,19 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `cyc/gazebo:test`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. The optional MP4 encoder is selected by `PHYSICS_FFMPEG` or found on `PATH`.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. To use a host static FFmpeg executable, pass its absolute path to `script/ci/record_demo.sh d1`.
 
 ```bash
 export PHYSICS_IMAGE=cyc/gazebo:test
 in_gazebo() {
-  docker run --rm --label owner=gazebo-physics-r2 \
-    -e PHYSICS_IMAGE -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+  docker run --rm --label owner=gazebo-physics-r3 \
+    -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
 in_gazebo cmake -S src/plugin/physics_probe -B build
 in_gazebo cmake --build build --parallel 2
 ```
 
-The mount must allow the image user to write the build and output directories. The runner allocates a new `GZ_PARTITION` for each world. Each driver writes its result even when a physical check fails and returns exit status 1 for a failed check.
+The mount must allow the image user to write the build and output directories. Gazebo Sim 8.11.0 publishes link-pose changes above a 1 µm translation threshold. Physical pose residuals below that threshold appear as `< 1e-6 m (readback floor)` in the result. Numeric readbacks remain available for grading and diagnosis. Joint coordinates resolve the constrained motion independently of ECM pose publication. The runner allocates a new `GZ_PARTITION` for each world. Each driver writes its result even when a physical check fails and returns exit status 1 for a failed check.
 
 ```bash
 in_gazebo python3 src/script/run_all.py --out-dir test/results
@@ -27,7 +27,7 @@ Run an individual experiment with the command in its section using the same `in_
 in_gazebo python3 src/script/probe_velocity_semantics.py --out test/results/P0.json
 ```
 
-The 2 s motion phase samples while the plate is moving. The velocity-bearing lanes in P0, B-215, B-218 and B-220 overwrite a free gravity-disabled link's pose and velocity before every step. The link has 10⁶ kg mass and 10⁵ kg·m² diagonal inertia. The probe transforms world velocity to the current link frame. The static teleport control commands pose alone. [Result](../../test/results/P0.json)
+The 2 s motion phase samples while the plate is moving. The velocity-bearing lanes in P0, B-215, B-218 and B-220 overwrite a free gravity-disabled link's pose and velocity before every step. The link has 10⁶ kg mass and 10⁵ kg·m² diagonal inertia. The probe transforms world velocity to the current link frame. The static teleport control commands pose alone. The P0 teleport bound uses full-travel displacement below 5%. The four G1 prismatic servo cross-checks also satisfy the velocity-travel band. B-220 measures a 0.202 mm G1 contact tracking error, so the contact items use G2 for acceptance. [Result](../../test/results/P0.json)
 
 ## A-212
 
@@ -35,7 +35,7 @@ The 2 s motion phase samples while the plate is moving. The velocity-bearing lan
 in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
 ```
 
-The five stiffnesses give approximately 19.62, 9.81, 0.981, 0.1962, and 0.0981 mm of sag. The slope is −1. At 1 MN/m, the numerical spread across four damping factors is far below 0.001 mm. The pinned Isaac recording gives 0.0379 mm at the highest stiffness and about 0.072 mm spread across its damping control. [Gazebo result](../../test/results/A-212.json) · [Isaac recording](../../test/isaac_ref/A-212-sag.json)
+The five stiffnesses give approximately 19.62, 9.81, 0.981, 0.1962, and 0.0981 mm of sag. The slope is −1, compared with −1.156 in the pinned Isaac sweep. At 1 MN/m, the numerical spread across four damping factors is far below 0.001 mm. The pinned Isaac recording gives 0.0379 mm at the highest stiffness and about 0.072 mm spread across its damping control. [Gazebo result](../../test/results/A-212.json) · [Isaac recording](../../test/isaac_ref/A-212-sag.json)
 
 ## A-227
 
@@ -59,7 +59,7 @@ The driver uses a 0.1 ms step and true critical damping. It records the step tra
 in_gazebo python3 src/script/exp_drive_limits.py --out test/results/A-219.json
 ```
 
-The two high caps hold with 0.981 mm sag. The 49.05 N cap stalls at −2 m. Applied drive force is inferred by clipping the requested force to the native SDF effort limit. The force-driven speed limit gives 0.30000001 m/s in the low-speed lane. The upper limit settles at 0.5 m. The iteration sweep is N/A for DART's direct Dantzig solver. Isaac's held droop is about 0.856 mm at the same load and its low-speed peak is 0.3267 m/s. [Gazebo result](../../test/results/A-219.json) · [Isaac recording](../../test/isaac_ref/A-219-limits.json)
+The two high caps hold with 0.981 mm sag. The 49.05 N cap stalls at −2 m. The drive force is inferred from `m * (Δv / Δt + g)` using joint velocity samples at least 10 mm from both stops. The stalled case uses the free descent and the holding cases use the steady window. The inferred forces are 49.05 N during descent and 98.10 N during hold. The force-driven speed limit gives 0.30000001 m/s in the low-speed lane. The upper limit settles at 0.5 m. The iteration sweep is N/A for DART's direct Dantzig solver. Isaac's held droop is about 0.856 mm at the same load and its low-speed peak is 0.3267 m/s. [Gazebo result](../../test/results/A-219.json) · [Isaac recording](../../test/isaac_ref/A-219-limits.json)
 
 ## A-189
 
@@ -75,7 +75,7 @@ The per-radian and per-metre gain ratios are 1. Applied loads of 1 N·m and 10 N
 in_gazebo python3 src/script/exp_l2_kinematic_substitution.py --out test/results/B-215.json
 ```
 
-The velocity-bearing free link and static teleport track the six-second translation and yaw under contact for all four shapes. The rotating-link regression checks this trajectory in the test image. [Result](../../test/results/B-215.json)
+The velocity-bearing free link and static teleport track the six-second translation and yaw under contact for all four shapes. The rotating-link regression checks this trajectory in the test image. Paired runs use the Isaac pusher damping of 0.5 s⁻¹. [Result](../../test/results/B-215.json)
 
 ## B-218
 
@@ -83,7 +83,9 @@ The velocity-bearing free link and static teleport track the six-second translat
 in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --out test/results/B-218.json
 ```
 
-The measured state-overwrite thresholds bracket the predicted boundary within 10% at μ = 0.2, 0.5, and 1.0. The carried lag matches the Coulomb prediction. The teleport control grades maximum horizontal payload excursion while its nominal footprint is fully supported, divided by total plate travel. The limit is strictly below 5%. Both ports use the same footprint boundary. Gazebo measures zero excursion in this phase. At μ = 0.5 and 0.6 m/s the moving trailing edge passes the payload centre, the payload tips and gains backward velocity while still touching the plate, then rotates and lands. The final excursion is −0.249 m, or 8.3% of plate travel. The full-sweep fraction is reported for context. The signed velocity, pitch and contact checkpoints in the JSON identify the change of phase. [Result](../../test/results/B-218.json)
+The 0.2 m cube matches the Isaac payload. With width equal to height, μ = 1 reaches the moment-balance tipping threshold. The Coulomb slip and critical-speed checks apply at μ = 0.2 and 0.5. Their measured carry/fall brackets are 1.9737–2.0257 and 3.0386–3.1207 m/s, both narrower than 5% of predicted critical speed. The μ = 1 cases record slide/tip from the maximum pitch through the first fall, with a 10° threshold. At 4.297 m/s Gazebo reaches about 1.4° before falling or finishing, versus 32.8° at 4.413 m/s. The Isaac recording has no orientation data. A matched damping control repeats the sweep with 0.05 s⁻¹ linear damping.
+
+The same trace identifies the first loss of full nominal footprint (centre separation 0.9 m), the last plate contact before separation, the first sample more than 10 mm below the top-support height, and final displacement at the end of the sweep. The plate trailing edge sits 1.0 m from its centre. The 1.1 m in the predicted slip limit is the specification's effective length. At μ = 0.5 and 0.6 m/s static teleport yields zero horizontal excursion during full-footprint support. The payload later tips, gains backward velocity while touching the plate edge, and lands with a final excursion of −0.249 m. This is 8.3% of plate travel. Only the supported phase contributes to B-218's 5% teleport gate. [Result](../../test/results/B-218.json)
 
 Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The side-by-side video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5.
 
@@ -99,7 +101,7 @@ The carry video is written to `.demo-artifacts/demo.mp4`.
 in_gazebo python3 src/script/exp_l2_push_dynamic.py --out test/results/B-220.json
 ```
 
-The state-overwrite lane keeps the peak plate error to 4.05 × 10⁻¹⁰ m, moves the cube 1.216 m, and peaks at 0.400 m/s. The teleport tracks exactly and the cube remains on the ground with negligible displacement. The comparison records the native SDF flag, overwrite and heavy-servo trials and explains the original servo speed spike. [Result](../../test/results/B-220.json)
+G2 tracks within the ECM readback floor, moves the cube 1.216 m and peaks at 0.400 m/s. Its paired 0.2 s⁻¹ damping run travels 1.216 m. The G1 servo's contact tracking error is 0.202 mm, with catch-up velocity after contact. Static-model teleport and the single non-static pose overwrite with zero commanded velocity both move the cube about 3 µm. Both teleport controls record 1,001 contact samples and up to 0.100 m of x-interval overlap. The integrated magnitude of the contact-normal wrench is approximately 4.91 N·s in both, compared with 15.12 N·s for the undamped G2 push. That unsigned integral measures contact activity. Cube displacement supplies the direct response evidence. Isaac and MuJoCo teleport move the cube about 1.19 and 1.21 m in their law/reference lanes. [Result](../../test/results/B-220.json)
 
 ## C-221
 
@@ -107,7 +109,7 @@ The state-overwrite lane keeps the peak plate error to 4.05 × 10⁻¹⁰ m, mov
 in_gazebo python3 src/script/exp_l2_loop_joint_boundary.py --out test/results/C-221.json
 ```
 
-DART’s fixed-link tree and detachable loop weld held the 0.6 m offset to recorded precision across 1, 10, 100 and 1000 kg. The spring seam gave 0.981, 9.809 and 98.097 mm for 1, 10 and 100 kg at 10 kN/m. The impulse and smooth ramp runs use the same static and motion measurements. [Result](../../test/results/C-221.json)
+DART’s fixed-link tree and detachable loop weld held the 0.6 m offset with static give below the 1 µm ECM readback floor across 1, 10, 100 and 1000 kg. The spring seam gave 0.981, 9.809 and 98.097 mm for 1, 10 and 100 kg at 10 kN/m. The impulse and smooth ramp runs record G1 anchor tracking from its prismatic joint alongside the seam measurements. The attachment comparison retains G1 because the read-back verifies anchor motion across masses and topologies. [Result](../../test/results/C-221.json)
 
 ## C-229
 
@@ -115,7 +117,7 @@ DART’s fixed-link tree and detachable loop weld held the 0.6 m offset to recor
 in_gazebo python3 src/script/exp_l2_base_carries_arm.py --out test/results/C-229.json
 ```
 
-The jointed arm followed its pivot. At 5 m/s² the acceleration peaks were 0.003969 and 0.0003997 rad for 1 and 10 kN·m/rad. The independently simulated nested arm travelled 0 m under the world-prismatic servo and 2.5 m when the parent model was teleported. [Result](../../test/results/C-229.json)
+The jointed arm followed its pivot. The G1 base retains physically driven acceleration, and generalized joint readback verifies the commanded motion in each acceleration and stiffness case. At 5 m/s² the acceleration peaks were 0.003969 and 0.0003997 rad for 1 and 10 kN·m/rad. The independently simulated nested arm travelled 0 m under the world-prismatic servo and 2.5 m when the parent model was teleported. [Result](../../test/results/C-229.json)
 
 ## D1
 
@@ -140,7 +142,7 @@ in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out tes
 bash script/ci/record_demo.sh d1
 ```
 
-The ogre2 renderer captures 32 views per gain at the Isaac trace’s sampling times. The green marker’s left face follows the commanded front face. The two lanes use 10 kN/m and 1 MN/m. Each panel includes the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
+The ogre2 cameras follow the command from the side. Both panels use the same calibrated scale. The transport image timestamp selects the physics step and each view segments the blue near face and the green reference edge from the same image. The 32 samples per gain cover the unloaded and loaded steady windows. The 10 kN/m lane shows a 13–14 px gap and the 1 MN/m lane is nearly flush. Each panel shows the command, actual plate x, back-off, cube x and cube speed. The local script writes an H.264 MP4 to `.demo-artifacts/demo.mp4`. [Result](../../test/results/D1-viz.json) · [Committed video](../../test/results/artifacts/D1-side-by-side.mp4)
 
 ## Issue 209 visual and metric acceptance
 
@@ -156,7 +158,7 @@ The probe inventories 148 boxes, 5 diffuse materials and one camera from the ECM
 in_gazebo python3 src/script/exp_modela_stability.py --out test/results/94.json
 ```
 
-The Gazebo primitive uses the specified rigid chassis links, world x/y/yaw joints and a 15 kg pallet. Chassis tracking from solver joint coordinates is below 10⁻⁶ m. The link-pose publication error is also recorded. The pallet moves approximately 4.69 m and every dynamic body settles below 0.05 m/s. [Result](../../test/results/94.json)
+The Gazebo primitive uses the specified rigid chassis links, world x/y/yaw joints and a 15 kg pallet. Chassis tracking is graded on DART’s generalized x, y and yaw. The measured G1 translation residual is below 10⁻⁶ m. The independently recorded ECM link-pose error peaks at about 1.13 µm, consistent with the translation publication threshold. The constrained z residual is reported at the readback floor. The pallet moves approximately 4.69 m and every dynamic body settles below 0.05 m/s. [Result](../../test/results/94.json)
 
 ## Isaac-matched lane
 
@@ -165,7 +167,7 @@ in_gazebo python3 src/script/run_all.py --isaac-matched
 in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --isaac-matched --out test/results/isaac-matched/B-218.json
 ```
 
-The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, force-driven Gazebo tests use a backward-Euler force update to keep the configured k and d stable. The resulting response remains specific to DART and its force and joint-limit implementation. Matched payload and cube damping is applied as a world-frame force proportional to velocity because DART ignores SDF velocity decay. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
+The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, Gazebo runs the native spring by default. The explicit PD control can oscillate or diverge. The resulting response remains specific to DART and its force and joint-limit implementation. Matched payload and cube damping is applied as a world-frame force proportional to velocity because DART ignores SDF velocity decay. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
 
 ### Gazebo drive controls at 1/60 s
 
@@ -174,7 +176,7 @@ in_gazebo python3 src/script/run_all.py --isaac-matched --matched-drive native-s
 in_gazebo python3 src/script/run_all.py --isaac-matched --matched-drive explicit-pd
 ```
 
-The switches run A-212, A-227, A-216, A-219, C-229, D1 and D2 at the reference timestep. Add `--item A-212 --item A-227` to reproduce the initial pilots. Results go to `test/results/isaac-matched/native-spring` and `test/results/isaac-matched/explicit-pd`. Individual drive drivers accept the same switches. The original `--isaac-matched` recordings remain available and use the earlier per-joint backward-Euler force approximation. The law commands retain their fine timesteps and existing explicit PD.
+The switches run A-212, A-227, A-216, A-219, C-229, D1 and D2 at the reference timestep. Add `--item A-212 --item A-227` to reproduce the initial pilots. Results go to `test/results/isaac-matched/native-spring` and `test/results/isaac-matched/explicit-pd`. Individual drive drivers accept the same switches. Bare `--isaac-matched` uses the native spring for the seven drive items. The superseded top-level drive recordings used a backward-Euler approximation that omitted external gravity and load terms. At 5 kN/m this biased the droop to 36.97 mm from the 19.62 mm equilibrium. Unstable explicit runs retain their diagnostic values and are excluded from percentage comparisons. The law commands retain their fine timesteps and existing explicit PD.
 
 The native variant authors the spring reference, stiffness and damping with SDF joint-axis dynamics. DART exposes `Joint::setRestPosition` internally. The installed gz-physics 7.6.0 feature headers expose no spring-reference setter. Gazebo Sim 8.11.0 reads `JointAxis` during construction and passes `JointForceCmd` to `SetForce` during updates. Editing the ECM axis would leave the already-constructed DART spring untouched. [DART SDF construction](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc#L122-L137) · [Gazebo joint construction](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L1834-L1856) · [Gazebo runtime force dispatch](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2343-L2362)
 

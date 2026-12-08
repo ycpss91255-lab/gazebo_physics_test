@@ -113,6 +113,7 @@ def carry_points(samples, commands, points, k, dt, isaac_matched):
         lag = 1000 * (travel - delivered)
         riding = cube[-1][2] > .45
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
+                            solver_health="unstable" if max(errors) > 10000 else "ok",
                             carrier=dict(travel_m=travel, err_max_mm=max(errors),
                                          err_plateau_mean_mm=mean(errors[start:end]),
                                          err_settle_mm=mean(errors[settle:]) if isaac_matched else errors[-1],
@@ -125,7 +126,7 @@ def carry_points(samples, commands, points, k, dt, isaac_matched):
 def measure(mode, isaac_matched=False, matched_drive=None):
     all_points, failures = [], []
     for k in STIFFNESSES:
-        lanes = ("FF",) if isaac_matched else ("noFF", "FF")
+        lanes = ("noFF", "FF")
         world, command, points = setup(k, mode, isaac_matched, lanes, matched_drive)
         try:
             samples = world.run()

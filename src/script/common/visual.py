@@ -184,6 +184,11 @@ def segment_edges(image):
     return tuple(mean(axis) for axis in zip(*edges))
 
 
+def panel_size(camera_size):
+    width, height = camera_size
+    return 2 * width, height
+
+
 def viz(isaac_matched=False):
     from PIL import Image, ImageDraw
 
@@ -259,9 +264,9 @@ def viz(isaac_matched=False):
     for index, (left, right) in enumerate(zip(*both)):
         for image, j in ((left, index), (right, index+len(both[0]))):
             image.save(ROOT / frames[j]["png"])
-        pair = Image.new("RGB", (1280, 360))
-        pair.paste(left.resize((640, 360)), (0, 0))
-        pair.paste(right.resize((640, 360)), (640, 0))
+        pair = Image.new("RGB", panel_size(left.size))
+        pair.paste(left, (0, 0))
+        pair.paste(right, (left.width, 0))
         composite.append(pair)
     gif = folder / "D1-side-by-side.gif"
     composite[0].save(gif, save_all=True, append_images=composite[1:], duration=125, loop=0)

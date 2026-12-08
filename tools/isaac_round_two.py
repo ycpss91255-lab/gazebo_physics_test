@@ -23,6 +23,9 @@ def arm(raw):
                   peak_dev_accel_rad="hold_peak_dev_accel_rad", peak_dev_decel_rad="hold_peak_dev_decel_rad",
                   residual_rad="hold_residual_rad", stable="stable")
     revolute = [{key: p[value] for key, value in fields.items()} for p in raw["lanes"]]
+    for point in revolute:
+        for gain in ("K", "D"):
+            point[gain] = laws.engine_gain(point[gain], "hinge")
     ratios = [dict(peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
               for p in raw["disturbance_scales_with_accel"].values()]
     history = json.loads((REF / "C-229-hierarchy-6.0.1.json").read_text())["lanes"][0]

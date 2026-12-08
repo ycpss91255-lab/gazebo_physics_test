@@ -118,11 +118,12 @@ def a227(isaac_matched=False, matched_drive=None):
     tip = sum(p["sag_mm"] for p in drift_rows)
     expected = sum(p["predicted_mm"] for p in drift_rows)
     ratio = tip / expected
+    health = "unstable" if any(row["solver_health"] == "unstable" for row in drift_rows) else "ok"
     return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps, sim_time_s=world.steps * dt, settle_steps=settle,
                  coupling_steps=coupling, masses_kg=[5, 5, 5], stiffness_N_per_m=k, target_velocity_mps=0),
             dict(chain=dict(per_joint=drift_rows, cumulative_tip_error_mm=tip,
                             sum_of_predicted_mm=expected, accumulation_ratio=ratio),
-                 coupling=dict(moved_target_m=0.5, moved_settled_m=moved,
+                 coupling=dict(moved_target_m=0.5, moved_settled_m=moved, solver_health=health,
                                moved_reached_mm_short=short, held_joints=held)),
             [], [])
 
@@ -273,6 +274,7 @@ def a219(isaac_matched=False, matched_drive=None):
         stalled = abs(q + 2) <= 0.005
         points.append(dict(max_force_N=cap, max_force_vs_load=cap / (mass * laws.G),
                            settled_position_m=q, droop_mm=droop, applied_drive_force_N=applied,
+                           solver_health="unstable" if abs(q) > 2.005 else "ok",
                            effort_inference_samples=sample_count, effort_cap_evaluated=not native,
                            effort_source=None if native else "free_travel_acceleration",
                            requested_drive_force_N=mean(abs(row[2]) for row in values[-round(1/world.dt):]),

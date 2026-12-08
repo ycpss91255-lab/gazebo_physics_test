@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
 from common.schema import passes
-from tools.matched import normalize
+from tools.matched import normalize, quantities
 from common.cli import DRIVE_ITEMS
 from common.probe import MATCHED_DRIVES
 from common import laws
@@ -251,16 +251,22 @@ def matched_rows(item, directory, peer, isaac):
         lines.append("")
     lines.append("| Quantity | Isaac | " + " | ".join(f"{label} (deviation)" for label in labels) + " | Diagnostic |")
     lines.append("|" + "---|" * (3 + len(labels)))
+    raw_diagnostics = [dict((key, value) for case, data in failures.items()
+                            for key, value in quantities(data, "" if case == "whole run" else case,
+                                                         include_unstable=True))
+                       for failures in diagnostics]
     for key, val in references.items():
         observed_values = [group.get(key) for group in readings_by_engine]
-        unhealthy = [label for label, failures in zip(labels, diagnostics)
+        unhealthy = [(label, raw.get(key)) for label, failures, raw in zip(labels, diagnostics, raw_diagnostics)
                      if any(key == case or key.startswith((case + ".", case + "["))
                             or case == "whole run" for case in failures)]
         if all(value is None for value in observed_values) and not unhealthy:
             continue
         readings = ["—" if value is None else f"{format_value(value)} ({deviation(value, val)})"
                     for value in observed_values]
-        diagnostic = ", ".join(f"{label} unstable / diverged" for label in unhealthy) or "—"
+        diagnostic = ", ".join(f"{label} unstable / diverged" +
+                               (f" (raw {format_value(value)})" if value is not None else "")
+                               for label, value in unhealthy) or "—"
         lines.append("| " + " | ".join([key, format_value(val), *readings, diagnostic]) + " |")
     for label, failures in zip(labels, diagnostics):
         if failures:
@@ -334,6 +340,15 @@ def render(peer=None, peer_sha=None):
             lines.extend([NOTES[item], ""])
         if item == "B-220":
             lines.extend([PUSH_INVESTIGATION, ""])
+            if gazebo and "nonstatic_teleport" in gazebo["measurements"]:
+                data = gazebo["measurements"]
+                lines.extend(["| Gazebo recipe | Payload damping (1/s) | Cube travel (m) | Contact-normal impulse magnitude (N·s) | Peak x overlap (m) |",
+                              "|---|---:|---:|---:|---:|"])
+                for lane in (*data["lanes"], *data["damping_control"], data["nonstatic_teleport"], data["servo_control"]):
+                    cells = (lane["recipe"], lane["payload_damping_per_s"], lane["cube"]["displacement_m"],
+                             lane["normal_contact_impulse_Ns"], lane["max_geometric_overlap_m"])
+                    lines.append("| " + " | ".join(map(format_value, cells)) + " |")
+                lines.append("")
         lines.extend(matched_rows(item, directory, peer, isaac))
         agreement = laws.agreement_with_isaac(item, bool(gazebo), bool(mujoco))
         rollup.append("| " + " | ".join([item, *statuses, agreement]) + " |")
