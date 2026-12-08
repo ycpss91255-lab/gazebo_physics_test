@@ -214,7 +214,7 @@ def regular_shot(item):
                     metric("Final payload lag", "points.0.payload.lag_mm", "mm"),
                     metric("Peak carrier error", "points.0.carrier.err_max_mm", "mm")),
                    body_hud((0, "Carrier", 0), (1, "Payload", 0)), title="10 kN/m · no feed-forward"),
-        "94": Shot(lambda: modela.measure()[1], (1.7, 0, .2), (4.3, -7.5, 7),
+        "94": Shot(lambda: modela.measure()[1], (4.2, .3, .2), (0, -10, 10),
                    (metric("Pallet travel", "pallet_displacement_m", "m"),
                     metric("Chassis tracking error (joints)", "chassis.track_pos_max_m", "m")),
                    body_hud((0, "Forklift", 0), (-1, "Pallet", 3.5)), title="Model A forklift primitive scene"),
@@ -302,11 +302,19 @@ def visual_footage(item, reference, temporary, movie):
         with patch.object(visual, "artifact_directory", return_value=temporary), \
              patch.object(visual, "relative", side_effect=lambda path: path.name):
             _, record, _, _ = visual.viz()
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(temporary / "D1-side-by-side.mp4"),
-                        "-vf", "setpts=2*PTS,scale=1280:-2,fps=12", "-c:v", "libx264",
-                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(movie)], check=True)
         actual = [row["gap_px"] for row in record["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
         expected = [row["gap_px"] for row in reference["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
+        if not actual:
+            raise RuntimeError("D1-viz has no steady contact images")
+        gap = f"{min(actual):.2g}" if min(actual) == max(actual) else f"{min(actual):.2g}-{max(actual):.2g}"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(temporary / "D1-side-by-side.mp4"),
+                        "-vf", "setpts=2*PTS,scale=1280:-2,fps=12,pad=1280:416:0:56:0x152238,"
+                        f"drawtext=font=DejaVu Sans:text='10 kN/m  |  {gap} native px contact gap':"
+                        "fontcolor=white:fontsize=23:x=20:y=16,"
+                        "drawtext=font=DejaVu Sans:text='1 MN/m  |  Near-flush command reference':"
+                        "fontcolor=white:fontsize=23:x=660:y=16",
+                        "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(movie)], check=True)
         return {"low-gain steady in-contact pixel gaps": dict(run=actual, json=expected,
                 matches=len(actual) == len(expected) and bool(actual) and
                 all(abs(a-b) <= .5 for a, b in zip(actual, expected)))}
@@ -376,6 +384,12 @@ def selected_shots(item, reference, event_clock=False):
     return [(regular_shot(item), reference)]
 
 
+def frame_review_times(item, duration, event_clock):
+    if item in {"P0", "B-218", "B-220-engines", "C-221"} and not event_clock:
+        return duration * 3 / 8, duration * 7 / 8
+    return duration / 4, duration * 3 / 4
+
+
 def record_item(item, output, event_clock=False):
     reference = load_reference(item)
     movie = output / (("gazebo_physics_test-6" if event_clock else item) + ".mp4")
@@ -391,7 +405,7 @@ def record_item(item, output, event_clock=False):
     duration = float(probe["format"]["duration"])
     if probe["streams"][0]["codec_name"] != "h264" or not 5 <= duration <= 20 or movie.stat().st_size > 9_500_000:
         raise RuntimeError(f"invalid attachment: {movie}")
-    for number, time in enumerate((duration / 4, duration * 3 / 4), 1):
+    for number, time in enumerate(frame_review_times(item, duration, event_clock), 1):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(time), "-i", str(movie), "-frames:v", "1",
                         str(output / f"{movie.stem}-{number}.png")], check=True)
     (output / f"{movie.stem}.json").write_text(json.dumps(dict(duration_s=duration, checks=checks), indent=2) + "\n")
