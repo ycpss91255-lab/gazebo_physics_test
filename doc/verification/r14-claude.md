@@ -9,7 +9,7 @@ Documented commands from `doc/experiments/REPRODUCE.md` and `charts/planar-cmd-v
 | Item | R14 verdict | Isaac (from SIM_DIFFERENCES) | Wall time |
 |---|---|---|---|
 | A-212 | PASS 12/12, slope −1.000 | FAIL: 0.0379 mm at 1 MN/m (law 0.0981), slope −1.156 | 17 s |
-| B-218 | PASS 49/49; brackets [1.974, 2.026] and [3.039, 3.121] vs law 2.078 / 3.285 (2.5–7.5 % low, passes on the 10 % tolerance) | PASS: [1.8, 2.4], [3.0, 3.6] | 103 s |
+| B-218 | PASS 48/48 graded + 1 N/A (μ = 1 critical speed, outside the sliding regime); brackets [1.974, 2.026] and [3.039, 3.121] vs law 2.078 / 3.285 (2.5–7.5 % low, passes on the 10 % tolerance) | PASS: [1.8, 2.4], [3.0, 3.6] | 103 s |
 | D1 | PASS 42/42; 8.000 mm lag, 0.4905 mm back-off, slope −1.000 | FAIL: low-gain lag 3.89 mm, no steady back-off | 123 s |
 | A-212-load | PASS 4/4 | PASS (droop only) | 30 s |
 | planar-cmd-vel | PASS 6/6 | N/A | 22 s |
@@ -19,7 +19,7 @@ Documented commands from `doc/experiments/REPRODUCE.md` and `charts/planar-cmd-v
 
 Findings
 1. Planar `/cmd_vel` (#65) is PARTIAL against Isaac: `VelocityControl` drives a gravity-off 0.15 m box spawned at z = 0.1 m, so it hangs 25 mm above the ground with no contact (`src/script/exp_planar_cmd_vel.py` lines 21–24). Isaac drops OpenBase onto the ground first. Rest the chassis on the ground before the velocity phase.
-2. SIM_DIFFERENCES D1 rows are mis-aligned (Gazebo interleaves noFF/FF per stiffness); see the summary.
+2. SIM_DIFFERENCES D1 rows remain index-matched (Gazebo interleaves noFF/FF per stiffness).
 3. A-212/D1 results still carry no time series (`artifacts.trace` null); load precision has no payload-gap metric; no experiment runs in CI.
 
 ![physics re-run](evidence/r14-claude/physics-rerun.png)
@@ -43,7 +43,7 @@ Hosts: core.cyc-nuc-001 (Gazebo), core.cyc-nuc-002 (MuJoCo). Browser: Playwright
 | Physics re-run (A-212, B-218, D1, load, planar `/cmd_vel`, C-221 artic) | PASS, measurement blocks bit-identical to committed | PASS, identical apart from timestamps | B-218 carried/failed brackets sit below √(2μgL) = 2.078 / 3.285 m/s: Gazebo [1.974, 2.026] and [3.039, 3.121] (2.5–7.5 % low), MuJoCo [1.922, 1.974] and [3.039, 3.121] (5–7.5 % low); both pass only on the 10 % tolerance |
 | `record_demo` 60 fps | FIXED: 60/1, every frame distinct | FIXED; REPRODUCE §3 `--video` commands fail without `imageio_ffmpeg` in the image | |
 | Low distinct-fps clips | static/slow scene + mpdecimate threshold, **not dropped frames** | same, with hardware WebGL; **SwiftShader does drop frames** (31–42 rAF/s vs 58 states/s) | see "Low distinct-frame clips" below |
-| SIM_DIFFERENCES.md | byte-identical in all three repos (sha256 `e61300ee…`), 101 pinned links resolve | | **incomplete/inaccurate**: D1 rows mis-aligned, MuJoCo planar `/cmd_vel` missing, uncovered Isaac items absent, sync check not enforced |
+| SIM_DIFFERENCES.md | byte-identical in all three repos at the re-read (sha256 `78710a27…`) | planar `/cmd_vel` PASS from e2b94c3 | Sync required by `ci-rollup` in all three repos. D1 rows remain index-matched and Isaac items without a counterpart still have no rows. |
 | Process (36 PRs since R11) | all linked to an issue, noreply author/committer, 0 added code comments | same | mujoco_physics_test #64 (C-221 artic) has no result video |
 
 ### Low distinct-frame clips: verdict with source-level evidence
@@ -77,13 +77,15 @@ MuJoCo warehouse_pushback, hardware WebGL:
 
 ### SIM_DIFFERENCES.md (shared record) state
 
+At the original R14 check (Gazebo f2b1f7c, MuJoCo 8ccfb92, Isaac 9c08bed):
+
 - Merged in all three repos (gazebo_physics_test #69–#71, mujoco_physics_test #69–#71, isaac_physics_test #43–#45); byte-identical (sha256 `e61300eeef218fc3bd5a86b9794550424b4a6231b6dbe66706d8b3a82c3d31e2`); README and COMPARISON link the three copies; all 101 pinned evidence links resolve; `tools/check_sim_differences.py` passes in all three.
-- **Not enforced:** the peer comparison step runs with `continue-on-error: true`, and the `sim-differences-sync` job is not in `ci-rollup` `needs` in any of the three repos. A diverging copy merges green.
+- **Sync was optional.** The peer comparison step ran with `continue-on-error: true`, and all three repos omitted the `sim-differences-sync` job from `ci-rollup` `needs`. A diverging copy could merge with green checks.
 - **D1 rows compare different cases.** Rows are matched by index, but Gazebo's `D1.json` interleaves noFF/FF per stiffness while MuJoCo lists the four noFF cases first. `control_lag_1` therefore puts Gazebo 10 kN/m FF (1.4e−12, law "< 0.08") next to MuJoCo 100 kN/m noFF (2.53) and Isaac 100 kN/m (2.40). Rows `control_lag_1..6`, `backoff_1..6` and `cube_travel_1..6` are not cross-engine comparisons. Fix: key rows by (stiffness, lane).
-- **MuJoCo planar `/cmd_vel` is missing.** The record pins MuJoCo c973e30, before mujoco_physics_test #65 merged the ROS lane inside `exp_planar_drive.py`. The `planar-cmd-vel` row shows MuJoCo N/A, and no MuJoCo result file exists for it to cite.
+- **MuJoCo planar `/cmd_vel` was missing at the original check.** The record pinned MuJoCo c973e30, before mujoco_physics_test #65 merged the ROS lane inside `exp_planar_drive.py`. The `planar-cmd-vel` row showed MuJoCo N/A because the pinned revision had no ROS result file.
 - **Isaac items with no counterpart are not recorded at all**: `verify_decomp_pocket`, `verify_real_pallet_insertion`, `verify_pallet_entry_map`, `verify_real_asset_collision`, `verify_collision_import`, `verify_import_fidelity`, `verify_urdf_mesh_collision_path`, `velocity_test.py` (Model B wheel), `exp_modela_usd_stability.py`, the OpenBase `cmd_vel_planar_*` scripts as a dynamic-contact lane, and warehouse_pushback. Each needs a row saying "no counterpart" with the reason.
 
-**Re-read after the check (current main, gazebo_physics_test cea6e90, mujoco_physics_test a5496fa, isaac_physics_test 64f540e):** the record was updated while this verification ran (R15B/R16 PRs). The three copies are again byte-identical (sha256 `78710a2711e26beede43737d8f944bf86d17eb7c03fbf01c9c0cadc9350789a3`); `sim-differences-sync` is now in `ci-rollup` `needs` in all three repos (enforced); the `planar-cmd-vel` row now carries MuJoCo PASS from a MuJoCo ROS trace (e2b94c3). Still open on current main: the D1 rows remain index-matched (`control_lag_1` still compares Gazebo FF 1.4e−12 with MuJoCo/Isaac noFF), and the uncovered Isaac items above still have no rows.
+**Re-read after the check (main at the time of the re-read, gazebo_physics_test cea6e90, mujoco_physics_test a5496fa, isaac_physics_test 64f540e):** the record was updated while this verification ran (R15B/R16 PRs). The three copies are again byte-identical (sha256 `78710a2711e26beede43737d8f944bf86d17eb7c03fbf01c9c0cadc9350789a3`); `sim-differences-sync` is now in `ci-rollup` `needs` in all three repos (enforced); the `planar-cmd-vel` row now carries MuJoCo PASS from a MuJoCo ROS trace (e2b94c3). Still open on current main: the D1 rows remain index-matched (`control_lag_1` still compares Gazebo FF 1.4e−12 with MuJoCo/Isaac noFF), and the uncovered Isaac items above still have no rows.
 
 ### Safety finding: default ROS/Gazebo isolation
 
@@ -125,7 +127,7 @@ No gap was found REGRESSED.
 
 Ranked open items (fix first at the top)
 1. Default ROS/Gazebo isolation (cross-host `/cmd_vel` leakage) in both sims.
-2. SIM_DIFFERENCES: re-key D1 rows, add the MuJoCo planar `/cmd_vel` result, add "no counterpart" rows, make the sync job required.
+2. SIM_DIFFERENCES: re-key D1 rows by stiffness and lane, and add "no counterpart" rows.
 3. Planar `/cmd_vel` lanes in contact with the ground and driven by an external publisher, like Isaac.
 4. Gazebo `Frame.physics_step` filled from the simulation iteration.
 5. MuJoCo: document `MJ_IO_PLUGIN=mjviz.ros:setup_ros` in the top-level README; ship `imageio_ffmpeg` (or document the venv) for REPRODUCE §3.
