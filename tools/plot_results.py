@@ -12,6 +12,58 @@ class Series:
     y: list[float]
 
 
+
+@dataclass
+class RangeSeries(Series):
+    lower: list[float]
+    upper: list[float]
+
+
+def d455_series(document, metric):
+    curves = []
+    for mode, label in (("depth", "Depth"), ("depth-rgb", "Depth + RGB")):
+        cases = sorted(
+            (case for case in document["cases"] if case["mode"] == mode and case.get(metric) is not None),
+            key=lambda case: case["pairs"],
+        )
+        curves.append(RangeSeries(
+            label, [case["pairs"] for case in cases],
+            [case[metric]["median"] for case in cases],
+            [case[metric]["min"] for case in cases],
+            [case[metric]["max"] for case in cases],
+        ))
+    return curves
+
+
+def render_d455(document, output, title):
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    figure = Figure(figsize=(10, 7), layout="constrained")
+    FigureCanvasAgg(figure)
+    figure.suptitle(f"{title}\nMedian and observed min–max")
+    metrics = (
+        ("rtf", "Real-time factor", "RTF", 1),
+        ("slowest_stream_wall_hz", "Slowest stream", "Wall captures/s", 1 / document["sensor_period_s"]),
+        ("gazebo_mean_cpu_cores", "Gazebo server CPU", "CPU cores", None),
+        ("render_vram_peak_sample_mib", "Sampled peak render VRAM", "MiB", None),
+    )
+    counts = sorted({case["pairs"] for case in document["cases"]})
+    for axis, (metric, name, unit, reference) in zip(figure.subplots(2, 2).flat, metrics):
+        for curve, color, marker in zip(d455_series(document, metric), ("#237a89", "#af521f"), ("o", "s")):
+            errors = ([y - lo for y, lo in zip(curve.y, curve.lower)],
+                      [hi - y for y, hi in zip(curve.y, curve.upper)])
+            axis.errorbar(curve.x, curve.y, yerr=errors, marker=marker, color=color,
+                          capsize=4, label=curve.label)
+        if reference is not None:
+            axis.axhline(reference, color="#555555", linestyle="--", linewidth=1, label="RTF 1 reference")
+        axis.set(title=name, xlabel="D455 rigs", ylabel=unit, xticks=counts, xlim=(-0.15, max(counts) + 0.15),
+                 ylim=(0, None))
+        axis.grid(axis="y", alpha=0.25)
+        axis.spines[["top", "right"]].set_visible(False)
+    figure.axes[0].legend(loc="lower left", frameon=False)
+    figure.savefig(output, format="png", dpi=150)
+
 def select(value, path):
     for key in path.split("."):
         value = value[int(key)] if isinstance(value, list) else value[key]
@@ -93,6 +145,8 @@ def main():
     subparsers = parser.add_subparsers(dest="mode", required=True)
     sag = subparsers.add_parser("sag", help="Plot log-log droop from A-212 result files")
     sag.add_argument("documents", type=Path, nargs="+")
+    d455 = subparsers.add_parser("d455", help="Plot D455 medians with observed min–max whiskers")
+    d455.add_argument("document", type=Path)
     trace = subparsers.add_parser("trace", help="Plot fields from a time-ordered sample list")
     trace.add_argument("document", type=Path)
     trace.add_argument("--rows", required=True, help="Dot-delimited path to the list")
@@ -106,6 +160,8 @@ def main():
         if args.mode == "sag":
             series = sag_series([json.loads(path.read_text()) for path in args.documents])
             render(series, args.output, args.title, "Stiffness (N/m)", "Droop (mm)", True)
+        elif args.mode == "d455":
+            render_d455(json.loads(args.document.read_text()), args.output, args.title)
         else:
             document = json.loads(args.document.read_text())
             series = load_series(document, args.rows, args.clock, args.series, args.filter)

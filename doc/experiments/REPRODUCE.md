@@ -262,3 +262,115 @@ vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
+
+## Issue 125 D455 camera cost
+
+On the measurement host, set `PHYSICS_IMAGE` to the local Jazzy Gazebo stream
+image and reserve 24 consecutive nonzero ROS domains, plus separate domains for
+the preview and container startup. The driver sets a unique Gazebo partition
+and ROS domain per launch and confines discovery and Gazebo Transport to
+loopback. Pass through `/dev/dri/renderD128` for Ogre2 EGL. The result records the
+actual GL renderer and Mesa version, so software GL is identifiable if used.
+
+```bash
+export D455_IMAGE_DIGEST=$(docker image inspect "$PHYSICS_IMAGE" --format '{{.Id}}')
+export D455_HOST=core.cyc-nuc-001
+in_gazebo() {
+  docker run --rm --label owner=gazebo_physics_test-125 --device /dev/dri/renderD128 \
+    --user "$(id -u):$(id -g)" --group-add "$(stat -c %g /dev/dri/renderD128)" \
+    -e ROS_DOMAIN_ID=215 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+    -e GZ_PARTITION="d455-launch-$(cat /proc/sys/kernel/random/uuid)" \
+    -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+    -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
+}
+in_gazebo cmake -S src/plugin/d455_capture -B build/d455
+in_gazebo cmake --build build/d455 --parallel 2
+```
+
+The camera profiles and generated scene require no external models. Each launch
+lets the streams initialize, warms up for 120 physics steps, and measures 600
+steps at 60 Hz simulation time. The native subscriber hashes full pixel
+payloads and counts unique sensor timestamps. A static scene can produce
+identical payloads across fresh captures. Gazebo Sensors 8.2.2 truncates the
+nominal 30 Hz period to 33 ms. With full delivery the wall cadence prediction
+is `(1 / 0.033 s) × RTF`. CPU covers the Gazebo server process group. VRAM is
+the peak sampled per-client DRM total for that group during the window. The
+zero-camera baselines have no render client. The sweep records host load
+averages before launch and at the end of measurement and records the Docker
+image configuration digest for each launch. Case summaries give the median,
+minimum and maximum across three launches in repeated sweeps.
+
+Gazebo derives the depth vertical FOV from horizontal FOV and image aspect
+ratio, yielding 56.19° against the 58° target. The RGB intrinsics are authored
+for 90° × 65° with a 95 mm RGB-to-depth placement offset. Gazebo applies the
+depth camera's 6 m far clip to radial range. The preview shows a circular
+`+inf` boundary on the wall. The nominal 4.8 m axial distance gives a
+geometric cutoff of about 36.9° off axis (`acos(4.8 / 6)`). The wall box is
+centered at 4.8 m and its visible face reads 4.7 m. Isaac's
+`distance_to_image_plane` uses a planar far clip, so the whole wall stays
+finite. This output difference leaves the reported camera-cost measurements
+unchanged.
+[Ogre2 radial range check](https://github.com/gazebosim/gz-rendering/blob/gz-rendering8_8.2.3/ogre2/src/media/materials/programs/GLSL/depth_camera_fs.glsl#L160)
+[Depth camera implementation](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/DepthCameraSensor.cc#L310)
+[Sensor scheduler](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/Sensor.cc#L485)
+
+### Preview and recording proof
+
+Run the preview in an environment with Tk, Pillow, NumPy, and a 1280×720 X11
+display, such as Xvfb. If using Docker, pass the display socket and `DISPLAY`
+into the preview container and give it access to the display. Run the preview
+separately from the timing sweep. Use the same ROS and Gazebo isolation as above.
+
+```bash
+python3 src/script/exp_d455_camera_cost.py --collector build/d455/d455_capture \
+  --domain-start 190 --image-digest "$D455_IMAGE_DIGEST" --measurement-host "$D455_HOST" \
+  --preview --steps 660 --work-dir build/d455-preview --out build/d455-preview.json
+```
+
+While the two panels and their live clock are visible, capture the display
+with FFmpeg. Take a contiguous segment after the clock starts updating, and
+encode the exact same segment used to hash the lossless desktop frames.
+These commands show the 168-frame proof window used in the PR. Wait for the
+preview launch to finish before copying the complete sensor trace.
+
+```bash
+ffmpeg -f x11grab -framerate 60 -video_size 1280x720 -i "$DISPLAY" \
+  -t 7 -threads 2 -c:v ffv1 -pix_fmt bgr0 build/desktop.mkv
+```
+
+After the preview process exits, generate the proof.
+
+```bash
+proof=test/results/artifacts/d455-proof
+mkdir -p "$proof"
+cp build/d455-preview/run-01/preview-sources.jsonl "$proof/"
+ffmpeg -ss 0.5 -i build/desktop.mkv -frames:v 168 -pix_fmt bgr0 \
+  -f framehash -hash sha256 "$proof/desktop-frame-sha256.txt"
+ffmpeg -ss 0.5 -i build/desktop.mkv -frames:v 168 -threads 2 -c:v libx264 \
+  -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart build/d455.mp4
+ffprobe -v error -count_frames -select_streams v:0 \
+  -show_entries stream=avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json build/d455.mp4 >build/d455-ffprobe.json
+ffmpeg -i build/d455.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' -fps_mode vfr \
+  -f null - 2>build/d455-mpdecimate.log
+python3 src/script/d455_preview_proof.py --recording build/d455.mp4 \
+  --run-json build/d455-preview.json --ffprobe build/d455-ffprobe.json \
+  --mpdecimate build/d455-mpdecimate.log --desktop-hashes "$proof/desktop-frame-sha256.txt" \
+  --sensor-trace "$proof/preview-sources.jsonl" --results-dir test/results \
+  --out build/d455-preview-proof.json
+```
+
+### Sweep and chart
+
+Run the benchmark and render its chart with Matplotlib available.
+
+```bash
+in_gazebo python3 src/script/exp_d455_camera_cost.py \
+  --collector build/d455/d455_capture --domain-start 191 --repeats 3 \
+  --image-digest "$D455_IMAGE_DIGEST" --measurement-host "$D455_HOST" \
+  --preview-proof build/d455-preview-proof.json --out test/results/d455-camera-cost.json
+in_gazebo python3 tools/plot_results.py test/results/artifacts/d455-camera-cost.png \
+  --title 'Gazebo D455 camera cost | Ogre2 EGL' d455 test/results/d455-camera-cost.json
+```
+
+[Result](../../test/results/d455-camera-cost.json)

@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from plot_results import load_series, sag_series
+from plot_results import d455_series, load_series, sag_series
 
 
 class PlotResultsTest(unittest.TestCase):
@@ -32,3 +32,17 @@ class PlotResultsTest(unittest.TestCase):
     def test_missing_samples_cannot_be_plotted(self):
         with self.assertRaisesRegex(ValueError, "no samples"):
             load_series({"rows": []}, "rows", "time_s", ["Pose=x_m"], [])
+
+
+def test_d455_plots_median_with_asymmetric_min_max_whiskers():
+    document = {"cases": [
+        {"mode": "depth", "pairs": 4, "rtf": {"median": 0.7, "min": 0.5, "max": 0.8}},
+        {"mode": "depth", "pairs": 0, "rtf": {"median": 1, "min": 1, "max": 1}},
+        {"mode": "depth-rgb", "pairs": 4, "rtf": {"median": 0.3, "min": 0.2, "max": 0.5}},
+    ]}
+    depth, combined = d455_series(document, "rtf")
+    assert depth.x == [0, 4]
+    assert depth.y == [1, 0.7]
+    assert depth.lower == [1, 0.5]
+    assert depth.upper == [1, 0.8]
+    assert combined.y == [0.3]
