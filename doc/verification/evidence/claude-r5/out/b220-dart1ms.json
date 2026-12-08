@@ -1,0 +1,47 @@
+{
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  },
+  "image": "claude-r5verify/gazebo:headless",
+  "isaac_displacement_m": 1.193331241607666,
+  "trials": [
+    {
+      "configuration": "dart-1ms",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000029699035593,
+          "cube_displacement_m": 2.969903559302267e-06,
+          "relative_displacement_error": -0.9999975112496382,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999999018979335,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000025865277433,
+          "cube_displacement_m": 2.586527743320133e-06,
+          "relative_displacement_error": -0.9999978325148516,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1499999881693067,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 2.457807125683873e-06,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 2.4578071524848346e-09
+        }
+      ]
+    }
+  ]
+}

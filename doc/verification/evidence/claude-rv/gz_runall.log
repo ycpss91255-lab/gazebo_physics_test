@@ -1,0 +1,25 @@
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_0) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_1) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_2) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_3) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_11) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_12) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_13) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_14) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+P0: PASS (test/results/P0.json)
+A-212: PASS (test/results/A-212.json)
+A-227: PASS (test/results/A-227.json)
+A-216: PASS (test/results/A-216.json)
+A-219: PASS (test/results/A-219.json)
+A-189: PASS (test/results/A-189.json)
+B-215: PASS (test/results/B-215.json)
+B-218: PASS (test/results/B-218.json)
+B-220: PASS (test/results/B-220.json)
+C-221: PASS (test/results/C-221.json)
+C-229: PASS (test/results/C-229.json)
+D1: PASS (test/results/D1.json)
+D2: PASS (test/results/D2.json)
+D1-viz: PASS (test/results/D1-viz.json)
+#209: PASS (test/results/209.json)
+#94: PASS (test/results/94.json)
+RUNALL_EXIT 0
