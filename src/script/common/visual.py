@@ -8,7 +8,7 @@ from statistics import mean
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .interaction import SPEED, command_time, setup
+from .interaction import SPEED, WARMUP, setup
 from .probe import ROOT, World, box, link, profile
 from .l2 import target
 
@@ -154,8 +154,19 @@ def visual_metric(isaac_matched=False):
                  artifacts=dict(png=[relative(png)])), [], [])
 
 
-def camera_samples(directory, dt, count):
+def isaac_viz_frames():
+    reference = json.loads((ROOT / "test/isaac_ref/D1-viz-6.0.1.json").read_text())
+    return {point["stiffness"]: point["frames"] for point in reference["per_k"].values()}
+
+
+def camera_samples(directory, dt, count, *, steps=None):
     images = sorted(directory.glob("*.ppm"), key=lambda path: int(path.stem))
+    if steps is not None:
+        by_step = {round(int(path.stem) / (1e9 * dt)): path for path in images}
+        missing = set(steps) - by_step.keys()
+        if missing:
+            raise RuntimeError(f"Missing camera images at Isaac physics steps {sorted(missing)}")
+        return [(step, by_step[step]) for step in steps]
     moving = [(round(int(path.stem) / (1e9 * dt)), path) for path in images
               if 1 <= int(path.stem) / 1e9 < 6]
     if len(moving) < count:
@@ -197,8 +208,13 @@ def viz(isaac_matched=False):
     folder = artifact_directory() / "isaac-matched" if isaac_matched else artifact_directory()
     folder.mkdir(parents=True, exist_ok=True)
     both, frames, quality = [], [], []
+    reference = isaac_viz_frames() if isaac_matched else {}
     for k in (1e4, 1e6):
         world, command, _ = setup(k, "push", isaac_matched, ("noFF",))
+        if isaac_matched:
+            # The probe evaluates force at the start of the step. Isaac commands
+            # use the timestamp of the resulting post-step sample.
+            world.joints[0]["target"] = dict(command, start=command["start"] - world.dt)
         depth = .88
         eye, look_at = (.05, -.5-depth, .32), (.05, 0, .32)
         pixels_per_m = size[0] / (2 * depth * math.tan(hfov / 2))
@@ -217,7 +233,7 @@ def viz(isaac_matched=False):
         world.model("command_reference", material(marker, ".02 1 .05 1", ".02 .95 .05 1"),
                     ".06 -.4699 .48 0 0 0", static=True)
         world.bodies.append(dict(model="command_reference", mode="teleport",
-                                 motion=[dict(command, offset=.06, start=command["start"] + (world.dt if isaac_matched else 0)),
+                                 motion=[dict(command, offset=.06),
                                          profile(-.4699), profile(.48), profile(0)]))
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
@@ -228,15 +244,18 @@ def viz(isaac_matched=False):
                                      motion=[dict(command, offset=eye[0]), profile(eye[1]),
                                              profile(eye[2]), profile(math.pi/2)]))
             samples = world.run(headless_rendering=True)
-            for index, (step, path) in enumerate(camera_samples(directory, world.dt, 32)):
-                sample_id = step - round(1 / world.dt)
+            reference_frames = reference.get(k)
+            steps = [frame["step"] for frame in reference_frames] if reference_frames else None
+            for index, (step, path) in enumerate(camera_samples(directory, world.dt, 32, steps=steps)):
+                sample_id = step if isaac_matched else step - round(1 / world.dt)
                 time = sample_id * world.dt
                 _, _, bodies = samples[step - 1]
                 plate, cube = bodies[:2]
-                command_x = target(command, command_time(step, world.dt, isaac_matched))
+                command_x = target(command, step * world.dt)
                 backoff = abs(command_x-plate[0])*1000
                 in_contact = bool(plate[8])
-                steady = time >= .5 and (time < 1.9 or time >= 2.5)
+                ramp_time = time - WARMUP if isaac_matched else time
+                steady = ramp_time >= .5 and (ramp_time < 1.9 or ramp_time >= 2.5)
                 with Image.open(path) as source:
                     image = source.convert("RGB")
                 quality.append(statistics(image))

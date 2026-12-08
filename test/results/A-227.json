@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_multijoint_sag.py",
-  "git_sha": "cb639475a40f5c131d623431668ee55d028366b4",
+  "git_sha": "a138d9f5ce5590b372ae367f71dcc4c271f501a5",
   "image": "physics-codex-679669/gazebo:941f33fc7cb2",
-  "timestamp_utc": "2026-12-08T02:05:55.133496+00:00",
+  "timestamp_utc": "2026-12-08T02:45:35.381339+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": false,
@@ -65,6 +65,7 @@
     "coupling": {
       "moved_target_m": 0.5,
       "moved_settled_m": 0.47057000000000193,
+      "solver_health": "ok",
       "moved_reached_mm_short": 29.429999999998067,
       "held_joints": [
         {

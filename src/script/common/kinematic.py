@@ -42,9 +42,9 @@ def carry_measure(cases, warmup, duration, dt=DT, damping=0):
                             plate_travel_m=plate_travel, payload_travel_m=payload_travel,
                             lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu))
         trace = carry_trace(moving, plate, dt)
-        pitch = trace["max_abs_supported_pitch_deg"]
-        result.update(travel_history=trace, max_abs_payload_pitch_deg=pitch,
-                      max_abs_supported_pitch_deg=pitch, regime=laws.payload_regime(pitch))
+        pitch = trace["regime_pitch_deg"]
+        result.update(travel_history=trace, max_abs_payload_pitch_deg=trace["max_abs_payload_pitch_deg"],
+                      regime_pitch_deg=pitch, regime=laws.payload_regime(pitch))
         if recipe == "teleport":
             result.update(
                           payload_supported_displacement_m=trace["max_abs_payload_travel_with_full_footprint_m"])
@@ -57,7 +57,9 @@ def carry_trace(samples, plate_index, dt):
     payload_index = plate_index + 1
     baseline = samples[0][2]
     checkpoints = {}
-    peak_under_support = peak_full_footprint = peak_plate_speed = peak_pitch = supported_pitch = 0
+    events = laws.CarryTrace(CARRIER_HALF_LENGTH_M, PAYLOAD_HALF_WIDTH_M,
+                             CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M, CARRIER_TOP_M)
+    peak_under_support = peak_plate_speed = peak_pitch = 0
     for step, _, bodies in samples:
         plate, cube = bodies[plate_index], bodies[payload_index]
         peak_plate_speed = max(peak_plate_speed, plate[7])
@@ -70,34 +72,23 @@ def carry_trace(samples, plate_index, dt):
                       payload_pitch_deg=math.degrees(math.atan2(
                           2 * (cube[3] * cube[5] - cube[6] * cube[4]),
                           1 - 2 * (cube[4]**2 + cube[5]**2))))
+        sample.update(center_lag_m=plate[0] - cube[0], pitch_deg=sample["payload_pitch_deg"])
+        events.observe(sample, sample["plate_reports_payload_contact"])
         peak_pitch = max(peak_pitch, abs(sample["payload_pitch_deg"]))
         if sample["plate_reports_payload_contact"]:
             checkpoints["last_top_contact"] = sample
-        if plate[0] - cube[0] > CARRIER_HALF_LENGTH_M - PAYLOAD_HALF_WIDTH_M:
-            checkpoints.setdefault("trailing_edge_overhang", sample)
-        if "trailing_edge_overhang" not in checkpoints:
-            peak_full_footprint = max(peak_full_footprint, abs(sample["payload_travel_m"]))
-        if "first_below_top_support" not in checkpoints:
-            supported_pitch = max(supported_pitch, abs(sample["payload_pitch_deg"]))
-        if cube[2] < CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M - 0.01:
-            checkpoints.setdefault("first_below_top_support", sample)
         if cube[2] < PAYLOAD_HALF_WIDTH_M + 0.005:
             checkpoints.setdefault("first_near_ground", sample)
         if sample["payload_vx_mps"] is not None and sample["payload_vx_mps"] < -0.01:
             checkpoints.setdefault("first_backward_velocity", sample)
-        if ("first_below_top_support" not in checkpoints and abs(sample["payload_pitch_deg"]) < 1
+        if (events.events["first_fall"] is None and abs(sample["payload_pitch_deg"]) < 1
                 and sample["plate_reports_payload_contact"]):
             peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
-    last_contact = checkpoints.get("last_top_contact")
-    contact_loss = (last_contact if last_contact and not sample["plate_reports_payload_contact"]
-                    else None)
-    return dict(full_footprint_loss=checkpoints.get("trailing_edge_overhang"),
-                top_contact_loss=contact_loss, first_fall=checkpoints.get("first_below_top_support"),
-                final_excursion=sample, max_abs_supported_pitch_deg=supported_pitch,
+    return dict(**events.events, regime_pitch_deg=events.regime_pitch_deg,
                 max_abs_supported_payload_travel_m=peak_under_support,
-                max_abs_payload_travel_with_full_footprint_m=peak_full_footprint,
+                max_abs_payload_travel_with_full_footprint_m=events.supported_displacement_m,
                 plate_max_reported_speed_mps=peak_plate_speed, max_abs_payload_pitch_deg=peak_pitch,
-                **checkpoints, end=sample)
+                **checkpoints)
 
 
 teleport_history = carry_trace
