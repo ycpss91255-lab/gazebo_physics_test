@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
-  "git_sha": "061b47167cc186fc5752b4b85f265d107dc9458d",
+  "git_sha": "761eee7d07c50970f5683bc40396f0bac851bd2c",
   "image": "local/gazebo-fe914c27:stream@sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
-  "timestamp_utc": "2026-12-08T18:05:08.984354+00:00",
+  "timestamp_utc": "2026-12-08T19:15:57.906883+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -18,7 +18,7 @@
     "target_m": 0.3,
     "sim_time_s": 10,
     "target_velocity_mps": 0,
-    "ros_domain_id": 197,
+    "ros_domain_id": 221,
     "largest_stable_stiffness_N_per_m": 1000000,
     "matched_drive": "native-spring",
     "dt_s": 0.016666666666666666,
