@@ -41,6 +41,9 @@ jobs:
         env:
           PYTHONPATH: src/script
 
+      - name: Report the model-dependent pallet experiment skip
+        run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_pallet_entry_map.py --out "${{ runner.temp }}/pallet-entry-map.json"
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
