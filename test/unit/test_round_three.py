@@ -68,18 +68,22 @@ def test_viz_encoder_removes_stale_movie(tmp_path, monkeypatch):
 
 
 def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
-    from PIL import Image, ImageDraw
     from common.visual import camera_samples, segment_edges
 
     for stamp in (1000000000, 3490000000, 5980000000):
         (tmp_path / f"{stamp}.ppm").touch()
     paths = camera_samples(tmp_path, .001, 3)
     assert [step for step, _ in paths] == [1000, 3490, 5980]
-    image = Image.new("RGB", (120, 80), "gray")
-    draw = ImageDraw.Draw(image)
-    draw.rectangle((20, 25, 60, 55), fill=(0, 20, 200))
-    draw.rectangle((71, 30, 76, 50), fill=(0, 220, 0))
-    assert segment_edges(image) == (61, 71)
+    class SegmentationFixture:
+        width, height = 120, 80
+
+        def load(self):
+            pixels = {(x, y): (110, 110, 110) for x in range(self.width) for y in range(self.height)}
+            pixels.update({(x, y): (0, 20, 200) for x in range(20, 61) for y in range(25, 56)})
+            pixels.update({(x, y): (0, 220, 0) for x in range(71, 77) for y in range(30, 51)})
+            return pixels
+
+    assert segment_edges(SegmentationFixture()) == (61, 71)
 
 
 def test_matched_health_keeps_unstable_values_out_of_deviations():
@@ -138,3 +142,9 @@ esac
     monkeypatch.setenv("PHYSICS_FFMPEG", str(encoder))
     subprocess.run(["bash", str(target), "d1"], check=True)
     assert (fake_repo / ".demo-artifacts/demo.mp4").read_text() == "video"
+
+
+def test_video_preserves_camera_pixel_scale():
+    from common.visual import panel_size
+
+    assert panel_size((960, 540)) == (1920, 540)
