@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l2_loop_joint_boundary.py",
   "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:07:48.756217+00:00",
   "params": {
     "gravity": 9.81,

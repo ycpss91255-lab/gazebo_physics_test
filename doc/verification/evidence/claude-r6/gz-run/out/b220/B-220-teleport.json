@@ -3,7 +3,7 @@
     "gz_sim": "8.11.0",
     "gz_physics": "7.6.0"
   },
-  "image": "claude-r6verify/gazebo:headless",
+  "image": "local/gazebo:headless",
   "isaac_displacement_m": 1.193331241607666,
   "trials": [
     {

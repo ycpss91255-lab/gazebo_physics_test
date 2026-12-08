@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_traj_tracking.py",
   "git_sha": "94d24f2eccb94910377f3d2f3f6450442275cd68",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:06:12.968946+00:00",
   "params": {
     "gravity": 9.81,

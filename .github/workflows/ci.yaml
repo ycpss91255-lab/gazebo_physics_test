@@ -64,6 +64,14 @@ jobs:
           PYTHONPATH: src/script
           ISAAC_TEST_MODELS: ${{ runner.temp }}/isaac_test_models
 
+  local-identifiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 script/ci/check_local_identifiers.py
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -123,7 +131,7 @@ jobs:
 
   ci-rollup:
     if: always()
-    needs: [py-compile, unit, plugin-build, commit-attribution, sim-differences-sync]
+    needs: [py-compile, unit, local-identifiers, plugin-build, commit-attribution, sim-differences-sync]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

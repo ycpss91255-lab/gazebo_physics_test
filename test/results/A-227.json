@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_multijoint_sag.py",
   "git_sha": "a138d9f5ce5590b372ae367f71dcc4c271f501a5",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:45:35.381339+00:00",
   "params": {
     "gravity": 9.81,

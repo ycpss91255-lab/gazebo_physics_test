@@ -9,7 +9,7 @@
   },
   "driver": "src/script/probe_velocity_semantics.py",
   "git_sha": "03b3b69357510de28f8d5d2fe1d85ab5e3b75503",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
+  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T03:38:59.367346+00:00",
   "params": {
     "gravity": 9.81,

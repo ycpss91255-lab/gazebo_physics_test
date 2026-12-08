@@ -1,9 +1,9 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `local/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
 
 ```bash
-export PHYSICS_IMAGE=cyc/gazebo:test
+export PHYSICS_IMAGE=local/gazebo:test
 in_gazebo() {
   docker run --rm --label owner=gazebo-physics-r3 \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
@@ -106,7 +106,7 @@ G2 tracks within the ECM readback floor, moves the cube 1.216 m and peaks at 0.4
 ### Pose-only engine and timestep attempts
 
 ```bash
-export PHYSICS_IMAGE=physics-codex-679669/gazebo:941f33fc7cb2
+export PHYSICS_IMAGE=local/gazebo:941f33fc7cb2
 in_gazebo env PYTHONPATH=src/script python3 -m common.b220_teleport \
   --out test/results/B-220-teleport.json
 ```
