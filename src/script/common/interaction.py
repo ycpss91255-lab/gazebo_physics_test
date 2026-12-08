@@ -13,10 +13,11 @@ WARMUP = 1
 
 
 def triangular(time):
-    elapsed = min(abs(time - 2.5), 2.5)
-    distance = ACCELERATION * elapsed**2 / 2
-    return (ACCELERATION * (2.5 - elapsed)**2 / 2 if time <= 2.5 else 4.6875 - distance,
-            ACCELERATION * (2.5 - elapsed))
+    time = min(max(time, 0), 5)
+    if time <= 2.5:
+        return ACCELERATION * time**2 / 2, ACCELERATION * time
+    remaining = 5 - time
+    return 4.6875 - ACCELERATION * remaining**2 / 2, ACCELERATION * remaining
 
 
 def motion(push):

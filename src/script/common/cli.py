@@ -14,6 +14,8 @@ def execute(item, driver, measure, out):
     verdicts = [] if matched else laws.grade(item, params, measurements, "gazebo")
     result = gazebo_result(item, driver, params, measurements, verdicts,
                            checks=checks, differences=differences)
+    if "artifacts" in measurements:
+        result["artifacts"].update(measurements["artifacts"])
     write(out, result)
     print(f"{item}: {'recorded' if matched else 'PASS' if result['pass'] else 'FAIL'} ({out})")
     return result["pass"]

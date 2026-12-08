@@ -44,7 +44,7 @@ def carry_measure(cases, warmup, duration):
         if recipe == "teleport":
             trace = teleport_history(moving, plate, DT)
             result.update(travel_history=trace,
-                          payload_supported_displacement_m=trace["max_abs_supported_payload_travel_m"])
+                          payload_supported_displacement_m=trace["max_abs_payload_travel_with_full_footprint_m"])
         results.append(result)
     return results
 
@@ -54,7 +54,7 @@ def teleport_history(samples, plate_index, dt):
     payload_index = plate_index + 1
     baseline = samples[0][2]
     checkpoints = {}
-    peak_under_support = peak_plate_speed = 0
+    peak_under_support = peak_full_footprint = peak_plate_speed = 0
     for step, _, bodies in samples:
         plate, cube = bodies[plate_index], bodies[payload_index]
         peak_plate_speed = max(peak_plate_speed, plate[7])
@@ -68,6 +68,8 @@ def teleport_history(samples, plate_index, dt):
                           2 * (cube[3] * cube[5] - cube[6] * cube[4]))))))
         if plate[0] - cube[0] > CARRIER_HALF_LENGTH_M - PAYLOAD_HALF_WIDTH_M:
             checkpoints.setdefault("trailing_edge_overhang", sample)
+        if "trailing_edge_overhang" not in checkpoints:
+            peak_full_footprint = max(peak_full_footprint, abs(sample["payload_travel_m"]))
         if cube[2] < CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M - 0.01:
             checkpoints.setdefault("first_below_top_support", sample)
         if cube[2] < PAYLOAD_HALF_WIDTH_M + 0.005:
@@ -78,6 +80,7 @@ def teleport_history(samples, plate_index, dt):
                 and sample["plate_reports_payload_contact"]):
             peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
     return dict(max_abs_supported_payload_travel_m=peak_under_support,
+                max_abs_payload_travel_with_full_footprint_m=peak_full_footprint,
                 plate_max_reported_speed_mps=peak_plate_speed, **checkpoints, end=sample)
 
 
@@ -95,8 +98,10 @@ def p0():
 
 def annotate_teleport(point):
     fraction = point["payload_travel_m"] / point["plate_travel_m"]
-    return {**point, "payload_travel_fraction": abs(fraction),
-            "carried_by_teleport": point["payload_supported_displacement_m"] / point["plate_travel_m"] >= 0.05}
+    supported = point.get("payload_supported_displacement_m")
+    carried = (supported / point["plate_travel_m"] >= 0.05 if supported is not None
+               else point["payload_carried"] and fraction >= 0.05)
+    return {**point, "payload_travel_fraction": abs(fraction), "carried_by_teleport": carried}
 
 
 def b218():
