@@ -115,6 +115,16 @@ double Read(const EntityComponentManager &ecm, Entity entity) {
   return component && !component->Data().empty() ? component->Data()[0] : 0;
 }
 
+template<class Component>
+void WriteObserved(std::ostream &out, const EntityComponentManager &ecm, Entity entity) {
+  const auto *component = ecm.Component<Component>(entity);
+  if (component && !component->Data().empty() && std::isfinite(component->Data()[0])) {
+    out << component->Data()[0];
+  } else {
+    out << "null";
+  }
+}
+
 class Probe final : public System, public ISystemConfigure,
                     public ISystemPreUpdate, public ISystemPostUpdate {
  public:
@@ -205,6 +215,7 @@ class Probe final : public System, public ISystemConfigure,
     const double commandTime = dt * (info.iterations - 1);
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
+      if (joint.mode == "observe") continue;
       if (joint.mode == "servo") {
         const double speed = (joint.target.At(time) - position) / dt;
         Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
@@ -265,9 +276,16 @@ class Probe final : public System, public ISystemConfigure,
     out << '[' << info.iterations << ",[";
     const char *separator = "";
     for (const auto &joint : joints) {
-      out << separator << '[' << Read<c::JointPosition>(ecm, joint.entity) << ','
-          << Read<c::JointVelocity>(ecm, joint.entity) << ',' << joint.requested << ','
-          << joint.applied << ']';
+      out << separator << '[';
+      if (joint.mode == "observe") {
+        WriteObserved<c::JointPosition>(out, ecm, joint.entity);
+        out << ',';
+        WriteObserved<c::JointVelocity>(out, ecm, joint.entity);
+      } else {
+        out << Read<c::JointPosition>(ecm, joint.entity) << ','
+            << Read<c::JointVelocity>(ecm, joint.entity);
+      }
+      out << ',' << joint.requested << ',' << joint.applied << ']';
       separator = ",";
     }
     out << "],[";

@@ -258,3 +258,40 @@ vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
+
+## Cartpole engine pair
+
+The driver requires the pinned Newton USD at
+`$ISAAC_TEST_MODELS/upstream/cartpole_mjc.usda` and a local SDF conversion at
+`$ISAAC_TEST_MODELS/converted/cartpole-engine-pair/world.sdf`.
+`ISAAC_TEST_MODELS` defaults to `~/isaac_test_models`.
+The USD digest is verified at launch. Keep both assets outside the checkout.
+
+The conversion uses the USD box and capsule geometry with homogeneous
+1000 kg/m³ density, deriving each centre of mass and inertia from its volume.
+The cart and pole belong to a single articulation with self-collision disabled.
+The rail geometry sits on its fixed base so the guide rails, which overlap
+the authored cart box, do not interfere with the slider. The static floor is
+a separate collider. The prismatic and revolute axes, slider travel limits,
+and passive damping follow the USD. The uncommanded actuator contributes no
+effort. The SDF authors a 0.2 rad pole pitch with zero speed. The probe adds
+that offset to the reported hinge coordinate, which starts at zero in Gazebo.
+
+Use the `in_gazebo` container wrapper above with owner label
+`owner=gazebo_physics_test-127`, adding
+`-e ISAAC_TEST_MODELS=/models -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro"`
+before the image argument. Build the probe as above, then run:
+
+```bash
+in_gazebo python3 src/script/exp_cartpole_engine_pair.py --out test/results/cartpole-engine-pair.json
+```
+
+The driver uses a random nonzero ROS domain and unique Gazebo partition for
+each lane, with ROS discovery restricted to localhost. DART uses the PhysX
+step rate (60 Hz), and Bullet Featherstone uses the Newton step rate (100 Hz).
+Engine and timestep both vary between lanes. The passive energy bound uses
+the rigid-body kinetic energy of both moving links, including the
+cart–pole velocity cross term, plus the pole gravitational potential
+relative to the downward position. The initial posture perturbs the unstable
+upright equilibrium. See the [result and traces](../../test/results/cartpole-engine-pair.json)
+and [charts](../../test/results/artifacts/cartpole-engine-pair.png).
