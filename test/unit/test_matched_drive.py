@@ -95,3 +95,10 @@ def test_divergent_sag_does_not_claim_the_largest_gain_is_stable(monkeypatch):
     monkeypatch.setattr(World, "run", samples)
     params, _, _, _ = a212(isaac_matched=True, matched_drive="explicit-pd")
     assert params["largest_stable_stiffness_N_per_m"] == 10000
+
+
+def test_sag_pairs_align_isaac_and_gazebo_stiffness_fields():
+    from tools.matched import case_label
+
+    assert case_label({"stiffness": 1e6, "stiffness_N_per_m": 1e6}, 0) == case_label(
+        {"stiffness_N_per_m": 1e6}, 0)
