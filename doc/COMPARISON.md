@@ -125,6 +125,18 @@ At Isaac’s 1/60 s step, MuJoCo’s explicit drive is unstable at k = 1e6 for d
 
 MuJoCo reported solver instability at gains 1e+06. Those resets leave no comparable measurement.
 
+## A-212 load lane (#184)
+
+A 10 kg payload transmits its weight through contact to a 0.1 kg lift. The predicted droop is the total weight divided by stiffness, with a 2% band.
+
+| Quantity | Isaac | Gazebo (DART) | MuJoCo | Law prediction | Verdict |
+|---|---:|---:|---:|---:|---|
+| L2.5 droop at 100,000 N/m (mm) | 0.992 | 0.99081 | 0.99081 | 0.99081 ±2% | All pass |
+| L3 droop at 5,000 N/m (mm) | 19.72 | 19.81620 | 19.81620 | 19.81620 ±2% | All pass |
+| Mean payload contact force (N) | no record | 98.1 | 98.1 | 98.1 ±2% | Gazebo and MuJoCo pass |
+
+Isaac droop values are the #184 revalidation values in the R8 handoff.
+
 ## A-227 · Serial-joint sag
 
 Sag = supported weight / k within 5%. Held joints move >1 mm and return within 0.05 mm.
