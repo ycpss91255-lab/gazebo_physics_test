@@ -148,3 +148,18 @@ def test_video_preserves_camera_pixel_scale():
     from common.visual import panel_size
 
     assert panel_size((960, 540)) == (1920, 540)
+
+
+def test_diagnostic_column_keeps_raw_unstable_value_without_percent(monkeypatch, tmp_path):
+    from tools import compare
+
+    reference = {"item": "A-212", "engine": "isaac", "params": {"dt_s": 1/60},
+                 "measurements": {"points": [{"stiffness_N_per_m": 1e5, "droop_mm": .981}]}}
+    unstable = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [
+        {"stiffness_N_per_m": 1e5, "droop_mm": -33, "solver_health": "unstable"}]}}
+    monkeypatch.setattr(compare, "recording",
+                        lambda directory, item: unstable if directory.name == "explicit-pd" else None)
+    lines = compare.matched_rows("A-212", tmp_path, None, reference)
+    row = next(line for line in lines if line.startswith("| points[100000].droop_mm "))
+    assert "unstable / diverged (raw -33)" in row
+    assert "%" not in row
