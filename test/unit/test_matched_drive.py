@@ -53,3 +53,19 @@ def test_explicit_solver_failure_is_recorded_informationally(tmp_path, monkeypat
     result = json.loads(path.read_text())
     assert result["params"]["matched_drive"] == "explicit-pd"
     assert "step 17/600" in result["measurements"]["solver_failure"]
+
+
+def test_comparison_labels_both_drive_forms(tmp_path, monkeypatch):
+    from tools import compare
+
+    isaac = {"item": "A-212", "engine": "isaac", "params": {"dt_s": 1/60},
+             "measurements": {"droop_mm": 2}}
+    def recording(directory, item):
+        value = {"native-spring": 2.1, "explicit-pd": 12}.get(directory.name)
+        return {"item": item, "engine": "gazebo", "measurements": {"droop_mm": value}} if value else None
+
+    monkeypatch.setattr(compare, "recording", recording)
+    report = "\n".join(compare.matched_rows("A-212", tmp_path, None, isaac))
+    assert "Gazebo native spring" in report
+    assert "Gazebo explicit PD" in report
+    assert "| droop_mm | 2 | 2.1 (+5.00%) | 12 (+500.00%) |" in report
