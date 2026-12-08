@@ -49,6 +49,11 @@ jobs:
         env:
           ISAAC_TEST_MODELS: ${{ runner.temp }}/no-vendor-fixtures
 
+      - name: Report the TurtleBot3 sweep skip without local models
+        run: python src/script/exp_tb3_wheel_colliders.py --out "$RUNNER_TEMP/tb3-wheel-colliders.json"
+        env:
+          ISAAC_TEST_MODELS: ${{ runner.temp }}/no-tb3-models
+
   plugin-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
