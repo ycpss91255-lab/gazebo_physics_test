@@ -58,3 +58,17 @@ def test_b218_coulomb_boundary():
 def test_schema_rejects_incomplete_result():
     with pytest.raises(ValueError):
         validate({"schema": "physics_test.result.v1"})
+
+
+def test_p0_checks_g2_against_the_same_payload_law():
+    from common.kinematic import overwrite_checks
+
+    data = {"pairs": [
+        dict(recipe="overwrite", mu=0.5, commanded_velocity_mps=0.5,
+             plate_travel_m=1, payload_travel_m=0.97451),
+        dict(recipe="overwrite", mu=0.2, commanded_velocity_mps=1.8,
+             plate_travel_m=3.6, payload_travel_m=0),
+        dict(recipe="teleport", mu=0.5, commanded_velocity_mps=0.5,
+             plate_travel_m=1, payload_travel_m=0),
+    ]}
+    assert [check["pass"] for check in overwrite_checks(data)] == [True, False]
