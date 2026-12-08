@@ -167,6 +167,21 @@ in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --isaac-matched --out t
 
 The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, force-driven Gazebo tests use a backward-Euler force update to keep the configured k and d stable. The resulting response remains specific to DART and its force and joint-limit implementation. Matched payload and cube damping is applied as a world-frame force proportional to velocity because DART ignores SDF velocity decay. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
 
+### Gazebo drive controls at 1/60 s
+
+```bash
+in_gazebo python3 src/script/run_all.py --isaac-matched --matched-drive native-spring
+in_gazebo python3 src/script/run_all.py --isaac-matched --matched-drive explicit-pd
+```
+
+The switches run A-212, A-227, A-216, A-219, C-229, D1 and D2 at the reference timestep. Add `--item A-212 --item A-227` to reproduce the initial pilots. Results go to `test/results/isaac-matched/native-spring` and `test/results/isaac-matched/explicit-pd`. Individual drive drivers accept the same switches. The original `--isaac-matched` recordings remain available and use the earlier per-joint backward-Euler force approximation. The law commands retain their fine timesteps and existing explicit PD.
+
+The native variant authors the spring reference, stiffness and damping with SDF joint-axis dynamics. DART exposes `Joint::setRestPosition` internally. The installed gz-physics 7.6.0 feature headers expose no spring-reference setter. Gazebo Sim 8.11.0 reads `JointAxis` during construction and passes `JointForceCmd` to `SetForce` during updates. Editing the ECM axis would leave the already-constructed DART spring untouched. [DART SDF construction](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc#L122-L137) · [Gazebo joint construction](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L1834-L1856) · [Gazebo runtime force dispatch](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2343-L2362)
+
+For a fixed spring reference `r`, DART supplies `k(r − q) − d qdot` implicitly. The probe adds only `k(q_target − r) + d qdot_target`. Adding the terms yields the commanded spring and damper equation for uncapped drives, including A-227's changing target, while leaving the feedback in DART's coupled implicit solve. No joint state is reset. A-219's two held cases compare equilibrium droop. Passive forces bypass the commanded-force cap, so capped transients and the 49.05 N stall have no native effort-clamp verdict. The comparison preserves the explicit PD results and records solver aborts where no numeric measurement exists.
+
+The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulative sag for A-227. These are +159.07% and −2.24% from the Isaac recordings, respectively. At 5 kN/m A-212 agrees within 1%. The high-gain A-212 discrepancy remains even when the drive is implicit because DART's static equilibrium follows mg/k. The native A-227 coupling peak for the middle joint is about 36.0 mm versus 45.2 mm in Isaac, so agreement on equilibrium does not imply agreement on the transient. [Comparison](../COMPARISON.md)
+
 ## Verification and comparison
 
 ```bash

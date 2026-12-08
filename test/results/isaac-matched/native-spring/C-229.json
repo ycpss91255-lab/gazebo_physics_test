@@ -1,0 +1,136 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-229",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_base_carries_arm.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:40.600997+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 210,
+    "warmup_s": 1,
+    "isaac_matched": true,
+    "matched_drive": "native-spring",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "revolute": [
+      {
+        "K": 57295.77951308232,
+        "D": 2049.87612504147,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "stored_K": 1000.0,
+        "base_travel_m": 0.9999999999904341,
+        "arm_travel_m": 0.9999999852317107,
+        "follow_ratio": 0.9999999852412766,
+        "ride_error_max_m": 6.469887228188753e-07,
+        "peak_dev_accel_rad": 0.012858720662462757,
+        "peak_dev_decel_rad": 0.0128575905242696,
+        "peak_ref_rad": null,
+        "residual_rad": 1.9036771283325976e-06,
+        "stable": true
+      },
+      {
+        "K": 57295.77951308232,
+        "D": 2049.87612504147,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "stored_K": 1000.0,
+        "base_travel_m": 2.4999999999760805,
+        "arm_travel_m": 2.5000001515020784,
+        "follow_ratio": 1.0000000606103991,
+        "ride_error_max_m": 7.902060366049568e-07,
+        "peak_dev_accel_rad": 0.03210301330543567,
+        "peak_dev_decel_rad": 0.032100177619212515,
+        "peak_ref_rad": null,
+        "residual_rad": 4.7493860578315055e-06,
+        "stable": true
+      },
+      {
+        "K": 572957.7951308233,
+        "D": 6482.2774763311645,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "stored_K": 10000.0,
+        "base_travel_m": 0.9999999999904319,
+        "arm_travel_m": 0.9999997860193188,
+        "follow_ratio": 0.999999786028887,
+        "ride_error_max_m": 6.916730102002333e-07,
+        "peak_dev_accel_rad": 0.007610535190236479,
+        "peak_dev_decel_rad": 0.007611078956130793,
+        "peak_ref_rad": null,
+        "residual_rad": 6.272586417730138e-07,
+        "stable": true
+      },
+      {
+        "K": 572957.7951308233,
+        "D": 6482.2774763311645,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "stored_K": 10000.0,
+        "base_travel_m": 2.4999999999760782,
+        "arm_travel_m": 2.499999836190738,
+        "follow_ratio": 0.9999999344858639,
+        "ride_error_max_m": 7.855257182498576e-07,
+        "peak_dev_accel_rad": 0.019016896068961425,
+        "peak_dev_decel_rad": 0.019018243670439063,
+        "peak_ref_rad": null,
+        "residual_rad": 1.5675670544025293e-06,
+        "stable": true
+      }
+    ],
+    "accel_monotonic": [
+      {
+        "peak_ratio": 2.496594657285849
+      },
+      {
+        "peak_ratio": 2.4987579001686346
+      }
+    ],
+    "hierarchy": {
+      "engine_mechanism": "nested SDF model",
+      "compile_error": null,
+      "lanes": [
+        {
+          "base_driver": "physics",
+          "base_travel_m": 2.499999999973611,
+          "arm_travel_m": 0,
+          "follow_ratio": 0.0
+        },
+        {
+          "base_driver": "teleport",
+          "base_travel_m": 2.5,
+          "arm_travel_m": 2.5,
+          "follow_ratio": 1.0
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

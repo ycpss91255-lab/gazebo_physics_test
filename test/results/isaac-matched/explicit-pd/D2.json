@@ -1,0 +1,137 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D2",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "40882e69c65fd698826765ce59184fe7f7a9fcd9",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:20:59.947892+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "slider_mass_kg": 1,
+    "cube_mass_kg": 1,
+    "speed_mps": 0.4,
+    "acceleration_mps2": 0.75,
+    "mu": 0.5,
+    "cube_damping_N_s_per_m": 0,
+    "isaac_matched": true,
+    "matched_drive": "explicit-pd",
+    "dt_s": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": -56634.47060846095,
+          "err_max_mm": 204266417.23130524,
+          "err_plateau_mean_mm": 105332802.87176983,
+          "err_settle_mm": 96201212.07070181,
+          "err_ref_max_mm": 0.1625455506646116,
+          "err_peak_time_s": 6.516666666666667
+        },
+        "payload": {
+          "travel_m": 0.016475670519359692,
+          "lag_mm": -56634487.08413147,
+          "final_z_m": 0.05312164790190552,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 81800.73715520126,
+          "err_max_mm": 861428253.5560089,
+          "err_plateau_mean_mm": 284742804.4183129,
+          "err_settle_mm": 186443067.85377055,
+          "err_ref_max_mm": 0.015839386809388643,
+          "err_peak_time_s": 1.6166666666666667
+        },
+        "payload": {
+          "travel_m": -8.966098696827629e-12,
+          "lag_mm": 81800737.15520127,
+          "final_z_m": 0.0531446864847141,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": -11914.17174418331,
+          "err_max_mm": 431383297.0072877,
+          "err_plateau_mean_mm": 195603721.13846946,
+          "err_settle_mm": 200718559.16851825,
+          "err_ref_max_mm": null,
+          "err_peak_time_s": 7.883333333333333
+        },
+        "payload": {
+          "travel_m": -8.966518499908815e-12,
+          "lag_mm": -11914171.7441833,
+          "final_z_m": 0.0531446864847137,
+          "riding": false,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "FF",
+        "carrier": {
+          "travel_m": 9443.88536442694,
+          "err_max_mm": 806235577.4588015,
+          "err_plateau_mean_mm": 194139987.49960852,
+          "err_settle_mm": 293429441.32582366,
+          "err_ref_max_mm": null,
+          "err_peak_time_s": 3.5833333333333335
+        },
+        "payload": {
+          "travel_m": 8.966477625486913e-12,
+          "lag_mm": 9443885.364426931,
+          "final_z_m": 0.05314468648471355,
+          "riding": false,
+          "delivery_ok": false
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

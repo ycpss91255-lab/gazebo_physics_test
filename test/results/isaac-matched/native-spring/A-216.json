@@ -1,0 +1,152 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-216",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_traj_tracking.py",
+  "git_sha": "89191374429095ec9adb0fa5fda5eb2941eeecb1",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:19:35.774526+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 450,
+    "sim_time_s": 7.5,
+    "inertia_kg_m2": 0.1,
+    "target_velocity_radps": 0,
+    "matched_drive": "native-spring",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "stiffness_sweep": [
+      {
+        "K_Nm_per_rad": 28647.88975654116,
+        "D": 810.2846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.5,
+          "steady_state_error_rad": 0.0,
+          "steady_state_error_mrad": 0.0,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_step": 8,
+          "settle_time_s": 0.15,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 30.73623023058961,
+          "max_tracking_error_mrad": 44.14766729283309,
+          "amplitude_ratio": 0.9938193943879041,
+          "phase_lag_deg": 5.064084349395037
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 286478.89756541164,
+        "D": 2562.3451563018375,
+        "zeta": 7.56939756606048,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.5,
+          "steady_state_error_rad": 0.0,
+          "steady_state_error_mrad": 0.0,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_step": 3,
+          "settle_time_s": 0.06666666666666667,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 9.842406680154186,
+          "max_tracking_error_mrad": 14.032247093681761,
+          "amplitude_ratio": 0.99887517491357,
+          "phase_lag_deg": 1.607644621507097
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      },
+      {
+        "K_Nm_per_rad": 2864788.9756541164,
+        "D": 8102.846845413956,
+        "zeta": 7.569397566060481,
+        "dt_s": 0.016666666666666666,
+        "step": {
+          "settled_rad": 0.5,
+          "steady_state_error_rad": 0.0,
+          "steady_state_error_mrad": 0.0,
+          "residual_drift_mrad": 0.0,
+          "overshoot_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_step": 2,
+          "settle_time_s": 0.05,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 3.1231301881716007,
+          "max_tracking_error_mrad": 4.440506016288995,
+          "amplitude_ratio": 0.9997284094895453,
+          "phase_lag_deg": 0.5087538156549705
+        },
+        "ref": {
+          "rms_mrad": null,
+          "max_mrad": null
+        }
+      }
+    ],
+    "lane": "primary",
+    "decade_slopes": [
+      -0.4945492948648973,
+      -0.49851121751872074
+    ],
+    "repeatability": {
+      "runs": 3,
+      "rms_per_run": [
+        9.842406680154186,
+        9.842406680154186,
+        9.842406680154186
+      ],
+      "ss_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_spread_mrad": 0.0,
+      "ss_spread_mrad": 0.0,
+      "deterministic": true
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}
