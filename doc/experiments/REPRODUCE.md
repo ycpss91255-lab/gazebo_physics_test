@@ -1,6 +1,6 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. To use a host static FFmpeg executable, pass its absolute path to `script/ci/record_demo.sh d1`.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
 
 ```bash
 export PHYSICS_IMAGE=cyc/gazebo:test

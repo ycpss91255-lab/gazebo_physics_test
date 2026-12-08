@@ -10,4 +10,4 @@ Drive, contact, attachment and visual experiments for Gazebo Harmonic with DART.
 
 The result files record deviations from the physical laws and include engine versions and source revisions. CI verifies the shared law checksum, Python tests, and the probe build.
 
-For a PR with visual changes, record and attach the D1 demo with `script/ci/record_demo.sh d1`. The [reproduction guide](doc/experiments/REPRODUCE.md#d1-visualization) covers the encoder and video path.
+For a PR with visual changes, record and attach the D1 demo with `script/ci/record_demo.sh d1`. Set `PHYSICS_VIDEO_IMAGE` as described in the [video guide](doc/experiments/VIDEOS.md#record-locally). The script records a fresh real-time 60 fps clip and writes `.demo-artifacts/demo.mp4`.
