@@ -234,7 +234,7 @@ def regular_shot(item):
         "94": Shot(lambda: modela.measure()[1], (4.2, .3, .2), (0, -10, 10),
                    (metric("Pallet travel", "pallet_displacement_m", "m"),
                     metric("Chassis tracking error (joints)", "chassis.track_pos_max_m", "m")),
-                   body_hud((0, "Forklift", 0), (-1, "Pallet", 3.5)), title="Model A forklift primitive scene"),
+                   body_hud((0, "Forklift", 0), (-1, "Pallet", 3.5)), title="Model A forklift primitive scene", window=(2, 30)),
     }
     return choices[item]
 
@@ -263,7 +263,8 @@ def capture(shot, directory):
         record = shot.run()
     (dt, rows), = recorded
     paths = sorted(directory.glob("*.ppm"), key=lambda path: int(path.stem))
-    start, end = shot.window or (0, min(10, len(rows) * dt))
+    start, end = shot.window or (0, len(rows) * dt)
+    end = min(end, len(rows) * dt)
     frames = []
     for path, time in camera_frames(paths, start, end):
         stamp = int(path.stem)
