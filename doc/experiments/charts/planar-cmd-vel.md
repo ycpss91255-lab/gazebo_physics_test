@@ -1,19 +1,16 @@
 # Planar chassis via ROS 2 velocity commands
 
-The chassis is a free, gravity-disabled rigid body running Gazebo's VelocityControl system. The ROS 2 bridge forwards `geometry_msgs/msg/Twist` on `/cmd_vel` to Gazebo Transport. Each trial publishes a fixed body-frame twist at 40 Hz. The probe samples the next four seconds of motion from the first moving physics sample and compares the measured pose with continuous SE(2) integration.
+The free 0.30 × 0.30 × 0.15 m Gazebo chassis drops 25 mm from its spawn pose onto a flat floor. Gravity stays enabled while Gazebo VelocityControl drives the chassis. Both collision surfaces use `mu = mu2 = 0.5` and zero restitution. The box is a primitive surrogate for the Isaac OpenBase chassis and runs without local models.
 
-| Trial | Forward velocity (m/s) | Angular velocity (rad/s) | Final position error (m) | Final heading error (rad) | Maximum height drift (m) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Straight | 0.5 | 0 | 0.00000008 | 0 | 0 |
-| Arc | 0.5 | 0.5 | 0.007012 | 0.00000008 | 0 |
+A separate ROS 2 process publishes `geometry_msgs/msg/Twist` at 10 Hz on the simulation clock. After one second of settling, the bridge forwards the twist on `/cmd_vel` to Gazebo Transport. The probe checks all 15 samples from the last 0.25 s of settling and all 240 samples of the four-second command interval. Each sample must report chassis–floor contact and a center height within 2 mm of the nominal half-height of 75 mm. The height band accommodates the contact penetration measured by DART and rejects the original 25 mm hover.
 
-![Predicted and measured trajectories](planar-cmd-vel.png)
+| Trial | Twist (m/s, m/s, rad/s) | Settled height (mm) | Contact samples, settle / command | Max command height error (mm) | Final position error (m) | Final heading error (rad) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Straight | 0.5, 0, 0 | 73.566 | 15/15 · 240/240 | 1.419 | 0.3346 | < 0.000001 |
+| Arc | 0.5, 0, 0.5 | 73.566 | 15/15 · 240/240 | 1.419 | 0.3464 | 0.02343 |
 
-Build the probe and source ROS 2 Jazzy inside the Gazebo test image. Use an isolated `ROS_DOMAIN_ID` when running on a shared host.
+![Measured pose and chassis height versus integrated twist and nominal height](planar-cmd-vel.png)
 
-```sh
-python3 src/script/exp_planar_cmd_vel.py --out test/results/planar-cmd-vel.json
-python3 src/script/record_law_videos.py --out .demo-artifacts/planar --item planar-cmd-vel
-```
+The reference integrates the commanded body-frame twist. The straight trial ends at 1.665 m against a 2.000 m prediction. With friction at 0.5, both position errors exceed the original 25 mm tracking bound, and the arc heading error exceeds its 0.02 rad bound. The JSON preserves those failed tracking comparisons alongside the passing ground and publishing checks. Both trials recorded 40 commands, with publication intervals within 4 ns of 100 ms. [Result JSON](../../../test/results/planar-cmd-vel.json)
 
-The [raw result](../../../test/results/planar-cmd-vel.json) includes sampled and expected poses. The arc error is consistent with applying the body-frame velocity at the step start on a 60 Hz physics grid.
+See the [reproduction commands](../REPRODUCE.md#planar-chassis-via-ros-2) for the experiment and 60 fps Gazebo recording.
