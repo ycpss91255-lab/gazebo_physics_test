@@ -1,6 +1,7 @@
 """Construct SI-gain joint drives and measure their Gazebo response."""
 
 import math
+import os
 from statistics import mean
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -48,20 +49,23 @@ def a212(isaac_matched=False, matched_drive=None):
         for index, factor in enumerate(test_factors):
             fixture(world, f"lift_{index}", k, damping * factor, profile(0.3), velocity=10 if isaac_matched else 1e9,
                     implicit_mass=10 if isaac_matched else 0)
-        for factor, samples in zip(test_factors, columns(world.run())):
+        rows = world.run()
+        for factor, samples in zip(test_factors, columns(rows)):
             q = [row[0] for row in samples]
+            trace = [dict(time_s=row[0] * dt, position_m=position)
+                     for row, position in zip(rows, q)]
             droop = (0.3 - q[-1]) * 1000
             window = q[-round(1 / dt):]
             drift = (max(window) - min(window)) * 1000
             health = "unstable" if drift > 1 else "ok"
             if k == stiffnesses[-1]:
                 controls.append(dict(damping_factor=factor, damping=factor * damping, droop_mm=droop,
-                                     drift_mm=drift, solver_health=health))
+                                     drift_mm=drift, solver_health=health, trace=trace))
             if factor == 1:
                 predicted = laws.sag_mm(10, k)
                 points.append(dict(stiffness_N_per_m=k, damping_Ns_per_m=damping, dt_s=dt,
                                    steps=world.steps, settled_position_m=q[-1], droop_mm=droop,
-                                   predicted_mm=predicted, drift_mm=drift, solver_health=health))
+                                   predicted_mm=predicted, drift_mm=drift, solver_health=health, trace=trace))
     droops = [p["droop_mm"] for p in points]
     slope = laws.slope(stiffnesses, droops) if min(droops) > 0 else None
     spread = max(p["droop_mm"] for p in controls) - min(p["droop_mm"] for p in controls)
@@ -69,7 +73,10 @@ def a212(isaac_matched=False, matched_drive=None):
     independent = spread <= 0.01 * predicted
     largest_stable = max((p["stiffness_N_per_m"] for p in points if p["drift_mm"] <= .001
                           and abs(p["droop_mm"] - p["predicted_mm"]) <= .02 * p["predicted_mm"]), default=None)
+    domain = os.environ.get("ROS_DOMAIN_ID")
+    isolation = {"ros_domain_id": int(domain)} if domain else {}
     return (dict(isaac_matched=isaac_matched, mass_kg=10, target_m=0.3, sim_time_s=10, target_velocity_mps=0,
+                 **isolation,
                  largest_stable_stiffness_N_per_m=largest_stable),
             dict(points=points, loglog_slope=slope,
                  damping_control=dict(fixed_stiffness=stiffnesses[-1], predicted_mm=predicted,
