@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
   "git_sha": "061b47167cc186fc5752b4b85f265d107dc9458d",
-  "image": "local/gazebo-fe914c27:stream",
+  "image": "local/gazebo-fe914c27:stream@sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
   "timestamp_utc": "2026-12-08T18:05:08.962417+00:00",
   "params": {
     "gravity": 9.81,

@@ -1,9 +1,9 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `physics-codex-679669/gazebo:941f33fc7cb2`. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
+Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `local/gazebo:941f33fc7cb2` for the baseline and `local/gazebo-fe914c27:stream` for A-212. The A-212 result files include the stream image's SHA-256 digest. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
 
 ```bash
-export PHYSICS_IMAGE=cyc/gazebo:test
+export PHYSICS_IMAGE="${PHYSICS_IMAGE:-local/gazebo:test}"
 in_gazebo() {
   docker run --rm --label owner=gazebo-physics-r3 \
     -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
@@ -32,7 +32,10 @@ The 2 s motion phase samples while the plate is moving. The velocity-bearing lan
 
 ## A-212
 
+Use the stream image identified in the A-212 results. Set `PHYSICS_IMAGE` before building the probe and running the A-212 commands.
+
 ```bash
+export PHYSICS_IMAGE=local/gazebo-fe914c27:stream
 in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
 ```
 
