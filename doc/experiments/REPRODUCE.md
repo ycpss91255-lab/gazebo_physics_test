@@ -266,6 +266,7 @@ available and a private container cgroup. Use the staged VLP-16 profile under
 `ISAAC_TEST_MODELS` (default `~/isaac_test_models`). The driver reads the
 profile from the local model root and reports `needs local models` when it is absent.
 Pass the NUC's SSH alias via `--host` to record it in the result JSON.
+The plotting command requires Matplotlib in the container.
 
 ```bash
 lidar_gazebo() {
@@ -296,17 +297,19 @@ launch has a separate ROS domain and Gazebo partition. Use
 Gazebo publishes a full-circle range image at each sweep time. The profile
 sets 1,810 azimuth columns, 16 beams from −15° to +15°, a 1–100 m range and a
 10 Hz sweep rate. Gazebo samples the geometry at the sweep timestamp. Isaac
-models rotary firing during the sweep. The static workload uses the published
-ground, box and wall recipe with the 2 m box and 5 m wall near faces from
-Isaac's validation setup. Fixture extents and sensor offsets are Gazebo
-reconstruction choices. The prediction is 10 sweeps per simulation second
+models rotary firing during the sweep. The static workload follows the LiDAR-only room in
+`bench_lidar.py`, published in [Isaac S4, issue #35, part 6](https://github.com/ycpss91255-lab/isaac_physics_test/issues/35#issuecomment-7372357646).
+It uses a 180 × 180 × 0.5 m ground slab centered at (0, 0, −0.25), east and
+west walls of 0.5 × 22 × 4 m centered at (±10, 0, 2), north and south walls
+of 20 × 0.5 × 4 m centered at (0, ±11, 2), and a 2 m cube centered at
+(4, 3, 1). Sensor `i` sits at (0, 0.4 × i, 1.5) m. The prediction is 10 sweeps per simulation second
 per sensor and 10 × RTF sweeps per wall second. The observer hashes each
 hit-bearing range image and uses sensor plus simulation stamp to count fresh
 deliveries through identical returns. CPU cores are container CPU seconds
 divided by wall seconds. DRM memory is sampled client allocation on the
 shared-memory Intel GPU.
 
-For the on-screen capture, provide Xvfb, Tk, Pillow and FFmpeg in the
+For the on-screen capture, provide Xvfb, Tk, Pillow, MSS and FFmpeg in the
 capture container. The viewer orbits around actual points from the latest
 live sweep. It reads the X11 framebuffer and records each source frame hash
 alongside the sensor timestamp and range hash.

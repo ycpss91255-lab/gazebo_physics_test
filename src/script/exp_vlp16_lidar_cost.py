@@ -20,6 +20,18 @@ from uuid import uuid4
 PROFILE = Path("local/isaac_physics_test_ws/data/lidar-vlp16-bench/scripts/vlp16.usda")
 COUNTS = (0, 1, 2, 4)
 HOSTS = tuple(f"core.cyc-nuc-{number:03d}" for number in range(1, 5))
+SCENE_GEOMETRY_M = {
+    "fixtures": {
+        "ground": {"center": (0, 0, -0.25), "size": (180, 180, 0.5)},
+        "east_wall": {"center": (10, 0, 2), "size": (0.5, 22, 4)},
+        "west_wall": {"center": (-10, 0, 2), "size": (0.5, 22, 4)},
+        "north_wall": {"center": (0, 11, 2), "size": (20, 0.5, 4)},
+        "south_wall": {"center": (0, -11, 2), "size": (20, 0.5, 4)},
+        "box": {"center": (4, 3, 1), "size": (2, 2, 2)},
+    },
+    "sensor_z": 1.5,
+    "sensor_y_spacing": 0.4,
+}
 ISAAC = {
     "suite": "S4",
     "gpu": "RTX 5090",
@@ -71,7 +83,7 @@ def world_sdf(profile, count):
     near, far = profile["range_m"]
     sensor_models = "".join(f"""
     <model name="puck_{index}">
-      <static>true</static><pose>0 {0.5 * index} 1.5 0 0 0</pose>
+      <static>true</static><pose>0 {SCENE_GEOMETRY_M['sensor_y_spacing'] * index} {SCENE_GEOMETRY_M['sensor_z']} 0 0 0</pose>
       <link name="mount">
         <sensor name="scan" type="gpu_lidar">
           <topic>/vlp16/{index}</topic><always_on>true</always_on>
@@ -92,15 +104,11 @@ def world_sdf(profile, count):
     </model>""" for index in range(count))
     fixtures = "".join(f"""
     <model name="{name}">
-      <static>true</static><pose>{pose} 0 0 0</pose>
+      <static>true</static><pose>{' '.join(map(str, fixture['center']))} 0 0 0</pose>
       <link name="fixture">
-        <visual name="surface"><geometry><box><size>{size}</size></box></geometry></visual>
+        <visual name="surface"><geometry><box><size>{' '.join(map(str, fixture['size']))}</size></box></geometry></visual>
       </link>
-    </model>""" for name, pose, size in [
-        ("ground", "0 0 -0.1", "200 200 0.2"),
-        ("wall", "5.1 0 2.5", "0.2 20 5"),
-        ("box", "2.5 0 1", "1 1 2"),
-    ])
+    </model>""" for name, fixture in SCENE_GEOMETRY_M["fixtures"].items())
     return f"""<sdf version="1.10">
   <world name="vlp16">
     <physics name="paced" type="dart">
@@ -350,8 +358,7 @@ def main():
         "cpu_metric": "container cgroup v2 user and system CPU, including the scan observer",
         "drm_memory_metric": "maximum sampled sum of DRM client allocation regions in the Gazebo process group",
         "scan_model": "instantaneous full-circle Gazebo snapshots at rotary sweep cadence",
-        "scene_geometry_m": {"wall_near_x": 5, "box_near_x": 2, "sensor_z": 1.5,
-                             "sensor_y_spacing": 0.5},
+        "scene_geometry_m": SCENE_GEOMETRY_M,
         "profile": profile,
         "settings": {"physics_hz": 60, "real_time_factor_cap": 1,
                      "min_settle_wall_s": args.settle, "min_warmup_sim_s": 2,
@@ -359,7 +366,7 @@ def main():
                      "ros_discovery": "LOCALHOST", "gz_ip": "127.0.0.1"},
         "cadence_law": "per sensor: 10 sweeps/sim s; wall prediction = 10 Hz × measured RTF",
         "scan_identity": "sensor plus simulation timestamp; SHA-256 over native range doubles tracks equal geometry",
-        "scene": "static ground, box and wall workload reconstructed from Isaac #30 and #35",
+        "scene": "Isaac S4 LiDAR-only room from bench_lidar.py (Isaac #35, part 6)",
         "isaac_reference": ISAAC,
         "runs": [],
     }

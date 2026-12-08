@@ -76,7 +76,7 @@ int main(int argc, char **argv)
             for (unsigned ring = 0; ring < scan.vertical_count(); ++ring)
             {
               const double elevation = scan.vertical_angle_min() + ring * scan.vertical_angle_step();
-              for (unsigned col = 0; col < scan.count(); col += 7)
+              for (unsigned col = 0; col < scan.count(); col += 19)
               {
                 const double range = ranges.Get(ring * scan.count() + col);
                 if (!valid(range))

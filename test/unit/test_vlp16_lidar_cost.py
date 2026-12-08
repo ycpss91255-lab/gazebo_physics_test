@@ -77,3 +77,28 @@ def test_benchmark_records_validated_host(tmp_path, monkeypatch, host):
             benchmark.main()
         assert error.value.code == 2
         assert not output.exists()
+
+
+def test_world_matches_isaac_s4_room():
+    profile = {"azimuth_deg": [0, 360], "columns": 1810, "elevations_deg": list(range(-15, 16, 2)),
+               "range_m": [1, 100], "range_resolution_m": 0.002, "scan_hz": 10}
+    world = ElementTree.fromstring(world_sdf(profile, 4))
+    fixtures = {}
+    sensors = []
+    for model in world.findall("./world/model"):
+        pose = tuple(map(float, model.findtext("pose").split()))
+        size = model.findtext("link/visual/geometry/box/size")
+        if size is None:
+            sensors.append(pose)
+        else:
+            fixtures[model.attrib["name"]] = (pose[:3], tuple(map(float, size.split())))
+    assert fixtures == {
+        "ground": ((0, 0, -0.25), (180, 180, 0.5)),
+        "east_wall": ((10, 0, 2), (0.5, 22, 4)),
+        "west_wall": ((-10, 0, 2), (0.5, 22, 4)),
+        "north_wall": ((0, 11, 2), (20, 0.5, 4)),
+        "south_wall": ((0, -11, 2), (20, 0.5, 4)),
+        "box": ((4, 3, 1), (2, 2, 2)),
+    }
+    for pose, y in zip(sensors, (0, 0.4, 0.8, 1.2), strict=True):
+        assert pose == pytest.approx((0, y, 1.5, 0, 0, 0))

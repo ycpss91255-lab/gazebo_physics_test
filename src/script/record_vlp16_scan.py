@@ -13,7 +13,8 @@ import threading
 import time
 import tkinter as tk
 
-from PIL import Image, ImageDraw, ImageFont, ImageGrab, ImageTk
+from mss import mss
+from PIL import Image, ImageDraw, ImageFont, ImageTk
 
 from exp_vlp16_lidar_cost import PROFILE, isolated_env, launched, read_profile, relay, world_sdf
 
@@ -30,8 +31,8 @@ def draw_scan(points, stamp, angle):
     cosine, sine = math.cos(angle), math.sin(angle)
 
     def project(x, y, z):
-        return (256 + 19 * (cosine * x - sine * y),
-                178 + 10 * (sine * x + cosine * y) - 21 * z)
+        return (256 + 14 * (cosine * x - sine * y),
+                178 + 7 * (sine * x + cosine * y) - 15 * z)
 
     for coordinate in range(-10, 11, 2):
         draw.line([project(coordinate, -10, -1.5), project(coordinate, 10, -1.5)],
@@ -90,6 +91,8 @@ def capture(observer, out, seconds, software):
         window.geometry(f"{WIDTH}x{HEIGHT}+0+0")
         label = tk.Label(window, borderwidth=0, highlightthickness=0)
         label.pack()
+        screen = stack.enter_context(mss())
+        area = {"left": 0, "top": 0, "width": WIDTH, "height": HEIGHT}
         raw = Path(temp) / "screen.rgb"
         pixels_out = stack.enter_context(raw.open("wb"))
         frame_log = stack.enter_context(out.with_suffix(".source.tsv").open("w"))
@@ -117,7 +120,7 @@ def capture(observer, out, seconds, software):
             window.update()
             due = first + round(index * 1e9 / FPS)
             time.sleep(max(0, (due - time.monotonic_ns()) / 1e9))
-            pixels = ImageGrab.grab(bbox=(0, 0, WIDTH, HEIGHT)).tobytes()
+            pixels = screen.grab(area).rgb
             elapsed = time.monotonic_ns() - first
             pixels_out.write(pixels)
             frame_log.write(f"{index}\t{elapsed}\t{hashlib.sha256(pixels).hexdigest()}"
