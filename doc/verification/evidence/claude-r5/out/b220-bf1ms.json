@@ -1,0 +1,47 @@
+{
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  },
+  "image": "claude-r5verify/gazebo:headless",
+  "isaac_displacement_m": 1.193331241607666,
+  "trials": [
+    {
+      "configuration": "bullet-featherstone-1ms",
+      "engine": "bullet-featherstone",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 2.1804027557373047,
+          "cube_displacement_m": 1.1804027557373047,
+          "relative_displacement_error": -0.010833945697209746,
+          "within_5_percent": true,
+          "cube_final_z_m": 0.15000000596046448,
+          "cube_peak_speed_mps": 0.4000067412853241,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 3001,
+          "plate_max_position_error_m": 6.069153694440047e-08
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 2.679248571395874,
+          "cube_displacement_m": 1.679248571395874,
+          "relative_displacement_error": 0.40719400686566787,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.15311458706855774,
+          "cube_peak_speed_mps": 19.761258241059686,
+          "plate_peak_speed_mps": 58.807914757378626,
+          "contact_frames": 2462,
+          "plate_max_position_error_m": 0.05880790181000323
+        }
+      ]
+    }
+  ]
+}

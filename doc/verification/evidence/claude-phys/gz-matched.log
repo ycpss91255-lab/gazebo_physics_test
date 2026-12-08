@@ -1,0 +1,18 @@
+A-212: recorded (out/isaac-matched/A-212.json)
+A-227: recorded (out/isaac-matched/A-227.json)
+A-216: recorded (out/isaac-matched/A-216.json)
+A-219: recorded (out/isaac-matched/A-219.json)
+B-218: recorded (out/isaac-matched/B-218.json)
+B-220: recorded (out/isaac-matched/B-220.json)
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_0) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_1) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_2) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_3) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+C-221: recorded (out/isaac-matched/C-221.json)
+C-229: recorded (out/isaac-matched/C-229.json)
+D1: recorded (out/isaac-matched/D1.json)
+D2: recorded (out/isaac-matched/D2.json)
+#94: recorded (out/isaac-matched/94.json)
+A-212: recorded (out/isaac-matched/explicit-pd/A-212.json)
+D1: recorded (out/isaac-matched/explicit-pd/D1.json)
+exit 0

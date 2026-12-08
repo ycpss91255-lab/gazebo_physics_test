@@ -1,0 +1,272 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-220",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_push_dynamic.py",
+  "git_sha": "a40797f39344fe22a63a4f454eb611403a8f2e1e",
+  "image": "claude-r6verify/gazebo:headless",
+  "timestamp_utc": "2026-12-08T04:15:40.549945+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": false,
+    "dt_s": 0.001,
+    "steps": 8000,
+    "sim_time_s": 8.0,
+    "velocity_recipe": "free_link_state_overwrite",
+    "carrier_mass_kg": 1000000.0,
+    "carrier_diagonal_inertia_kg_m2": 100000.0
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "velocity",
+        "payload_damping_per_s": 0,
+        "normal_contact_impulse_Ns": 15.115209500825777,
+        "max_geometric_overlap_m": 5.554299020715803e-09,
+        "plate_max_pos_error_m": 4.049185177232742e-10,
+        "plate_position_error_report": "< 1e-6 m (readback floor)",
+        "plate_lock_error_m": 3.825495475950902e-12,
+        "plate_max_angle_error_deg": 3.434899813045921e-08,
+        "plate_max_pos_error_during_contact_m": 4.049185177232742e-10,
+        "contact_frames": 3001,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 2.2161104894407835,
+          "displacement_m": 1.2161104894407835,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.40000000000018004,
+          "final_z_m": 0.14999999018998708
+        }
+      },
+      {
+        "recipe": "teleport",
+        "payload_damping_per_s": 0,
+        "normal_contact_impulse_Ns": 4.907029868826711,
+        "max_geometric_overlap_m": 0.10000000000000009,
+        "plate_max_pos_error_m": 0.0,
+        "plate_position_error_report": "< 1e-6 m (readback floor)",
+        "plate_lock_error_m": 0.0,
+        "plate_max_angle_error_deg": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 1001,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 1.000002969903571,
+          "displacement_m": 2.969903571070631e-06,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.009810000000000001,
+          "final_z_m": 0.1499999901898913
+        }
+      }
+    ],
+    "damping_control": [
+      {
+        "recipe": "velocity",
+        "payload_damping_per_s": 0.2,
+        "normal_contact_impulse_Ns": 15.355111223804442,
+        "max_geometric_overlap_m": 5.643257638965338e-09,
+        "plate_max_pos_error_m": 4.049185177232742e-10,
+        "plate_position_error_report": "< 1e-6 m (readback floor)",
+        "plate_lock_error_m": 3.825495475950902e-12,
+        "plate_max_angle_error_deg": 3.434899819473971e-08,
+        "plate_max_pos_error_during_contact_m": 4.049185177232742e-10,
+        "contact_frames": 3001,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 2.215933327650149,
+          "displacement_m": 1.215933327650149,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.4000000000001798,
+          "final_z_m": 0.1499999901720873
+        }
+      },
+      {
+        "recipe": "teleport",
+        "payload_damping_per_s": 0.2,
+        "normal_contact_impulse_Ns": 4.907228260618795,
+        "max_geometric_overlap_m": 0.10000000000000009,
+        "plate_max_pos_error_m": 0.0,
+        "plate_position_error_report": "< 1e-6 m (readback floor)",
+        "plate_lock_error_m": 0.0,
+        "plate_max_angle_error_deg": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 1001,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 1.0000029699035593,
+          "displacement_m": 2.969903559302267e-06,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.009810000000000001,
+          "final_z_m": 0.14999999018979335
+        }
+      }
+    ],
+    "nonstatic_teleport": {
+      "recipe": "nonstatic_teleport",
+      "payload_damping_per_s": 0.2,
+      "normal_contact_impulse_Ns": 4.907104781029117,
+      "max_geometric_overlap_m": 0.10000000000000009,
+      "plate_max_pos_error_m": 6.976718604769925e-12,
+      "plate_position_error_report": "< 1e-6 m (readback floor)",
+      "plate_lock_error_m": 9.99866855977416e-13,
+      "plate_max_angle_error_deg": 1.033757203343539e-09,
+      "plate_max_pos_error_during_contact_m": 6.976718604769925e-12,
+      "contact_frames": 1001,
+      "cube": {
+        "start_x_m": 1,
+        "final_x_m": 1.0000029693073682,
+        "displacement_m": 2.9693073682057758e-06,
+        "geometric_expected_m": 1.2000000000000002,
+        "peak_speed_mps": 0.009810000000000001,
+        "final_z_m": 0.14999999019073534
+      }
+    },
+    "servo_control": {
+      "recipe": "servo",
+      "payload_damping_per_s": 0.2,
+      "normal_contact_impulse_Ns": 15.354920016728796,
+      "max_geometric_overlap_m": 1.480704923895182e-06,
+      "plate_max_pos_error_m": 0.00020245123496775985,
+      "plate_position_error_report": 0.00020245123496775985,
+      "plate_lock_error_m": 0.0,
+      "plate_max_angle_error_deg": 0.0,
+      "plate_max_pos_error_during_contact_m": 0.00020245123496775985,
+      "contact_frames": 2922,
+      "cube": {
+        "start_x_m": 1,
+        "final_x_m": 2.215933327078164,
+        "displacement_m": 1.2159333270781638,
+        "geometric_expected_m": 1.2000000000000002,
+        "peak_speed_mps": 0.6024461364044879,
+        "final_z_m": 0.14999999018999863
+      }
+    }
+  },
+  "laws": [
+    {
+      "id": "velocity_plate_error",
+      "predicted": 1e-06,
+      "observed": 4.049185177232742e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_contact_frames",
+      "predicted": 0,
+      "observed": 3001,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999018998708,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_displacement",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2161104894407835,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_peak_speed",
+      "predicted": [
+        0.36,
+        0.48
+      ],
+      "observed": 0.40000000000018004,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_fixed_axes",
+      "predicted": 1e-06,
+      "observed": 3.825495475950902e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_fixed_angle",
+      "predicted": 0.0001,
+      "observed": 3.434899813045921e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_plate_error",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_contact_frames",
+      "predicted": 0,
+      "observed": 1001,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.1499999901898913,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "teleport_fixed_axes",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_fixed_angle",
+      "predicted": 0.0001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "plate_lock_error",
+      "predicted": 1e-06,
+      "observed": 3.825495475950902e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "plate_angle_error",
+      "predicted": 0.0001,
+      "observed": 3.434899813045921e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

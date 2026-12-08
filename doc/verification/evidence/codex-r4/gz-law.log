@@ -1,0 +1,24 @@
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_0) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_1) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_2) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_3) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_11) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_12) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_13) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+[1;32mMsg[0m [NameManager::issueNewName] (Skeleton::N4dart8dynamics9ShapeNodeE | anchor_14) The name [body:surface] is a duplicate, so it has been renamed to [body:surface(1)]
+P0: PASS (/check/gz-law/P0.json)
+A-212: PASS (/check/gz-law/A-212.json)
+A-227: PASS (/check/gz-law/A-227.json)
+A-216: PASS (/check/gz-law/A-216.json)
+A-219: PASS (/check/gz-law/A-219.json)
+A-189: PASS (/check/gz-law/A-189.json)
+B-215: PASS (/check/gz-law/B-215.json)
+B-218: PASS (/check/gz-law/B-218.json)
+B-220: PASS (/check/gz-law/B-220.json)
+C-221: PASS (/check/gz-law/C-221.json)
+C-229: PASS (/check/gz-law/C-229.json)
+D1: PASS (/check/gz-law/D1.json)
+D2: PASS (/check/gz-law/D2.json)
+D1-viz: PASS (/check/gz-law/D1-viz.json)
+#209: PASS (/check/gz-law/209.json)
+#94: PASS (/check/gz-law/94.json)
