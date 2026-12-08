@@ -29,3 +29,39 @@ def test_tipping_detector_retains_inversion_and_records_edge_events():
     assert trace["max_abs_payload_pitch_deg"] == pytest.approx(180)
     assert trace["trailing_edge_overhang"]["time_s"] == pytest.approx(1.001)
     assert trace["last_top_contact"]["time_s"] == pytest.approx(1)
+
+
+def test_push_includes_damping_pairs_and_one_nonstatic_teleport(monkeypatch):
+    from common import kinematic
+    from common.l2 import target
+
+    def run(world):
+        bodies = []
+        for body in world.bodies:
+            if "motion" in body:
+                x, y, z, _ = (target(command, 8) for command in body["motion"])
+            else:
+                x, y, z = 1, 0, .15
+            bodies.append([x, y, z, 1, 0, 0, 0, 0, 0, 0, 0, 0])
+        return [(8000, [], bodies)]
+
+    monkeypatch.setattr(kinematic.World, "run", run)
+    _, data, _, _ = kinematic.b220()
+    assert {(row["recipe"], row["payload_damping_per_s"]) for row in data["damping_control"]} == {
+        ("velocity", .2), ("teleport", .2)
+    }
+    assert data["nonstatic_teleport"]["recipe"] == "nonstatic_teleport"
+    assert "normal_contact_impulse_Ns" in data["nonstatic_teleport"]
+    assert "max_geometric_overlap_m" in data["nonstatic_teleport"]
+    assert data["servo_control"]["recipe"] == "servo"
+
+
+def test_viz_encoder_removes_stale_movie(tmp_path, monkeypatch):
+    from common.visual import encode_video
+
+    output = tmp_path / "old.mp4"
+    output.touch()
+    monkeypatch.delenv("PHYSICS_FFMPEG", raising=False)
+    monkeypatch.setattr("common.visual.shutil.which", lambda _: None)
+    assert encode_video([], output) is None
+    assert not output.exists()
