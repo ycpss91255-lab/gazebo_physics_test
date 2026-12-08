@@ -49,6 +49,7 @@ class World:
         self.bodies = []
         self.systems = []
         self.real_time_factor = 0
+        self.camera_topic = None
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
         self.models.append(f'<model name="{name}"><static>{str(static).lower()}</static>'
@@ -56,8 +57,11 @@ class World:
 
     def write(self, directory):
         spec = directory / "spec.json"
-        spec.write_text(json.dumps({"joints": self.joints, "bodies": self.bodies,
-                                    "out": str(directory / "samples"), "dt": self.dt}))
+        settings = {"joints": self.joints, "bodies": self.bodies,
+                    "out": str(directory / "samples"), "dt": self.dt}
+        if self.camera_topic:
+            settings["camera_topic"] = self.camera_topic
+        spec.write_text(json.dumps(settings))
         world = directory / "world.sdf"
         world.write_text(f"""<sdf version="1.10"><world name="physics_test">
           <gravity>0 0 -9.81</gravity>
@@ -77,7 +81,7 @@ class World:
                        GZ_SIM_SYSTEM_PLUGIN_PATH=os.environ.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps)]
             if headless_rendering:
-                command.append("--headless-rendering")
+                command.extend(["--headless-rendering", "-v", "4"])
             subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
             with (directory / "samples").open() as samples:
                 rows = [json.loads(line) for line in samples]

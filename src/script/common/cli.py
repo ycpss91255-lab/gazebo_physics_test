@@ -9,10 +9,7 @@ from .schema import gazebo_result, write
 
 
 def execute(item, driver, measure, out):
-    params, measurements, verdicts, differences = measure()
-    checks = []
-    if item == "B-220":
-        checks = [v for v in verdicts if v["id"] in {"plate_lock_error", "plate_angle_error"}]
+    params, measurements, checks, differences = measure()
     result = gazebo_result(item, driver, params, measurements, laws.grade(item, params, measurements, "gazebo"),
                            checks=checks, differences=differences)
     write(out, result)

@@ -7,7 +7,9 @@
 #include <vector>
 
 #include <boost/property_tree/json_parser.hpp>
+#include <gz/msgs/image.pb.h>
 #include <gz/plugin/Register.hh>
+#include <gz/transport/Node.hh>
 #include <gz/sim/Link.hh>
 #include <gz/sim/Model.hh>
 #include <gz/sim/System.hh>
@@ -88,6 +90,10 @@ class Probe final : public System, public ISystemConfigure,
     out.open(spec.get<std::string>("out"));
     out << std::setprecision(17);
     dt = spec.get<double>("dt");
+    if (const auto topic = spec.get_optional<std::string>("camera_topic")) {
+      // A transport connection keeps the camera active so its SDF frame saver runs.
+      camera.Subscribe<gz::msgs::Image>(*topic, [](const gz::msgs::Image &) {});
+    }
   }
 
   void Resolve(EntityComponentManager &ecm) {
@@ -198,6 +204,7 @@ class Probe final : public System, public ISystemConfigure,
   std::vector<Body> bodies;
   std::ofstream out;
   double dt = 0;
+  gz::transport::Node camera;
   ptree spec;
   Entity world = kNullEntity;
   bool resolved = false;
