@@ -99,11 +99,16 @@ def p0():
     cases = [(recipe, mu, speed) for recipe in ("velocity", "teleport")
              for mu in (0.2, 0.5) for speed in (0.5, 1.8)]
     points = carry_measure(cases, 1, 2)
+    servo = carry_measure([("servo", mu, speed) for _, mu, speed in cases[:4]], 1, 2)
+    for row in servo:
+        predicted = row["plate_travel_m"] - row["predicted_slip_m"]
+        row.update(predicted_payload_travel_m=predicted,
+                   within_10pct=abs(row["payload_travel_m"] - predicted) <= .1 * predicted)
     for point in points:
         point["predicted_payload_travel_m"] = (
             0 if point["recipe"] == "teleport" else point["plate_travel_m"] - point["predicted_slip_m"]
         )
-    data = dict(pairs=points)
+    data = dict(pairs=points, servo_control=servo)
     return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1, **L2_PARAMS), data, [], []
 
 
@@ -117,30 +122,36 @@ def annotate_teleport(point):
 
 def b218(isaac_matched=False):
     dt = 1/60 if isaac_matched else DT
-    points, controls, thresholds = [], [], []
+    points, controls, thresholds, damped = [], [], [], []
     for mu in (0.2, 0.5, 1.0):
         predicted = laws.critical_speed(mu, 1.1)
         speeds = sorted({0.18, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.5, 6.0, 12.0,
-                         *(round(predicted * factor, 9) for factor in (0.85, 0.9, 0.95, 1, 1.05, 1.1))})
+                         *(round(predicted * factor, 9) for factor in (0.85, 0.86, 0.87, 0.88, 0.89, 0.895, 0.9, 0.925, 0.95, 0.975, 1, 1.025, 1.05, 1.075, 1.1))})
         if isaac_matched:
             velocities = (0.18, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.5, 6, 12)
             velocity = carry_measure([("velocity", mu, v) for v in velocities], 1, 5, dt, damping=.05)
             teleport = []
         else:
-            lanes = carry_measure([("velocity", mu, v) for v in speeds]
-                                  + [("teleport", mu, v) for v in (0.6, 1.8)], 1, 5)
+            cases = ([("velocity", mu, v) for v in speeds]
+                     + [("teleport", mu, v) for v in (0.6, 1.8)])
+            lanes = carry_measure(cases, 1, 5)
+            damped.extend(dict(row, payload_damping_per_s=.05)
+                          for row in carry_measure(cases, 1, 5, damping=.05))
             velocity, teleport = lanes[:-2], lanes[-2:]
         points.extend(velocity)
         controls.extend(map(annotate_teleport, teleport))
         carried = max((p["commanded_velocity_mps"] for p in velocity if p["payload_carried"]), default=None)
         failed = min((p["commanded_velocity_mps"] for p in velocity if not p["payload_carried"]), default=None)
         bracket = laws.bracket_check(carried, failed, predicted)
-        thresholds.append(dict(mu=mu, predicted_v_crit_mps=predicted, carried_max_v=carried,
+        thresholds.append(dict(mu=mu, slide_law_applicable=mu < 1,
+                               bracket_width_mps=failed - carried if failed is not None and carried is not None else None,
+                               predicted_v_crit_mps=predicted, carried_max_v=carried,
                                failed_min_v=failed, bracket_contains_prediction_10pct=bracket["pass"]))
     boundaries = [p["carried_max_v"] for p in thresholds]
     monotonic = all(a is not None and b is not None and a < b for a, b in zip(boundaries, boundaries[1:]))
     return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=round(6/dt), sim_time_s=6, warmup_s=1, half_length_m=1.1, **L2_PARAMS),
             dict(half_length_m=1.1, dt_s=dt, pairs=points, thresholds=thresholds,
+                 damping_control=damped, payload_width_m=.2, payload_height_m=.2, mu_tip=1,
                  friction_monotonic=monotonic, teleport_control=controls), [], [])
 
 
@@ -149,14 +160,16 @@ def b220(isaac_matched=False):
     world = World(dt, 6 if isaac_matched else 8)
     ground(world)
     motion = linear(0.4, 1, 5)
-    recipes = ("teleport",) if isaac_matched else ("velocity", "teleport")
-    for i, recipe in enumerate(recipes):
+    pairs = (("teleport", .2),) if isaac_matched else (
+        ("velocity", 0), ("teleport", 0), ("velocity", .2), ("teleport", .2),
+        ("nonstatic_teleport", .2), ("servo", .2))
+    for i, (recipe, damping) in enumerate(pairs):
         plate, cube, y = f"plate_{i}", f"cube_{i}", 4 * i
         carrier(world, plate, box("0.1 1 0.6"), (0, y, 0.3), motion, recipe, cube)
-        payload(world, cube, 0.3, 1, (1, y, 0.15), damping=.2 if isaac_matched else 0)
+        payload(world, cube, 0.3, 1, (1, y, 0.15), damping=damping)
     samples = world.run()
     lanes, verdicts = [], []
-    for i, recipe in enumerate(recipes):
+    for i, (recipe, damping) in enumerate(pairs):
         plate = [row[2][2 * i] for row in samples]
         cube = [row[2][2 * i + 1] for row in samples]
         errors = [pose_errors(p, (target(motion[0], step * dt), 4 * i, 0.3), 0)
@@ -168,16 +181,25 @@ def b220(isaac_matched=False):
         speed = max(p[7] for p in cube)
         locks = max(math.hypot(p[1] - 4 * i, p[2] - 0.3) for p in plate)
         angle = max(a for p, a in errors)
-        lanes.append(dict(recipe=recipe, plate_max_pos_error_m=pos_error, plate_lock_error_m=locks,
+        overlap = max(max(0, min(p[0]+.05, c[0]+.15) - max(p[0]-.05, c[0]-.15))
+                      for p, c in zip(plate, cube))
+        lanes.append(dict(recipe=recipe, payload_damping_per_s=damping,
+                          normal_contact_impulse_Ns=sum(p[11] for p in plate) * dt,
+                          max_geometric_overlap_m=overlap,
+                          plate_max_pos_error_m=pos_error, plate_lock_error_m=locks,
                           plate_max_angle_error_deg=angle,
                           plate_max_pos_error_during_contact_m=max(contacts, default=None),
                           contact_frames=len(contacts), cube=dict(start_x_m=1, final_x_m=cube[-1][0],
                               displacement_m=displacement, geometric_expected_m=expected,
                               peak_speed_mps=speed, final_z_m=cube[-1][2])))
-        if recipe == "velocity":
+        if recipe == "velocity" and damping == 0:
             verdicts.extend([laws.below("plate_lock_error", locks, 1e-6),
                              laws.below("plate_angle_error", angle, 1e-4)])
-    return dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps, sim_time_s=world.steps*dt, **L2_PARAMS), dict(lanes=lanes), verdicts, []
+    data = dict(lanes=lanes[:2])
+    if not isaac_matched:
+        data.update(damping_control=lanes[2:4], nonstatic_teleport=lanes[4], servo_control=lanes[5])
+    return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps,
+                 sim_time_s=world.steps*dt, **L2_PARAMS), data, verdicts, [])
 
 
 def b215(isaac_matched=False):
@@ -191,17 +213,18 @@ def b215(isaac_matched=False):
               ("internal_link", box("0.4 0.1 0.1"), 0.05),
               ("base_link", box("0.6 0.6 0.2"), 0.1),
               ("odd_shape", "<cylinder><radius>0.15</radius><length>0.3</length></cylinder>", 0.15)]
-    recipes = ("teleport",) if isaac_matched else ("velocity", "teleport")
-    for j, recipe in enumerate(recipes):
+    pairs = (("teleport", .5),) if isaac_matched else (
+        ("velocity", 0), ("teleport", 0), ("velocity", .5), ("teleport", .5))
+    for j, (recipe, damping) in enumerate(pairs):
         for i, (name, geometry, height) in enumerate(shapes):
             plate, cube = f"{name}_{j}", f"pusher_{i}_{j}"
             origin = (3 * i, 4 * j, 1)
             carrier(world, plate, geometry, origin, motion, recipe, cube)
             payload(world, cube, 0.12, 0.5, (origin[0], origin[1], 1 + height + 0.06),
-                    damping=.5 if isaac_matched else 0)
+                    damping=damping)
     rows = world.run()
     lanes = []
-    for j, recipe in enumerate(recipes):
+    for j, (recipe, damping) in enumerate(pairs):
         outcomes = []
         for i, (name, geometry, _) in enumerate(shapes):
             body_index = 2 * (j * len(shapes) + i)
@@ -217,8 +240,8 @@ def b215(isaac_matched=False):
                                  max_angle_error_deg=angle, contact_frames=contacts,
                                  pusher_carried=final_z > 0.5, pusher_final_z_m=final_z,
                                  zero_error=pos < 1e-6 and angle < 1e-4))
-        lanes.append(dict(recipe=recipe, shapes=outcomes))
+        lanes.append(dict(recipe=recipe, payload_damping_per_s=damping, shapes=outcomes))
     return (dict(isaac_matched=isaac_matched, dt_s=dt, steps=world.steps, sim_time_s=6, **L2_PARAMS),
-            dict(lanes=lanes,
+            dict(lanes=lanes[:2], damping_control=lanes[2:],
                  all_zero_error=all(p["zero_error"] for lane in lanes for p in lane["shapes"])),
             [], [])

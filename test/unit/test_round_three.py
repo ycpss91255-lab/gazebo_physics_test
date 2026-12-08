@@ -71,12 +71,40 @@ def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
     from PIL import Image, ImageDraw
     from common.visual import camera_samples, segment_edges
 
-    for stamp in (125000000, 250000000, 375000000):
+    for stamp in (1125000000, 1250000000, 1375000000):
         (tmp_path / f"{stamp}.ppm").touch()
     paths = camera_samples(tmp_path, .001, 3)
-    assert [step for step, _ in paths] == [125, 250, 375]
+    assert [step for step, _ in paths] == [1125, 1250, 1375]
     image = Image.new("RGB", (120, 80), "gray")
     draw = ImageDraw.Draw(image)
     draw.rectangle((20, 25, 60, 55), fill=(0, 20, 200))
     draw.rectangle((71, 30, 76, 50), fill=(0, 220, 0))
     assert segment_edges(image) == (61, 71)
+
+
+def test_matched_health_keeps_unstable_values_out_of_deviations():
+    from tools.matched import normalize
+
+    result = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [
+        {"stiffness_N_per_m": 5000, "solver_health": "healthy", "droop_mm": 19.62},
+        {"stiffness_N_per_m": 100000, "solver_health": "unstable", "droop_mm": -33},
+    ]}}
+    assert normalize(result)["points[5000].droop_mm"] == 19.62
+    assert "points[100000].droop_mm" not in normalize(result)
+
+
+def test_matched_keys_distinguish_damping_and_reject_duplicates():
+    from tools.matched import case_label, normalize
+
+    point = {"stiffness_N_per_m": 1e6, "damping_factor": .25, "droop_mm": .1}
+    assert case_label(point, 0) != case_label(dict(point, damping_factor=.5), 0)
+    result = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [point, point]}}
+    with pytest.raises(ValueError, match="Duplicate"):
+        normalize(result)
+
+
+def test_readback_floor_does_not_claim_exact_zero():
+    from common.probe import readback_m
+
+    assert readback_m(0) == "< 1e-6 m (readback floor)"
+    assert readback_m(1.2e-6) == 1.2e-6
