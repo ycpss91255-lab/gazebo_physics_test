@@ -64,3 +64,17 @@ def test_matched_deviation_uses_absolute_reference_and_reports_zero():
     assert deviation(-3, -2) == "-50.00%"
     assert deviation(0, 0) == "0.00%"
     assert deviation(.5, 0) == "undefined (Δ +0.5)"
+
+
+def test_demo_script_rejects_unknown_mode(tmp_path):
+    from pathlib import Path
+    import subprocess
+
+    root = Path(__file__).resolve().parents[2]
+    stub = tmp_path / "docker"
+    stub.write_text("#!/bin/sh\nexit 73\n")
+    stub.chmod(0o755)
+    result = subprocess.run(["bash", "script/ci/record_demo.sh", "unknown"], cwd=root,
+                            text=True, capture_output=True, env={"PATH": f"{tmp_path}:/usr/bin:/bin"})
+    assert result.returncode == 2
+    assert "usage:" in result.stderr
