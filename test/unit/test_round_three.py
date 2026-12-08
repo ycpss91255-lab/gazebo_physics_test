@@ -65,3 +65,18 @@ def test_viz_encoder_removes_stale_movie(tmp_path, monkeypatch):
     monkeypatch.setattr("common.visual.shutil.which", lambda _: None)
     assert encode_video([], output) is None
     assert not output.exists()
+
+
+def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
+    from PIL import Image, ImageDraw
+    from common.visual import camera_samples, segment_edges
+
+    for stamp in (125000000, 250000000, 375000000):
+        (tmp_path / f"{stamp}.ppm").touch()
+    paths = camera_samples(tmp_path, .001, 3)
+    assert [step for step, _ in paths] == [125, 250, 375]
+    image = Image.new("RGB", (120, 80), "gray")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((20, 25, 60, 55), fill=(0, 20, 200))
+    draw.rectangle((71, 30, 76, 50), fill=(0, 220, 0))
+    assert segment_edges(image) == (61, 71)
