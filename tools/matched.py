@@ -18,9 +18,11 @@ def case_label(point, index):
         return f"{path}, {kind}, {point['config_K']:g}"
     if "accel" in point and "K" in point:
         return f"K={point['K']:.7g}, a={point['accel']:g}"
+    if "stiffness_N_per_m" in point:
+        return f"{point['stiffness_N_per_m']:.7g}"
     if "stiffness" in point:
         return f"k={point['stiffness']:g}"
-    for key in ("stiffness_N_per_m", "K_Nm_per_rad", "mu", "mass_kg", "max_force_N", "damping_factor",
+    for key in ("K_Nm_per_rad", "mu", "mass_kg", "max_force_N", "damping_factor",
                 "base_driver", "joint", "recipe", "name"):
         if key in point:
             value = point[key]
