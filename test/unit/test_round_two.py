@@ -87,3 +87,13 @@ def test_matched_observation_uses_command_written_before_physics():
     assert command_time(1, dt, True) == 0
     assert command_time(180, dt, True) == pytest.approx(3 - dt)
     assert command_time(180, dt, False) == pytest.approx(3)
+
+
+def test_payload_drag_is_sent_to_the_probe_with_mass_scaling():
+    from common.l2 import payload
+    from common.probe import World
+
+    world = World(.001, 1)
+    payload(world, "cube", .2, 2, (0, 0, .8), damping=.2)
+    assert world.bodies[0]["linear_drag_N_s_per_m"] == pytest.approx(.4)
+    assert "<velocity_decay>" not in world.models[0]
