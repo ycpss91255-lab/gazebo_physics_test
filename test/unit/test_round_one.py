@@ -1,0 +1,60 @@
+import math
+
+import pytest
+
+from common import laws
+from common.schema import validate
+
+
+def test_p0_impulsive_start():
+    assert 1 - laws.slip(0.5, 0.5) == pytest.approx(0.9745158)
+    assert laws.teleport_check(0.01, 1)["pass"]
+    assert not laws.teleport_check(0.05, 1)["pass"]
+
+
+def test_a212_sag_and_slope():
+    assert laws.sag_mm(10, 5000) == pytest.approx(19.62)
+    assert laws.slope([10, 100], [2, 0.2]) == pytest.approx(-1)
+
+
+def test_a227_supported_weight():
+    assert laws.supported_masses([5, 5, 5]) == [15, 10, 5]
+    assert sum(laws.sag_mm(mass, 5000) for mass in [15, 10, 5]) == pytest.approx(58.86)
+
+
+def test_a189_convert_angular_only():
+    assert laws.engine_gain(800 * math.pi / 180, "hinge") == pytest.approx(800)
+    assert laws.engine_gain(800, "slide") == 800
+    assert laws.effective_gain(1, 0.00125) == 800
+
+
+def test_a216_critical_step():
+    response = laws.ode_response([0.5] * 100, 1, 100, 20, 0.001)
+    assert response[-1] == pytest.approx(0.5 * (1 - 2 / math.e), abs=1e-10)
+
+
+def test_a219_force_cap():
+    assert laws.hold_force(10, 49.05) == 49.05
+    assert laws.hold_force(10, 117.72) == pytest.approx(98.1)
+
+
+def test_b215_tracking_requires_contact():
+    assert laws.pose_check(1e-8, 1e-5, 5)["pass"]
+    assert not laws.pose_check(1e-8, 1e-5, 0)["pass"]
+    assert not laws.pose_check(1e-6, 1e-5, 5)["pass"]
+
+
+def test_b220_geometric_push():
+    assert laws.push_distance(2, 1, 0.05, 0.15) == pytest.approx(1.2)
+
+
+def test_b218_coulomb_boundary():
+    prediction = laws.critical_speed(0.5, 1.1)
+    assert laws.slip(prediction, 0.5) == pytest.approx(1.1)
+    assert laws.bracket_check(3.1, 3.4, prediction)["pass"]
+    assert not laws.bracket_check(2.0, 2.5, prediction)["pass"]
+
+
+def test_schema_rejects_incomplete_result():
+    with pytest.raises(ValueError):
+        validate({"schema": "physics_test.result.v1"})
