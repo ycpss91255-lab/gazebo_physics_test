@@ -1,0 +1,100 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#209",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_visual_metric_acceptance.py",
+  "git_sha": "8976dc37eeff58790d3adb96c6f45a451747303a",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:02:42.224347+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 120,
+    "isaac_matched": true,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "inventory": {
+      "cubes": 148,
+      "lights": 2,
+      "cameras": 1,
+      "materials": 5
+    },
+    "parts": [
+      {
+        "name": "base",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          -0.02837966640782542,
+          -0.0856451430029232
+        ]
+      },
+      {
+        "name": "mast",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.010775999906259034,
+          0.047814494844356785
+        ]
+      },
+      {
+        "name": "fork_left",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.028177355547307433,
+          -0.16562917258529633
+        ]
+      },
+      {
+        "name": "fork_right",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.054504170647008396,
+          -0.1437475512729398
+        ]
+      }
+    ],
+    "frame": {
+      "mean_lum": 161.98555555555555,
+      "nonblack_frac": 1.0,
+      "channel_std": 26.73141764436805,
+      "lum_span": 137
+    },
+    "png": "test/results/artifacts/isaac-matched/209-frame.png",
+    "artifacts": {
+      "png": [
+        "test/results/artifacts/isaac-matched/209-frame.png"
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [
+      "test/results/artifacts/isaac-matched/209-frame.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

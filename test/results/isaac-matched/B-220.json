@@ -1,0 +1,64 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-220",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_push_dynamic.py",
+  "git_sha": "6a8e5406b57dbdb92204082f1ec74903e17037b0",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:37.798566+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": true,
+    "dt_s": 0.016666666666666666,
+    "steps": 360,
+    "sim_time_s": 6.0,
+    "velocity_recipe": "free_link_state_overwrite",
+    "carrier_mass_kg": 1000000.0,
+    "carrier_diagonal_inertia_kg_m2": 100000.0,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "teleport",
+        "plate_max_pos_error_m": 0.0,
+        "plate_lock_error_m": 0.0,
+        "plate_max_angle_error_deg": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 61,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 1.000016518742774,
+          "displacement_m": 1.6518742774085382e-05,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.16349999346000002,
+          "final_z_m": 0.14991094349194806
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

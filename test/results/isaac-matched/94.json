@@ -1,0 +1,122 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "8976dc37eeff58790d3adb96c6f45a451747303a",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:02:46.475907+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 2520,
+    "warmup_s": 2,
+    "pallet_mass_kg": 15,
+    "mu": 0.5,
+    "velocity_recipe": "world_joint_velocity_servo",
+    "isaac_matched": true,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 3.1304074491712286e-10,
+      "track_ang_max_deg": 8.759438103134313e-08,
+      "link_pose_track_pos_max_m": 3.1304074491712286e-10,
+      "z_drift_m": 0,
+      "roll_max_deg": 0.0,
+      "pitch_max_deg": 0.0
+    },
+    "bodies": [
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 4.183935635209169,
+        "settle_speed_mps": 1.917845321360376e-06,
+        "settled": true
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.957891552671112,
+        "settle_speed_mps": 2.7621479550533884e-07,
+        "settled": true
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 0.002721902866703263,
+        "settle_speed_mps": 2.2540337429877155e-07,
+        "settled": true
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.48050787265818073,
+        "settle_speed_mps": 0.009499503256110212,
+        "settled": true
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 3.0131778059327985e-06,
+        "settle_speed_mps": 2.2222407833338842e-07,
+        "settled": true
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 0.8472950619285118,
+        "settle_speed_mps": 0.0002597299260704792,
+        "settled": true
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.097277835332465,
+        "settle_speed_mps": 6.673618105357271e-08,
+        "settled": true
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 0.7222778364810348,
+        "settle_speed_mps": 1.8741104471912961e-06,
+        "settled": true
+      },
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.691082574420912,
+        "settle_speed_mps": 4.1808607138422393e-07,
+        "settled": true
+      }
+    ],
+    "pallet_displacement_m": 4.691082574420912,
+    "max_abs_coord_m": 6.751634693132132,
+    "stable": true
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

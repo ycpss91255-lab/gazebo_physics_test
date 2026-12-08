@@ -1,0 +1,305 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-229",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_base_carries_arm.py",
+  "git_sha": "62ed4d5610a61d5f4894637f467d36b28b7264ef",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:05.557721+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 2500,
+    "warmup_s": 0,
+    "isaac_matched": false
+  },
+  "measurements": {
+    "revolute": [
+      {
+        "K": 1000.0,
+        "D": 36.51483716701107,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "stored_K": 1000.0,
+        "base_travel_m": 1.0000000000000056,
+        "arm_travel_m": 1.000000030713266,
+        "follow_ratio": 1.0000000307132604,
+        "ride_error_max_m": 7.989587811341181e-07,
+        "peak_dev_accel_rad": 0.0015875389824215244,
+        "peak_dev_decel_rad": 0.0015875389824214704,
+        "peak_ref_rad": 0.0015875409783880183,
+        "residual_rad": -9.552226146266964e-23,
+        "stable": true
+      },
+      {
+        "K": 1000.0,
+        "D": 36.51483716701107,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "stored_K": 1000.0,
+        "base_travel_m": 2.5000000000000138,
+        "arm_travel_m": 2.5000007036686176,
+        "follow_ratio": 1.0000002814674416,
+        "ride_error_max_m": 7.92978892327767e-07,
+        "peak_dev_accel_rad": 0.00396882126778242,
+        "peak_dev_decel_rad": 0.003968821267782498,
+        "peak_ref_rad": 0.0039688524459700536,
+        "residual_rad": -2.3880408429674917e-22,
+        "stable": true
+      },
+      {
+        "K": 10000.0,
+        "D": 115.47005383792515,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "stored_K": 10000.0,
+        "base_travel_m": 1.0000000000000056,
+        "arm_travel_m": 1.0000005037699085,
+        "follow_ratio": 1.000000503769903,
+        "ride_error_max_m": 7.656702900593615e-07,
+        "peak_dev_accel_rad": 0.00015987452842588658,
+        "peak_dev_decel_rad": 0.00015987452842607946,
+        "peak_ref_rad": 0.00015987453046848775,
+        "residual_rad": -3.236986059987972e-57,
+        "stable": true
+      },
+      {
+        "K": 10000.0,
+        "D": 115.47005383792515,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "stored_K": 10000.0,
+        "base_travel_m": 2.5000000000000138,
+        "arm_travel_m": 2.5000006063182854,
+        "follow_ratio": 1.0000002425273087,
+        "ride_error_max_m": 7.924921168189769e-07,
+        "peak_dev_accel_rad": 0.0003996862942550957,
+        "peak_dev_decel_rad": 0.00039968629425628737,
+        "peak_ref_rad": 0.00039968632617121965,
+        "residual_rad": -8.092464606543477e-57,
+        "stable": true
+      }
+    ],
+    "accel_monotonic": [
+      {
+        "peak_ratio": 2.4999835038562184
+      },
+      {
+        "peak_ratio": 2.4999998323128048
+      }
+    ],
+    "hierarchy": {
+      "engine_mechanism": "nested SDF model",
+      "compile_error": null,
+      "lanes": [
+        {
+          "base_driver": "physics",
+          "base_travel_m": 2.500000000000005,
+          "arm_travel_m": 0,
+          "follow_ratio": 0.0
+        },
+        {
+          "base_driver": "teleport",
+          "base_travel_m": 2.5,
+          "arm_travel_m": 2.5,
+          "follow_ratio": 1.0
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "follow_0",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0000000307132604,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_0",
+      "predicted": 1e-05,
+      "observed": 7.989587811341181e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_0",
+      "predicted": 0.0001,
+      "observed": 9.552226146266964e-23,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_0",
+      "predicted": 0.0015875409783880183,
+      "observed": 0.0015875389824215244,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_1",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0000002814674416,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_1",
+      "predicted": 1e-05,
+      "observed": 7.92978892327767e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_1",
+      "predicted": 0.0001,
+      "observed": 2.3880408429674917e-22,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_1",
+      "predicted": 0.0039688524459700536,
+      "observed": 0.003968821267782498,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_2",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.000000503769903,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_2",
+      "predicted": 1e-05,
+      "observed": 7.656702900593615e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_2",
+      "predicted": 0.0001,
+      "observed": 3.236986059987972e-57,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_2",
+      "predicted": 0.00015987453046848775,
+      "observed": 0.00015987452842607946,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_3",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0000002425273087,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_3",
+      "predicted": 1e-05,
+      "observed": 7.924921168189769e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_3",
+      "predicted": 0.0001,
+      "observed": 8.092464606543477e-57,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_3",
+      "predicted": 0.00039968632617121965,
+      "observed": 0.00039968629425628737,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "acceleration_ratio_0",
+      "predicted": [
+        2.4,
+        2.6
+      ],
+      "observed": 2.4999835038562184,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "acceleration_ratio_1",
+      "predicted": [
+        2.4,
+        2.6
+      ],
+      "observed": 2.4999998323128048,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "independent_follow",
+      "predicted": 0.01,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

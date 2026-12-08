@@ -1,0 +1,546 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:04:56.855335+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "slider_mass_kg": 1,
+    "cube_mass_kg": 1,
+    "speed_mps": 0.4,
+    "acceleration_mps2": 0.75,
+    "mu": 0.5,
+    "cube_damping_N_s_per_m": 0,
+    "isaac_matched": false
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "noFF",
+        "control": {
+          "steady_lag_mm": 8.000000000001405,
+          "max_lag_mm": 8.000000000001783,
+          "predicted_lag_mm": 8.0
+        },
+        "cube": {
+          "steady_lag_mm": 8.490493395797742,
+          "max_lag_mm": 9.506740141235204,
+          "max_contact_lag_mm": 9.506740141235204,
+          "settle_lag_mm": 0.06551719148359181,
+          "contact_backoff_mm": 0.4904933957963369,
+          "predicted_backoff_mm": 0.4905,
+          "contact_frames": 2983,
+          "displacement_m": 1.2083463068846094,
+          "peak_speed_mps": 0.43411509289827793,
+          "final_z_m": 0.14999999019005944
+        }
+      },
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": 1.3912662760768868e-12,
+          "max_lag_mm": 1.1998934314605414,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 0.4904751249612819,
+          "max_lag_mm": 1.5067401412350856,
+          "max_contact_lag_mm": 1.5067401412350856,
+          "settle_lag_mm": 0.01235232898156724,
+          "contact_backoff_mm": 0.49047512495989065,
+          "predicted_backoff_mm": 0.4905,
+          "contact_frames": 3000,
+          "displacement_m": 1.2156199891307389,
+          "peak_speed_mps": 0.4343771543666894,
+          "final_z_m": 0.14999999019355803
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.000316228,
+        "drive_lane": "noFF",
+        "control": {
+          "steady_lag_mm": 2.5298165449740284,
+          "max_lag_mm": 2.5298221281353506,
+          "predicted_lag_mm": 2.529822128134703
+        },
+        "cube": {
+          "steady_lag_mm": 2.578864803031043,
+          "max_lag_mm": 2.961606797648675,
+          "max_contact_lag_mm": 2.961606797648675,
+          "settle_lag_mm": 0.006897574481805526,
+          "contact_backoff_mm": 0.049048258057014404,
+          "predicted_backoff_mm": 0.04905,
+          "contact_frames": 9469,
+          "displacement_m": 1.2137806029746727,
+          "peak_speed_mps": 0.4399757231529321,
+          "final_z_m": 0.14999999901900393
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.000316228,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -5.569036826485963e-06,
+          "max_lag_mm": 0.44743185490417187,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 0.04904269342846195,
+          "max_lag_mm": 0.44743185490417187,
+          "max_contact_lag_mm": 0.43178461488835307,
+          "settle_lag_mm": 0.0020180500157303,
+          "contact_backoff_mm": 0.049048262465288435,
+          "predicted_backoff_mm": 0.04905,
+          "contact_frames": 9488,
+          "displacement_m": 1.2162416460371799,
+          "peak_speed_mps": 0.43997567271230226,
+          "final_z_m": 0.14999999901901326
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "noFF",
+        "control": {
+          "steady_lag_mm": 0.7999999999985745,
+          "max_lag_mm": 0.800000000000467,
+          "predicted_lag_mm": 0.8
+        },
+        "cube": {
+          "steady_lag_mm": 0.8049048350205065,
+          "max_lag_mm": 0.9322445656320122,
+          "max_contact_lag_mm": 0.9322445656320122,
+          "settle_lag_mm": 0.001485104574572149,
+          "contact_backoff_mm": 0.0049048350219319525,
+          "predicted_backoff_mm": 0.004905,
+          "contact_frames": 29838,
+          "displacement_m": 1.2155248913901944,
+          "peak_speed_mps": 0.44153637815447594,
+          "final_z_m": 0.14999999990190138
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -1.4356071886822973e-12,
+          "max_lag_mm": 0.11998934314716436,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 0.004904835152489006,
+          "max_lag_mm": 0.13224456563198927,
+          "max_contact_lag_mm": 0.13224456563198927,
+          "settle_lag_mm": 0.0010581415759572943,
+          "contact_backoff_mm": 0.004904835153924613,
+          "predicted_backoff_mm": 0.004905,
+          "contact_frames": 29857,
+          "displacement_m": 1.216284891390195,
+          "peak_speed_mps": 0.4415363781544931,
+          "final_z_m": 0.14999999990190138
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1623e-05,
+        "drive_lane": "noFF",
+        "control": {
+          "steady_lag_mm": 0.25298221281329747,
+          "max_lag_mm": 0.25298221281455646,
+          "predicted_lag_mm": 0.25298221281347033
+        },
+        "cube": {
+          "steady_lag_mm": 0.2534726965905704,
+          "max_lag_mm": 0.2945252428723233,
+          "max_contact_lag_mm": 0.2945252428723233,
+          "settle_lag_mm": 0.0009471734317353831,
+          "contact_backoff_mm": 0.0004904837772729542,
+          "predicted_backoff_mm": 0.0004905,
+          "contact_frames": 94327,
+          "displacement_m": 1.2160580506314682,
+          "peak_speed_mps": 0.44333403857219933,
+          "final_z_m": 0.14999999999019126
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1623e-05,
+        "drive_lane": "FF",
+        "control": {
+          "steady_lag_mm": -1.7081953023591573e-13,
+          "max_lag_mm": 0.04367014198169983,
+          "predicted_lag_mm": 0
+        },
+        "cube": {
+          "steady_lag_mm": 0.0004904837812039311,
+          "max_lag_mm": 0.04326971349399855,
+          "max_contact_lag_mm": 0.04154303005887705,
+          "settle_lag_mm": 0.00045411168793168416,
+          "contact_backoff_mm": 0.0004904837813747506,
+          "predicted_backoff_mm": 0.0004905,
+          "contact_frames": 94347,
+          "displacement_m": 1.216311032844287,
+          "peak_speed_mps": 0.4433340385721662,
+          "final_z_m": 0.14999999999019126
+        }
+      }
+    ],
+    "backoff_loglog_slope": {
+      "noFF": -1.000002473361234,
+      "FF": -0.9999976216862959
+    }
+  },
+  "laws": [
+    {
+      "id": "control_lag_0",
+      "predicted": 8.0,
+      "observed": 8.000000000001405,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_0",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2083463068846094,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_0",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999019005944,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_0",
+      "predicted": [
+        0.416925,
+        0.564075
+      ],
+      "observed": 0.4904933957963369,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_1",
+      "predicted": 0.001,
+      "observed": 1.3912662760768868e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_1",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2156199891307389,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_1",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999019355803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_1",
+      "predicted": [
+        0.416925,
+        0.564075
+      ],
+      "observed": 0.49047512495989065,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_2",
+      "predicted": 2.529822128134703,
+      "observed": 2.5298165449740284,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_2",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2137806029746727,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_2",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999901900393,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_2",
+      "predicted": [
+        0.0416925,
+        0.056407500000000006
+      ],
+      "observed": 0.049048258057014404,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_3",
+      "predicted": 0.001,
+      "observed": 5.569036826485963e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_3",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2162416460371799,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_3",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999901901326,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_3",
+      "predicted": [
+        0.0416925,
+        0.056407500000000006
+      ],
+      "observed": 0.049048262465288435,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_4",
+      "predicted": 0.8,
+      "observed": 0.7999999999985745,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_4",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2155248913901944,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_4",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999990190138,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_4",
+      "predicted": [
+        0.004169249999999999,
+        0.00564075
+      ],
+      "observed": 0.0049048350219319525,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_5",
+      "predicted": 0.001,
+      "observed": 1.4356071886822973e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_5",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.216284891390195,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_5",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999990190138,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_5",
+      "predicted": [
+        0.004169249999999999,
+        0.00564075
+      ],
+      "observed": 0.004904835153924613,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_6",
+      "predicted": 0.25298221281347033,
+      "observed": 0.25298221281329747,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_6",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2160580506314682,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_6",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999999019126,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_6",
+      "predicted": [
+        0.00029050000000000007,
+        0.0006905
+      ],
+      "observed": 0.0004904837772729542,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "control_lag_7",
+      "predicted": 0.001,
+      "observed": 1.7081953023591573e-13,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_7",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.216311032844287,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_7",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999999019126,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_7",
+      "predicted": [
+        0.00029050000000000007,
+        0.0006905
+      ],
+      "observed": 0.0004904837813747506,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope_noFF",
+      "predicted": [
+        -1.1,
+        -0.9
+      ],
+      "observed": -1.000002473361234,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope_FF",
+      "predicted": [
+        -1.1,
+        -0.9
+      ],
+      "observed": -0.9999976216862959,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

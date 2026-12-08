@@ -1,0 +1,3883 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1-viz",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "02044fa20b5664854ab267511abb59328e75cdcf",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T01:05:09.988975+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": false,
+    "fps": 8,
+    "speed_mps": 0.4
+  },
+  "measurements": {
+    "frames": [
+      {
+        "i": 0,
+        "t_s": 1.0,
+        "k": 10000.0,
+        "cmd_x_m": 0.0,
+        "actual_x_m": 0,
+        "backoff_mm": 0.0,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.0,
+        "png": "test/results/artifacts/D1-10000-00.png"
+      },
+      {
+        "i": 1,
+        "t_s": 1.2333333333333334,
+        "k": 10000.0,
+        "cmd_x_m": 0.09320000000000005,
+        "actual_x_m": 0.08520000023311951,
+        "backoff_mm": 7.9999997668805385,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.3183156417325925,
+        "png": "test/results/artifacts/D1-10000-01.png"
+      },
+      {
+        "i": 2,
+        "t_s": 1.45,
+        "k": 10000.0,
+        "cmd_x_m": 0.18,
+        "actual_x_m": 0.17200000000000007,
+        "backoff_mm": 7.999999999999924,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.3100113118399737,
+        "png": "test/results/artifacts/D1-10000-02.png"
+      },
+      {
+        "i": 3,
+        "t_s": 1.6833333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 0.27320000000000005,
+        "actual_x_m": 0.2652000000000004,
+        "backoff_mm": 7.999999999999674,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.4852941176470589,
+        "expected_gap_px": 1.3011816968893442,
+        "png": "test/results/artifacts/D1-10000-03.png"
+      },
+      {
+        "i": 4,
+        "t_s": 1.9,
+        "k": 10000.0,
+        "cmd_x_m": 0.3600000000000001,
+        "actual_x_m": 0.3520000000000004,
+        "backoff_mm": 7.999999999999674,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.4411764705882353,
+        "expected_gap_px": 1.2930384465478229,
+        "png": "test/results/artifacts/D1-10000-04.png"
+      },
+      {
+        "i": 5,
+        "t_s": 2.1333333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 0.45320000000000005,
+        "actual_x_m": 0.44520000000000043,
+        "backoff_mm": 7.999999999999618,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.4411764705882353,
+        "expected_gap_px": 1.2843795881375542,
+        "png": "test/results/artifacts/D1-10000-05.png"
+      },
+      {
+        "i": 6,
+        "t_s": 2.35,
+        "k": 10000.0,
+        "cmd_x_m": 0.54,
+        "actual_x_m": 0.5319999999999998,
+        "backoff_mm": 8.00000000000023,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.2878787878787878,
+        "expected_gap_px": 1.2763933146534123,
+        "png": "test/results/artifacts/D1-10000-06.png"
+      },
+      {
+        "i": 7,
+        "t_s": 2.5833333333333335,
+        "k": 10000.0,
+        "cmd_x_m": 0.6332000000000001,
+        "actual_x_m": 0.6252,
+        "backoff_mm": 8.000000000000117,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.3181818181818181,
+        "expected_gap_px": 1.2679008379807444,
+        "png": "test/results/artifacts/D1-10000-07.png"
+      },
+      {
+        "i": 8,
+        "t_s": 2.8,
+        "k": 10000.0,
+        "cmd_x_m": 0.7200000000000002,
+        "actual_x_m": 0.712,
+        "backoff_mm": 8.00000000000023,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 1.3181818181818181,
+        "expected_gap_px": 1.26006753242903,
+        "png": "test/results/artifacts/D1-10000-08.png"
+      },
+      {
+        "i": 9,
+        "t_s": 3.033333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 0.8132,
+        "actual_x_m": 0.8038031316414411,
+        "backoff_mm": 9.396868358558908,
+        "cube_x_m": 1.0034151266629174,
+        "cube_speed_mps": 0.3547018932242734,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.4703741904132128,
+        "png": "test/results/artifacts/D1-10000-09.png"
+      },
+      {
+        "i": 10,
+        "t_s": 3.25,
+        "k": 10000.0,
+        "cmd_x_m": 0.9,
+        "actual_x_m": 0.8915095204229694,
+        "backoff_mm": 8.49047957703064,
+        "cube_x_m": 1.0913385020467834,
+        "cube_speed_mps": 0.40099848704759217,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.320348744188502,
+        "png": "test/results/artifacts/D1-10000-10.png"
+      },
+      {
+        "i": 11,
+        "t_s": 3.4833333333333334,
+        "k": 10000.0,
+        "cmd_x_m": 0.9932000000000001,
+        "actual_x_m": 0.9847097422156408,
+        "backoff_mm": 8.4902577843593,
+        "cube_x_m": 1.1846901037840976,
+        "cube_speed_mps": 0.4001958826616801,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.3116409155232671,
+        "png": "test/results/artifacts/D1-10000-11.png"
+      },
+      {
+        "i": 12,
+        "t_s": 3.7,
+        "k": 10000.0,
+        "cmd_x_m": 1.08,
+        "actual_x_m": 1.0715095273693391,
+        "backoff_mm": 8.490472630660939,
+        "cube_x_m": 1.2715073041523048,
+        "cube_speed_mps": 0.4000221198163184,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.303672813900546,
+        "png": "test/results/artifacts/D1-10000-12.png"
+      },
+      {
+        "i": 13,
+        "t_s": 3.933333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 1.1732000000000002,
+        "actual_x_m": 1.1647095026292085,
+        "backoff_mm": 8.490497370791772,
+        "cube_x_m": 1.3647092834343493,
+        "cube_speed_mps": 0.4000021270715961,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2951665652686017,
+        "png": "test/results/artifacts/D1-10000-13.png"
+      },
+      {
+        "i": 14,
+        "t_s": 4.15,
+        "k": 10000.0,
+        "cmd_x_m": 1.2600000000000002,
+        "actual_x_m": 1.2515095002946028,
+        "backoff_mm": 8.490499705397392,
+        "cube_x_m": 1.4515094702322238,
+        "cube_speed_mps": 0.4000002402263259,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2873159706402104,
+        "png": "test/results/artifacts/D1-10000-14.png"
+      },
+      {
+        "i": 15,
+        "t_s": 4.383333333333334,
+        "k": 10000.0,
+        "cmd_x_m": 1.3532000000000002,
+        "actual_x_m": 1.3447095000260763,
+        "backoff_mm": 8.490499973923926,
+        "cube_x_m": 1.5447094917277469,
+        "cube_speed_mps": 0.4000000231007935,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2789653992481353,
+        "png": "test/results/artifacts/D1-10000-15.png"
+      },
+      {
+        "i": 16,
+        "t_s": 4.6,
+        "k": 10000.0,
+        "cmd_x_m": 1.4400000000000004,
+        "actual_x_m": 1.431509500000783,
+        "backoff_mm": 8.490499999217471,
+        "cube_x_m": 1.6315094937564645,
+        "cube_speed_mps": 0.4000000026090585,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.271261084505828,
+        "png": "test/results/artifacts/D1-10000-16.png"
+      },
+      {
+        "i": 17,
+        "t_s": 4.833333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 1.5332000000000001,
+        "actual_x_m": 1.5247094999978936,
+        "backoff_mm": 8.490500002106494,
+        "cube_x_m": 1.7247094939899361,
+        "cube_speed_mps": 0.4000000002509374,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2630659536613464,
+        "png": "test/results/artifacts/D1-10000-17.png"
+      },
+      {
+        "i": 18,
+        "t_s": 5.05,
+        "k": 10000.0,
+        "cmd_x_m": 1.62,
+        "actual_x_m": 1.6115094999976303,
+        "backoff_mm": 8.490500002369838,
+        "cube_x_m": 1.811509494011977,
+        "cube_speed_mps": 0.40000000002836317,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2555046387864266,
+        "png": "test/results/artifacts/D1-10000-18.png"
+      },
+      {
+        "i": 19,
+        "t_s": 5.283333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 1.7132000000000003,
+        "actual_x_m": 1.7047094999976042,
+        "backoff_mm": 8.49050000239604,
+        "cube_x_m": 1.904709494014512,
+        "cube_speed_mps": 0.400000000002733,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2474611523256485,
+        "png": "test/results/artifacts/D1-10000-19.png"
+      },
+      {
+        "i": 20,
+        "t_s": 5.5,
+        "k": 10000.0,
+        "cmd_x_m": 1.8,
+        "actual_x_m": 1.7915094999976007,
+        "backoff_mm": 8.49050000239937,
+        "cube_x_m": 1.9915094940147613,
+        "cube_speed_mps": 0.400000000000338,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2400393236887552,
+        "png": "test/results/artifacts/D1-10000-20.png"
+      },
+      {
+        "i": 21,
+        "t_s": 5.733333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 1.8932000000000002,
+        "actual_x_m": 1.8847094999976013,
+        "backoff_mm": 8.490500002398926,
+        "cube_x_m": 2.0847094940147777,
+        "cube_speed_mps": 0.400000000000179,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2321437635602006,
+        "png": "test/results/artifacts/D1-10000-21.png"
+      },
+      {
+        "i": 22,
+        "t_s": 5.95,
+        "k": 10000.0,
+        "cmd_x_m": 1.9800000000000002,
+        "actual_x_m": 1.9715094999976013,
+        "backoff_mm": 8.490500002398926,
+        "cube_x_m": 2.1715094940147774,
+        "cube_speed_mps": 0.40000000000017705,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 1.2248580113152752,
+        "png": "test/results/artifacts/D1-10000-22.png"
+      },
+      {
+        "i": 23,
+        "t_s": 6.183333333333334,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-23.png"
+      },
+      {
+        "i": 24,
+        "t_s": 6.4,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-24.png"
+      },
+      {
+        "i": 25,
+        "t_s": 6.633333333333334,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-25.png"
+      },
+      {
+        "i": 26,
+        "t_s": 6.85,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-26.png"
+      },
+      {
+        "i": 27,
+        "t_s": 7.083333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-27.png"
+      },
+      {
+        "i": 28,
+        "t_s": 7.3,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-28.png"
+      },
+      {
+        "i": 29,
+        "t_s": 7.533333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-29.png"
+      },
+      {
+        "i": 30,
+        "t_s": 7.75,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-30.png"
+      },
+      {
+        "i": 31,
+        "t_s": 7.983333333333333,
+        "k": 10000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999995679053393,
+        "backoff_mm": 0.0004320946607183629,
+        "cube_x_m": 2.2083463068846094,
+        "cube_speed_mps": 0.0018100352813540134,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 6.223193501853075e-05,
+        "png": "test/results/artifacts/D1-10000-31.png"
+      },
+      {
+        "i": 0,
+        "t_s": 1.0,
+        "k": 1000000.0,
+        "cmd_x_m": 0.0,
+        "actual_x_m": 0,
+        "backoff_mm": 0.0,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.0,
+        "png": "test/results/artifacts/D1-1000000-00.png"
+      },
+      {
+        "i": 1,
+        "t_s": 1.2333333333333334,
+        "k": 1000000.0,
+        "cmd_x_m": 0.09332000000000003,
+        "actual_x_m": 0.09251999999999996,
+        "backoff_mm": 0.8000000000000645,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.13179581333494284,
+        "png": "test/results/artifacts/D1-1000000-01.png"
+      },
+      {
+        "i": 2,
+        "t_s": 1.45,
+        "k": 1000000.0,
+        "cmd_x_m": 0.18000000000000008,
+        "actual_x_m": 0.17920000000000003,
+        "backoff_mm": 0.8000000000000507,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.13096685598038338,
+        "png": "test/results/artifacts/D1-1000000-02.png"
+      },
+      {
+        "i": 3,
+        "t_s": 1.6833333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 0.27332,
+        "actual_x_m": 0.27251999999999976,
+        "backoff_mm": 0.800000000000245,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.6764705882352942,
+        "expected_gap_px": 0.13008310975807458,
+        "png": "test/results/artifacts/D1-1000000-03.png"
+      },
+      {
+        "i": 4,
+        "t_s": 1.9,
+        "k": 1000000.0,
+        "cmd_x_m": 0.3600000000000001,
+        "actual_x_m": 0.3591999999999999,
+        "backoff_mm": 0.8000000000001894,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.6911764705882353,
+        "expected_gap_px": 0.1292702333818374,
+        "png": "test/results/artifacts/D1-1000000-04.png"
+      },
+      {
+        "i": 5,
+        "t_s": 2.1333333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 0.4533200000000001,
+        "actual_x_m": 0.4525199999999997,
+        "backoff_mm": 0.8000000000004115,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.7352941176470589,
+        "expected_gap_px": 0.1284035757493518,
+        "png": "test/results/artifacts/D1-1000000-05.png"
+      },
+      {
+        "i": 6,
+        "t_s": 2.35,
+        "k": 1000000.0,
+        "cmd_x_m": 0.54,
+        "actual_x_m": 0.5392000000000003,
+        "backoff_mm": 0.7999999999996898,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.6865671641791045,
+        "expected_gap_px": 0.1276063670855554,
+        "png": "test/results/artifacts/D1-1000000-06.png"
+      },
+      {
+        "i": 7,
+        "t_s": 2.5833333333333335,
+        "k": 1000000.0,
+        "cmd_x_m": 0.63332,
+        "actual_x_m": 0.6325200000000003,
+        "backoff_mm": 0.7999999999996898,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.6363636363636364,
+        "expected_gap_px": 0.1267563602880406,
+        "png": "test/results/artifacts/D1-1000000-07.png"
+      },
+      {
+        "i": 8,
+        "t_s": 2.8,
+        "k": 1000000.0,
+        "cmd_x_m": 0.7200000000000002,
+        "actual_x_m": 0.7192000000000003,
+        "backoff_mm": 0.7999999999999119,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 0.7272727272727273,
+        "expected_gap_px": 0.1259744192618184,
+        "png": "test/results/artifacts/D1-1000000-08.png"
+      },
+      {
+        "i": 9,
+        "t_s": 3.033333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 0.81332,
+        "actual_x_m": 0.8125150980630729,
+        "backoff_mm": 0.8049019369271715,
+        "cube_x_m": 1.0125143978037665,
+        "cube_speed_mps": 0.40006052196755515,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12590745079857357,
+        "png": "test/results/artifacts/D1-1000000-09.png"
+      },
+      {
+        "i": 10,
+        "t_s": 3.25,
+        "k": 1000000.0,
+        "cmd_x_m": 0.9,
+        "actual_x_m": 0.8991950950000008,
+        "backoff_mm": 0.8049049999991897,
+        "cube_x_m": 1.099195094940174,
+        "cube_speed_mps": 0.39999999999971053,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12513616593793672,
+        "png": "test/results/artifacts/D1-1000000-10.png"
+      },
+      {
+        "i": 11,
+        "t_s": 3.4833333333333334,
+        "k": 1000000.0,
+        "cmd_x_m": 0.9933200000000002,
+        "actual_x_m": 0.9925150950000009,
+        "backoff_mm": 0.8049049999993008,
+        "cube_x_m": 1.192515094940178,
+        "cube_speed_mps": 0.3999999999992869,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12431318737959829,
+        "png": "test/results/artifacts/D1-1000000-11.png"
+      },
+      {
+        "i": 12,
+        "t_s": 3.7,
+        "k": 1000000.0,
+        "cmd_x_m": 1.08,
+        "actual_x_m": 1.079195095000004,
+        "backoff_mm": 0.8049049999960811,
+        "cube_x_m": 1.2791950949401758,
+        "cube_speed_mps": 0.3999999999993153,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12355601737437549,
+        "png": "test/results/artifacts/D1-1000000-12.png"
+      },
+      {
+        "i": 13,
+        "t_s": 3.933333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 1.1733200000000001,
+        "actual_x_m": 1.1725150950046002,
+        "backoff_mm": 0.8049049953999798,
+        "cube_x_m": 1.3725150949448193,
+        "cube_speed_mps": 0.39999999560537847,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12274855170752552,
+        "png": "test/results/artifacts/D1-1000000-13.png"
+      },
+      {
+        "i": 14,
+        "t_s": 4.15,
+        "k": 1000000.0,
+        "cmd_x_m": 1.2600000000000002,
+        "actual_x_m": 1.2591950950000022,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.459195094940174,
+        "cube_speed_mps": 0.39999999999932706,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12200561076153527,
+        "png": "test/results/artifacts/D1-1000000-14.png"
+      },
+      {
+        "i": 15,
+        "t_s": 4.383333333333334,
+        "k": 1000000.0,
+        "cmd_x_m": 1.35332,
+        "actual_x_m": 1.3525150950000022,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 1.552515094940174,
+        "cube_speed_mps": 0.39999999999930097,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12121327190547593,
+        "png": "test/results/artifacts/D1-1000000-15.png"
+      },
+      {
+        "i": 16,
+        "t_s": 4.6,
+        "k": 1000000.0,
+        "cmd_x_m": 1.4400000000000004,
+        "actual_x_m": 1.4391950950000023,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.6391950949401741,
+        "cube_speed_mps": 0.3999999999993038,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.12048420434086271,
+        "png": "test/results/artifacts/D1-1000000-16.png"
+      },
+      {
+        "i": 17,
+        "t_s": 4.833333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 1.5333200000000002,
+        "actual_x_m": 1.5325150950000024,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 1.7325150949401742,
+        "cube_speed_mps": 0.39999999999930613,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.11970661613459832,
+        "png": "test/results/artifacts/D1-1000000-17.png"
+      },
+      {
+        "i": 18,
+        "t_s": 5.05,
+        "k": 1000000.0,
+        "cmd_x_m": 1.62,
+        "actual_x_m": 1.6191950950000193,
+        "backoff_mm": 0.80490499998076,
+        "cube_x_m": 1.8191950949402111,
+        "cube_speed_mps": 0.40000000004439196,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.11899107933305508,
+        "png": "test/results/artifacts/D1-1000000-18.png"
+      },
+      {
+        "i": 19,
+        "t_s": 5.283333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 1.7133200000000004,
+        "actual_x_m": 1.712515095000002,
+        "backoff_mm": 0.8049049999983016,
+        "cube_x_m": 1.912515094940174,
+        "cube_speed_mps": 0.39999999999929553,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.11822787789689926,
+        "png": "test/results/artifacts/D1-1000000-19.png"
+      },
+      {
+        "i": 20,
+        "t_s": 5.5,
+        "k": 1000000.0,
+        "cmd_x_m": 1.8,
+        "actual_x_m": 1.7991950950000022,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 1.999195094940174,
+        "cube_speed_mps": 0.3999999999992766,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.117525539100658,
+        "png": "test/results/artifacts/D1-1000000-20.png"
+      },
+      {
+        "i": 21,
+        "t_s": 5.733333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 1.8933200000000001,
+        "actual_x_m": 1.8925150950000023,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 2.092515094940163,
+        "cube_speed_mps": 0.4000000000003808,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.1167763716988901,
+        "png": "test/results/artifacts/D1-1000000-21.png"
+      },
+      {
+        "i": 22,
+        "t_s": 5.95,
+        "k": 1000000.0,
+        "cmd_x_m": 1.9800000000000002,
+        "actual_x_m": 1.9791950950000048,
+        "backoff_mm": 0.804904999995415,
+        "cube_x_m": 2.1791950949401655,
+        "cube_speed_mps": 0.40000000000038094,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.11608690830930968,
+        "png": "test/results/artifacts/D1-1000000-22.png"
+      },
+      {
+        "i": 23,
+        "t_s": 6.183333333333334,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-23.png"
+      },
+      {
+        "i": 24,
+        "t_s": 6.4,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-24.png"
+      },
+      {
+        "i": 25,
+        "t_s": 6.633333333333334,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-25.png"
+      },
+      {
+        "i": 26,
+        "t_s": 6.85,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-26.png"
+      },
+      {
+        "i": 27,
+        "t_s": 7.083333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-27.png"
+      },
+      {
+        "i": 28,
+        "t_s": 7.3,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-28.png"
+      },
+      {
+        "i": 29,
+        "t_s": 7.533333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-29.png"
+      },
+      {
+        "i": 30,
+        "t_s": 7.75,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-30.png"
+      },
+      {
+        "i": 31,
+        "t_s": 7.983333333333333,
+        "k": 1000000.0,
+        "cmd_x_m": 2.0,
+        "actual_x_m": 1.9999991158778725,
+        "backoff_mm": 0.0008841221275091016,
+        "cube_x_m": 2.2155248913901944,
+        "cube_speed_mps": 0.0012235000003836707,
+        "steady": false,
+        "gap_px": null,
+        "expected_gap_px": 0.00012733467155356948,
+        "png": "test/results/artifacts/D1-1000000-31.png"
+      }
+    ],
+    "frame_checks": [
+      {
+        "mean_lum": 167.54133101851852,
+        "nonblack_frac": 1.0,
+        "channel_std": 12.788888848721491,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.50860918209875,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.003256740253885,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.47445023148148,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.181738058601512,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.4569425154321,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.275496809178522,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.4224749228395,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.451937211361962,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.39011381172838,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.617961034546042,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.36010609567901,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.775653796397544,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.39234375,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.689841015467765,
+        "lum_span": 132
+      },
+      {
+        "mean_lum": 167.43542824074075,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.372798736614072,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.50803433641974,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.86485613974462,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.49556327160494,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.61085529110505,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.47466435185186,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.568334300479805,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.45329282407408,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.516029341515136,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.44276041666666,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.472442504120988,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.42091049382717,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.403974963159087,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.404268904321,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.317332336369981,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.38442515432098,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.241737742717488,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.36730516975308,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.177375215982995,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.35723572530864,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.127977589484615,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.34008294753087,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.07001584716277,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.32217785493827,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.006921500551115,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.30391782407406,
+        "nonblack_frac": 1.0,
+        "channel_std": 10.943822773904401,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.28846064814815,
+        "nonblack_frac": 1.0,
+        "channel_std": 10.88336305598406,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.27171682098765,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.011852509173687,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.54133101851852,
+        "nonblack_frac": 1.0,
+        "channel_std": 12.788888848721491,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.50558834876543,
+        "nonblack_frac": 1.0,
+        "channel_std": 12.984765394412308,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.47146412037037,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.162257209053655,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.4534201388889,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.258810491506425,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.42003086419754,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.427752188605586,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.38688464506174,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.59526321878358,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.35717592592593,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.748832185226648,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.39123456790122,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.660880374885563,
+        "lum_span": 132
+      },
+      {
+        "mean_lum": 167.43805169753085,
+        "nonblack_frac": 1.0,
+        "channel_std": 13.29756053830127,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.50796682098766,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.76249043402719,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.48833333333334,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.635479729906278,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.46614583333334,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.605413200988947,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.44729938271604,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.522797139860382,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.43663580246914,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.485332245747784,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.41370177469136,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.40852064466889,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.39829668209876,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.329522975798724,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.37741898148147,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.262934841050686,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.35989197530864,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.19200637442179,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.34976080246915,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.149551382766635,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.33297839506173,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.084152608280434,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.31493441358026,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.018759987798079,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.29643711419754,
+        "nonblack_frac": 1.0,
+        "channel_std": 10.955708295999079,
+        "lum_span": 133
+      },
+      {
+        "mean_lum": 167.28059413580246,
+        "nonblack_frac": 1.0,
+        "channel_std": 10.889542363327148,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      },
+      {
+        "mean_lum": 167.26583719135803,
+        "nonblack_frac": 1.0,
+        "channel_std": 11.11581506833413,
+        "lum_span": 134
+      }
+    ],
+    "gif": "test/results/artifacts/D1-side-by-side.gif",
+    "mp4": "test/results/artifacts/D1-side-by-side.mp4",
+    "artifacts": {
+      "png": [
+        "test/results/artifacts/D1-10000-08.png",
+        "test/results/artifacts/D1-1000000-08.png"
+      ],
+      "mp4": "test/results/artifacts/D1-side-by-side.mp4"
+    }
+  },
+  "laws": [
+    {
+      "id": "mean_lum_0",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.54133101851852,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_0",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_0",
+      "predicted": 10,
+      "observed": 12.788888848721491,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_0",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_1",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.50860918209875,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_1",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_1",
+      "predicted": 10,
+      "observed": 13.003256740253885,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_1",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_2",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.47445023148148,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_2",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_2",
+      "predicted": 10,
+      "observed": 13.181738058601512,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_2",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_3",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.4569425154321,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_3",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_3",
+      "predicted": 10,
+      "observed": 13.275496809178522,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_3",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_3",
+      "predicted": 8.0,
+      "observed": 7.999999999999674,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_3",
+      "predicted": [
+        0.6505908484446721,
+        1.9517725453340162
+      ],
+      "observed": 1.4852941176470589,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_4",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.4224749228395,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_4",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_4",
+      "predicted": 10,
+      "observed": 13.451937211361962,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_4",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_4",
+      "predicted": 8.0,
+      "observed": 7.999999999999674,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_4",
+      "predicted": [
+        0.6465192232739114,
+        1.9395576698217343
+      ],
+      "observed": 1.4411764705882353,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_5",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.39011381172838,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_5",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_5",
+      "predicted": 10,
+      "observed": 13.617961034546042,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_5",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_5",
+      "predicted": 8.0,
+      "observed": 7.999999999999618,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_5",
+      "predicted": [
+        0.6421897940687771,
+        1.9265693822063312
+      ],
+      "observed": 1.4411764705882353,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_6",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.36010609567901,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_6",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_6",
+      "predicted": 10,
+      "observed": 13.775653796397544,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_6",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_6",
+      "predicted": 8.0,
+      "observed": 8.00000000000023,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_6",
+      "predicted": [
+        0.6381966573267062,
+        1.9145899719801185
+      ],
+      "observed": 1.2878787878787878,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_7",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.39234375,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_7",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_7",
+      "predicted": 10,
+      "observed": 13.689841015467765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_7",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 132,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_7",
+      "predicted": 8.0,
+      "observed": 8.000000000000117,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_7",
+      "predicted": [
+        0.6339504189903722,
+        1.9018512569711166
+      ],
+      "observed": 1.3181818181818181,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_8",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.43542824074075,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_8",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_8",
+      "predicted": 10,
+      "observed": 13.372798736614072,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_8",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_8",
+      "predicted": 8.0,
+      "observed": 8.00000000000023,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_8",
+      "predicted": [
+        0.630033766214515,
+        1.890101298643545
+      ],
+      "observed": 1.3181818181818181,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_9",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.50803433641974,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_9",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_9",
+      "predicted": 10,
+      "observed": 11.86485613974462,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_9",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_10",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.49556327160494,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_10",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_10",
+      "predicted": 10,
+      "observed": 11.61085529110505,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_10",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_11",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.47466435185186,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_11",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_11",
+      "predicted": 10,
+      "observed": 11.568334300479805,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_11",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_12",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.45329282407408,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_12",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_12",
+      "predicted": 10,
+      "observed": 11.516029341515136,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_12",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_13",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.44276041666666,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_13",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_13",
+      "predicted": 10,
+      "observed": 11.472442504120988,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_13",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_14",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.42091049382717,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_14",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_14",
+      "predicted": 10,
+      "observed": 11.403974963159087,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_14",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_15",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.404268904321,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_15",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_15",
+      "predicted": 10,
+      "observed": 11.317332336369981,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_15",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_16",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.38442515432098,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_16",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_16",
+      "predicted": 10,
+      "observed": 11.241737742717488,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_16",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_17",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.36730516975308,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_17",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_17",
+      "predicted": 10,
+      "observed": 11.177375215982995,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_17",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_18",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.35723572530864,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_18",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_18",
+      "predicted": 10,
+      "observed": 11.127977589484615,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_18",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_19",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.34008294753087,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_19",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_19",
+      "predicted": 10,
+      "observed": 11.07001584716277,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_19",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_20",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.32217785493827,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_20",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_20",
+      "predicted": 10,
+      "observed": 11.006921500551115,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_20",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_21",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.30391782407406,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_21",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_21",
+      "predicted": 10,
+      "observed": 10.943822773904401,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_21",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_22",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.28846064814815,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_22",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_22",
+      "predicted": 10,
+      "observed": 10.88336305598406,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_22",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_23",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_23",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_23",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_23",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_24",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_24",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_24",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_24",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_25",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_25",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_25",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_25",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_26",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_26",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_26",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_26",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_27",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_27",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_27",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_27",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_28",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_28",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_28",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_28",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_29",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_29",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_29",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_29",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_30",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_30",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_30",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_30",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_31",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.27171682098765,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_31",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_31",
+      "predicted": 10,
+      "observed": 11.011852509173687,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_31",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_32",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.54133101851852,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_32",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_32",
+      "predicted": 10,
+      "observed": 12.788888848721491,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_32",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_33",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.50558834876543,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_33",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_33",
+      "predicted": 10,
+      "observed": 12.984765394412308,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_33",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_34",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.47146412037037,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_34",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_34",
+      "predicted": 10,
+      "observed": 13.162257209053655,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_34",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_35",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.4534201388889,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_35",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_35",
+      "predicted": 10,
+      "observed": 13.258810491506425,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_35",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_35",
+      "predicted": 0.8,
+      "observed": 0.800000000000245,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_35",
+      "predicted": 1,
+      "observed": 0.6764705882352942,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_36",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.42003086419754,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_36",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_36",
+      "predicted": 10,
+      "observed": 13.427752188605586,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_36",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_36",
+      "predicted": 0.8,
+      "observed": 0.8000000000001894,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_36",
+      "predicted": 1,
+      "observed": 0.6911764705882353,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_37",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.38688464506174,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_37",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_37",
+      "predicted": 10,
+      "observed": 13.59526321878358,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_37",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_37",
+      "predicted": 0.8,
+      "observed": 0.8000000000004115,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_37",
+      "predicted": 1,
+      "observed": 0.7352941176470589,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_38",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.35717592592593,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_38",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_38",
+      "predicted": 10,
+      "observed": 13.748832185226648,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_38",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_38",
+      "predicted": 0.8,
+      "observed": 0.7999999999996898,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_38",
+      "predicted": 1,
+      "observed": 0.6865671641791045,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_39",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.39123456790122,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_39",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_39",
+      "predicted": 10,
+      "observed": 13.660880374885563,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_39",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 132,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_39",
+      "predicted": 0.8,
+      "observed": 0.7999999999996898,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_39",
+      "predicted": 1,
+      "observed": 0.6363636363636364,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_40",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.43805169753085,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_40",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_40",
+      "predicted": 10,
+      "observed": 13.29756053830127,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_40",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lag_40",
+      "predicted": 0.8,
+      "observed": 0.7999999999999119,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_40",
+      "predicted": 1,
+      "observed": 0.7272727272727273,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_41",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.50796682098766,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_41",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_41",
+      "predicted": 10,
+      "observed": 11.76249043402719,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_41",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_42",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.48833333333334,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_42",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_42",
+      "predicted": 10,
+      "observed": 11.635479729906278,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_42",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_43",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.46614583333334,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_43",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_43",
+      "predicted": 10,
+      "observed": 11.605413200988947,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_43",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_44",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.44729938271604,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_44",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_44",
+      "predicted": 10,
+      "observed": 11.522797139860382,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_44",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_45",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.43663580246914,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_45",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_45",
+      "predicted": 10,
+      "observed": 11.485332245747784,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_45",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_46",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.41370177469136,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_46",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_46",
+      "predicted": 10,
+      "observed": 11.40852064466889,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_46",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_47",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.39829668209876,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_47",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_47",
+      "predicted": 10,
+      "observed": 11.329522975798724,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_47",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_48",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.37741898148147,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_48",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_48",
+      "predicted": 10,
+      "observed": 11.262934841050686,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_48",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_49",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.35989197530864,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_49",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_49",
+      "predicted": 10,
+      "observed": 11.19200637442179,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_49",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_50",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.34976080246915,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_50",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_50",
+      "predicted": 10,
+      "observed": 11.149551382766635,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_50",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_51",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.33297839506173,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_51",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_51",
+      "predicted": 10,
+      "observed": 11.084152608280434,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_51",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_52",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.31493441358026,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_52",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_52",
+      "predicted": 10,
+      "observed": 11.018759987798079,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_52",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_53",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.29643711419754,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_53",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_53",
+      "predicted": 10,
+      "observed": 10.955708295999079,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_53",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 133,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_54",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.28059413580246,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_54",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_54",
+      "predicted": 10,
+      "observed": 10.889542363327148,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_54",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_55",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_55",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_55",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_55",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_56",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_56",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_56",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_56",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_57",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_57",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_57",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_57",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_58",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_58",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_58",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_58",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_59",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_59",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_59",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_59",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_60",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_60",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_60",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_60",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_61",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_61",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_61",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_61",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_62",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_62",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_62",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_62",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_63",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 167.26583719135803,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_63",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_63",
+      "predicted": 10,
+      "observed": 11.11581506833413,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_63",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 134,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [
+      "test/results/artifacts/D1-10000-08.png",
+      "test/results/artifacts/D1-1000000-08.png"
+    ],
+    "mp4": "test/results/artifacts/D1-side-by-side.mp4",
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

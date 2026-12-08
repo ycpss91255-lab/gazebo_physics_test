@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/probe_velocity_semantics.py",
-  "git_sha": "b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7",
+  "git_sha": "62ed4d5610a61d5f4894637f467d36b28b7264ef",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T00:35:01.415581+00:00",
+  "timestamp_utc": "2026-12-08T01:03:58.045806+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -82,6 +82,7 @@
         "lag_m": 1.0,
         "predicted_slip_m": 0.063710499490316,
         "travel_history": {
+          "max_abs_supported_payload_travel_m": 0,
           "max_abs_payload_travel_with_full_footprint_m": 0,
           "plate_max_reported_speed_mps": 0,
           "trailing_edge_overhang": {
@@ -90,7 +91,10 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761174244e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": -6.970457781034313e-19,
+            "payload_vz_mps": 5.759220761174244e-06,
+            "payload_pitch_deg": 9.746885202269462e-18
           },
           "end": {
             "time_s": 3.0,
@@ -98,9 +102,13 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761174244e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": -6.970457781034313e-19,
+            "payload_vz_mps": 5.759220761174244e-06,
+            "payload_pitch_deg": 9.746885202269462e-18
           }
         },
+        "payload_supported_displacement_m": 0,
         "predicted_payload_travel_m": 0
       },
       {
@@ -114,6 +122,7 @@
         "lag_m": 3.5699135841532756,
         "predicted_slip_m": 0.8256880733944953,
         "travel_history": {
+          "max_abs_supported_payload_travel_m": 0.0010222411535370196,
           "max_abs_payload_travel_with_full_footprint_m": 0,
           "plate_max_reported_speed_mps": 0,
           "trailing_edge_overhang": {
@@ -122,7 +131,21 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761175979e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": 3.730537907781475e-19,
+            "payload_vz_mps": 5.759220761175979e-06,
+            "payload_pitch_deg": -1.5014671488023817e-17
+          },
+          "first_backward_velocity": {
+            "time_s": 1.569,
+            "plate_travel_m": 1.0242,
+            "payload_travel_m": -5.299049101294592e-05,
+            "payload_z_m": 0.7999811741590076,
+            "payload_speed_mps": 0.010418918766346527,
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": -0.010139185626736286,
+            "payload_vz_mps": -0.0023980790408808773,
+            "payload_pitch_deg": -0.030365188123824365
           },
           "first_below_top_support": {
             "time_s": 1.6340000000000001,
@@ -130,7 +153,10 @@
             "payload_travel_m": -0.0027034026314499684,
             "payload_z_m": 0.7896529592057209,
             "payload_speed_mps": 0.4296561570947411,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": -0.04944592582096907,
+            "payload_vz_mps": -0.4268014922058357,
+            "payload_pitch_deg": -3.216980059873765
           },
           "first_near_ground": {
             "time_s": 1.997,
@@ -138,7 +164,10 @@
             "payload_travel_m": 2.9578534491873582e-05,
             "payload_z_m": 0.10480295116622179,
             "payload_speed_mps": 1.0075380914326044,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": 0.49481334362518115,
+            "payload_vz_mps": -0.8776632387528395,
+            "payload_pitch_deg": -1.7963041772033335
           },
           "end": {
             "time_s": 3.0,
@@ -146,9 +175,13 @@
             "payload_travel_m": 0.030086415846724276,
             "payload_z_m": 0.09955479608652541,
             "payload_speed_mps": 0.0007101674918870644,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": -0.0005021274458426486,
+            "payload_vz_mps": 0.0005022010500434081,
+            "payload_pitch_deg": 0.2545099472472378
           }
         },
+        "payload_supported_displacement_m": 0,
         "predicted_payload_travel_m": 0
       },
       {
@@ -162,6 +195,7 @@
         "lag_m": 1.0,
         "predicted_slip_m": 0.0254841997961264,
         "travel_history": {
+          "max_abs_supported_payload_travel_m": 0,
           "max_abs_payload_travel_with_full_footprint_m": 0,
           "plate_max_reported_speed_mps": 0,
           "trailing_edge_overhang": {
@@ -170,7 +204,10 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761175979e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": 3.730537907781475e-19,
+            "payload_vz_mps": 5.759220761175979e-06,
+            "payload_pitch_deg": -1.5014671488023817e-17
           },
           "end": {
             "time_s": 3.0,
@@ -178,9 +215,13 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761175979e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": 3.730537907781475e-19,
+            "payload_vz_mps": 5.759220761175979e-06,
+            "payload_pitch_deg": -1.5014671488023817e-17
           }
         },
+        "payload_supported_displacement_m": 0,
         "predicted_payload_travel_m": 0
       },
       {
@@ -194,6 +235,7 @@
         "lag_m": 3.562902910219305,
         "predicted_slip_m": 0.3302752293577982,
         "travel_history": {
+          "max_abs_supported_payload_travel_m": 0.0016561391291520173,
           "max_abs_payload_travel_with_full_footprint_m": 0,
           "plate_max_reported_speed_mps": 0,
           "trailing_edge_overhang": {
@@ -202,7 +244,21 @@
             "payload_travel_m": 0.0,
             "payload_z_m": 0.7999994200272028,
             "payload_speed_mps": 5.759220761172509e-06,
-            "plate_reports_payload_contact": true
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": -7.451944739622349e-19,
+            "payload_vz_mps": 5.759220761172509e-06,
+            "payload_pitch_deg": -1.3988645459633627e-18
+          },
+          "first_backward_velocity": {
+            "time_s": 1.569,
+            "plate_travel_m": 1.0242,
+            "payload_travel_m": -5.299049101294593e-05,
+            "payload_z_m": 0.7999811741590076,
+            "payload_speed_mps": 0.010418918766346529,
+            "plate_reports_payload_contact": true,
+            "payload_vx_mps": -0.010139185626736288,
+            "payload_vz_mps": -0.002398079040880872,
+            "payload_pitch_deg": -0.030365188123824303
           },
           "first_below_top_support": {
             "time_s": 1.637,
@@ -210,7 +266,10 @@
             "payload_travel_m": -0.004560558603510526,
             "payload_z_m": 0.7899098038663839,
             "payload_speed_mps": 0.42584940344764827,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": -0.08801271134419719,
+            "payload_vz_mps": -0.4166551056432177,
+            "payload_pitch_deg": -2.9691282830640517
           },
           "first_near_ground": {
             "time_s": 2.008,
@@ -218,7 +277,10 @@
             "payload_travel_m": 0.004655108273578047,
             "payload_z_m": 0.10468862602363746,
             "payload_speed_mps": 1.1017039761040996,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": 0.8504657773574712,
+            "payload_vz_mps": -0.7003282177003398,
+            "payload_pitch_deg": -4.6289041417384365
           },
           "end": {
             "time_s": 3.0,
@@ -226,9 +288,13 @@
             "payload_travel_m": 0.03709708978069512,
             "payload_z_m": 0.09957454329267948,
             "payload_speed_mps": 0.0007679301751120901,
-            "plate_reports_payload_contact": false
+            "plate_reports_payload_contact": false,
+            "payload_vx_mps": 0.00029171801948119677,
+            "payload_vz_mps": 0.0007103642382311017,
+            "payload_pitch_deg": -0.219598829531946
           }
         },
+        "payload_supported_displacement_m": 0,
         "predicted_payload_travel_m": 0
       }
     ]
@@ -267,28 +333,32 @@
       "predicted": 0.05,
       "observed": 0.0,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.0
     },
     {
       "id": "teleport_mu_0.2_v_1.8",
       "predicted": 0.05,
-      "observed": 0.008357337735201188,
+      "observed": 0.0,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.008357337735201188
     },
     {
       "id": "teleport_mu_0.5_v_0.5",
       "predicted": 0.05,
       "observed": 0.0,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.0
     },
     {
       "id": "teleport_mu_0.5_v_1.8",
       "predicted": 0.05,
-      "observed": 0.0103047471613042,
+      "observed": 0.0,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.0103047471613042
     }
   ],
   "checks": [],
