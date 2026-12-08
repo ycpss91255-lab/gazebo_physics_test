@@ -17,17 +17,21 @@ mkdir -p "$output"
 if [[ "$mode" == d1 ]]; then
   chmod a+rwx "$output"
   probe=${PHYSICS_PROBE_BUILD:-$PWD/build}
-  docker run --rm --label owner=gazebo-physics-r2 \
+  docker_args=()
+  if [[ -n ${PHYSICS_DOCKER_USER:-} ]]; then
+    docker_args+=(--user "$PHYSICS_DOCKER_USER")
+  fi
+  if [[ -n ${PHYSICS_FFMPEG:-} ]]; then
+    docker_args+=(-v "$(realpath "$PHYSICS_FFMPEG"):/physics-ffmpeg:ro" -e PHYSICS_FFMPEG=/physics-ffmpeg)
+  fi
+  docker run --rm --label owner=gazebo-physics-r3 "${docker_args[@]}" \
     -e "PHYSICS_IMAGE=$sim_image" -v "$PWD:/work" -v "$probe:/probe:ro" -w /work --entrypoint bash "$sim_image" -ec '
       source /opt/ros/jazzy/setup.bash
       umask 000
       PHYSICS_PROBE_BUILD=/probe LIBGL_ALWAYS_SOFTWARE=1 python3 src/script/exp_l25_dynamic_interaction.py \
         --mode viz --out .demo-artifacts/d1.json
     '
-  docker run --rm --label owner=gazebo-physics-r2 \
-    -v "$PWD:/work" -w /work --entrypoint ffmpeg "$encoder" \
-    -hide_banner -loglevel error -y -i test/results/artifacts/D1-side-by-side.gif \
-    -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$output/demo.mp4"
+  cp test/results/artifacts/D1-side-by-side.mp4 "$output/demo.mp4"
   test "$(stat -c %s "$output/demo.mp4")" -lt 9500000
   exit
 fi

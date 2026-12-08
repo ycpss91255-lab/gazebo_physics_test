@@ -29,8 +29,8 @@ def test_report_keeps_peer_sha_and_missing_peer_items(tmp_path):
 
     report = render(tmp_path, "12345678")
     assert "12345678" in report
-    assert "| Isaac | Gazebo | MuJoCo | Agreement |" in report
-    assert "N/A (no recording)" in report
+    assert "| Item | Isaac law | Gazebo law | MuJoCo law | Behavioral agreement with Isaac |" in report
+    assert "N/A (three-engine evidence incomplete)" in report
 
 
 def test_camera_projects_target_to_center():
