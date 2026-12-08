@@ -88,7 +88,7 @@ def push_points(samples, commands, points, k, dt, start):
     return results
 
 
-def carry_points(samples, commands, points, k, dt, isaac_matched):
+def carry_points(samples, commands, points, k, dt, isaac_matched, *, subdivide_reference=False):
     results = []
     baseline = round(WARMUP/dt)-1 if isaac_matched else 0
     settle = round((WARMUP+5)/dt)
@@ -105,7 +105,12 @@ def carry_points(samples, commands, points, k, dt, isaac_matched):
             _, velocity = triangular(time)
             acceleration = ACCELERATION if 0 < time < 2.5 else -ACCELERATION if 2.5 <= time < 5 else 0
             targets.append((2 * acceleration + (2 * math.sqrt(k) * velocity if lane == "noFF" else 0)) / k)
-        reference = laws.ode_response(targets, 2, k, 2 * math.sqrt(k), dt) if dt * math.sqrt(k) < 10 else []
+        subdivisions = max(1, math.ceil(dt * math.sqrt(k) / 10)) if subdivide_reference else 1
+        reference_dt = dt / subdivisions
+        reference = []
+        if subdivide_reference or reference_dt * math.sqrt(k) < 10:
+            held_targets = (force for force in targets for _ in range(subdivisions))
+            reference = laws.ode_response(held_targets, 2, k, 2 * math.sqrt(k), reference_dt)
         peak = max((1000 * abs(error) for error in reference), default=None)
         peak_index = max(range(len(errors)), key=errors.__getitem__)
         start, end = round(1.75 / dt), round(3 / dt)

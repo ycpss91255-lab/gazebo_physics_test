@@ -21,7 +21,8 @@ def run_case(stiffness):
     samples = world.run()
     commands = [target(command, interaction.command_time(step, world.dt, True))
                 for step, _, _ in samples]
-    return interaction.carry_points(samples, commands, lanes, stiffness, world.dt, True)[0]
+    return interaction.carry_points(samples, commands, lanes, stiffness, world.dt, True,
+                                    subdivide_reference=True)[0]
 
 
 def measure():

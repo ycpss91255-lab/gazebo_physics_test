@@ -20,3 +20,13 @@ def test_replay_matches_archived_fine_timestep_protocol():
         assert joint["mode"] == "spring_target"
         assert joint["feed_forward"] == REFERENCE["feedforward"]
         assert joint["d"] == point["damping_critical"]
+
+
+def test_highest_stiffness_has_finite_tracking_prediction():
+    stiffness = REFERENCE["stiffness_sweep"][-1]
+    world, _, lanes = build_case(stiffness)
+    body = (0, 0, .8)
+    samples = [(step, [(0,)], [body, body]) for step in range(1, world.steps + 1)]
+    points = interaction.carry_points(samples, [0] * world.steps, lanes, stiffness, world.dt, True,
+                                      subdivide_reference=True)
+    assert 0 < points[0]["carrier"]["err_ref_max_mm"] < .001
