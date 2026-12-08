@@ -12,7 +12,9 @@ def case_label(point, index):
         recipe = point.get("recipe", "velocity")
         return f"μ={point['mu']:g}, v={point['commanded_velocity_mps']:.9g}, {recipe}"
     if "damping_factor" in point:
-        return f"damping={point['damping_factor']:g}×"
+        damping = f"damping={point['damping_factor']:g}×"
+        stiffness = point.get("stiffness_N_per_m", point.get("stiffness"))
+        return f"{damping}, k={stiffness:g}" if stiffness is not None else damping
     if "drive_lane" in point:
         lane = point.get("reference_drive_lane", point["drive_lane"])
         return f"k={point['stiffness']:g}, {lane}"
@@ -81,6 +83,10 @@ def normalize(result, diagnostics=None):
         return {}
     data = deepcopy(result["measurements"])
     engine, item = result["engine"], result["item"]
+    if item == "A-212" and "damping_control" in data:
+        control = data["damping_control"]
+        for case in control.get("points", ()):
+            case.setdefault("stiffness_N_per_m", control["fixed_stiffness"])
     if item == "A-189" and engine == "isaac":
         for point in data["cases"]:
             for key in ("stored_K", "stored_D"):
