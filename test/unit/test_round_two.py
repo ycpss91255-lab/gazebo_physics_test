@@ -31,3 +31,28 @@ def test_report_keeps_peer_sha_and_missing_peer_items(tmp_path):
     assert "12345678" in report
     assert "| Isaac | Gazebo | MuJoCo | Agreement |" in report
     assert "N/A (no recording)" in report
+
+
+def test_camera_projects_target_to_center():
+    from common.visual import project
+
+    eye = (5.5, -5.5, 3.6)
+    target = (.25, 0, .55)
+    assert project(target, eye, target, 1.2864, 1280, 720) == pytest.approx((0, 0), abs=1e-14)
+
+
+def test_attachment_and_finite_drive_laws_reject_bad_measurements():
+    from common import laws
+
+    assert laws.spring_give(100, 1e4) == pytest.approx(.0981)
+    assert laws.ramp_lag_mm(.4, 1, 1e4) == pytest.approx(8)
+    assert laws.push_backoff_mm(.5, 1, 0, .4, 1e4) == pytest.approx(.4905)
+    assert not laws.frame_checks(dict(mean_lum=0, nonblack_frac=0, channel_std=0, lum_span=0))[0]["pass"]
+
+
+def test_model_a_path_preserves_heading_and_hold():
+    from common.modela import path
+
+    assert path(8) == pytest.approx((2.5, 0, 0))
+    assert path(28) == pytest.approx((5.964101615, 2, 1.047197551))
+    assert path(40) == path(28)
