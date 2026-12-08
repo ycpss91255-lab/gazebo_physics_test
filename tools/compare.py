@@ -231,6 +231,41 @@ def peer_matched_tables(directory, peer):
          "--peer", str(directory)], cwd=peer.parents[1], text=True))
 
 
+def push_teleport_report(evidence):
+    if evidence is None:
+        return [], None
+    trials = evidence["trials"]
+    reference = evidence["isaac_displacement_m"]
+    lines = [
+        "### B-220 pose-only teleport attempts", "",
+        f"Isaac's reference displacement is {reference:.6f} m. Both carriers receive only pose commands.",
+        "The non-static carrier has a mass of 10⁶ kg. Cube travel is measured from its settled position.",
+        "[Gazebo measurements](../test/results/B-220-teleport.json)", "",
+        "| Configuration | Step (ms) | Static carrier: cube travel (m) | Non-static carrier: cube travel (m) |",
+        "|---|---:|---:|---:|",
+    ]
+    matches = []
+    for trial in trials:
+        static, dynamic = trial["lanes"]
+        dt = trial["dt_s"]
+        lines.append(f"| {trial['configuration']} | {dt * 1000:.6g} | "
+                     f"{static['cube_displacement_m']:.6g} | {dynamic['cube_displacement_m']:.6g} |")
+        matches.extend((trial, lane) for lane in trial["lanes"] if lane["within_5_percent"])
+    lines.append("")
+    if not matches:
+        return lines, None
+    trial, lane = min(matches, key=lambda match: abs(match[1]["relative_displacement_error"]))
+    name = "Bullet Featherstone" if trial["configuration"].startswith("bullet-featherstone") else "DART"
+    agreement = (f"Gazebo {name} {lane['carrier']} pose teleport matches Isaac displacement "
+                 f"within 5% at {trial['dt_s'] * 1000:.6g} ms.")
+    if any(entry["configuration"].endswith("-60hz") for entry in trials) and not any(
+        entry["configuration"].endswith("-60hz") for entry, _ in matches
+    ):
+        agreement += " The 60 Hz trials do not agree."
+    lines.extend([agreement, ""])
+    return lines, agreement
+
+
 def render(peer=None, peer_sha=None):
     directory = ROOT / "test/results"
     engines = ("Isaac", "Gazebo", "MuJoCo")
@@ -294,6 +329,7 @@ def render(peer=None, peer_sha=None):
             lines.extend(teleport_investigation(gazebo))
         if item in NOTES:
             lines.extend([NOTES[item], ""])
+        agreement = laws.agreement_with_isaac(item, bool(gazebo), bool(mujoco))
         if item == "B-220":
             lines.extend([PUSH_INVESTIGATION, ""])
             if gazebo and "nonstatic_teleport" in gazebo["measurements"]:
@@ -305,11 +341,15 @@ def render(peer=None, peer_sha=None):
                              lane["normal_contact_impulse_Ns"], lane["max_geometric_overlap_m"])
                     lines.append("| " + " | ".join(map(format_value, cells)) + " |")
                 lines.append("")
+            attempts = directory / "B-220-teleport.json"
+            evidence = json.loads(attempts.read_text()) if attempts.is_file() else None
+            extra_rows, measured_agreement = push_teleport_report(evidence)
+            lines.extend(extra_rows)
+            agreement = measured_agreement or agreement
         if matched_tables is None:
             lines.extend(matched_rows(item, directory, peer, isaac))
         else:
             lines.extend(matched_tables.get(item, []))
-        agreement = laws.agreement_with_isaac(item, bool(gazebo), bool(mujoco))
         rollup.append("| " + " | ".join([item, *statuses, agreement]) + " |")
     return "\n".join([*lines, "## Roll-up", "", laws.ROLLUP_HEADER,
                       "|---|---|---|---|---|", *rollup, ""])

@@ -103,6 +103,44 @@ in_gazebo python3 src/script/exp_l2_push_dynamic.py --out test/results/B-220.jso
 
 G2 tracks within the ECM readback floor, moves the cube 1.216 m and peaks at 0.400 m/s. Its paired 0.2 s⁻¹ damping run travels 1.216 m. The G1 servo's contact tracking error is 0.202 mm, with catch-up velocity after contact. Static-model teleport and the single non-static pose overwrite with zero commanded velocity both move the cube about 3 µm. Both teleport controls record 1,001 contact samples and up to 0.100 m of x-interval overlap. The integrated magnitude of the contact-normal wrench is approximately 4.91 N·s in both, compared with 15.12 N·s for the undamped G2 push. That unsigned integral measures contact activity. Cube displacement supplies the direct response evidence. Isaac and MuJoCo teleport move the cube about 1.19 and 1.21 m in their law/reference lanes. [Result](../../test/results/B-220.json)
 
+### Pose-only engine and timestep attempts
+
+```bash
+export PHYSICS_IMAGE=physics-codex-679669/gazebo:941f33fc7cb2
+in_gazebo env PYTHONPATH=src/script python3 -m common.b220_teleport \
+  --out test/results/B-220-teleport.json
+```
+
+Harmonic in this image ships Bullet Featherstone 7.6.0 and selects it with
+`--physics-engine gz-physics-bullet-featherstone-plugin`. The CLI rejects
+`--engine-plugin`. Each configuration measures a static plate and a gravity-disabled
+10⁶ kg free plate in separate lanes of the same world. Both receive only `WorldPoseCmd`.
+The cube has 0.2 s⁻¹ linear damping. Displacement is measured over the five-second push
+from the settled baseline at one second. At 60 Hz the 2 m sweep advances 6.667 mm
+per tick. The 240 Hz run inserts three evenly spaced positions between those ticks,
+and the 1 ms and 0.25 ms runs use the same continuous 0.4 m/s schedule.
+
+Static Bullet Featherstone at 1 ms is the Gazebo pose-only displacement result.
+It travels 1.180403 m, 1.08% below Isaac's 1.193331 m. The static plate's reported
+speed is zero, its maximum position error is 61 nm, and the cube reaches 0.400007 m/s
+and finishes at 0.150000 m in height. The 60 Hz static Bullet Featherstone run travels
+0.090317 m. The dynamic 1 ms Bullet Featherstone plate reaches 58.8 m/s during
+contact and moves the cube 1.679249 m despite receiving only pose commands.
+
+The DART trials configure the FCL, Bullet, ODE, and DART collision detectors and
+Dantzig or PGS solvers. The surface trials request `soft_cfm=0` and `soft_erp=0.8`
+under both `contact/ode` and `contact/bullet`, plus `max_vel=10` and `min_depth=0`
+under `contact/ode`. DART's collision construction reads the friction settings
+but does not read these surface contact fields. The ODE/Dantzig surface trial
+reproduces the default 1 ms DART displacements. Bullet/PGS gives the largest DART
+displacement at 0.924 mm. [DART integration source](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc#L890)
+
+The displacement comparison uses the pinned Isaac reference JSON. Its `drive_api`
+field describes a kinematic target. The Gazebo trial tests the pose-only recipe
+directly and shares the Isaac geometry, sweep and reference displacement. The
+[attempt measurements](../../test/results/B-220-teleport.json) give both displacements
+for all ten configurations.
+
 ## C-221
 
 ```bash
