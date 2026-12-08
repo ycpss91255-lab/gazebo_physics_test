@@ -8,11 +8,13 @@ ZS = tuple(round(.13 - i * .01, 3) for i in range(13))
 RAY_X = -1.5
 RAY_LENGTH = 3.5
 OPEN_X = -.405
+TIME_STEP = 1 / 60
+STEPS = 3
 
 
 class Survey(World):
     def __init__(self, model, mesh_directory):
-        super().__init__(1 / 60, 3 / 60)
+        super().__init__(TIME_STEP, STEPS * TIME_STEP)
         for uri in model.findall(".//mesh/uri"):
             if not uri.text.startswith("file:"):
                 uri.text = (mesh_directory / uri.text).resolve().as_uri()

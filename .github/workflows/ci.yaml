@@ -44,6 +44,9 @@ jobs:
       - name: Report the model-dependent pallet experiment skip
         run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_pallet_entry_map.py --out "${{ runner.temp }}/pallet-entry-map.json"
 
+      - name: Report the model-dependent URDF mesh collision skip
+        run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_urdf_mesh_collision.py --out "${{ runner.temp }}/urdf-mesh-collision.json"
+
       - name: Report the vendor fixture run as skipped without local models
         run: python src/script/exp_vendor_collision.py --out "$RUNNER_TEMP/vendor-collision-inventory.json"
         env:
