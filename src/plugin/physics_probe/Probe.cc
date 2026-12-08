@@ -214,7 +214,9 @@ class Probe final : public System, public ISystemConfigure,
           ? joint.target.Rate(commandTime) : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
                           joint.damping * (targetVelocity - velocity) + joint.load;
-        if (joint.mode == "spring_target") {
+        if (joint.mode == "impulse") {
+          joint.requested = info.iterations == 1 ? joint.load : 0;
+        } else if (joint.mode == "spring_target") {
           // The native spring and damper supply all state feedback inside DART.
           joint.requested = joint.stiffness * (joint.target.At(commandTime) - joint.springReference) +
                             joint.damping * targetVelocity + joint.load;

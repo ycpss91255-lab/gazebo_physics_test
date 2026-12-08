@@ -47,6 +47,13 @@ jobs:
       - name: Report the model-dependent URDF mesh collision skip
         run: ISAAC_TEST_MODELS="${{ runner.temp }}/isaac_test_models" python src/script/exp_urdf_mesh_collision.py --out "${{ runner.temp }}/urdf-mesh-collision.json"
 
+      - name: Report the model-dependent pallet insertion skip
+        shell: bash
+        run: |
+          export ISAAC_TEST_MODELS="$(mktemp -d)"
+          python src/script/exp_pallet_insertion.py --out "$RUNNER_TEMP/pallet-insertion.json" \
+            | grep -Fx 'pallet-insertion: needs local models (converted/pallet-insertion)'
+
       - name: Report the vendor fixture run as skipped without local models
         run: python src/script/exp_vendor_collision.py --out "$RUNNER_TEMP/vendor-collision-inventory.json"
         env:
