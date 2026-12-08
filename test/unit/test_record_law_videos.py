@@ -1,10 +1,11 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
 
-from record_law_videos import ITEMS, playback_frames, sample_for_stamp, selected_shots
+from record_law_videos import ITEMS, interaction_case, playback_frames, sample_for_stamp, selected_shots
 
 
 class RecorderTest(unittest.TestCase):
@@ -18,6 +19,16 @@ class RecorderTest(unittest.TestCase):
         shots = selected_shots("C-221", {})
         self.assertEqual([shot.aim[1] for shot, _ in shots], [3, 27])
         self.assertEqual([shot.metrics[0][1][1] for shot, _ in shots], ["1", "9"])
+
+    def test_interaction_runs_only_recorded_gain_and_preserves_control(self):
+        with patch("record_law_videos.interaction.setup") as setup, \
+             patch("record_law_videos.interaction.push_points") as grade:
+            world = setup.return_value = (unittest.mock.Mock(dt=.001), {"offset": 0}, ["cases"])
+            world[0].run.return_value = [(1, [], [])]
+            grade.return_value = [{"contact_backoff_mm": .49}]
+            self.assertEqual(interaction_case("push"), {"points": [{"contact_backoff_mm": .49}]})
+            setup.assert_called_once_with(10000, "push", lanes=("noFF",))
+            grade.assert_called_once_with(world[0].run.return_value, [0], ["cases"], 10000, .001, 1)
 
     def test_camera_stamp_selects_post_step_sample(self):
         rows = [(i, [], []) for i in range(1, 5)]
