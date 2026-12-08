@@ -300,7 +300,7 @@ def footage(item, shots, temp, movie):
 def visual_footage(item, reference, temporary, movie):
     if item == "D1-viz":
         with patch.object(visual, "artifact_directory", return_value=temporary), \
-             patch.object(visual, "relative", side_effect=lambda path: path.name):
+             patch.object(visual, "relative", side_effect=str):
             _, record, _, _ = visual.viz()
         actual = [row["gap_px"] for row in record["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
         expected = [row["gap_px"] for row in reference["frames"] if row["k"] == 1e4 and row["steady"] and row["in_contact"]]
@@ -322,7 +322,7 @@ def visual_footage(item, reference, temporary, movie):
     from PIL import Image, ImageDraw, ImageFont
 
     with patch.object(visual, "artifact_directory", return_value=temporary), \
-         patch.object(visual, "relative", side_effect=lambda path: path.name):
+         patch.object(visual, "relative", side_effect=str):
         _, record, _, _ = visual.visual_metric()
     caption, comparison = result_hud((metric("Scene boxes", "inventory.cubes", ""),
                                       metric("Camera", "inventory.cameras", ""),
