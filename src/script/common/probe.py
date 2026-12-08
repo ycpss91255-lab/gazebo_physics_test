@@ -67,6 +67,7 @@ class World:
         self.camera_output = None
         self.inventory_path = None
         self.sim_options = ()
+        self.partition = None
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
         self.models.append(f'<model name="{name}"><static>{str(static).lower()}</static>'
@@ -122,7 +123,7 @@ class World:
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
-            env = dict(os.environ, GZ_PARTITION=f"physics-r1-{uuid4().hex}",
+            env = dict(os.environ, GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
                        GZ_SIM_SYSTEM_PLUGIN_PATH=os.environ.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps), *self.sim_options]
             if headless_rendering:
