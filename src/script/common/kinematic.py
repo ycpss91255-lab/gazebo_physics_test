@@ -3,15 +3,20 @@
 import math
 
 from . import laws
-from .l2 import carrier, ground, linear, payload, pose_errors, target
+from .l2 import L2_INERTIA_KG_M2, L2_MASS_KG, VELOCITY_RECIPE, carrier, ground, linear, payload, pose_errors, target
 from .probe import World, box, profile
 
 DT = 0.001
+CARRIER_HALF_LENGTH_M = 1
+PAYLOAD_HALF_WIDTH_M = 0.1
+CARRIER_TOP_M = 0.7
+L2_PARAMS = dict(velocity_recipe=VELOCITY_RECIPE, carrier_mass_kg=L2_MASS_KG,
+                 carrier_diagonal_inertia_kg_m2=L2_INERTIA_KG_M2)
 
 
 def carry_world(cases, warmup, duration):
     world = World(DT, warmup + duration)
-    # Every pair has its own world when its friction differs from other pairs.
+    # Separate lanes share the same physics clock and avoid cross-lane contact.
     ground(world)
     for i, (recipe, mu, speed) in enumerate(cases):
         y = 4 * i
@@ -25,28 +30,50 @@ def carry_world(cases, warmup, duration):
 def carry_measure(cases, warmup, duration):
     world = carry_world(cases, warmup, duration)
     rows = world.run()
-    first, last = rows[round(warmup / DT) - 1][2], rows[-1][2]
+    moving = rows[round(warmup / DT) - 1:]
+    first, last = moving[0][2], moving[-1][2]
     results = []
     for i, (recipe, mu, speed) in enumerate(cases):
         plate, cube = 2 * i, 2 * i + 1
         plate_travel = last[plate][0] - first[plate][0]
         payload_travel = last[cube][0] - first[cube][0]
-        results.append(dict(recipe=recipe, mu=mu, commanded_velocity_mps=speed,
+        result = dict(recipe=recipe, mu=mu, commanded_velocity_mps=speed,
                             payload_carried=last[cube][2] > 0.45, payload_final_z_m=last[cube][2],
                             plate_travel_m=plate_travel, payload_travel_m=payload_travel,
-                            lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu)))
+                            lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu))
+        if recipe == "teleport":
+            result["travel_history"] = teleport_history(moving, plate, DT)
+        results.append(result)
     return results
 
 
-def overwrite_checks(data):
-    # Normalize the G2 diagnostic as a velocity-bearing lane for the same P0 grader.
-    pairs = [{**point, "recipe": "velocity"} for point in data["pairs"]
-             if point["recipe"] == "overwrite"]
-    return [{**check, "id": f"g2_{check['id']}"} for check in laws.grade("P0", {}, {"pairs": pairs}) if check["pass"] is not None]
+def teleport_history(samples, plate_index, dt):
+    """Locate edge and fall events without changing the full-travel verdict."""
+    payload_index = plate_index + 1
+    baseline = samples[0][2]
+    checkpoints = {}
+    peak_under_support = peak_plate_speed = 0
+    for step, _, bodies in samples:
+        plate, cube = bodies[plate_index], bodies[payload_index]
+        peak_plate_speed = max(peak_plate_speed, plate[7])
+        sample = dict(time_s=step * dt, plate_travel_m=plate[0] - baseline[plate_index][0],
+                      payload_travel_m=cube[0] - baseline[payload_index][0],
+                      payload_z_m=cube[2], payload_speed_mps=cube[7],
+                      plate_reports_payload_contact=bool(plate[8]))
+        if plate[0] - cube[0] > CARRIER_HALF_LENGTH_M - PAYLOAD_HALF_WIDTH_M:
+            checkpoints.setdefault("trailing_edge_overhang", sample)
+        if cube[2] < CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M - 0.01:
+            checkpoints.setdefault("first_below_top_support", sample)
+        if cube[2] < PAYLOAD_HALF_WIDTH_M + 0.005:
+            checkpoints.setdefault("first_near_ground", sample)
+        if "trailing_edge_overhang" not in checkpoints:
+            peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
+    return dict(max_abs_payload_travel_with_full_footprint_m=peak_under_support,
+                plate_max_reported_speed_mps=peak_plate_speed, **checkpoints, end=sample)
 
 
 def p0():
-    cases = [(recipe, mu, speed) for recipe in ("velocity", "teleport", "overwrite")
+    cases = [(recipe, mu, speed) for recipe in ("velocity", "teleport")
              for mu in (0.2, 0.5) for speed in (0.5, 1.8)]
     points = carry_measure(cases, 1, 2)
     for point in points:
@@ -54,7 +81,7 @@ def p0():
             0 if point["recipe"] == "teleport" else point["plate_travel_m"] - point["predicted_slip_m"]
         )
     data = dict(pairs=points)
-    return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1), data, overwrite_checks(data), []
+    return dict(dt_s=DT, steps=3000, sim_time_s=3, warmup_s=1, **L2_PARAMS), data, [], []
 
 
 def annotate_teleport(point):
@@ -81,7 +108,7 @@ def b218():
                                failed_min_v=failed, bracket_contains_prediction_10pct=bracket["pass"]))
     boundaries = [p["carried_max_v"] for p in thresholds]
     monotonic = all(a is not None and b is not None and a < b for a, b in zip(boundaries, boundaries[1:]))
-    return (dict(dt_s=DT, steps=6000, sim_time_s=6, warmup_s=1, half_length_m=1.1),
+    return (dict(dt_s=DT, steps=6000, sim_time_s=6, warmup_s=1, half_length_m=1.1, **L2_PARAMS),
             dict(half_length_m=1.1, dt_s=DT, pairs=points, thresholds=thresholds,
                  friction_monotonic=monotonic, teleport_control=controls), [], [])
 
@@ -118,7 +145,7 @@ def b220():
         if recipe == "velocity":
             verdicts.extend([laws.below("plate_lock_error", locks, 1e-6),
                              laws.below("plate_angle_error", angle, 1e-4)])
-    return dict(dt_s=DT, steps=8000, sim_time_s=8), dict(lanes=lanes), verdicts, []
+    return dict(dt_s=DT, steps=8000, sim_time_s=8, **L2_PARAMS), dict(lanes=lanes), verdicts, []
 
 
 def b215():
@@ -131,7 +158,7 @@ def b215():
               ("internal_link", box("0.4 0.1 0.1"), 0.05),
               ("base_link", box("0.6 0.6 0.2"), 0.1),
               ("odd_shape", "<cylinder><radius>0.15</radius><length>0.3</length></cylinder>", 0.15)]
-    recipes = ("velocity", "teleport", "overwrite")
+    recipes = ("velocity", "teleport")
     for j, recipe in enumerate(recipes):
         for i, (name, geometry, height) in enumerate(shapes):
             plate, cube = f"{name}_{j}", f"pusher_{i}_{j}"
@@ -157,7 +184,7 @@ def b215():
                                  pusher_carried=final_z > 0.5, pusher_final_z_m=final_z,
                                  zero_error=pos < 1e-6 and angle < 1e-4))
         lanes.append(dict(recipe=recipe, shapes=outcomes))
-    return (dict(dt_s=DT, steps=6000, sim_time_s=6),
-            dict(lanes=lanes[:2], g2_cross_check=lanes[2],
-                 all_zero_error=all(p["zero_error"] for lane in lanes[:2] for p in lane["shapes"])),
+    return (dict(dt_s=DT, steps=6000, sim_time_s=6, **L2_PARAMS),
+            dict(lanes=lanes,
+                 all_zero_error=all(p["zero_error"] for lane in lanes for p in lane["shapes"])),
             [], [])

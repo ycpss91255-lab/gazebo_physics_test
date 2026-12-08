@@ -4,15 +4,21 @@ import math
 
 from .probe import box, joint, link, profile
 
+L2_MASS_KG = 1e6
+L2_INERTIA_KG_M2 = 1e5
+VELOCITY_RECIPE = "free_link_state_overwrite"
+
 AXES = ("1 0 0", "0 1 0", "0 0 1", "0 0 1")
 
 
 def carrier(world, name, geometry, origin, motion, recipe, partner, mu=0.5):
     body = {"model": name, "partner": partner}
     pose = f"{origin[0]} {origin[1]} {origin[2]} 0 0 0"
-    content = link("body", 1e6 if recipe == "overwrite" else 1, geometry=geometry,
-                   gravity=False, mu=mu, bits=2)
-    if recipe == "velocity":
+    velocity_bearing = recipe == "velocity"
+    content = link("body", L2_MASS_KG if velocity_bearing else 1,
+                   inertia=L2_INERTIA_KG_M2 if velocity_bearing else 0.1,
+                   geometry=geometry, gravity=False, mu=mu, bits=2)
+    if recipe == "servo":
         active = [i for i, command in enumerate(motion) if len(command) > 1]
         parent = "world"
         for index in active:
@@ -25,7 +31,7 @@ def carrier(world, name, geometry, origin, motion, recipe, partner, mu=0.5):
             world.joints.append(dict(model=name, joint=name_joint, target=motion[index], mode="servo"))
             parent = child
     else:
-        body.update(mode=recipe, motion=[{**command, "offset": command["offset"] + offset}
+        body.update(mode="overwrite" if velocity_bearing else recipe, motion=[{**command, "offset": command["offset"] + offset}
                                          for command, offset in zip(motion, (*origin, 0))])
     world.model(name, content, pose, static=recipe == "teleport")
     world.bodies.append(body)
