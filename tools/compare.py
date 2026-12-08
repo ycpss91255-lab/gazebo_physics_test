@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.isaac_adapter import FILES, ROOT, adapt
 from common.schema import passes
 from tools.matched import normalize
+from common.cli import DRIVE_ITEMS
+from common.probe import MATCHED_DRIVES
 from common import laws
 from common.schema import validate
 
@@ -209,17 +211,36 @@ def deviation(observed, reference):
 def matched_rows(item, directory, peer, isaac):
     if isaac is None:
         return []
-    gazebo = recording(directory / "isaac-matched", item)
+    matched = directory / "isaac-matched"
+    legacy = recording(matched, item)
+    native, explicit = [recording(matched / mode, item) for mode in MATCHED_DRIVES]
     mujoco = recording(peer / "isaac-matched", item) if peer else None
-    if gazebo is None and mujoco is None:
+    variants = item in DRIVE_ITEMS and (native is not None or explicit is not None)
+    labels = ["Gazebo native spring", "Gazebo explicit PD"] if variants else ["Gazebo"]
+    records = [native, explicit] if variants else [legacy]
+    labels.append("MuJoCo")
+    records.append(mujoco)
+    if not any(records):
         return []
-    references, gz_values, mj_values = map(normalize, (isaac, gazebo, mujoco))
+    references = normalize(isaac)
+    readings_by_engine = [normalize(result) for result in records]
     lines = ["<details>", f"<summary>Isaac-matched numeric deviations for {item}</summary>", "",
              f"Isaac dt = {format_value(isaac['params'].get('dt_s'))} s. "
              "Relative deviation is (engine − Isaac) / |Isaac|. An exact zero reference uses absolute delta.",
-             "", "| Quantity | Isaac | Gazebo (deviation) | MuJoCo (deviation) |", "|---|---|---|---|"]
+             ""]
+    for label, result in zip(labels, records):
+        if result and (failure := result["measurements"].get("solver_failure")):
+            lines.append(f"{label} diverged. {failure}.")
+    if variants:
+        lines.append("Gazebo native spring uses the DART passive spring/damper with a target-only force offset. "
+                     "Gazebo explicit PD evaluates the full force from the prior state.")
+        if item == "A-219":
+            lines.append("The held spring values compare equilibrium droop. The passive drive does not test effort caps.")
+        lines.append("")
+    lines.append("| Quantity | Isaac | " + " | ".join(f"{label} (deviation)" for label in labels) + " |")
+    lines.append("|" + "---|" * (2 + len(labels)))
     for key, val in references.items():
-        observed_values = [group.get(key) for group in (gz_values, mj_values)]
+        observed_values = [group.get(key) for group in readings_by_engine]
         if all(value is None for value in observed_values):
             continue
         readings = ["—" if value is None else f"{format_value(value)} ({deviation(value, val)})"
