@@ -1,6 +1,7 @@
 """Primitive Model A chassis driving through a field of loose bodies."""
 import math
 from statistics import mean
+from xml.etree import ElementTree as ET
 
 from .l2 import ground, pose_errors
 from .probe import World, box, joint, link, profile, readback_m
@@ -59,10 +60,15 @@ def pallet():
     return content.replace("</link>", "".join(shapes) + "</link>")
 
 
-def measure(isaac_matched=False):
+def build_world(isaac_matched=False, asset=None):
     dt = 1/60 if isaac_matched else .001
     world = World(dt, 42)
-    ground(world)
+    converted = {}
+    if asset is None:
+        ground(world)
+    else:
+        converted = {model.attrib["name"]: model for model in ET.parse(asset).findall("world/model")}
+        world.models.append(ET.tostring(converted["ground"], encoding="unicode"))
     targets = [path(step * dt - 2) for step in range(world.steps + 1)]
     content = link("body", 1e7, inertia=1e6, gravity=False)
     parent = "world"
@@ -74,17 +80,33 @@ def measure(isaac_matched=False):
         world.joints.append(dict(model="forklift", joint=name, mode="servo",
                                  target=profile(0, period=dt, samples=[item[index] for item in targets])))
         parent = child
-    for name, origin, dimensions in PARTS:
-        content += link(name, 1, geometry=size(dimensions), pose=pose(origin), gravity=False, bits=2)
-        content += joint(f"{name}_mount", "body", name, kind="fixed")
+    if asset is None:
+        parts = [(name, link(name, 1, geometry=size(dimensions), pose=pose(origin), gravity=False, bits=2))
+                 for name, origin, dimensions in PARTS]
+    else:
+        parts = [(part.attrib["name"], ET.tostring(part, encoding="unicode"))
+                 for part in converted["forklift"].findall("link")]
+    for name, shape in parts:
+        content += shape + joint(f"{name}_mount", "body", name, kind="fixed")
     world.model("forklift", content)
     world.bodies.append(dict(model="forklift"))
     for name, role, origin, dimensions, mass in CLUTTER:
         world.model(name, link("body", mass, geometry=size(dimensions),
                                inertia=mass * sum(d*d for d in dimensions) / 18), pose(origin))
-        world.bodies.append(dict(model=name))
-    world.model("pallet", pallet(), pose((3.5, 0, .08)))
+        world.bodies.append(dict(model=name, linear_drag_N_s_per_m=.2 * mass if asset else 0))
+    if asset is None:
+        world.model("pallet", pallet(), pose((3.5, 0, .08)))
+        pallet_mass = 15
+    else:
+        world.models.append(ET.tostring(converted["pallet"], encoding="unicode"))
+        pallet_mass = float(converted["pallet"].findtext("link/inertial/mass"))
     world.bodies.append(dict(model="pallet"))
+    return world, targets, pallet_mass
+
+
+def measure(isaac_matched=False, asset=None):
+    world, targets, pallet_mass = build_world(isaac_matched, asset)
+    dt = world.dt
     rows = world.run()
     errors = [pose_errors(b[0], (targets[step][0], targets[step][1], 0), targets[step][2]) for step, _, b in rows]
     # DART's generalized coordinates describe this exact SE(2) chain.
@@ -110,7 +132,7 @@ def measure(isaac_matched=False):
         bodies.append(dict(name=name, role=role, displacement_m=math.dist(initial[index], rows[-1][2][index][:3]),
                            settle_speed_mps=settled, settled=settled < .05))
     bound = max(abs(value) for _, _, b in rows for body in b for value in body[:3])
-    return (dict(dt_s=dt, steps=world.steps, warmup_s=2, pallet_mass_kg=15, mu=.5, velocity_recipe="world_joint_velocity_servo",
-                 isaac_matched=isaac_matched),
+    return (dict(dt_s=dt, steps=world.steps, warmup_s=2, pallet_mass_kg=pallet_mass, mu=.5, velocity_recipe="world_joint_velocity_servo",
+                 isaac_matched=isaac_matched, fixture="converted" if asset else "primitive"),
             dict(chassis=chassis, bodies=bodies, pallet_displacement_m=bodies[-1]["displacement_m"],
                  max_abs_coord_m=bound, stable=math.isfinite(bound) and bound < 1000), [], [])
