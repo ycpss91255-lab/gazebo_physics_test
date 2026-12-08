@@ -99,6 +99,7 @@ struct Body {
   std::string mode;
   std::vector<Profile> motion;
   Entity partner;
+  double linearDrag;
 };
 
 template<class Component, class Data>
@@ -156,7 +157,7 @@ class Probe final : public System, public ISystemConfigure,
       Link(link).EnableVelocityChecks(ecm);
       const auto collision = ecm.EntityByComponents(c::Collision(), c::ParentEntity(link));
       Body body{model.Entity(), link, collision, data.get("mode", std::string()),
-                {}, kNullEntity};
+                {}, kNullEntity, data.get("linear_drag_N_s_per_m", 0.0)};
       if (const auto motion = data.get_child_optional("motion"))
         for (const auto &axis : *motion) body.motion.emplace_back(axis.second);
       if (const auto partner = data.get_optional<std::string>("partner")) {
@@ -198,6 +199,11 @@ class Probe final : public System, public ISystemConfigure,
       }
     }
     for (const auto &body : bodies) {
+      if (body.linearDrag != 0) {
+        const Link link(body.link);
+        const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
+        link.AddWorldWrench(ecm, -body.linearDrag * velocity, gz::math::Vector3d::Zero);
+      }
       if (body.motion.empty()) continue;
       const double sample = body.mode == "teleport" ? time : time - dt;
       const auto &motion = body.motion;

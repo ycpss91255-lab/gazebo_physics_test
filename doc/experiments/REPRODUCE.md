@@ -165,7 +165,7 @@ in_gazebo python3 src/script/run_all.py --isaac-matched
 in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --isaac-matched --out test/results/isaac-matched/B-218.json
 ```
 
-The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, force-driven Gazebo tests use a backward-Euler force update to keep the configured k and d stable. The resulting response remains specific to DART and its force and joint-limit implementation. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
+The matched runs use the reference timestep, inputs and measurement windows for cross-engine diagnostics. The acceptance verdict comes from the law run. At dt = 1/60 s, force-driven Gazebo tests use a backward-Euler force update to keep the configured k and d stable. The resulting response remains specific to DART and its force and joint-limit implementation. Matched payload and cube damping is applied as a world-frame force proportional to velocity because DART ignores SDF velocity decay. The stage-only A-189 case uses SI gain read-back without a physics step. DART uses its native direct solver for A-219. The Model A asset is a primitive analog in both lanes.
 
 ## Verification and comparison
 

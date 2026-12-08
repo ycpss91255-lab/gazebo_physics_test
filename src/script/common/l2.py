@@ -39,9 +39,9 @@ def carrier(world, name, geometry, origin, motion, recipe, partner, mu=0.5):
 
 def payload(world, name, side, mass, origin, mu=0.5, damping=0):
     world.model(name, link("body", mass, inertia=mass * side**2 / 6,
-                           geometry=box(f"{side} {side} {side}"), mu=mu, bits=3, damping=damping),
+                           geometry=box(f"{side} {side} {side}"), mu=mu, bits=3),
                 " ".join(map(str, (*origin, 0, 0, 0))))
-    world.bodies.append({"model": name})
+    world.bodies.append(dict(model=name, linear_drag_N_s_per_m=mass*damping))
 
 
 def ground(world, mu=0.5):

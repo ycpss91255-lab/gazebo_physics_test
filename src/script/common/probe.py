@@ -14,7 +14,7 @@ def profile(offset, **parameters):
     return {"offset": offset, **parameters}
 
 
-def link(name, mass, *, inertia=0.1, pose="0 0 0 0 0 0", geometry="", gravity=True, mu=0.5, bits=65535, damping=0):
+def link(name, mass, *, inertia=0.1, pose="0 0 0 0 0 0", geometry="", gravity=True, mu=0.5, bits=65535):
     shape = ""
     if geometry:
         shape = f"""
@@ -24,10 +24,9 @@ def link(name, mass, *, inertia=0.1, pose="0 0 0 0 0 0", geometry="", gravity=Tr
           <contact><collide_bitmask>{bits}</collide_bitmask></contact>
         </surface></collision>
         <visual name="appearance"><geometry>{geometry}</geometry></visual>"""
-    decay = f"<velocity_decay><linear>{damping}</linear></velocity_decay>" if damping else ""
     return f"""<link name="{name}"><pose>{pose}</pose><gravity>{str(gravity).lower()}</gravity>
       <inertial><mass>{mass}</mass><inertia><ixx>{inertia}</ixx><iyy>{inertia}</iyy>
-      <izz>{inertia}</izz></inertia></inertial>{decay}{shape}</link>"""
+      <izz>{inertia}</izz></inertia></inertial>{shape}</link>"""
 
 
 def box(size):
