@@ -13,12 +13,15 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--isaac-matched", action="store_true")
     parser.add_argument("--matched-drive", choices=MATCHED_DRIVES)
+    parser.add_argument("--no-video", action="store_true", help="Skip the D1-viz MP4")
     args = parser.parse_args()
     if args.matched_drive and (not args.isaac_matched or args.mode == "viz"):
         parser.error("--matched-drive requires --isaac-matched with push or carry")
+    if args.no_video and args.mode != "viz":
+        parser.error("--no-video requires --mode viz")
     if args.mode == "viz":
         from common.visual import viz
-        experiment = partial(viz, isaac_matched=args.isaac_matched)
+        experiment = partial(viz, isaac_matched=args.isaac_matched, video=not args.no_video)
     else:
         experiment = partial(measure, args.mode, isaac_matched=args.isaac_matched, matched_drive=args.matched_drive)
     item = {"push": "D1", "carry": "D2", "viz": "D1-viz"}[args.mode]

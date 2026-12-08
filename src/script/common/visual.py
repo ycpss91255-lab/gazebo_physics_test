@@ -200,7 +200,8 @@ def panel_size(camera_size):
     return 2 * width, height
 
 
-def viz(isaac_matched=False, *, record_ramp=None):
+def viz(isaac_matched=False, *, record_ramp=None, video=True):
+    encoder = require_video_encoder() if video else None
     from PIL import Image, ImageDraw
 
     fps = 60
@@ -291,23 +292,32 @@ def viz(isaac_matched=False, *, record_ramp=None):
         composite.append(pair)
     gif = folder / "D1-side-by-side.gif"
     composite[0].save(gif, save_all=True, append_images=composite[1:], duration=125, loop=0)
-    mp4 = folder / "D1-side-by-side.mp4"
-    mp4 = encode_video(composite, mp4)
+    mp4 = None
+    if video:
+        mp4 = relative(encode_video(composite, folder / "D1-side-by-side.mp4", encoder=encoder))
     return (dict(isaac_matched=isaac_matched, fps=fps, speed_mps=SPEED,
                  cube_damping_Ns_per_m=.2 if isaac_matched else 0),
-            dict(frames=frames, frame_checks=quality, gif=relative(gif), mp4=relative(mp4) if mp4 else None,
+            dict(frames=frames, frame_checks=quality, gif=relative(gif), mp4=mp4,
+                 video_requested=video, ros_domain_id=os.environ.get("ROS_DOMAIN_ID"),
                  artifacts=dict(png=[frames[8]["png"], frames[40]["png"]],
-                                mp4=relative(mp4) if mp4 else None)), [], [])
+                                mp4=mp4)), [], [])
 
 
-def encode_video(images, mp4):
+def require_video_encoder():
+    requested = os.environ.get("PHYSICS_FFMPEG") or "ffmpeg"
+    encoder = shutil.which(requested)
+    if encoder is None:
+        raise RuntimeError("FFmpeg is required for D1-viz MP4 output. Install ffmpeg on PATH, "
+                           "set PHYSICS_FFMPEG to an executable, or pass --no-video.")
+    return encoder
+
+
+def encode_video(images, mp4, *, encoder=None):
+    encoder = encoder or require_video_encoder()
     mp4.unlink(missing_ok=True)
-    encoder = os.environ.get("PHYSICS_FFMPEG") or shutil.which("ffmpeg")
-    if encoder:
-        with TemporaryDirectory(prefix="gz-d1-encode-") as temporary:
-            for i, image in enumerate(images):
-                image.save(Path(temporary) / f"{i:03}.png")
-            subprocess.run([encoder, "-y", "-loglevel", "error", "-framerate", "8", "-i",
-                            f"{temporary}/%03d.png", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(mp4)], check=True)
-        return mp4
-    return None
+    with TemporaryDirectory(prefix="gz-d1-encode-") as temporary:
+        for i, image in enumerate(images):
+            image.save(Path(temporary) / f"{i:03}.png")
+        subprocess.run([encoder, "-y", "-loglevel", "error", "-framerate", "8", "-i",
+                        f"{temporary}/%03d.png", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(mp4)], check=True)
+    return mp4

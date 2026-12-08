@@ -709,7 +709,7 @@ def _coverage(item, data, engine):
         require_cases(data["frames"], ("k", "i"), product((1e4, 1e6), range(32)))
         if isaac:
             return  # Historical data can grade trace lag without the port image artifacts.
-        if not data["mp4"]:
+        if not data["mp4"] and not (engine == "gazebo" and data.get("video_requested") is False):
             raise ValueError("video required")
         for gain in (1e4, 1e6):
             frames = sorted((p for p in data["frames"] if p["k"] == gain), key=lambda p: p["i"])
