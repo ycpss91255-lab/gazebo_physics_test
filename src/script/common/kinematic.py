@@ -55,10 +55,11 @@ def carry_measure(cases, warmup, duration, dt=DT, damping=0):
 def carry_trace(samples, plate_index, dt):
     """Track horizontal transfer on the top and the subsequent edge and fall events."""
     payload_index = plate_index + 1
-    baseline = samples[0][2]
+    motion_start_step, _, baseline = samples[0]
     checkpoints = {}
     events = laws.CarryTrace(CARRIER_HALF_LENGTH_M, PAYLOAD_HALF_WIDTH_M,
-                             CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M, CARRIER_TOP_M)
+                             CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M, CARRIER_TOP_M,
+                             motion_start_s=motion_start_step * dt)
     peak_under_support = peak_plate_speed = peak_pitch = 0
     for step, _, bodies in samples:
         plate, cube = bodies[plate_index], bodies[payload_index]
@@ -73,7 +74,7 @@ def carry_trace(samples, plate_index, dt):
                           2 * (cube[3] * cube[5] - cube[6] * cube[4]),
                           1 - 2 * (cube[4]**2 + cube[5]**2))))
         sample.update(center_lag_m=plate[0] - cube[0], pitch_deg=sample["payload_pitch_deg"])
-        events.observe(sample, sample["plate_reports_payload_contact"])
+        sample = events.observe(sample, sample["plate_reports_payload_contact"])
         peak_pitch = max(peak_pitch, abs(sample["payload_pitch_deg"]))
         if sample["plate_reports_payload_contact"]:
             checkpoints["last_top_contact"] = sample

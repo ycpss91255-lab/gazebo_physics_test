@@ -84,7 +84,7 @@ def teleport_investigation(gazebo):
         "",
         "The 0.6 m/s, μ = 0.5 run records the following checkpoints.",
         "",
-        "| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |",
+        "| Event | Time since motion start (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for key, label in (("full_footprint_loss", "Nominal footprint reaches trailing edge"),

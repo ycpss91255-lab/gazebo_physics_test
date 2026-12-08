@@ -1,7 +1,7 @@
 # Physics comparison
 
 Isaac recording revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-MuJoCo peer revision `7216817ac888e5f779851f66cfa98d638b689e4e`.
+MuJoCo peer revision `132ccfe5bf46e6d04d8c111c78393569021e0073`.
 Gazebo and MuJoCo recording versions, source revisions, images and UTC dates appear below.
 Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.
 
@@ -9,11 +9,11 @@ Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.
 
 Travel = plate travel − v²/(2μg), within 10%. Teleport travel < 5%.
 
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `3208793aca8e1a5ae3ebd366f16de7c53a0a4b63`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:46:36.456505+00:00.
+Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `03b3b69357510de28f8d5d2fe1d85ab5e3b75503`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T03:38:59.367346+00:00.
 MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:46:11.098745+00:00.
 
 [Gazebo result](../test/results/P0.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/P0.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/P0.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image
 
 [Gazebo result](../test/results/A-212.json)
 [Isaac recording](../test/isaac_ref/A-212-sag.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/A-212.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/A-212.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/A-227.json)
 [Isaac recording](../test/isaac_ref/A-227-multijoint.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/A-227.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/A-227.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -206,7 +206,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/A-216.json)
 [Isaac recording](../test/isaac_ref/A-216-tracking.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/A-216.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/A-216.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -311,7 +311,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/A-219.json)
 [Isaac recording](../test/isaac_ref/A-219-limits.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/A-219.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/A-219.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -387,7 +387,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/A-189.json)
 [Isaac recording](../test/isaac_ref/A-189-gain.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/A-189.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/A-189.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -455,7 +455,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/B-215.json)
 [Isaac recording](../test/isaac_ref/B-215-hold.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/B-215.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/B-215.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -513,12 +513,12 @@ Uses the recorded zero-velocity pose setter and the same height proxy for contac
 Critical speed = √(2μgL), L = 1.1 m. Carried lag = v²/(2μg), both within 10%.
 
 Isaac isaac_sim 6.2.0, revision `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`.
-Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `3208793aca8e1a5ae3ebd366f16de7c53a0a4b63`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T02:48:11.660806+00:00.
-MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T02:46:08.563541+00:00.
+Gazebo gz_sim 8.11.0, gz_physics 7.6.0, physics_plugin dartsim, revision `03b3b69357510de28f8d5d2fe1d85ab5e3b75503`, image `physics-codex-679669/gazebo:941f33fc7cb2`, 2026-12-08T03:38:43.998467+00:00.
+MuJoCo mujoco 3.12.0, revision `e53ed69fb720b31709f4446338eb3b816ff422e3`, image `mujoco-physics-r3:065da2adb311`, 2026-12-08T03:37:19.285603+00:00.
 
 [Gazebo result](../test/results/B-218.json)
 [Isaac recording](../test/isaac_ref/B-218-carry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/B-218.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/B-218.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -586,13 +586,13 @@ The static control sends a pose command at every step. Gazebo applies it as a fr
 
 The 0.6 m/s, μ = 0.5 run records the following checkpoints.
 
-| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |
+| Event | Time since motion start (s) | Plate travel (m) | Payload travel (m) | Payload z (m) | Payload vx (m/s) | Pitch (°) | Plate contact |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Nominal footprint reaches trailing edge | 2.501 | 0.9006 | +0.000000 | 0.80000 | 4.142467e-19 | 7.321085e-18 | True |
-| First vx below −0.01 m/s | 2.690 | 1.0140 | -0.000085 | 0.79998 | -0.01000167 | -0.04865339 | True |
-| Payload drops below support height | 2.800 | 1.0800 | -0.011759 | 0.78973 | -0.225139 | -6.994899 | False |
-| Payload approaches the ground | 3.178 | 1.3068 | -0.146230 | 0.10431 | -1.30419 | -87.91081 | False |
-| Last constant-speed sample | 6.000 | 3.0000 | -0.248846 | 0.10000 | 1.106973e-06 | -90.00006 | False |
+| Nominal footprint reaches trailing edge | 1.501 | 0.9006 | +0.000000 | 0.80000 | 4.142467e-19 | 7.321085e-18 | True |
+| First vx below −0.01 m/s | 1.690 | 1.0140 | -0.000085 | 0.79998 | -0.01000167 | -0.04865339 | True |
+| Payload drops below support height | 1.800 | 1.0800 | -0.011759 | 0.78973 | -0.225139 | -6.994899 | False |
+| Payload approaches the ground | 2.178 | 1.3068 | -0.146230 | 0.10431 | -1.30419 | -87.91081 | False |
+| Last constant-speed sample | 5.000 | 3.0000 | -0.248846 | 0.10000 | 1.106973e-06 | -90.00006 | False |
 
 Backward motion develops as the payload tips over the moving edge, then continues through the fall and landing. The formal check uses maximum horizontal excursion during top support divided by plate travel. The complete-sweep excursion is informational.
 
@@ -776,7 +776,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/B-220.json)
 [Isaac recording](../test/isaac_ref/B-220-push.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/B-220.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/B-220.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -873,7 +873,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/C-221.json)
 [Isaac recording](../test/isaac_ref/C-221-seam.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/C-221.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/C-221.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -1056,7 +1056,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/C-229.json)
 [Isaac recording](../test/isaac_ref/C-229-basecarry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/C-229.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/C-229.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -1147,7 +1147,7 @@ MuJoCo mujoco 3.12.0, revision `17a16c4d1d5eec0451ce8019fe67ed9c85e89198`, image
 
 [Gazebo result](../test/results/D1.json)
 [Isaac recording](../test/isaac_ref/D1-l25-push.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/D1.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/D1.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -1260,7 +1260,7 @@ MuJoCo mujoco 3.12.0, revision `3ff24633f9c16a3a7ca7499314bd8b78ab6f4074`, image
 
 [Gazebo result](../test/results/D2.json)
 [Isaac recording](../test/isaac_ref/D2-l25-carry.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/D2.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/D2.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|
@@ -1363,9 +1363,9 @@ MuJoCo mujoco 3.12.0, revision `3ff24633f9c16a3a7ca7499314bd8b78ab6f4074`, image
 
 [Gazebo result](../test/results/D1-viz.json)
 [Isaac recording](../test/isaac_ref/D1-viz-6.0.1.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/D1-viz.json)
-[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/artifacts/D1-frames/D1-1e+04-00.png)
-[MuJoCo video](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/artifacts/D1-viz.mp4)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/D1-viz.json)
+[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/artifacts/D1-frames/D1-1e+04-00.png)
+[MuJoCo video](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/artifacts/D1-viz.mp4)
 [Gazebo frame](../test/results/artifacts/D1-10000-08.png)
 [Gazebo frame](../test/results/artifacts/D1-1000000-08.png)
 [Gazebo video](../test/results/artifacts/D1-side-by-side.mp4)
@@ -2647,8 +2647,8 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/209.json)
 [Isaac recording](../test/isaac_ref/209-visual-metric.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/209.json)
-[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/artifacts/209-frame.png)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/209.json)
+[MuJoCo frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/artifacts/209-frame.png)
 [Gazebo frame](../test/results/artifacts/209-frame.png)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
@@ -2703,7 +2703,7 @@ MuJoCo mujoco 3.12.0, revision `3be4ead84ebab08b3bcd1e4989f3843f743c298e`, image
 
 [Gazebo result](../test/results/94.json)
 [Isaac recording](../test/isaac_ref/94-modela-stability.json)
-[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/7216817ac888e5f779851f66cfa98d638b689e4e/test/results/94.json)
+[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/132ccfe5bf46e6d04d8c111c78393569021e0073/test/results/94.json)
 
 | Check | Predicted · tolerance | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|---|

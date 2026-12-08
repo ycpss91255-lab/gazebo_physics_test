@@ -17,18 +17,20 @@ def test_effort_uses_free_motion_and_excludes_stop_reaction():
     assert count == 2
 
 
-def test_tipping_detector_retains_inversion_and_records_edge_events():
+@pytest.mark.parametrize("dt, start_step", [(0.001, 1000), (1 / 60, 60)])
+def test_tipping_detector_retains_inversion_and_records_edge_events(dt, start_step):
     from common.kinematic import carry_trace
 
     plate = [0, 0, .6, 1, 0, 0, 0, 0, 1, 0, 0]
     cube = [0, 0, .8, 1, 0, 0, 0, 0, 0, 0, 0]
     later_plate = [1, *plate[1:8], 0, 0, 0]
     later_cube = [0, 0, .6, 0, 0, 1, 0, 0, 0, 0, -1]
-    trace = carry_trace([(1000, [], [plate, cube]),
-                         (1001, [], [later_plate, later_cube])], 0, .001)
+    trace = carry_trace([(start_step, [], [plate, cube]),
+                         (start_step + 1, [], [later_plate, later_cube])], 0, dt)
     assert trace["max_abs_payload_pitch_deg"] == pytest.approx(180)
-    assert trace["full_footprint_loss"]["time_s"] == pytest.approx(1.001)
-    assert trace["last_top_contact"]["time_s"] == pytest.approx(1)
+    for event in ("full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion"):
+        assert trace[event]["time_s"] == pytest.approx(dt)
+    assert trace["last_top_contact"]["time_s"] == 0
 
 
 def test_push_includes_damping_pairs_and_one_nonstatic_teleport(monkeypatch):

@@ -29,7 +29,7 @@ def test_carry_regime_excludes_rotation_after_footprint_loss():
         (4, [], [[1.1, *plate[1:8], 0], [0, 0, .7, 0, 0, 1, 0, 0, 0]]),
     ], 0, .001)
     assert laws.payload_regime(trace["regime_pitch_deg"]) == "slide"
-    assert trace["top_contact_loss"]["time_s"] == .004
+    assert trace["top_contact_loss"]["time_s"] == .003
 
 
 def test_matched_viz_uses_reference_physics_steps():
