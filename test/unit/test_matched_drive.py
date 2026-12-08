@@ -69,3 +69,17 @@ def test_comparison_labels_both_drive_forms(tmp_path, monkeypatch):
     assert "Gazebo native spring" in report
     assert "Gazebo explicit PD" in report
     assert "| droop_mm | 2 | 2.1 (+5.00%) | 12 (+500.00%) |" in report
+
+
+def test_explicit_collision_overflow_is_recorded_as_solver_divergence(monkeypatch):
+    import subprocess
+    import pytest
+    from common.probe import UnstableDrive
+
+    def abort(*args, **kwargs):
+        return subprocess.CompletedProcess(args, -6, stderr=(
+            'ODE INTERNAL ERROR 1: assertion "aabbBound >= dMinIntExact" failed in collide()'))
+
+    monkeypatch.setattr(subprocess, "run", abort)
+    with pytest.raises(UnstableDrive, match="collision AABB"):
+        World(1/60, 1, matched_drive="explicit-pd").run()
