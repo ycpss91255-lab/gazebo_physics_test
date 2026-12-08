@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from tempfile import NamedTemporaryFile
 
 from .engine_version import gazebo_version
 from .probe import ROOT
@@ -41,7 +42,15 @@ def write(path, result):
     validate(result)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(json.dumps(result, allow_nan=False, indent=2) + "\n")
+            stream.close()
+            temporary.chmod(0o644)
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def gazebo_result(item, driver, params, measurements, laws, *, checks=(), differences=()):

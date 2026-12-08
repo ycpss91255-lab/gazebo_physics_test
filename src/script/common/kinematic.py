@@ -170,5 +170,6 @@ def b215():
                 verdicts.append({**verdict, "id": f"{recipe}_{name}"})
         lanes.append(dict(recipe=recipe, shapes=outcomes))
     return (dict(dt_s=DT, steps=6000, sim_time_s=6),
-            dict(lanes=lanes, all_zero_error=all(p["zero_error"] for lane in lanes[:2] for p in lane["shapes"])),
+            dict(lanes=lanes[:2], g2_cross_check=lanes[2],
+                 all_zero_error=all(p["zero_error"] for lane in lanes[:2] for p in lane["shapes"])),
             verdicts, [])

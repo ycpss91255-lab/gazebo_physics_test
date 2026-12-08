@@ -148,7 +148,7 @@ def a189():
         unit = "N*m/rad" if label == "revolute" else "N/m"
         cases.append(dict(joint_kind=label, config_K=k, config_D=d, stored_K=raw["k"],
                           stored_D=raw["d"], ratio_K=ratio_k, ratio_D=ratio_d, unit=unit))
-        dynamic.append(dict(joint_kind=label, applied_load=load, deflection=deflection,
+        dynamic.append(dict(joint_kind=label, config_K=k, applied_load=load, deflection=deflection,
                             K_eff=effective, ratio_K_eff=effective / k))
         verdicts.extend([laws.near(f"{label}_{k}_stored_K", ratio_k, 1, 1e-6),
                          laws.near(f"{label}_{k}_stored_D", ratio_d, 1, 1e-6),
@@ -271,10 +271,13 @@ def a219():
                  mass_kg=mass, target_velocity_mps=0,
                  applied_force_method="JointForceCmd clipped to native SDF limit"),
             dict(effort_clamp=dict(predicted_droop_when_held_mm=predicted, points=points),
-                 velocity_clamp=dict(supported=limited, high_limit_peak_velocity_mps=high,
+                 velocity_clamp=dict(supported=limited, reason=None if limited else
+                                     f"DART force mode measured {low:.6g} vs {high:.6g} m/s",
+                                     high_limit_peak_velocity_mps=high,
                                      low_limit_peak_velocity_mps=low, low_limit_setting_mps=0.3,
                                      clamp_confirmed=passed),
                  position_limit=dict(upper_limit_m=0.5, commanded_target_m=2, settled_position_m=q,
                                      peak_position_m=peak, overshoot_past_limit_mm=overshoot,
                                      settled_error_from_limit_mm=offset, limit_params={"solver": "Dantzig LCP"}),
-                 solver_iterations=dict(supported=False, points=[], droop_spread_mm=None)), verdicts, [])
+                 solver_iterations=dict(supported=False, reason="DART Dantzig is a direct solver",
+                                        points=[], droop_spread_mm=None)), verdicts, [])
