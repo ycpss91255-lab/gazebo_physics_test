@@ -33,6 +33,7 @@ MODEL_DRIVERS = {
     "openbase-fixed-twist": "exp_openbase_fixed_twist",
     "urdf-mesh-collision": "exp_urdf_mesh_collision",
     "pallet-entry-map": "exp_pallet_entry_map",
+    "pallet-insertion": "exp_pallet_insertion",
     "vendor-collision-inventory": "exp_vendor_collision",
 }
 BASELINES = Path("test/results")
