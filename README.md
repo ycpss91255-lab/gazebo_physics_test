@@ -1,3 +1,11 @@
-# gazebo_physics_test
+# Gazebo physics tests
 
-Gazebo Harmonic physics experiments mirroring [`ycpss91255-lab/isaac_physics_test`](https://github.com/ycpss91255-lab/isaac_physics_test), run inside the [`ycpss91255-lab/gazebo`](https://github.com/ycpss91255-lab/gazebo) sim container.
+[繁體中文](doc/readme/README.zh-TW.md) · [简体中文](doc/readme/README.zh-CN.md) · [日本語](doc/readme/README.ja.md)
+
+Round-one drive and contact experiments for Gazebo Harmonic with DART. The Python drivers generate primitive SDF worlds. A gz-sim 8 system plugin drives joints and records state on each physics step.
+
+- [Reproduce the experiments](doc/experiments/REPRODUCE.md)
+- [Compare with Isaac Sim 6.2.0](doc/COMPARISON.md)
+- [Gazebo recordings](test/results/) and [pinned Isaac recordings](test/isaac_ref/)
+
+The result files record deviations from the physical laws and include engine versions and source revisions. CI verifies the shared law checksum, Python tests, and the probe build.

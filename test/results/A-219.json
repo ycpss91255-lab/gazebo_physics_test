@@ -1,0 +1,201 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-219",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_drive_limits.py",
+  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T00:19:45.446088+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 10000,
+    "sim_time_s": 10,
+    "stiffness_N_per_m": 100000,
+    "mass_kg": 10,
+    "target_velocity_mps": 0,
+    "applied_force_method": "JointForceCmd clipped to native SDF limit"
+  },
+  "measurements": {
+    "effort_clamp": {
+      "predicted_droop_when_held_mm": 0.981,
+      "points": [
+        {
+          "max_force_N": 1000000.0,
+          "max_force_vs_load": 10193.67991845056,
+          "settled_position_m": 0.4990189999999997,
+          "droop_mm": 0.9810000000002872,
+          "applied_drive_force_N": 98.10000000000001,
+          "requested_drive_force_N": 98.10000000000001,
+          "held_target": true,
+          "stalled_at_lower_limit": false
+        },
+        {
+          "max_force_N": 117.72,
+          "max_force_vs_load": 1.2,
+          "settled_position_m": 0.4990189999999997,
+          "droop_mm": 0.9810000000002872,
+          "applied_drive_force_N": 98.10000000000001,
+          "requested_drive_force_N": 98.10000000000001,
+          "held_target": true,
+          "stalled_at_lower_limit": false
+        },
+        {
+          "max_force_N": 49.05,
+          "max_force_vs_load": 0.49999999999999994,
+          "settled_position_m": -2.000000000000005,
+          "droop_mm": 2500.000000000005,
+          "applied_drive_force_N": 49.05,
+          "requested_drive_force_N": 250000.00000000052,
+          "held_target": false,
+          "stalled_at_lower_limit": true
+        }
+      ]
+    },
+    "velocity_clamp": {
+      "supported": true,
+      "reason": null,
+      "high_limit_peak_velocity_mps": 76.28431277259577,
+      "low_limit_peak_velocity_mps": 0.3000000099850002,
+      "low_limit_setting_mps": 0.3,
+      "clamp_confirmed": true
+    },
+    "position_limit": {
+      "upper_limit_m": 0.5,
+      "commanded_target_m": 2,
+      "settled_position_m": 0.5000000000149902,
+      "peak_position_m": 0.5000000000619469,
+      "overshoot_past_limit_mm": 6.194689206040493e-08,
+      "settled_error_from_limit_mm": 1.4990231278488864e-08,
+      "limit_params": {
+        "solver": "Dantzig LCP"
+      }
+    },
+    "solver_iterations": {
+      "supported": false,
+      "reason": "DART Dantzig is a direct solver",
+      "points": [],
+      "droop_spread_mm": null
+    }
+  },
+  "laws": [
+    {
+      "id": "held_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "must hold",
+      "pass": true
+    },
+    {
+      "id": "hold_droop_0",
+      "predicted": 0.981,
+      "observed": 0.9810000000002872,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drive_force_0",
+      "predicted": 98.10000000000001,
+      "observed": 98.10000000000001,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "held_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "must hold",
+      "pass": true
+    },
+    {
+      "id": "hold_droop_1",
+      "predicted": 0.981,
+      "observed": 0.9810000000002872,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drive_force_1",
+      "predicted": 98.10000000000001,
+      "observed": 98.10000000000001,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "lower_limit",
+      "predicted": [
+        -2.005,
+        -1.995
+      ],
+      "observed": -2.000000000000005,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "drive_force_2",
+      "predicted": 49.05,
+      "observed": 49.05,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "settled_limit",
+      "predicted": [
+        0.498,
+        0.502
+      ],
+      "observed": 0.5000000000149902,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "peak_limit",
+      "predicted": [
+        0,
+        2
+      ],
+      "observed": 6.194689206040493e-08,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "low_velocity_limit",
+      "predicted": [
+        0,
+        0.315
+      ],
+      "observed": 0.3000000099850002,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "high_velocity_limit",
+      "predicted": 3.15,
+      "observed": 76.28431277259577,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "iteration_independence",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "DART Dantzig is a direct solver",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

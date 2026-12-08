@@ -1,0 +1,198 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-189",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_revolute_gain_scaling.py",
+  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T00:19:40.723334+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 10000,
+    "sim_time_s": 10,
+    "target_velocity_mps": 0
+  },
+  "measurements": {
+    "cases": [
+      {
+        "joint_kind": "revolute",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800,
+        "stored_D": 40,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N*m/rad"
+      },
+      {
+        "joint_kind": "revolute",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180,
+        "stored_D": 90,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N*m/rad"
+      },
+      {
+        "joint_kind": "prismatic",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800,
+        "stored_D": 40,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N/m"
+      },
+      {
+        "joint_kind": "prismatic",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180,
+        "stored_D": 90,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N/m"
+      }
+    ],
+    "dynamic": [
+      {
+        "joint_kind": "revolute",
+        "config_K": 800,
+        "applied_load": 1,
+        "deflection": 0.001249999999999995,
+        "K_eff": 800.0000000000032,
+        "ratio_K_eff": 1.000000000000004
+      },
+      {
+        "joint_kind": "revolute",
+        "config_K": 180,
+        "applied_load": 1,
+        "deflection": 0.005555555544379244,
+        "K_eff": 180.0000003621125,
+        "ratio_K_eff": 1.0000000020117361
+      },
+      {
+        "joint_kind": "prismatic",
+        "config_K": 800,
+        "applied_load": 10,
+        "deflection": 0.012499999999999994,
+        "K_eff": 800.0000000000005,
+        "ratio_K_eff": 1.0000000000000007
+      },
+      {
+        "joint_kind": "prismatic",
+        "config_K": 180,
+        "applied_load": 10,
+        "deflection": 0.05555555548047309,
+        "K_eff": 180.00000024326718,
+        "ratio_K_eff": 1.0000000013514843
+      }
+    ],
+    "range_check": null,
+    "all_pass": true
+  },
+  "laws": [
+    {
+      "id": "stored_K_0",
+      "predicted": 800,
+      "observed": 800,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_0",
+      "predicted": 40,
+      "observed": 40,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_1",
+      "predicted": 180,
+      "observed": 180,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_1",
+      "predicted": 90,
+      "observed": 90,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_2",
+      "predicted": 800,
+      "observed": 800,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_2",
+      "predicted": 40,
+      "observed": 40,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_3",
+      "predicted": 180,
+      "observed": 180,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_3",
+      "predicted": 90,
+      "observed": 90,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_0",
+      "predicted": 800,
+      "observed": 800.0000000000032,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_1",
+      "predicted": 180,
+      "observed": 180.0000003621125,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_2",
+      "predicted": 800,
+      "observed": 800.0000000000005,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_3",
+      "predicted": 180,
+      "observed": 180.00000024326718,
+      "tolerance": "rel 0.01",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Gazebo's drive spec stores angular gains per radian."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

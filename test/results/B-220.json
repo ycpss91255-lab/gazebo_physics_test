@@ -1,0 +1,150 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-220",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l2_push_dynamic.py",
+  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
+  "image": "cyc/gazebo:test",
+  "timestamp_utc": "2026-12-08T00:19:33.745200+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 8000,
+    "sim_time_s": 8
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "velocity",
+        "plate_max_pos_error_m": 0.000202451234679768,
+        "plate_lock_error_m": 0.0,
+        "plate_max_angle_error_deg": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.000202451234679768,
+        "contact_frames": 2880,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 2.2161104888687215,
+          "displacement_m": 1.2161104888687215,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.602446136610402,
+          "final_z_m": 0.14999999019000138
+        }
+      },
+      {
+        "recipe": "teleport",
+        "plate_max_pos_error_m": 0.0,
+        "plate_lock_error_m": 0.0,
+        "plate_max_angle_error_deg": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 1001,
+        "cube": {
+          "start_x_m": 1,
+          "final_x_m": 1.000002969903571,
+          "displacement_m": 2.969903571070631e-06,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.009810000000000001,
+          "final_z_m": 0.1499999901898913
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "velocity_plate_error",
+      "predicted": 1e-06,
+      "observed": 0.000202451234679768,
+      "tolerance": "strict upper bound",
+      "pass": false
+    },
+    {
+      "id": "velocity_contact_frames",
+      "predicted": 0,
+      "observed": 2880,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14999999019000138,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_displacement",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2161104888687215,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_peak_speed",
+      "predicted": [
+        0.36,
+        0.48
+      ],
+      "observed": 0.602446136610402,
+      "tolerance": "inclusive interval",
+      "pass": false
+    },
+    {
+      "id": "teleport_plate_error",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_contact_frames",
+      "predicted": 0,
+      "observed": 1001,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.1499999901898913,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "plate_lock_error",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "plate_angle_error",
+      "predicted": 0.0001,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

@@ -85,4 +85,6 @@ jobs:
       - name: Fail unless all required jobs succeeded
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: bash script/ci/rollup.sh $RESULTS
+        run: |
+          read -r -a job_results <<< "$RESULTS"
+          bash script/ci/rollup.sh "${job_results[@]}"
