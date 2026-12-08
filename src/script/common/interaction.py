@@ -4,7 +4,7 @@ from statistics import mean
 
 from . import laws
 from .l2 import ground, payload, target
-from .probe import World, box, joint, link, profile
+from .probe import UnstableDrive, World, box, joint, link, profile
 
 STIFFNESSES = (1e4, 1e5, 1e6, 1e7)
 SPEED = 0.4
@@ -122,17 +122,25 @@ def carry_points(samples, commands, points, k, dt, isaac_matched):
 
 
 def measure(mode, isaac_matched=False, matched_drive=None):
-    all_points = []
+    all_points, failures = [], []
     for k in STIFFNESSES:
         lanes = ("FF",) if isaac_matched else ("noFF", "FF")
         world, command, points = setup(k, mode, isaac_matched, lanes, matched_drive)
-        samples = world.run()
+        try:
+            samples = world.run()
+        except UnstableDrive as failure:
+            if matched_drive != "explicit-pd":
+                raise
+            failures.append(dict(stiffness=k, reason=str(failure)))
+            continue
         commands = [target(command, command_time(step, world.dt, isaac_matched)) for step, _, _ in samples]
         if mode == "push":
             all_points.extend(push_points(samples, commands, points, k, world.dt, WARMUP))
         else:
             all_points.extend(carry_points(samples, commands, points, k, world.dt, isaac_matched))
     data = dict(points=all_points)
+    if failures:
+        data["solver_failures"] = failures
     if mode == "push":
         slopes = {}
         for lane in ("noFF", "FF"):

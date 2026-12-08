@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -118,7 +119,16 @@ class World:
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps)]
             if headless_rendering:
                 command.append("--headless-rendering")
-            subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
+            if self.matched_drive == "explicit-pd":
+                process = subprocess.run([*command, str(world)], env=env, check=False, timeout=300,
+                                         stderr=subprocess.PIPE, text=True)
+                if process.returncode and "ODE INTERNAL ERROR" in process.stderr and "aabbBound" in process.stderr:
+                    raise UnstableDrive("DART/ODE collision AABB overflow (aabbBound assertion)")
+                if process.stderr:
+                    print(process.stderr, end="", file=sys.stderr)
+                process.check_returncode()
+            else:
+                subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
             with (directory / "samples").open() as samples:
                 rows = []
                 for line in samples:

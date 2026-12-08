@@ -229,8 +229,12 @@ def matched_rows(item, directory, peer, isaac):
              "Relative deviation is (engine − Isaac) / |Isaac|. An exact zero reference uses absolute delta.",
              ""]
     for label, result in zip(labels, records):
-        if result and (failure := result["measurements"].get("solver_failure")):
-            lines.append(f"{label} diverged. {failure}.")
+        if result:
+            measurements = result["measurements"]
+            if failure := measurements.get("solver_failure"):
+                lines.append(f"{label} diverged. {failure}.")
+            for failure in measurements.get("solver_failures", []):
+                lines.append(f"{label} diverged at k = {failure['stiffness']:g} N/m. {failure['reason']}.")
     if variants:
         lines.append("Gazebo native spring uses the DART passive spring/damper with a target-only force offset. "
                      "Gazebo explicit PD evaluates the full force from the prior state.")
