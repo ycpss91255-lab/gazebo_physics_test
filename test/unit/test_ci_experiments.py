@@ -67,7 +67,8 @@ def test_ci_schedules_every_top_level_baseline(monkeypatch, tmp_path):
         "sim-differences-pairing",
     }
     baselines = {path.stem for path in Path("test/results").glob("*.json")} - evidence
-    assert baselines == {item for item in runs if "/" not in item} | skips.keys()
+    assert baselines == {item for item in runs if "/" not in item} | skips.keys() | run_experiments.HOST_SKIPS.keys()
+    assert "| d455-camera-cost | Skip — needs a dedicated render host" in (tmp_path / "summary.md").read_text()
 
 
 def test_ci_replays_known_coarse_pocket_failure(monkeypatch, tmp_path):
