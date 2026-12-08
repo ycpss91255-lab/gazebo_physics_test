@@ -89,7 +89,7 @@ struct Joint {
   Profile target;
   std::string mode;
   bool feedForward;
-  double stiffness, damping, targetVelocity, load, effort, implicitMass;
+  double stiffness, damping, targetVelocity, load, effort, implicitMass, springReference;
   double requested = 0;
   double applied = 0;
 };
@@ -144,7 +144,8 @@ class Probe final : public System, public ISystemConfigure,
       joints.push_back({entity, Profile(data.get_child("target")),
                         data.get<std::string>("mode"), data.get("feed_forward", false), data.get("k", 0.0),
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
-                        data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0)});
+                        data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0),
+                        data.get("spring_reference", 0.0)});
     }
     for (const auto &entry : spec.get_child("bodies")) {
       const auto &data = entry.second;
@@ -188,7 +189,11 @@ class Probe final : public System, public ISystemConfigure,
           ? joint.target.Rate(commandTime) : joint.targetVelocity;
         joint.requested = joint.stiffness * (joint.target.At(time - dt) - position) +
                           joint.damping * (targetVelocity - velocity) + joint.load;
-        if (joint.implicitMass > 0) {
+        if (joint.mode == "spring_target") {
+          // The native spring and damper supply all state feedback inside DART.
+          joint.requested = joint.stiffness * (joint.target.At(commandTime) - joint.springReference) +
+                            joint.damping * targetVelocity + joint.load;
+        } else if (joint.implicitMass > 0) {
           joint.requested = (joint.stiffness * (joint.target.At(commandTime) - position - dt * velocity) +
                              joint.damping * (targetVelocity - velocity) + joint.load) /
                             (1 + dt * (joint.damping + dt * joint.stiffness) / joint.implicitMass);

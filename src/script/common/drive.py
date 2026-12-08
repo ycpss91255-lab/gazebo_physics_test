@@ -36,13 +36,13 @@ def columns(rows):
     return list(zip(*(row[1] for row in rows)))
 
 
-def a212(isaac_matched=False):
+def a212(isaac_matched=False, matched_drive=None):
     stiffnesses = [5000, 10000, 100000, 500000, 1000000]
     points, controls = [], []
     factors = (0.25, 0.5, 1, 2)
     for k in stiffnesses:
         dt = 1/60 if isaac_matched else min(0.001, 0.1 * math.sqrt(10 / k))
-        world = World(dt, 10)
+        world = World(dt, 10, matched_drive=matched_drive)
         damping = critical(k, 10)
         test_factors = factors if k == stiffnesses[-1] else (1,)
         for index, factor in enumerate(test_factors):
@@ -60,7 +60,8 @@ def a212(isaac_matched=False):
                 points.append(dict(stiffness_N_per_m=k, damping_Ns_per_m=damping, dt_s=dt,
                                    steps=world.steps, settled_position_m=q[-1], droop_mm=droop,
                                    predicted_mm=predicted, drift_mm=drift))
-    slope = laws.slope(stiffnesses, [p["droop_mm"] for p in points])
+    droops = [p["droop_mm"] for p in points]
+    slope = laws.slope(stiffnesses, droops) if min(droops) > 0 else None
     spread = max(p["droop_mm"] for p in controls) - min(p["droop_mm"] for p in controls)
     predicted = laws.sag_mm(10, stiffnesses[-1])
     independent = spread <= 0.01 * predicted
@@ -73,12 +74,12 @@ def a212(isaac_matched=False):
             [], [])
 
 
-def a227(isaac_matched=False):
+def a227(isaac_matched=False, matched_drive=None):
     dt, k = (1/60 if isaac_matched else 0.001), 5000
     settle = round((800 / 60) / dt)
     coupling = round((1100 / 60) / dt)
     start = settle * dt
-    world = World(dt, (settle + coupling) * dt)
+    world = World(dt, (settle + coupling) * dt, matched_drive=matched_drive)
     content = link("base", 1, inertia=0.01) + joint("mount", "world", "base", kind="fixed")
     supported = laws.supported_masses([5, 5, 5])
     parent = "base"
