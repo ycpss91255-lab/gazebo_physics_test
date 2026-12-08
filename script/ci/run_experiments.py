@@ -8,6 +8,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from common.cli import DRIVE_ITEMS
+from common.probe import MATCHED_DRIVES
 from common.schema import validate, write
 from run_all import EXPERIMENTS
 
@@ -27,6 +29,20 @@ MODEL_DRIVERS = {
     "vendor-collision-inventory": "exp_vendor_collision",
 }
 BASELINES = Path("test/results")
+MATCHED = {
+    f"isaac-matched/{item}": ("run_all", Path(f"isaac-matched/{item}.json"), ("--isaac-matched",))
+    for item in ("209", "94", "A-189", "B-215", "B-218", "B-220", "C-221", "D1-viz")
+} | {
+    f"isaac-matched/{drive}/{item}": (
+        "run_all", Path(f"isaac-matched/{drive}/{item}.json"), ("--isaac-matched", "--matched-drive", drive)
+    )
+    for drive in MATCHED_DRIVES for item in sorted(DRIVE_ITEMS)
+} | {
+    "isaac-matched/B-218-standalone": (
+        "exp_l2_carry_speed_limit", Path("isaac-matched/B-218.json"), ("--isaac-matched",)
+    )
+}
+ARTIFACT_FIELDS = {"artifacts", "png", "gif", "mp4"}
 
 
 def compare(observed, expected, label, scale=0, floor=1e-8):
@@ -73,6 +89,31 @@ def verify_result(fresh, committed):
         observed = row.get("observed", row.get("value"))
         expected = baseline.get("observed", baseline.get("value"))
         compare(observed, expected, label, baseline.get("predicted", baseline.get("expected")))
+
+
+def compare_measurements(actual, expected, label):
+    if isinstance(expected, dict):
+        if not isinstance(actual, dict) or actual.keys() - ARTIFACT_FIELDS != expected.keys() - ARTIFACT_FIELDS:
+            raise ValueError(f"{label}: committed observation has different fields")
+        for key, value in expected.items():
+            if key not in ARTIFACT_FIELDS:
+                compare_measurements(actual[key], value, f"{label}.{key}")
+    elif isinstance(expected, list):
+        if not isinstance(actual, list) or len(actual) != len(expected):
+            raise ValueError(f"{label}: committed observation has a different shape")
+        for index, (value, reference) in enumerate(zip(actual, expected)):
+            compare_measurements(value, reference, f"{label}[{index}]")
+    elif type(expected) is int and type(actual) is int and actual != expected:
+        raise ValueError(f"{label}: {actual!r} differs from committed observation {expected!r}")
+    else:
+        compare(actual, expected, label)
+
+
+def verify_matched(fresh, committed):
+    verify_identity(fresh, committed)
+    if any(fresh[key] != committed[key] for key in ("pass", "laws", "checks")):
+        raise ValueError("Isaac-matched verdicts differ from the committed result")
+    compare_measurements(fresh["measurements"], committed["measurements"], "measurements")
 
 
 def verify_diagnostic(item, fresh, committed):
@@ -139,12 +180,19 @@ def verify_model_skip(item, module):
 
 
 def run(item, module, output):
+    baseline = Path(f"{item}.json")
+    options = ()
+    if item in MATCHED:
+        _, baseline, options = MATCHED[item]
     path = output / f"{item}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)
     command = [sys.executable, "-m", module, "--out", str(path)]
     if module == "run_all":
-        command = [sys.executable, "-m", module, "--item", f"#{item}" if item in {"94", "209"} else item,
-                   "--out-dir", str(output)]
+        experiment = baseline.stem
+        command = [sys.executable, "-m", module, "--item", f"#{experiment}" if experiment in {"94", "209"} else experiment,
+                   "--out-dir", str(path.parent)]
+    command.extend(options)
     completed = subprocess.run(command)
     if not path.is_file():
         raise ValueError(f"driver exited {completed.returncode} without writing a result")
@@ -154,8 +202,10 @@ def run(item, module, output):
         path.write_text(json.dumps(fresh, indent=2, allow_nan=False) + "\n")
     else:
         write(path, fresh)
-    committed = json.loads((BASELINES / path.name).read_text())
-    if item in {"B-220-teleport", "C-221-artic"}:
+    committed = json.loads((BASELINES / baseline).read_text())
+    if item in MATCHED:
+        verify_matched(fresh, committed)
+    elif item in {"B-220-teleport", "C-221-artic"}:
         verify_diagnostic(item, fresh, committed)
     elif item == "D2-fine-dt":
         verify_fine_timestep(fresh, committed)
@@ -168,6 +218,7 @@ def run(item, module, output):
 
 def main():
     experiments = {item.lstrip("#"): "run_all" for item, _, _ in EXPERIMENTS} | STANDALONE
+    experiments.update({item: module for item, (module, _, _) in MATCHED.items()})
     parser = argparse.ArgumentParser(description="Run and validate the Gazebo CI experiments")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--item", action="append", choices=experiments | MODEL_DRIVERS)

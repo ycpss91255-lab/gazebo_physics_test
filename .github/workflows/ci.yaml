@@ -108,7 +108,7 @@ jobs:
 
   experiments:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -129,7 +129,7 @@ jobs:
         with:
           name: gazebo-experiment-results
           path: |
-            .ci-experiments/*.json
+            .ci-experiments/**/*.json
             .ci-experiments/summary.md
           include-hidden-files: true
 
