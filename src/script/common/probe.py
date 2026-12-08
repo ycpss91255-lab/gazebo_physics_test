@@ -54,8 +54,9 @@ def joint(name, parent, child, axis="0 0 1", kind="prismatic", lower=-1e6, upper
 
 
 class World:
-    def __init__(self, dt, duration, *, matched_drive=None):
+    def __init__(self, dt, duration, *, matched_drive=None, sdf_version="1.10"):
         self.dt = dt
+        self.sdf_version = sdf_version
         self.matched_drive = matched_drive
         self.steps = round(duration / dt)
         self.models = []
@@ -89,10 +90,15 @@ class World:
                 continue
             reference = command["target"]["offset"]
             axis = axes[command["model"], command["joint"]]
-            dynamics = ET.SubElement(axis, "dynamics")
+            dynamics = axis.find("dynamics")
+            if dynamics is None:
+                dynamics = ET.SubElement(axis, "dynamics")
             for key, value in (("spring_reference", reference), ("spring_stiffness", command["k"]),
                                ("damping", command["d"])):
-                ET.SubElement(dynamics, key).text = str(value)
+                field = dynamics.find(key)
+                if field is None:
+                    field = ET.SubElement(dynamics, key)
+                field.text = str(value)
             command.update(mode="spring_target", spring_reference=reference, implicit_mass=0)
         return [ET.tostring(model, encoding="unicode") for model in models], commands
 
@@ -109,7 +115,7 @@ class World:
             settings["inventory"] = str(self.inventory_path)
         spec.write_text(json.dumps(settings))
         world = directory / "world.sdf"
-        world.write_text(f"""<sdf version="1.10"><world name="physics_test">
+        world.write_text(f"""<sdf version="{self.sdf_version}"><world name="physics_test">
           <gravity>0 0 -9.81</gravity>
           <physics name="time_step" type="ignored"><max_step_size>{self.dt}</max_step_size>
             <real_time_factor>{self.real_time_factor}</real_time_factor></physics>
