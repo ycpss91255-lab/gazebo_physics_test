@@ -20,3 +20,14 @@ def test_motion_profiles_keep_explicit_units():
     assert profile(0, speed=0.5, start=1, duration=5) == {
         "offset": 0, "speed": 0.5, "start": 1, "duration": 5
     }
+
+
+def test_drive_fixtures_are_in_isolated_lanes(tmp_path):
+    from common.drive import fixture
+
+    world = World(0.001, 2)
+    for index in range(2):
+        fixture(world, f"arm_{index}", 800, 40, profile(0), angular=True)
+    root = ElementTree.parse(world.write(tmp_path))
+    origins = [list(map(float, pose.text.split()))[:3] for pose in root.findall(".//model/pose")]
+    assert origins == [[0, 0, 0], [0, 4, 0]]
