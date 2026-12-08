@@ -1,0 +1,94 @@
+{
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "125",
+    "gz_partition": "tb3-4396a4c6-4d58-4a9a-858b-d974077eab78",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "cases": {
+      "dart-cylinder": {
+        "ros_domain_id": 185,
+        "gz_partition": "tb3-camera-a1044c1fda2e45e0ac8a8a3fecb0c25c"
+      },
+      "bullet-featherstone-cylinder": {
+        "ros_domain_id": 201,
+        "gz_partition": "tb3-camera-3ed88b20dcd341cea6eb7d07e01b8e23"
+      },
+      "dart-hull": {
+        "ros_domain_id": 207,
+        "gz_partition": "tb3-camera-eee21098c8ce4079820a773e2a8ca59d"
+      },
+      "bullet-featherstone-hull": {
+        "ros_domain_id": 179,
+        "gz_partition": "tb3-camera-dbe95cb87ab24282b0e6b74053f31cf2"
+      },
+      "dart-sphere": {
+        "ros_domain_id": 206,
+        "gz_partition": "tb3-camera-68439e8d6a9643c5a6c42f19ba0e4480"
+      },
+      "bullet-featherstone-sphere": {
+        "ros_domain_id": 167,
+        "gz_partition": "tb3-camera-ac0cb21e194e4ba18768c8eb1dbd419b"
+      }
+    },
+    "perf_lock": "perf-measure.lock",
+    "load_avg_1m_before": 9.06,
+    "load_avg_1m_after": 4.48
+  },
+  "video_sha256": "8d7971bfaa443c6ca06689b9bb971b9822d8bdeb27ac7399305b8d35b5b70ebc",
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_read_frames": "600"
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "frames_retained": 600,
+  "source_composite_unique_sha256": 600,
+  "unique_raw_camera_sha256": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+  ],
+  "panels": [
+    {
+      "engine": "dart",
+      "variant": "cylinder",
+      "travel_m": 1.6364983568305342
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "cylinder",
+      "travel_m": 1.632991146952821
+    },
+    {
+      "engine": "dart",
+      "variant": "hull",
+      "travel_m": 1.5226663897678523
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "hull",
+      "travel_m": 1.6535522000994236
+    },
+    {
+      "engine": "dart",
+      "variant": "sphere",
+      "travel_m": 1.636720637859328
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "sphere",
+      "travel_m": 1.6330975193115738
+    }
+  ]
+}

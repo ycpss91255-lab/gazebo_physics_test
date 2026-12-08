@@ -671,6 +671,47 @@ grab within half a frame of its scheduled time, 60 fps from FFprobe and
 all 360 frames retained by mpdecimate. The 30 Hz simulation sensors can
 repeat between grabs. Live timing and hashes vary between runs.
 
+## TurtleBot3 Waffle Pi wheel colliders (#126)
+
+The fixed ten-second endpoints come from [Isaac experiment 16](https://github.com/ycpss91255-lab/isaac_physics_test/issues/16). The staged converter script runs beyond the drive window. Use its model and drive settings only. The six Gazebo runs measure planar displacement from step 600 through step 6600. The nominal prediction is 1.650 m for a 33 mm radius at 5 rad/s. The effective radius divides the last two seconds of planar displacement by elapsed time and then by the mean of both wheel speeds over that interval. Slip can affect this estimate. Ride height is the mean world z of base_footprint over the same interval. The JSON also gives the full drive z range.
+
+### Local conversion
+
+Set `ISAAC_TEST_MODELS` to the staged root. Work outside the checkout in `$ISAAC_TEST_MODELS/tmp/gazebo_physics_test-126`. Use a disposable converter in that directory. Keep the inputs, converter and outputs local. For matching SHA-256 digests use Python 3.12 ElementTree, default `ElementTree.write` serialization without reindentation, and the rc3 image's native `gz sdf -p`.
+
+1. Read `local/isaac_physics_test_ws/data/tb3-converter-engines/asset/turtlebot3_waffle_pi.urdf` under the root (SHA-256 `f0635106e8c8876b04b163de5959c924e410bcb3d8f0477e9a3be8b31e073c0f`). Remove all direct visual children from each link. Append a gazebo element to the robot for each of `caster_back_left_joint` and `caster_back_right_joint`, in that order, with the joint as its reference attribute and a preserveFixedJoint child containing true. Leave all other joints at default reduction. Write stripped.urdf.
+2. Parse stdout from `gz sdf -p stripped.urdf`. Take the model element alone, set its name to waffle_pi and write cylinder.sdf. Keep the poses, inertia, joint axes and collision order unchanged. For wheel_left_link and wheel_right_link clear each collision's geometry element with `clear()`, append a parsed `<sphere><radius>0.033</radius></sphere>` and write sphere.sdf. Clear the same elements again and append a parsed `<mesh optimization="convex_hull"><uri>wheel_hull.obj</uri></mesh>` for hull.sdf.
+3. Write wheel_hull.obj using Python print with single spaces, default float strings and LF endings. Write two rings of 64 vertex records, first z = −0.009 then +0.009. For i from 0 through 63 use `a = math.tau*i/64`, x = 0.033 cos(a), y = 0.033 sin(a). Using one-based indices, for i from 1 through 64 set j = i mod 64 + 1 and emit triangles (i,j,j+64), (i,j+64,i+64). For i from 2 through 63 emit (1,i+1,i), (65,i+64,i+65). Use only v and f records.
+4. Compare `sha256sum cylinder.sdf hull.sdf sphere.sdf wheel_hull.obj` with model_sha256. The runner sets the model pose to (0,0,0.03,0,0,0), replaces collision surfaces with zero restitution and sets ODE mu/mu2 and Bullet friction/friction2 to 0.01 on the separate caster links and 1 elsewhere. It resolves the OBJ URI at runtime.
+
+### Run and record
+
+Build the probe as above using the [rc3 experiment layer](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/614435d75b4d3af45b42f19d013e5192c8ec7731/script/ci/experiments.Dockerfile).
+Use the same layer for conversion, physics and capture. Set PHYSICS_DOCKER_IMAGE to the built tag and PHYSICS_IMAGE to the full base reference including its digest. Pass PHYSICS_HOST, PHYSICS_GPU and PHYSICS_RENDERER as described under Run environment. On WSL2 add these arguments to the in_gazebo container invocation with a fresh external directory in FRAMES.
+
+```bash
+-v "$ISAAC_TEST_MODELS:/models" -e ISAAC_TEST_MODELS=/models -v "$FRAMES:/frames" \
+--device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
+-e LD_LIBRARY_PATH=/usr/lib/wsl/lib -e PYTHONPATH=src/script
+```
+
+Check the renderer with `in_gazebo xvfb-run -a glxinfo -B`. Use a fresh nonzero domain other than 73 for each invocation. The driver also assigns each world its own domain and partition with localhost discovery.
+
+```bash
+in_gazebo python3 src/script/exp_tb3_wheel_colliders.py --require-models --out test/results/tb3-wheel-colliders.json
+python3 tools/plot_tb3.py
+```
+
+For the video, hold the workstation's exclusive perf-measure.lock across both commands below. Record the first field of /proc/loadavg immediately before and after the locked run as load_avg_1m_before and load_avg_1m_after in the proof's run_env and the sweep's run_env.video. Check GL_RENDERER in the container's Ogre2 log before it exits.
+
+```bash
+in_gazebo bash -ec 'python3 tools/record_tb3.py /frames
+grep -F "GL_RENDERER = $PHYSICS_RENDERER" "$HOME/.gz/rendering/ogre2.log"
+python3 tools/record_tb3.py /frames --compose /frames/tb3.mp4'
+```
+
+The camera reruns add primitive visuals with cylindrical tires. Each panel uses the closest stamped frame within half a 60 Hz period. The composer checks the decoded frame count, duration, average rate, mpdecimate output and unique source counts. Each SHA-256 covers row-major RGB24 bytes before encoding, without PPM headers. The camera_rgb and time_ns arrays follow the panel order in test/results/artifacts/tb3-video-fps.json. Repeat composition on the same capture to verify hashes. New camera runs can vary in timestamp and rendering.
+
 ## #132 TurtleBot3 paired open-loop engine sweep
 
 Prepare a private model directory outside the repository. Start with the staged

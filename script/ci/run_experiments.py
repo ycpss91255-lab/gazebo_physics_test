@@ -31,6 +31,7 @@ STANDALONE = {
 MODEL_DRIVERS = {
     "issue-83/94-local": "exp_modela_stability",
     "132": "exp_tb3_open_loop",
+    "tb3-wheel-colliders": "exp_tb3_wheel_colliders",
     "cartpole-engine-pair": "exp_cartpole_engine_pair",
     "proto-sag": "exp_proto_sag",
     "openbase-fixed-twist": "exp_openbase_fixed_twist",
