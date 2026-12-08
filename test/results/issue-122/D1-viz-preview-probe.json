@@ -1,0 +1,15 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "avg_frame_rate": "8/1",
+            "nb_read_frames": "32"
+        }
+    ],
+    "format": {
+        "duration": "4.000000"
+    }
+}

@@ -1,0 +1,5700 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1-viz",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "2029af60a2b2b98cab58aaad0691ca4537439660",
+  "image": "gazebo-issue-115:ci",
+  "timestamp_utc": "2026-12-08T17:47:28.282870+00:00",
+  "params": {
+    "gravity": 9.81,
+    "isaac_matched": false,
+    "fps": 60,
+    "speed_mps": 0.4,
+    "cube_damping_Ns_per_m": 0
+  },
+  "measurements": {
+    "frames": [
+      {
+        "i": 0,
+        "t_s": 0.009000000000000001,
+        "k": 10000.0,
+        "cmd_x_m": 0.0036000000000000476,
+        "actual_x_m": 0.0003340504058977404,
+        "backoff_mm": 3.265949594102307,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": 5,
+        "expected_gap_px": 5.286953300441018,
+        "in_contact": false,
+        "physics_step": 1009,
+        "sensor_stamp_ns": 1009000000,
+        "sample_id": 9,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 475,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-00.png"
+      },
+      {
+        "i": 1,
+        "t_s": 0.153,
+        "k": 10000.0,
+        "cmd_x_m": 0.06120000000000001,
+        "actual_x_m": 0.05320010014108844,
+        "backoff_mm": 7.999899858911571,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 12.95032141299645,
+        "in_contact": false,
+        "physics_step": 1153,
+        "sensor_stamp_ns": 1153000000,
+        "sample_id": 153,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-01.png"
+      },
+      {
+        "i": 2,
+        "t_s": 0.329,
+        "k": 10000.0,
+        "cmd_x_m": 0.1316,
+        "actual_x_m": 0.12360000000016146,
+        "backoff_mm": 7.999999999838539,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522174526,
+        "in_contact": false,
+        "physics_step": 1329,
+        "sensor_stamp_ns": 1329000000,
+        "sample_id": 329,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-02.png"
+      },
+      {
+        "i": 3,
+        "t_s": 0.489,
+        "k": 10000.0,
+        "cmd_x_m": 0.19560000000000005,
+        "actual_x_m": 0.18760000000000016,
+        "backoff_mm": 7.999999999999896,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522435732,
+        "in_contact": false,
+        "physics_step": 1489,
+        "sensor_stamp_ns": 1489000000,
+        "sample_id": 489,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-03.png"
+      },
+      {
+        "i": 4,
+        "t_s": 0.649,
+        "k": 10000.0,
+        "cmd_x_m": 0.2596,
+        "actual_x_m": 0.25160000000000016,
+        "backoff_mm": 7.99999999999984,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522435643,
+        "in_contact": false,
+        "physics_step": 1649,
+        "sensor_stamp_ns": 1649000000,
+        "sample_id": 649,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-04.png"
+      },
+      {
+        "i": 5,
+        "t_s": 0.809,
+        "k": 10000.0,
+        "cmd_x_m": 0.3236,
+        "actual_x_m": 0.3156000000000003,
+        "backoff_mm": 7.999999999999674,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522435373,
+        "in_contact": false,
+        "physics_step": 1809,
+        "sensor_stamp_ns": 1809000000,
+        "sample_id": 809,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-05.png"
+      },
+      {
+        "i": 6,
+        "t_s": 0.969,
+        "k": 10000.0,
+        "cmd_x_m": 0.38760000000000006,
+        "actual_x_m": 0.3796000000000004,
+        "backoff_mm": 7.999999999999674,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522435373,
+        "in_contact": false,
+        "physics_step": 1969,
+        "sensor_stamp_ns": 1969000000,
+        "sample_id": 969,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-06.png"
+      },
+      {
+        "i": 7,
+        "t_s": 1.129,
+        "k": 10000.0,
+        "cmd_x_m": 0.4516,
+        "actual_x_m": 0.4436000000000004,
+        "backoff_mm": 7.999999999999618,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522435285,
+        "in_contact": false,
+        "physics_step": 2129,
+        "sensor_stamp_ns": 2129000000,
+        "sample_id": 1129,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-07.png"
+      },
+      {
+        "i": 8,
+        "t_s": 1.289,
+        "k": 10000.0,
+        "cmd_x_m": 0.5156000000000001,
+        "actual_x_m": 0.5075999999999998,
+        "backoff_mm": 8.00000000000023,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522436272,
+        "in_contact": false,
+        "physics_step": 2289,
+        "sensor_stamp_ns": 2289000000,
+        "sample_id": 1289,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-08.png"
+      },
+      {
+        "i": 9,
+        "t_s": 1.449,
+        "k": 10000.0,
+        "cmd_x_m": 0.5796,
+        "actual_x_m": 0.5715999999999999,
+        "backoff_mm": 8.000000000000117,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.95048352243609,
+        "in_contact": false,
+        "physics_step": 2449,
+        "sensor_stamp_ns": 2449000000,
+        "sample_id": 1449,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-09.png"
+      },
+      {
+        "i": 10,
+        "t_s": 1.609,
+        "k": 10000.0,
+        "cmd_x_m": 0.6436000000000001,
+        "actual_x_m": 0.6355999999999999,
+        "backoff_mm": 8.000000000000117,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.95048352243609,
+        "in_contact": false,
+        "physics_step": 2609,
+        "sensor_stamp_ns": 2609000000,
+        "sample_id": 1609,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-10.png"
+      },
+      {
+        "i": 11,
+        "t_s": 1.7690000000000001,
+        "k": 10000.0,
+        "cmd_x_m": 0.7076000000000001,
+        "actual_x_m": 0.6995999999999999,
+        "backoff_mm": 8.00000000000023,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522436272,
+        "in_contact": false,
+        "physics_step": 2769,
+        "sensor_stamp_ns": 2769000000,
+        "sample_id": 1769,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-11.png"
+      },
+      {
+        "i": 12,
+        "t_s": 1.929,
+        "k": 10000.0,
+        "cmd_x_m": 0.7716000000000002,
+        "actual_x_m": 0.7635999999999998,
+        "backoff_mm": 8.000000000000341,
+        "cube_x_m": 1,
+        "cube_speed_mps": 5.75922076700465e-06,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 12.950483522436455,
+        "in_contact": false,
+        "physics_step": 2929,
+        "sensor_stamp_ns": 2929000000,
+        "sample_id": 1929,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-12.png"
+      },
+      {
+        "i": 13,
+        "t_s": 2.089,
+        "k": 10000.0,
+        "cmd_x_m": 0.8356,
+        "actual_x_m": 0.8271229530272899,
+        "backoff_mm": 8.477046972710124,
+        "cube_x_m": 1.0267909441350629,
+        "cube_speed_mps": 0.40579767481080714,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 13.722732142374701,
+        "in_contact": true,
+        "physics_step": 3089,
+        "sensor_stamp_ns": 3089000000,
+        "sample_id": 2089,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-13.png"
+      },
+      {
+        "i": 14,
+        "t_s": 2.249,
+        "k": 10000.0,
+        "cmd_x_m": 0.8996000000000001,
+        "actual_x_m": 0.8911095218767643,
+        "backoff_mm": 8.490478123235778,
+        "cube_x_m": 1.0909375035597357,
+        "cube_speed_mps": 0.40099844896906944,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 13.74447462907093,
+        "in_contact": true,
+        "physics_step": 3249,
+        "sensor_stamp_ns": 3249000000,
+        "sample_id": 2249,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-14.png"
+      },
+      {
+        "i": 15,
+        "t_s": 2.4090000000000003,
+        "k": 10000.0,
+        "cmd_x_m": 0.9636000000000001,
+        "actual_x_m": 0.9551100238578758,
+        "backoff_mm": 8.489976142124323,
+        "cube_x_m": 1.1550687159673323,
+        "cube_speed_mps": 0.4004108808925822,
+        "steady": false,
+        "gap_px": 13,
+        "expected_gap_px": 13.743662016806873,
+        "in_contact": true,
+        "physics_step": 3409,
+        "sensor_stamp_ns": 3409000000,
+        "sample_id": 2409,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-15.png"
+      },
+      {
+        "i": 16,
+        "t_s": 2.569,
+        "k": 10000.0,
+        "cmd_x_m": 1.0276,
+        "actual_x_m": 1.0191096021143387,
+        "backoff_mm": 8.490397885661416,
+        "cube_x_m": 1.2191013243099327,
+        "cube_speed_mps": 0.4000825222113708,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744344739647849,
+        "in_contact": true,
+        "physics_step": 3569,
+        "sensor_stamp_ns": 3569000000,
+        "sample_id": 2569,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-16.png"
+      },
+      {
+        "i": 17,
+        "t_s": 2.729,
+        "k": 10000.0,
+        "cmd_x_m": 1.0916000000000001,
+        "actual_x_m": 1.0831095204487655,
+        "backoff_mm": 8.490479551234609,
+        "cube_x_m": 1.2831078578104869,
+        "cube_speed_mps": 0.40001652730981213,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744476940730346,
+        "in_contact": true,
+        "physics_step": 3729,
+        "sensor_stamp_ns": 3729000000,
+        "sample_id": 2729,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-17.png"
+      },
+      {
+        "i": 18,
+        "t_s": 2.8890000000000002,
+        "k": 10000.0,
+        "cmd_x_m": 1.1556000000000002,
+        "actual_x_m": 1.1471095040930164,
+        "backoff_mm": 8.490495906983808,
+        "cube_x_m": 1.3471091663202628,
+        "cube_speed_mps": 0.40000331004158485,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744503417587909,
+        "in_contact": true,
+        "physics_step": 3889,
+        "sensor_stamp_ns": 3889000000,
+        "sample_id": 2889,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-18.png"
+      },
+      {
+        "i": 19,
+        "t_s": 3.049,
+        "k": 10000.0,
+        "cmd_x_m": 1.2196000000000002,
+        "actual_x_m": 1.21110950081756,
+        "backoff_mm": 8.490499182440159,
+        "cube_x_m": 1.4111094283848715,
+        "cube_speed_mps": 0.40000066292611197,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744508719930845,
+        "in_contact": true,
+        "physics_step": 4049,
+        "sensor_stamp_ns": 4049000000,
+        "sample_id": 3049,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-19.png"
+      },
+      {
+        "i": 20,
+        "t_s": 3.209,
+        "k": 10000.0,
+        "cmd_x_m": 1.2836000000000003,
+        "actual_x_m": 1.2751095001616815,
+        "backoff_mm": 8.490499838318843,
+        "cube_x_m": 1.4751094808704956,
+        "cube_speed_mps": 0.40000013276936625,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744509781674108,
+        "in_contact": true,
+        "physics_step": 4209,
+        "sensor_stamp_ns": 4209000000,
+        "sample_id": 3209,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-20.png"
+      },
+      {
+        "i": 21,
+        "t_s": 3.369,
+        "k": 10000.0,
+        "cmd_x_m": 1.3476,
+        "actual_x_m": 1.339109500030389,
+        "backoff_mm": 8.490499969610932,
+        "cube_x_m": 1.53910949138222,
+        "cube_speed_mps": 0.40000002659092315,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744509994211112,
+        "in_contact": true,
+        "physics_step": 4369,
+        "sensor_stamp_ns": 4369000000,
+        "sample_id": 3369,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-21.png"
+      },
+      {
+        "i": 22,
+        "t_s": 3.529,
+        "k": 10000.0,
+        "cmd_x_m": 1.4116,
+        "actual_x_m": 1.403109500004129,
+        "backoff_mm": 8.490499995871037,
+        "cube_x_m": 1.603109493487509,
+        "cube_speed_mps": 0.4000000053256996,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510036721245,
+        "in_contact": true,
+        "physics_step": 4529,
+        "sensor_stamp_ns": 4529000000,
+        "sample_id": 3529,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-22.png"
+      },
+      {
+        "i": 23,
+        "t_s": 3.689,
+        "k": 10000.0,
+        "cmd_x_m": 1.4756,
+        "actual_x_m": 1.467109499998888,
+        "backoff_mm": 8.490500001111956,
+        "cube_x_m": 1.667109493909168,
+        "cube_speed_mps": 0.40000000106670475,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510045205297,
+        "in_contact": true,
+        "physics_step": 4689,
+        "sensor_stamp_ns": 4689000000,
+        "sample_id": 3689,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-23.png"
+      },
+      {
+        "i": 24,
+        "t_s": 3.849,
+        "k": 10000.0,
+        "cmd_x_m": 1.5396,
+        "actual_x_m": 1.5311094999978487,
+        "backoff_mm": 8.490500002151347,
+        "cube_x_m": 1.7311094939936265,
+        "cube_speed_mps": 0.40000000021366533,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510046887875,
+        "in_contact": true,
+        "physics_step": 4849,
+        "sensor_stamp_ns": 4849000000,
+        "sample_id": 3849,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-24.png"
+      },
+      {
+        "i": 25,
+        "t_s": 4.009,
+        "k": 10000.0,
+        "cmd_x_m": 1.6036000000000001,
+        "actual_x_m": 1.5951094999976467,
+        "backoff_mm": 8.490500002353407,
+        "cube_x_m": 1.7951094940105456,
+        "cube_speed_mps": 0.4000000000428014,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047214973,
+        "in_contact": true,
+        "physics_step": 5009,
+        "sensor_stamp_ns": 5009000000,
+        "sample_id": 4009,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-25.png"
+      },
+      {
+        "i": 26,
+        "t_s": 4.1690000000000005,
+        "k": 10000.0,
+        "cmd_x_m": 1.6676000000000002,
+        "actual_x_m": 1.65910949999761,
+        "backoff_mm": 8.490500002390267,
+        "cube_x_m": 1.8591094940139352,
+        "cube_speed_mps": 0.4000000000085542,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047274641,
+        "in_contact": true,
+        "physics_step": 5169,
+        "sensor_stamp_ns": 5169000000,
+        "sample_id": 4169,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-26.png"
+      },
+      {
+        "i": 27,
+        "t_s": 4.345,
+        "k": 10000.0,
+        "cmd_x_m": 1.738,
+        "actual_x_m": 1.7295094999976015,
+        "backoff_mm": 8.490500002398482,
+        "cube_x_m": 1.929509494014639,
+        "cube_speed_mps": 0.4000000000015205,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.74451004728794,
+        "in_contact": true,
+        "physics_step": 5345,
+        "sensor_stamp_ns": 5345000000,
+        "sample_id": 4345,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-27.png"
+      },
+      {
+        "i": 28,
+        "t_s": 4.505,
+        "k": 10000.0,
+        "cmd_x_m": 1.802,
+        "actual_x_m": 1.7935094999976007,
+        "backoff_mm": 8.49050000239937,
+        "cube_x_m": 1.9935094940147633,
+        "cube_speed_mps": 0.4000000000003177,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047289378,
+        "in_contact": true,
+        "physics_step": 5505,
+        "sensor_stamp_ns": 5505000000,
+        "sample_id": 4505,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-28.png"
+      },
+      {
+        "i": 29,
+        "t_s": 4.665,
+        "k": 10000.0,
+        "cmd_x_m": 1.866,
+        "actual_x_m": 1.8575094999976007,
+        "backoff_mm": 8.49050000239937,
+        "cube_x_m": 2.057509494014777,
+        "cube_speed_mps": 0.4000000000001712,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047289378,
+        "in_contact": true,
+        "physics_step": 5665,
+        "sensor_stamp_ns": 5665000000,
+        "sample_id": 4665,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-29.png"
+      },
+      {
+        "i": 30,
+        "t_s": 4.825,
+        "k": 10000.0,
+        "cmd_x_m": 1.9300000000000002,
+        "actual_x_m": 1.921509499997601,
+        "backoff_mm": 8.490500002399148,
+        "cube_x_m": 2.121509494014777,
+        "cube_speed_mps": 0.40000000000017283,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047289019,
+        "in_contact": true,
+        "physics_step": 5825,
+        "sensor_stamp_ns": 5825000000,
+        "sample_id": 4825,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-30.png"
+      },
+      {
+        "i": 31,
+        "t_s": 4.985,
+        "k": 10000.0,
+        "cmd_x_m": 1.9940000000000002,
+        "actual_x_m": 1.985509499997601,
+        "backoff_mm": 8.490500002399148,
+        "cube_x_m": 2.1855094940147772,
+        "cube_speed_mps": 0.4000000000001702,
+        "steady": true,
+        "gap_px": 13,
+        "expected_gap_px": 13.744510047289019,
+        "in_contact": true,
+        "physics_step": 5985,
+        "sensor_stamp_ns": 5985000000,
+        "sample_id": 4985,
+        "sample_dt_s": 0.001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 467,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-10000-31.png"
+      },
+      {
+        "i": 0,
+        "t_s": 0.008700000000000001,
+        "k": 1000000.0,
+        "cmd_x_m": 0.003480000000000061,
+        "actual_x_m": 0.0026814881344555393,
+        "backoff_mm": 0.7985118655445219,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.2926393446504854,
+        "in_contact": false,
+        "physics_step": 10087,
+        "sensor_stamp_ns": 1008700000,
+        "sample_id": 87,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-00.png"
+      },
+      {
+        "i": 1,
+        "t_s": 0.1527,
+        "k": 1000000.0,
+        "cmd_x_m": 0.06108000000000002,
+        "actual_x_m": 0.060280000000000014,
+        "backoff_mm": 0.800000000000009,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522436047,
+        "in_contact": false,
+        "physics_step": 11527,
+        "sensor_stamp_ns": 1152700000,
+        "sample_id": 1527,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-01.png"
+      },
+      {
+        "i": 2,
+        "t_s": 0.3287,
+        "k": 1000000.0,
+        "cmd_x_m": 0.13148,
+        "actual_x_m": 0.13068000000000002,
+        "backoff_mm": 0.7999999999999952,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522435823,
+        "in_contact": false,
+        "physics_step": 13287,
+        "sensor_stamp_ns": 1328700000,
+        "sample_id": 3287,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-02.png"
+      },
+      {
+        "i": 3,
+        "t_s": 0.4887,
+        "k": 1000000.0,
+        "cmd_x_m": 0.19548000000000007,
+        "actual_x_m": 0.19468000000000008,
+        "backoff_mm": 0.7999999999999952,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522435823,
+        "in_contact": false,
+        "physics_step": 14887,
+        "sensor_stamp_ns": 1488700000,
+        "sample_id": 4887,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-03.png"
+      },
+      {
+        "i": 4,
+        "t_s": 0.6487,
+        "k": 1000000.0,
+        "cmd_x_m": 0.25948000000000004,
+        "actual_x_m": 0.2586799999999998,
+        "backoff_mm": 0.800000000000245,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522439866,
+        "in_contact": false,
+        "physics_step": 16487,
+        "sensor_stamp_ns": 1648700000,
+        "sample_id": 6487,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-04.png"
+      },
+      {
+        "i": 5,
+        "t_s": 0.8087000000000001,
+        "k": 1000000.0,
+        "cmd_x_m": 0.3234800000000001,
+        "actual_x_m": 0.32267999999999986,
+        "backoff_mm": 0.800000000000245,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522439866,
+        "in_contact": false,
+        "physics_step": 18087,
+        "sensor_stamp_ns": 1808700000,
+        "sample_id": 8087,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-05.png"
+      },
+      {
+        "i": 6,
+        "t_s": 0.9687,
+        "k": 1000000.0,
+        "cmd_x_m": 0.38748000000000005,
+        "actual_x_m": 0.3866799999999998,
+        "backoff_mm": 0.800000000000245,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522439866,
+        "in_contact": false,
+        "physics_step": 19687,
+        "sensor_stamp_ns": 1968700000,
+        "sample_id": 9687,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-06.png"
+      },
+      {
+        "i": 7,
+        "t_s": 1.1287,
+        "k": 1000000.0,
+        "cmd_x_m": 0.4514800000000001,
+        "actual_x_m": 0.45067999999999986,
+        "backoff_mm": 0.800000000000245,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522439866,
+        "in_contact": false,
+        "physics_step": 21287,
+        "sensor_stamp_ns": 2128700000,
+        "sample_id": 11287,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-07.png"
+      },
+      {
+        "i": 8,
+        "t_s": 1.2887,
+        "k": 1000000.0,
+        "cmd_x_m": 0.51548,
+        "actual_x_m": 0.5146800000000002,
+        "backoff_mm": 0.7999999999998009,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522432679,
+        "in_contact": false,
+        "physics_step": 22887,
+        "sensor_stamp_ns": 2288700000,
+        "sample_id": 12887,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-08.png"
+      },
+      {
+        "i": 9,
+        "t_s": 1.4487,
+        "k": 1000000.0,
+        "cmd_x_m": 0.5794800000000001,
+        "actual_x_m": 0.5786800000000003,
+        "backoff_mm": 0.7999999999998009,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522432679,
+        "in_contact": false,
+        "physics_step": 24487,
+        "sensor_stamp_ns": 2448700000,
+        "sample_id": 14487,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-09.png"
+      },
+      {
+        "i": 10,
+        "t_s": 1.6087,
+        "k": 1000000.0,
+        "cmd_x_m": 0.6434800000000002,
+        "actual_x_m": 0.6426800000000003,
+        "backoff_mm": 0.7999999999999119,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522434475,
+        "in_contact": false,
+        "physics_step": 26087,
+        "sensor_stamp_ns": 2608700000,
+        "sample_id": 16087,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-10.png"
+      },
+      {
+        "i": 11,
+        "t_s": 1.7687000000000002,
+        "k": 1000000.0,
+        "cmd_x_m": 0.70748,
+        "actual_x_m": 0.7066800000000003,
+        "backoff_mm": 0.7999999999996898,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.295048352243088,
+        "in_contact": false,
+        "physics_step": 27687,
+        "sensor_stamp_ns": 2768700000,
+        "sample_id": 17687,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-11.png"
+      },
+      {
+        "i": 12,
+        "t_s": 1.9287,
+        "k": 1000000.0,
+        "cmd_x_m": 0.77148,
+        "actual_x_m": 0.7706800000000005,
+        "backoff_mm": 0.7999999999995788,
+        "cube_x_m": 1,
+        "cube_speed_mps": 0.000981,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.2950483522429084,
+        "in_contact": false,
+        "physics_step": 29287,
+        "sensor_stamp_ns": 2928700000,
+        "sample_id": 19287,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-12.png"
+      },
+      {
+        "i": 13,
+        "t_s": 2.0887000000000002,
+        "k": 1000000.0,
+        "cmd_x_m": 0.8354800000000001,
+        "actual_x_m": 0.8346750950324603,
+        "backoff_mm": 0.8049049675398212,
+        "cube_x_m": 1.0346750922989176,
+        "cube_speed_mps": 0.40000026671621924,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029885649064072,
+        "in_contact": true,
+        "physics_step": 30887,
+        "sensor_stamp_ns": 3088700000,
+        "sample_id": 20887,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-13.png"
+      },
+      {
+        "i": 14,
+        "t_s": 2.2487,
+        "k": 1000000.0,
+        "cmd_x_m": 0.8994800000000002,
+        "actual_x_m": 0.8986750950000009,
+        "backoff_mm": 0.8049049999993008,
+        "cube_x_m": 1.0986750949401736,
+        "cube_speed_mps": 0.39999999999976815,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174521517,
+        "in_contact": true,
+        "physics_step": 32487,
+        "sensor_stamp_ns": 3248700000,
+        "sample_id": 22487,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-14.png"
+      },
+      {
+        "i": 15,
+        "t_s": 2.4087,
+        "k": 1000000.0,
+        "cmd_x_m": 0.9634800000000001,
+        "actual_x_m": 0.9626750950000058,
+        "backoff_mm": 0.8049049999943048,
+        "cube_x_m": 1.1626750949401825,
+        "cube_speed_mps": 0.3999999999992866,
+        "steady": false,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174440641,
+        "in_contact": true,
+        "physics_step": 34087,
+        "sensor_stamp_ns": 3408700000,
+        "sample_id": 24087,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-15.png"
+      },
+      {
+        "i": 16,
+        "t_s": 2.5687,
+        "k": 1000000.0,
+        "cmd_x_m": 1.0274800000000002,
+        "actual_x_m": 1.0266750950000016,
+        "backoff_mm": 0.8049049999985236,
+        "cube_x_m": 1.2266750949401735,
+        "cube_speed_mps": 0.3999999999993325,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174508936,
+        "in_contact": true,
+        "physics_step": 35687,
+        "sensor_stamp_ns": 3568700000,
+        "sample_id": 25687,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-16.png"
+      },
+      {
+        "i": 17,
+        "t_s": 2.7287000000000003,
+        "k": 1000000.0,
+        "cmd_x_m": 1.0914800000000002,
+        "actual_x_m": 1.0906750950000024,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 1.2906750949401742,
+        "cube_speed_mps": 0.3999999999992975,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174498153,
+        "in_contact": true,
+        "physics_step": 37287,
+        "sensor_stamp_ns": 3728700000,
+        "sample_id": 27287,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-17.png"
+      },
+      {
+        "i": 18,
+        "t_s": 2.8887,
+        "k": 1000000.0,
+        "cmd_x_m": 1.15548,
+        "actual_x_m": 1.1546750950000015,
+        "backoff_mm": 0.8049049999985236,
+        "cube_x_m": 1.3546750949401736,
+        "cube_speed_mps": 0.39999999999929037,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174508936,
+        "in_contact": true,
+        "physics_step": 38887,
+        "sensor_stamp_ns": 3888700000,
+        "sample_id": 28887,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-18.png"
+      },
+      {
+        "i": 19,
+        "t_s": 3.0487,
+        "k": 1000000.0,
+        "cmd_x_m": 1.2194800000000001,
+        "actual_x_m": 1.2186750950000023,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 1.418675094940174,
+        "cube_speed_mps": 0.3999999999993154,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174498153,
+        "in_contact": true,
+        "physics_step": 40487,
+        "sensor_stamp_ns": 4048700000,
+        "sample_id": 30487,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-19.png"
+      },
+      {
+        "i": 20,
+        "t_s": 3.2087000000000003,
+        "k": 1000000.0,
+        "cmd_x_m": 1.2834800000000002,
+        "actual_x_m": 1.2826750950000378,
+        "backoff_mm": 0.8049049999623303,
+        "cube_x_m": 1.4826750949402236,
+        "cube_speed_mps": 0.3999999999891118,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886173923035,
+        "in_contact": true,
+        "physics_step": 42087,
+        "sensor_stamp_ns": 4208700000,
+        "sample_id": 32087,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-20.png"
+      },
+      {
+        "i": 21,
+        "t_s": 3.3687,
+        "k": 1000000.0,
+        "cmd_x_m": 1.3474800000000002,
+        "actual_x_m": 1.3466750950000022,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.546675094940174,
+        "cube_speed_mps": 0.3999999999993096,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174501748,
+        "in_contact": true,
+        "physics_step": 43687,
+        "sensor_stamp_ns": 4368700000,
+        "sample_id": 33687,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-21.png"
+      },
+      {
+        "i": 22,
+        "t_s": 3.5287,
+        "k": 1000000.0,
+        "cmd_x_m": 1.4114800000000003,
+        "actual_x_m": 1.4106750950000042,
+        "backoff_mm": 0.8049049999960811,
+        "cube_x_m": 1.610675094940176,
+        "cube_speed_mps": 0.3999999999993016,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174469396,
+        "in_contact": true,
+        "physics_step": 45287,
+        "sensor_stamp_ns": 4528700000,
+        "sample_id": 35287,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-22.png"
+      },
+      {
+        "i": 23,
+        "t_s": 3.6887000000000003,
+        "k": 1000000.0,
+        "cmd_x_m": 1.4754800000000001,
+        "actual_x_m": 1.474675095000002,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.6746750949401739,
+        "cube_speed_mps": 0.39999999999927655,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174501748,
+        "in_contact": true,
+        "physics_step": 46887,
+        "sensor_stamp_ns": 4688700000,
+        "sample_id": 36887,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-23.png"
+      },
+      {
+        "i": 24,
+        "t_s": 3.8487,
+        "k": 1000000.0,
+        "cmd_x_m": 1.5394800000000002,
+        "actual_x_m": 1.538675095000002,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.738675094940174,
+        "cube_speed_mps": 0.39999999999930697,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174501748,
+        "in_contact": true,
+        "physics_step": 48487,
+        "sensor_stamp_ns": 4848700000,
+        "sample_id": 38487,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-24.png"
+      },
+      {
+        "i": 25,
+        "t_s": 4.0087,
+        "k": 1000000.0,
+        "cmd_x_m": 1.6034800000000002,
+        "actual_x_m": 1.6026750950000022,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.802675094940174,
+        "cube_speed_mps": 0.3999999999992994,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174501748,
+        "in_contact": true,
+        "physics_step": 50087,
+        "sensor_stamp_ns": 5008700000,
+        "sample_id": 40087,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-25.png"
+      },
+      {
+        "i": 26,
+        "t_s": 4.1847,
+        "k": 1000000.0,
+        "cmd_x_m": 1.6738800000000003,
+        "actual_x_m": 1.6730750950000022,
+        "backoff_mm": 0.8049049999980795,
+        "cube_x_m": 1.873075094940174,
+        "cube_speed_mps": 0.3999999999993002,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174501748,
+        "in_contact": true,
+        "physics_step": 51847,
+        "sensor_stamp_ns": 5184700000,
+        "sample_id": 41847,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-26.png"
+      },
+      {
+        "i": 27,
+        "t_s": 4.3447000000000005,
+        "k": 1000000.0,
+        "cmd_x_m": 1.7378800000000003,
+        "actual_x_m": 1.7370750950000153,
+        "backoff_mm": 0.8049049999849789,
+        "cube_x_m": 1.9370750949401938,
+        "cube_speed_mps": 0.39999999999882113,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174289673,
+        "in_contact": true,
+        "physics_step": 53447,
+        "sensor_stamp_ns": 5344700000,
+        "sample_id": 43447,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-27.png"
+      },
+      {
+        "i": 28,
+        "t_s": 4.504700000000001,
+        "k": 1000000.0,
+        "cmd_x_m": 1.8018800000000004,
+        "actual_x_m": 1.801075095000002,
+        "backoff_mm": 0.8049049999983016,
+        "cube_x_m": 2.001075094940169,
+        "cube_speed_mps": 0.39999999999973734,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174505343,
+        "in_contact": true,
+        "physics_step": 55047,
+        "sensor_stamp_ns": 5504700000,
+        "sample_id": 45047,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-28.png"
+      },
+      {
+        "i": 29,
+        "t_s": 4.6647,
+        "k": 1000000.0,
+        "cmd_x_m": 1.86588,
+        "actual_x_m": 1.8650750950000041,
+        "backoff_mm": 0.8049049999958591,
+        "cube_x_m": 2.065075094940165,
+        "cube_speed_mps": 0.4000000000003904,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174465803,
+        "in_contact": true,
+        "physics_step": 56647,
+        "sensor_stamp_ns": 5664700000,
+        "sample_id": 46647,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-29.png"
+      },
+      {
+        "i": 30,
+        "t_s": 4.8247,
+        "k": 1000000.0,
+        "cmd_x_m": 1.92988,
+        "actual_x_m": 1.9290750950000022,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 2.129075094940163,
+        "cube_speed_mps": 0.4000000000003708,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174498153,
+        "in_contact": true,
+        "physics_step": 58247,
+        "sensor_stamp_ns": 5824700000,
+        "sample_id": 48247,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-30.png"
+      },
+      {
+        "i": 31,
+        "t_s": 4.9847,
+        "k": 1000000.0,
+        "cmd_x_m": 1.99388,
+        "actual_x_m": 1.9930750950000022,
+        "backoff_mm": 0.8049049999978575,
+        "cube_x_m": 2.1930750949401636,
+        "cube_speed_mps": 0.4000000000004027,
+        "steady": true,
+        "gap_px": 1,
+        "expected_gap_px": 1.3029886174498153,
+        "in_contact": true,
+        "physics_step": 59847,
+        "sensor_stamp_ns": 5984700000,
+        "sample_id": 49847,
+        "sample_dt_s": 0.0001,
+        "marker_edge_px": 480,
+        "plate_edge_px": 479,
+        "pixels_per_m": 1618.8104403044877,
+        "png": "test/results/artifacts/D1-1000000-31.png"
+      }
+    ],
+    "frame_checks": [
+      {
+        "mean_lum": 150.2237673611111,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.941094516364807,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 149.8847800925926,
+        "nonblack_frac": 1.0,
+        "channel_std": 24.727650263545648,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 149.88229359567902,
+        "nonblack_frac": 1.0,
+        "channel_std": 24.730903005348996,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 149.8830034722222,
+        "nonblack_frac": 1.0,
+        "channel_std": 24.730169971907184,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 149.88335455246914,
+        "nonblack_frac": 1.0,
+        "channel_std": 24.729516765595342,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 148.34618441358026,
+        "nonblack_frac": 1.0,
+        "channel_std": 31.829826611953898,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 145.85616705246915,
+        "nonblack_frac": 1.0,
+        "channel_std": 40.506780972725245,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 144.03063464506172,
+        "nonblack_frac": 1.0,
+        "channel_std": 46.24150819733661,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 142.18146604938272,
+        "nonblack_frac": 1.0,
+        "channel_std": 51.04428396340153,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 140.34592785493828,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.07665478399202,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 138.4932889660494,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.08861909229331,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 137.49348186728395,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09325207148107,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 138.32552662037037,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.13878816949014,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.52271604938272,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.093026545071936,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51083912037038,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09574879066046,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51161651234568,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09579054788949,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51386574074073,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.095162214657286,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51374035493828,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09515223084243,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51513888888888,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.094842090439705,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51422839506174,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09506048594734,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51302276234568,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09542107664115,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51098572530864,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09587568080871,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.5128298611111,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.095426015906234,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51481288580246,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09487070130114,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.5145486111111,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.094928273220745,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51381172839507,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09520704677637,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51287422839505,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09539333507675,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51305555555555,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09541791564384,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51293209876542,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.0953828474798,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51535300925926,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09475787591351,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51529320987655,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.094746735813494,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.51153163580247,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.09564013479404,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 150.38448302469135,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.637083451349838,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 150.38519290123457,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.636213275892068,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 150.38689043209877,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.63388447163384,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 150.38703896604937,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.63351672555645,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 150.388543595679,
+        "nonblack_frac": 1.0,
+        "channel_std": 23.63124037994924,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 148.85715663580248,
+        "nonblack_frac": 1.0,
+        "channel_std": 31.033440258914442,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 146.35690586419753,
+        "nonblack_frac": 1.0,
+        "channel_std": 39.964582637217184,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 144.52992669753087,
+        "nonblack_frac": 1.0,
+        "channel_std": 45.82833986318756,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 142.69292245370372,
+        "nonblack_frac": 1.0,
+        "channel_std": 50.72304798424749,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 140.84855902777778,
+        "nonblack_frac": 1.0,
+        "channel_std": 51.97337354039387,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.00683063271606,
+        "nonblack_frac": 1.0,
+        "channel_std": 51.98523974086141,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 138.01046682098766,
+        "nonblack_frac": 1.0,
+        "channel_std": 51.98727321526705,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 138.83295331790123,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01706580406637,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.9394425154321,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01641797754283,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93905285493827,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01643448495161,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94153163580248,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01578371562551,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94389660493826,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.015169711416064,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.9400077160494,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.016191815364856,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.9395698302469,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.016290396021574,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93966242283952,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01632773961048,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.9399402006173,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01626302113632,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94017939814816,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.016090904316755,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94286458333335,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.015377312802215,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94275848765432,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01550770593317,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93833912037036,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01661260264701,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93868827160495,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.016585571896286,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94168016975308,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01574467136289,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94201388888888,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01566220075679,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94161265432098,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.0157626444237,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.94078703703704,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.015979721607074,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93979359567902,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.01627968165943,
+        "lum_span": 119
+      },
+      {
+        "mean_lum": 139.93824074074075,
+        "nonblack_frac": 1.0,
+        "channel_std": 52.016632181948076,
+        "lum_span": 119
+      }
+    ],
+    "gif": "test/results/artifacts/D1-side-by-side.gif",
+    "mp4": "test/results/artifacts/D1-side-by-side.mp4",
+    "video_requested": true,
+    "ros_domain_id": "74",
+    "artifacts": {
+      "png": [
+        "test/results/artifacts/D1-10000-08.png",
+        "test/results/artifacts/D1-1000000-08.png"
+      ],
+      "mp4": "test/results/artifacts/D1-side-by-side.mp4"
+    }
+  },
+  "laws": [
+    {
+      "id": "mean_lum_0",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.2237673611111,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_0",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_0",
+      "predicted": 10,
+      "observed": 23.941094516364807,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_0",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_0",
+      "predicted": 0.009000000000000001,
+      "observed": 0.009000000000000001,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_1",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 149.8847800925926,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_1",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_1",
+      "predicted": 10,
+      "observed": 24.727650263545648,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_1",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_1",
+      "predicted": 0.153,
+      "observed": 0.153,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_2",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 149.88229359567902,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_2",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_2",
+      "predicted": 10,
+      "observed": 24.730903005348996,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_2",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_2",
+      "predicted": 0.329,
+      "observed": 0.329,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_3",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 149.8830034722222,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_3",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_3",
+      "predicted": 10,
+      "observed": 24.730169971907184,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_3",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_3",
+      "predicted": 0.489,
+      "observed": 0.489,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_4",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 149.88335455246914,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_4",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_4",
+      "predicted": 10,
+      "observed": 24.729516765595342,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_4",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_4",
+      "predicted": 0.649,
+      "observed": 0.649,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_4",
+      "predicted": 8.0,
+      "observed": 7.99999999999984,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_4",
+      "predicted": [
+        10.950483522435643,
+        14.950483522435643
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_5",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 148.34618441358026,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_5",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_5",
+      "predicted": 10,
+      "observed": 31.829826611953898,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_5",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_5",
+      "predicted": 0.809,
+      "observed": 0.809,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_5",
+      "predicted": 8.0,
+      "observed": 7.999999999999674,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_5",
+      "predicted": [
+        10.950483522435373,
+        14.950483522435373
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_6",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 145.85616705246915,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_6",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_6",
+      "predicted": 10,
+      "observed": 40.506780972725245,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_6",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_6",
+      "predicted": 0.969,
+      "observed": 0.969,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_6",
+      "predicted": 8.0,
+      "observed": 7.999999999999674,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_6",
+      "predicted": [
+        10.950483522435373,
+        14.950483522435373
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_7",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 144.03063464506172,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_7",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_7",
+      "predicted": 10,
+      "observed": 46.24150819733661,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_7",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_7",
+      "predicted": 1.129,
+      "observed": 1.129,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_7",
+      "predicted": 8.0,
+      "observed": 7.999999999999618,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_7",
+      "predicted": [
+        10.950483522435285,
+        14.950483522435285
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_8",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 142.18146604938272,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_8",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_8",
+      "predicted": 10,
+      "observed": 51.04428396340153,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_8",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_8",
+      "predicted": 1.289,
+      "observed": 1.289,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_8",
+      "predicted": 8.0,
+      "observed": 8.00000000000023,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_8",
+      "predicted": [
+        10.950483522436272,
+        14.950483522436272
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_9",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 140.34592785493828,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_9",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_9",
+      "predicted": 10,
+      "observed": 52.07665478399202,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_9",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_9",
+      "predicted": 1.449,
+      "observed": 1.449,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_9",
+      "predicted": 8.0,
+      "observed": 8.000000000000117,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_9",
+      "predicted": [
+        10.950483522436093,
+        14.950483522436093
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_10",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 138.4932889660494,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_10",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_10",
+      "predicted": 10,
+      "observed": 52.08861909229331,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_10",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_10",
+      "predicted": 1.609,
+      "observed": 1.609,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_10",
+      "predicted": 8.0,
+      "observed": 8.000000000000117,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_10",
+      "predicted": [
+        10.950483522436093,
+        14.950483522436093
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_11",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 137.49348186728395,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_11",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_11",
+      "predicted": 10,
+      "observed": 52.09325207148107,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_11",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_11",
+      "predicted": 1.7690000000000001,
+      "observed": 1.7690000000000001,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_11",
+      "predicted": 8.0,
+      "observed": 8.00000000000023,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_11",
+      "predicted": [
+        10.950483522436272,
+        14.950483522436272
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_12",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 138.32552662037037,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_12",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_12",
+      "predicted": 10,
+      "observed": 52.13878816949014,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_12",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_12",
+      "predicted": 1.929,
+      "observed": 1.929,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_13",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.52271604938272,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_13",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_13",
+      "predicted": 10,
+      "observed": 52.093026545071936,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_13",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_13",
+      "predicted": 2.089,
+      "observed": 2.089,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_14",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51083912037038,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_14",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_14",
+      "predicted": 10,
+      "observed": 52.09574879066046,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_14",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_14",
+      "predicted": 2.249,
+      "observed": 2.249,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_15",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51161651234568,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_15",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_15",
+      "predicted": 10,
+      "observed": 52.09579054788949,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_15",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_15",
+      "predicted": 2.4090000000000003,
+      "observed": 2.4090000000000003,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_16",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51386574074073,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_16",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_16",
+      "predicted": 10,
+      "observed": 52.095162214657286,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_16",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_16",
+      "predicted": 2.569,
+      "observed": 2.569,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_16",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_16",
+      "predicted": 8.4905,
+      "observed": 8.490397885661416,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_16",
+      "predicted": [
+        11.744344739647849,
+        15.744344739647849
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_17",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51374035493828,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_17",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_17",
+      "predicted": 10,
+      "observed": 52.09515223084243,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_17",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_17",
+      "predicted": 2.729,
+      "observed": 2.729,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_17",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_17",
+      "predicted": 8.4905,
+      "observed": 8.490479551234609,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_17",
+      "predicted": [
+        11.744476940730346,
+        15.744476940730346
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_18",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51513888888888,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_18",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_18",
+      "predicted": 10,
+      "observed": 52.094842090439705,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_18",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_18",
+      "predicted": 2.8890000000000002,
+      "observed": 2.8890000000000002,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_18",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_18",
+      "predicted": 8.4905,
+      "observed": 8.490495906983808,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_18",
+      "predicted": [
+        11.744503417587909,
+        15.744503417587909
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_19",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51422839506174,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_19",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_19",
+      "predicted": 10,
+      "observed": 52.09506048594734,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_19",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_19",
+      "predicted": 3.049,
+      "observed": 3.049,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_19",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_19",
+      "predicted": 8.4905,
+      "observed": 8.490499182440159,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_19",
+      "predicted": [
+        11.744508719930845,
+        15.744508719930845
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_20",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51302276234568,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_20",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_20",
+      "predicted": 10,
+      "observed": 52.09542107664115,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_20",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_20",
+      "predicted": 3.209,
+      "observed": 3.209,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_20",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_20",
+      "predicted": 8.4905,
+      "observed": 8.490499838318843,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_20",
+      "predicted": [
+        11.744509781674108,
+        15.744509781674108
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_21",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51098572530864,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_21",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_21",
+      "predicted": 10,
+      "observed": 52.09587568080871,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_21",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_21",
+      "predicted": 3.369,
+      "observed": 3.369,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_21",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_21",
+      "predicted": 8.4905,
+      "observed": 8.490499969610932,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_21",
+      "predicted": [
+        11.744509994211112,
+        15.744509994211112
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_22",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.5128298611111,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_22",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_22",
+      "predicted": 10,
+      "observed": 52.095426015906234,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_22",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_22",
+      "predicted": 3.529,
+      "observed": 3.529,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_22",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_22",
+      "predicted": 8.4905,
+      "observed": 8.490499995871037,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_22",
+      "predicted": [
+        11.744510036721245,
+        15.744510036721245
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_23",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51481288580246,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_23",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_23",
+      "predicted": 10,
+      "observed": 52.09487070130114,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_23",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_23",
+      "predicted": 3.689,
+      "observed": 3.689,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_23",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_23",
+      "predicted": 8.4905,
+      "observed": 8.490500001111956,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_23",
+      "predicted": [
+        11.744510045205297,
+        15.744510045205297
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_24",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.5145486111111,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_24",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_24",
+      "predicted": 10,
+      "observed": 52.094928273220745,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_24",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_24",
+      "predicted": 3.849,
+      "observed": 3.849,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_24",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_24",
+      "predicted": 8.4905,
+      "observed": 8.490500002151347,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_24",
+      "predicted": [
+        11.744510046887875,
+        15.744510046887875
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_25",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51381172839507,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_25",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_25",
+      "predicted": 10,
+      "observed": 52.09520704677637,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_25",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_25",
+      "predicted": 4.009,
+      "observed": 4.009,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_25",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_25",
+      "predicted": 8.4905,
+      "observed": 8.490500002353407,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_25",
+      "predicted": [
+        11.744510047214973,
+        15.744510047214973
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_26",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51287422839505,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_26",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_26",
+      "predicted": 10,
+      "observed": 52.09539333507675,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_26",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_26",
+      "predicted": 4.1690000000000005,
+      "observed": 4.1690000000000005,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_26",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_26",
+      "predicted": 8.4905,
+      "observed": 8.490500002390267,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_26",
+      "predicted": [
+        11.744510047274641,
+        15.744510047274641
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_27",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51305555555555,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_27",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_27",
+      "predicted": 10,
+      "observed": 52.09541791564384,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_27",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_27",
+      "predicted": 4.345,
+      "observed": 4.345,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_27",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_27",
+      "predicted": 8.4905,
+      "observed": 8.490500002398482,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_27",
+      "predicted": [
+        11.74451004728794,
+        15.74451004728794
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_28",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51293209876542,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_28",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_28",
+      "predicted": 10,
+      "observed": 52.0953828474798,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_28",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_28",
+      "predicted": 4.505,
+      "observed": 4.505,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_28",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_28",
+      "predicted": 8.4905,
+      "observed": 8.49050000239937,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_28",
+      "predicted": [
+        11.744510047289378,
+        15.744510047289378
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_29",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51535300925926,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_29",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_29",
+      "predicted": 10,
+      "observed": 52.09475787591351,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_29",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_29",
+      "predicted": 4.665,
+      "observed": 4.665,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_29",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_29",
+      "predicted": 8.4905,
+      "observed": 8.49050000239937,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_29",
+      "predicted": [
+        11.744510047289378,
+        15.744510047289378
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_30",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51529320987655,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_30",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_30",
+      "predicted": 10,
+      "observed": 52.094746735813494,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_30",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_30",
+      "predicted": 4.825,
+      "observed": 4.825,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_30",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_30",
+      "predicted": 8.4905,
+      "observed": 8.490500002399148,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_30",
+      "predicted": [
+        11.744510047289019,
+        15.744510047289019
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_31",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.51153163580247,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_31",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_31",
+      "predicted": 10,
+      "observed": 52.09564013479404,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_31",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_31",
+      "predicted": 4.985,
+      "observed": 4.985,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_31",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_31",
+      "predicted": 8.4905,
+      "observed": 8.490500002399148,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_31",
+      "predicted": [
+        11.744510047289019,
+        15.744510047289019
+      ],
+      "observed": 13,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_32",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.38448302469135,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_32",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_32",
+      "predicted": 10,
+      "observed": 23.637083451349838,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_32",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_32",
+      "predicted": 0.008700000000000001,
+      "observed": 0.008700000000000001,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_33",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.38519290123457,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_33",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_33",
+      "predicted": 10,
+      "observed": 23.636213275892068,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_33",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_33",
+      "predicted": 0.1527,
+      "observed": 0.1527,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_34",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.38689043209877,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_34",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_34",
+      "predicted": 10,
+      "observed": 23.63388447163384,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_34",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_34",
+      "predicted": 0.3287,
+      "observed": 0.3287,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_35",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.38703896604937,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_35",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_35",
+      "predicted": 10,
+      "observed": 23.63351672555645,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_35",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_35",
+      "predicted": 0.4887,
+      "observed": 0.4887,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_36",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 150.388543595679,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_36",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_36",
+      "predicted": 10,
+      "observed": 23.63124037994924,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_36",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_36",
+      "predicted": 0.6487,
+      "observed": 0.6487,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_36",
+      "predicted": 0.8,
+      "observed": 0.800000000000245,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_36",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_37",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 148.85715663580248,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_37",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_37",
+      "predicted": 10,
+      "observed": 31.033440258914442,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_37",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_37",
+      "predicted": 0.8087000000000001,
+      "observed": 0.8087000000000001,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_37",
+      "predicted": 0.8,
+      "observed": 0.800000000000245,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_37",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_38",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 146.35690586419753,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_38",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_38",
+      "predicted": 10,
+      "observed": 39.964582637217184,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_38",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_38",
+      "predicted": 0.9687,
+      "observed": 0.9687,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_38",
+      "predicted": 0.8,
+      "observed": 0.800000000000245,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_38",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_39",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 144.52992669753087,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_39",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_39",
+      "predicted": 10,
+      "observed": 45.82833986318756,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_39",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_39",
+      "predicted": 1.1287,
+      "observed": 1.1287,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_39",
+      "predicted": 0.8,
+      "observed": 0.800000000000245,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_39",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_40",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 142.69292245370372,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_40",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_40",
+      "predicted": 10,
+      "observed": 50.72304798424749,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_40",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_40",
+      "predicted": 1.2887,
+      "observed": 1.2887,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_40",
+      "predicted": 0.8,
+      "observed": 0.7999999999998009,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_40",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_41",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 140.84855902777778,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_41",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_41",
+      "predicted": 10,
+      "observed": 51.97337354039387,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_41",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_41",
+      "predicted": 1.4487,
+      "observed": 1.4487,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_41",
+      "predicted": 0.8,
+      "observed": 0.7999999999998009,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_41",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_42",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.00683063271606,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_42",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_42",
+      "predicted": 10,
+      "observed": 51.98523974086141,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_42",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_42",
+      "predicted": 1.6087,
+      "observed": 1.6087,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_42",
+      "predicted": 0.8,
+      "observed": 0.7999999999999119,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_42",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_43",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 138.01046682098766,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_43",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_43",
+      "predicted": 10,
+      "observed": 51.98727321526705,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_43",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_43",
+      "predicted": 1.7687000000000002,
+      "observed": 1.7687000000000002,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "lag_43",
+      "predicted": 0.8,
+      "observed": 0.7999999999996898,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_43",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_44",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 138.83295331790123,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_44",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_44",
+      "predicted": 10,
+      "observed": 52.01706580406637,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_44",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_44",
+      "predicted": 1.9287,
+      "observed": 1.9287,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_45",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.9394425154321,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_45",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_45",
+      "predicted": 10,
+      "observed": 52.01641797754283,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_45",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_45",
+      "predicted": 2.0887000000000002,
+      "observed": 2.0887000000000002,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_46",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93905285493827,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_46",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_46",
+      "predicted": 10,
+      "observed": 52.01643448495161,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_46",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_46",
+      "predicted": 2.2487,
+      "observed": 2.2487,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_47",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94153163580248,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_47",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_47",
+      "predicted": 10,
+      "observed": 52.01578371562551,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_47",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_47",
+      "predicted": 2.4087,
+      "observed": 2.4087,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_48",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94389660493826,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_48",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_48",
+      "predicted": 10,
+      "observed": 52.015169711416064,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_48",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_48",
+      "predicted": 2.5687,
+      "observed": 2.5687,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_48",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_48",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999985236,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_48",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_49",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.9400077160494,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_49",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_49",
+      "predicted": 10,
+      "observed": 52.016191815364856,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_49",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_49",
+      "predicted": 2.7287000000000003,
+      "observed": 2.7287000000000003,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_49",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_49",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999978575,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_49",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_50",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.9395698302469,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_50",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_50",
+      "predicted": 10,
+      "observed": 52.016290396021574,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_50",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_50",
+      "predicted": 2.8887,
+      "observed": 2.8887,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_50",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_50",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999985236,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_50",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_51",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93966242283952,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_51",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_51",
+      "predicted": 10,
+      "observed": 52.01632773961048,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_51",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_51",
+      "predicted": 3.0487,
+      "observed": 3.0487,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_51",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_51",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999978575,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_51",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_52",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.9399402006173,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_52",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_52",
+      "predicted": 10,
+      "observed": 52.01626302113632,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_52",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_52",
+      "predicted": 3.2087000000000003,
+      "observed": 3.2087000000000003,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_52",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_52",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999623303,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_52",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_53",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94017939814816,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_53",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_53",
+      "predicted": 10,
+      "observed": 52.016090904316755,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_53",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_53",
+      "predicted": 3.3687,
+      "observed": 3.3687,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_53",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_53",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999980795,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_53",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_54",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94286458333335,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_54",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_54",
+      "predicted": 10,
+      "observed": 52.015377312802215,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_54",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_54",
+      "predicted": 3.5287,
+      "observed": 3.5287,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_54",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_54",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999960811,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_54",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_55",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94275848765432,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_55",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_55",
+      "predicted": 10,
+      "observed": 52.01550770593317,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_55",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_55",
+      "predicted": 3.6887000000000003,
+      "observed": 3.6887000000000003,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_55",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_55",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999980795,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_55",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_56",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93833912037036,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_56",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_56",
+      "predicted": 10,
+      "observed": 52.01661260264701,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_56",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_56",
+      "predicted": 3.8487,
+      "observed": 3.8487,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_56",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_56",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999980795,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_56",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_57",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93868827160495,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_57",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_57",
+      "predicted": 10,
+      "observed": 52.016585571896286,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_57",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_57",
+      "predicted": 4.0087,
+      "observed": 4.0087,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_57",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_57",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999980795,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_57",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_58",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94168016975308,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_58",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_58",
+      "predicted": 10,
+      "observed": 52.01574467136289,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_58",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_58",
+      "predicted": 4.1847,
+      "observed": 4.1847,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_58",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_58",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999980795,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_58",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_59",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94201388888888,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_59",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_59",
+      "predicted": 10,
+      "observed": 52.01566220075679,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_59",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_59",
+      "predicted": 4.3447000000000005,
+      "observed": 4.3447000000000005,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_59",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_59",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999849789,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_59",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_60",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94161265432098,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_60",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_60",
+      "predicted": 10,
+      "observed": 52.0157626444237,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_60",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_60",
+      "predicted": 4.504700000000001,
+      "observed": 4.504700000000001,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_60",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_60",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999983016,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_60",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_61",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.94078703703704,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_61",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_61",
+      "predicted": 10,
+      "observed": 52.015979721607074,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_61",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_61",
+      "predicted": 4.6647,
+      "observed": 4.6647,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_61",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_61",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999958591,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_61",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_62",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93979359567902,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_62",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_62",
+      "predicted": 10,
+      "observed": 52.01627968165943,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_62",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_62",
+      "predicted": 4.8247,
+      "observed": 4.8247,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_62",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_62",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999978575,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_62",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "mean_lum_63",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 139.93824074074075,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac_63",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std_63",
+      "predicted": 10,
+      "observed": 52.016632181948076,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span_63",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 119,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sample_time_63",
+      "predicted": 4.9847,
+      "observed": 4.9847,
+      "tolerance": "rel 1e-08",
+      "pass": true
+    },
+    {
+      "id": "contact_63",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "lag_63",
+      "predicted": 0.8049050000000001,
+      "observed": 0.8049049999978575,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "gap_63",
+      "predicted": [
+        -1,
+        2
+      ],
+      "observed": 1,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [
+      "test/results/artifacts/D1-10000-08.png",
+      "test/results/artifacts/D1-1000000-08.png"
+    ],
+    "mp4": "test/results/artifacts/D1-side-by-side.mp4",
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}
