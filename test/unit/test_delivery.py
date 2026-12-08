@@ -17,7 +17,7 @@ def test_vendor_metadata_reports_upstream_version():
 
 @pytest.mark.parametrize(("item", "expected"), [
     ("A-212", False), ("A-227", True), ("A-189", True), ("A-216", True),
-    ("A-219", False), ("B-215", True), ("B-220", True), ("B-218", False),
+    ("A-219", False), ("B-215", True), ("B-220", True), ("B-218", True),
 ])
 def test_isaac_adapter_grades_pinned_measurements(item, expected):
     spec = importlib.util.spec_from_file_location("isaac_adapter", ROOT / "tools/isaac_adapter.py")

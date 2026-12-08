@@ -75,6 +75,7 @@ def push_points(samples, commands, points, k, dt, start):
         free_lag = [1000 * (cmd - row[2][control[2]][0]) for cmd, row in zip(commands, samples)]
         loaded, free = mean(load_lag[window]), mean(free_lag[window])
         results.append(dict(stiffness=k, damping=2 * math.sqrt(k), dt_s=dt, drive_lane=lane,
+                            stable=max(map(abs, load_lag + free_lag)) < 10000,
                             control=dict(steady_lag_mm=free, max_lag_mm=max(map(abs, free_lag)),
                                          predicted_lag_mm=2000 * SPEED / math.sqrt(k) if lane == "noFF" else 0),
                             cube=dict(steady_lag_mm=loaded, max_lag_mm=max(map(abs, load_lag)),
@@ -131,7 +132,7 @@ def measure(mode, isaac_matched=False, matched_drive=None):
         except UnstableDrive as failure:
             if matched_drive != "explicit-pd":
                 raise
-            failures.append(dict(stiffness=k, reason=str(failure)))
+            failures.append(dict(stiffness=k, solver_health="unstable", reason=str(failure)))
             continue
         commands = [target(command, command_time(step, world.dt, isaac_matched)) for step, _, _ in samples]
         if mode == "push":

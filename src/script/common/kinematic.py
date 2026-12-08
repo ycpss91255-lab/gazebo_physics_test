@@ -4,7 +4,7 @@ import math
 
 from . import laws
 from .l2 import L2_INERTIA_KG_M2, L2_MASS_KG, VELOCITY_RECIPE, carrier, ground, linear, payload, pose_errors, target
-from .probe import World, box, profile
+from .probe import World, box, profile, readback_m
 
 DT = 0.001
 CARRIER_HALF_LENGTH_M = 1
@@ -42,9 +42,9 @@ def carry_measure(cases, warmup, duration, dt=DT, damping=0):
                             plate_travel_m=plate_travel, payload_travel_m=payload_travel,
                             lag_m=plate_travel - payload_travel, predicted_slip_m=laws.slip(speed, mu))
         trace = carry_trace(moving, plate, dt)
-        pitch = trace["max_abs_payload_pitch_deg"]
+        pitch = trace["max_abs_supported_pitch_deg"]
         result.update(travel_history=trace, max_abs_payload_pitch_deg=pitch,
-                      max_payload_pitch_deg=pitch, regime="tip" if pitch > 10 else "slide")
+                      max_abs_supported_pitch_deg=pitch, regime=laws.payload_regime(pitch))
         if recipe == "teleport":
             result.update(
                           payload_supported_displacement_m=trace["max_abs_payload_travel_with_full_footprint_m"])
@@ -57,7 +57,7 @@ def carry_trace(samples, plate_index, dt):
     payload_index = plate_index + 1
     baseline = samples[0][2]
     checkpoints = {}
-    peak_under_support = peak_full_footprint = peak_plate_speed = peak_pitch = 0
+    peak_under_support = peak_full_footprint = peak_plate_speed = peak_pitch = supported_pitch = 0
     for step, _, bodies in samples:
         plate, cube = bodies[plate_index], bodies[payload_index]
         peak_plate_speed = max(peak_plate_speed, plate[7])
@@ -77,6 +77,8 @@ def carry_trace(samples, plate_index, dt):
             checkpoints.setdefault("trailing_edge_overhang", sample)
         if "trailing_edge_overhang" not in checkpoints:
             peak_full_footprint = max(peak_full_footprint, abs(sample["payload_travel_m"]))
+        if "first_below_top_support" not in checkpoints:
+            supported_pitch = max(supported_pitch, abs(sample["payload_pitch_deg"]))
         if cube[2] < CARRIER_TOP_M + PAYLOAD_HALF_WIDTH_M - 0.01:
             checkpoints.setdefault("first_below_top_support", sample)
         if cube[2] < PAYLOAD_HALF_WIDTH_M + 0.005:
@@ -86,7 +88,13 @@ def carry_trace(samples, plate_index, dt):
         if ("first_below_top_support" not in checkpoints and abs(sample["payload_pitch_deg"]) < 1
                 and sample["plate_reports_payload_contact"]):
             peak_under_support = max(peak_under_support, abs(sample["payload_travel_m"]))
-    return dict(max_abs_supported_payload_travel_m=peak_under_support,
+    last_contact = checkpoints.get("last_top_contact")
+    contact_loss = (last_contact if last_contact and not sample["plate_reports_payload_contact"]
+                    else None)
+    return dict(full_footprint_loss=checkpoints.get("trailing_edge_overhang"),
+                top_contact_loss=contact_loss, first_fall=checkpoints.get("first_below_top_support"),
+                final_excursion=sample, max_abs_supported_pitch_deg=supported_pitch,
+                max_abs_supported_payload_travel_m=peak_under_support,
                 max_abs_payload_travel_with_full_footprint_m=peak_full_footprint,
                 plate_max_reported_speed_mps=peak_plate_speed, max_abs_payload_pitch_deg=peak_pitch,
                 **checkpoints, end=sample)
@@ -125,8 +133,7 @@ def b218(isaac_matched=False):
     points, controls, thresholds, damped = [], [], [], []
     for mu in (0.2, 0.5, 1.0):
         predicted = laws.critical_speed(mu, 1.1)
-        speeds = sorted({0.18, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.5, 6.0, 12.0,
-                         *(round(predicted * factor, 9) for factor in (0.85, 0.86, 0.87, 0.88, 0.89, 0.895, 0.9, 0.925, 0.95, 0.975, 1, 1.025, 1.05, 1.075, 1.1))})
+        speeds = laws.carry_speeds(mu)
         if isaac_matched:
             velocities = (0.18, 0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.5, 6, 12)
             velocity = carry_measure([("velocity", mu, v) for v in velocities], 1, 5, dt, damping=.05)
@@ -186,7 +193,7 @@ def b220(isaac_matched=False):
         lanes.append(dict(recipe=recipe, payload_damping_per_s=damping,
                           normal_contact_impulse_Ns=sum(p[11] for p in plate) * dt,
                           max_geometric_overlap_m=overlap,
-                          plate_max_pos_error_m=pos_error, plate_lock_error_m=locks,
+                          plate_max_pos_error_m=pos_error, plate_position_error_report=readback_m(pos_error), plate_lock_error_m=locks,
                           plate_max_angle_error_deg=angle,
                           plate_max_pos_error_during_contact_m=max(contacts, default=None),
                           contact_frames=len(contacts), cube=dict(start_x_m=1, final_x_m=cube[-1][0],
@@ -237,6 +244,7 @@ def b215(isaac_matched=False):
             pos, angle = map(max, zip(*errors))
             final_z = rows[-1][2][body_index + 1][2]
             outcomes.append(dict(name=name, geometry=geometry, max_position_error_m=pos,
+                                 position_error_report=readback_m(pos),
                                  max_angle_error_deg=angle, contact_frames=contacts,
                                  pusher_carried=final_z > 0.5, pusher_final_z_m=final_z,
                                  zero_error=pos < 1e-6 and angle < 1e-4))

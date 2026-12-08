@@ -9,7 +9,17 @@ def case_label(point, index):
     if not isinstance(point, dict):
         return str(index)
     if "commanded_velocity_mps" in point:
-        return f"μ={point['mu']:g}, v={point['commanded_velocity_mps']:.6g}"
+        recipe = point.get("recipe", "velocity")
+        return f"μ={point['mu']:g}, v={point['commanded_velocity_mps']:.9g}, {recipe}"
+    if "damping_factor" in point:
+        return f"damping={point['damping_factor']:g}×"
+    if "drive_lane" in point:
+        lane = point.get("reference_drive_lane", point["drive_lane"])
+        return f"k={point['stiffness']:g}, {lane}"
+    if "mechanism" in point:
+        profile = point.get("profile", point.get("lane", "default"))
+        profile = "impulse" if profile == "default" else profile
+        return f"{point['mechanism']}, {profile}, {point['mass_kg']:g} kg"
     if "k" in point and "i" in point:
         return f"k={point['k']:g}, frame {point['i']}"
     if "joint_kind" in point:
@@ -32,20 +42,39 @@ def case_label(point, index):
     return str(index)
 
 
-def quantities(data, prefix=""):
+def quantities(data, prefix="", diagnostics=None):
     if isinstance(data, dict):
+        unstable = laws.solver_health(data) == "unstable"
+        if unstable:
+            if diagnostics is not None:
+                diagnostics[prefix or "whole run"] = data
+            return
+        incomplete = any(laws.solver_health(row) == "unstable"
+                         for key in ("points", "stiffness_sweep", "revolute")
+                         for row in data.get(key, ()))
         for key, value in data.items():
-            if key.startswith(("predicted", "err_ref")) or key in {"dt_s", "steps", "solver_params", "ref", "artifacts"}:
+            if key.startswith(("predicted", "err_ref")) or key in {
+                    "dt_s", "steps", "solver_params", "ref", "artifacts", "solver_failures"}:
                 continue
-            yield from quantities(value, f"{prefix}.{key}" if prefix else key)
+            path = f"{prefix}.{key}" if prefix else key
+            if incomplete and type(value) in (int, float):
+                if diagnostics is not None:
+                    diagnostics[path] = value
+                continue
+            yield from quantities(value, path, diagnostics)
     elif isinstance(data, list):
+        seen = set()
         for i, value in enumerate(data):
-            yield from quantities(value, f"{prefix}[{case_label(value, i)}]")
+            label = case_label(value, i)
+            if label in seen:
+                raise ValueError(f"Duplicate case {prefix}[{label}]")
+            seen.add(label)
+            yield from quantities(value, f"{prefix}[{label}]", diagnostics)
     elif type(data) in (int, float) and math.isfinite(data):
         yield prefix, data
 
 
-def normalize(result):
+def normalize(result, diagnostics=None):
     if result is None:
         return {}
     data = deepcopy(result["measurements"])
@@ -65,4 +94,4 @@ def normalize(result):
                 frame["mean_lum"] = data["frame_checks"][i]["mean_lum"]
             elif "frame_mean_luminance" in frame:
                 frame["mean_lum"] = frame["frame_mean_luminance"]
-    return dict(quantities(data))
+    return dict(quantities(data, diagnostics=diagnostics))

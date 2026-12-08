@@ -24,7 +24,7 @@ def execute(item, driver, measure, out, *, matched_drive=None):
         if matched_drive is None:
             raise
         params = dict(isaac_matched=True)
-        measurements, checks, differences = {"solver_failure": str(failure)}, [], []
+        measurements, checks, differences = {"solver_failure": str(failure), "solver_health": "unstable"}, [], []
     if matched_drive:
         params.update(matched_drive=matched_drive, dt_s=1/60)
     matched = params.get("isaac_matched", False)

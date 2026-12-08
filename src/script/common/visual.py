@@ -59,7 +59,7 @@ def solid(world, name, center, dimensions, color):
     world.model(name, content, " ".join(map(str, (*center, 0, 0, 0))), static=True)
 
 
-def camera(world, directory, eye, look_at, size, hfov, fps):
+def camera(world, directory, eye, look_at, size, hfov, fps, *, stamped=False):
     forward, _, _ = camera_axes(eye, look_at)
     yaw = math.atan2(forward[1], forward[0])
     pitch = -math.asin(forward[2])
@@ -67,6 +67,7 @@ def camera(world, directory, eye, look_at, size, hfov, fps):
     w, h = size
     world.real_time_factor = 1
     world.camera_topic = "/physics/evidence/image"
+    save = "" if stamped else f'<save enabled="true"><path>{directory}</path></save>'
     world.systems.append(f"""
       <scene><ambient>.65 .65 .65 1</ambient><background>.38 .42 .49 1</background></scene>
       <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
@@ -81,7 +82,7 @@ def camera(world, directory, eye, look_at, size, hfov, fps):
           <camera><horizontal_fov>{hfov}</horizontal_fov>
             <image><width>{w}</width><height>{h}</height><format>R8G8B8</format></image>
             <clip><near>.1</near><far>100</far></clip>
-            <save enabled="true"><path>{directory}</path></save>
+            {save}
           </camera>
         </sensor></link>
       </model>""")
@@ -159,7 +160,9 @@ def camera_samples(directory, dt, count):
               if 1 <= int(path.stem) / 1e9 < 6]
     if len(moving) < count:
         raise RuntimeError(f"Only {len(moving)} stamped ramp images, expected at least {count}")
-    return [moving[round(i * (len(moving) - 1) / (count - 1))] for i in range(count)]
+    start = 1e9
+    return [min(moving, key=lambda pair: abs(int(pair[1].stem) - (start + 4.98e9 * i / (count - 1))))
+            for i in range(count)]
 
 
 def segment_edges(image):
@@ -184,46 +187,51 @@ def segment_edges(image):
 def viz(isaac_matched=False):
     from PIL import Image, ImageDraw
 
-    fps = 24 if isaac_matched else 8
+    fps = 60
     size, hfov = (960, 540), .65
     folder = artifact_directory() / "isaac-matched" if isaac_matched else artifact_directory()
     folder.mkdir(parents=True, exist_ok=True)
     both, frames, quality = [], [], []
     for k in (1e4, 1e6):
         world, command, _ = setup(k, "push", isaac_matched, ("noFF",))
-        depth = .88 if k == 1e4 else 1.78
-        eye, look_at = (.11, -.5-depth, .32), (.11, 0, .32)
+        depth = .88
+        eye, look_at = (.05, -.5-depth, .32), (.05, 0, .32)
         pixels_per_m = size[0] / (2 * depth * math.tan(hfov / 2))
         # The unloaded ramp runs first, then the plate reaches the cube.
         world.models = world.models[:3]
         world.joints = world.joints[:1]
         world.bodies = world.bodies[:2]
         world.models[0] = material(world.models[0].replace("300 300 0.1", "40 16 0.1"), ".42 .50 .64 1")
-        world.models[1] = material(world.models[1], ".04 .13 .98 1")
+        # Segment the near face independently from the plate's receding sides.
+        plate_face = ('<visual name="near_face"><pose>0 -.50005 0 0 0 0</pose><geometry>'
+                      + box(".1 .0001 .6") + '</geometry></visual>')
+        world.models[1] = material(world.models[1], ".24 .26 .28 1").replace(
+            "</link>", material(plate_face, ".04 .13 .98 1") + "</link>", 1)
         world.models[2] = material(world.models[2], ".98 .25 .04 1")
         marker = '<link name="body"><visual name="bar"><geometry>' + box(".02 .06 .88") + "</geometry></visual></link>"
         world.model("command_reference", material(marker, ".02 1 .05 1", ".02 .95 .05 1"),
-                    ".06 -.47 .48 0 0 0", static=True)
+                    ".06 -.4699 .48 0 0 0", static=True)
         world.bodies.append(dict(model="command_reference", mode="teleport",
                                  motion=[dict(command, offset=.06, start=command["start"] + (world.dt if isaac_matched else 0)),
-                                         profile(-.47), profile(.48), profile(0)]))
+                                         profile(-.4699), profile(.48), profile(0)]))
         panels = []
         with TemporaryDirectory(prefix="gz-d1-viz-") as temporary:
             directory = Path(temporary)
-            camera(world, directory, eye, look_at, size, hfov, fps)
+            camera(world, directory, eye, look_at, size, hfov, fps, stamped=True)
             world.camera_output = directory
             world.bodies.append(dict(model="camera", link="mount", mode="teleport",
                                      motion=[dict(command, offset=eye[0]), profile(eye[1]),
                                              profile(eye[2]), profile(math.pi/2)]))
             samples = world.run(headless_rendering=True)
             for index, (step, path) in enumerate(camera_samples(directory, world.dt, 32)):
-                time = step * world.dt
+                sample_id = step - round(1 / world.dt)
+                time = sample_id * world.dt
                 _, _, bodies = samples[step - 1]
                 plate, cube = bodies[:2]
                 command_x = target(command, command_time(step, world.dt, isaac_matched))
                 backoff = abs(command_x-plate[0])*1000
                 in_contact = bool(plate[8])
-                steady = 1.5 <= time < 5.9 and not 2.9 <= time < 3.5
+                steady = time >= .5 and (time < 1.9 or time >= 2.5)
                 with Image.open(path) as source:
                     image = source.convert("RGB")
                 quality.append(statistics(image))
@@ -234,7 +242,8 @@ def viz(isaac_matched=False):
                 frames.append(dict(i=index, t_s=time, k=k, cmd_x_m=command_x, actual_x_m=plate[0],
                                    backoff_mm=backoff, cube_x_m=cube[0], cube_speed_mps=cube[7],
                                    steady=steady, gap_px=measured, expected_gap_px=expected_gap,
-                                   in_contact=in_contact, sample_id=step, sample_dt_s=world.dt,
+                                   in_contact=in_contact, physics_step=step, sensor_stamp_ns=int(path.stem),
+                                   sample_id=sample_id, sample_dt_s=world.dt,
                                    marker_edge_px=marker_edge, plate_edge_px=plate_edge,
                                    pixels_per_m=pixels_per_m,
                                    png=relative(png)))
@@ -258,7 +267,8 @@ def viz(isaac_matched=False):
     composite[0].save(gif, save_all=True, append_images=composite[1:], duration=125, loop=0)
     mp4 = folder / "D1-side-by-side.mp4"
     mp4 = encode_video(composite, mp4)
-    return (dict(isaac_matched=isaac_matched, fps=fps, speed_mps=SPEED),
+    return (dict(isaac_matched=isaac_matched, fps=fps, speed_mps=SPEED,
+                 cube_damping_Ns_per_m=.2 if isaac_matched else 0),
             dict(frames=frames, frame_checks=quality, gif=relative(gif), mp4=relative(mp4) if mp4 else None,
                  artifacts=dict(png=[frames[8]["png"], frames[40]["png"]],
                                 mp4=relative(mp4) if mp4 else None)), [], [])

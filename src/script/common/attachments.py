@@ -4,7 +4,8 @@ from statistics import mean
 from uuid import uuid4
 
 from . import laws
-from .probe import World, box, joint, link, profile
+from .l2 import target
+from .probe import World, box, joint, link, profile, readback_m
 
 
 def slider(command, name):
@@ -23,7 +24,7 @@ def weld(isaac_matched=False):
     dt = 1/60 if isaac_matched else .001
     world = World(dt, 5.5)
     spring = 1e4
-    lanes = []
+    lanes, anchor_joints = [], []
     profiles = [("impulse", profile(0, start=1.5, speed=.5))]
     if not isaac_matched:
         profiles.append(("ramp", smooth_weld_motion()))
@@ -53,6 +54,7 @@ def weld(isaac_matched=False):
                         world.joints.append(dict(model=anchor, joint="seam", mode="force", target=profile(0),
                                                  k=spring, d=2 * math.sqrt(spring * mass)))
                 world.model(anchor, content, f"0 {y} 2 0 0 0")
+                anchor_joints.append((len(world.joints), command))
                 world.joints.append(slider(command, anchor))
                 world.bodies.extend((dict(model=anchor), follower))
                 lanes.append(dict(mechanism=mechanism, lane=lane, mass_kg=mass, solver_params={"dt_s": dt}))
@@ -63,11 +65,16 @@ def weld(isaac_matched=False):
         give = [math.dist((a[0], a[1], a[2] - .6), b[:3]) for a, b in pairs]
         first, last = pairs[warmup-1], pairs[-1]
         follow = (last[1][0] - first[1][0]) / (last[0][0] - first[0][0])
+        joint_index, command = anchor_joints[index]
+        error = max(abs(joints[joint_index][0] - target(command, step * dt))
+                    for step, joints, _ in rows)
         static = give[:warmup]
         # Measure spring equilibrium after the damping transient.
         if lane["mechanism"] == "spring_control":
             static = static[-round(.25 / dt):]
         lane.update(static_give_mean_m=mean(static), static_give_max_m=max(static),
+                    static_give_report=readback_m(max(static)), motion_give_report=readback_m(max(give[warmup:])),
+                    anchor_joint_track_max_m=error, velocity_recipe="world_joint_velocity_servo",
                     motion_give_max_m=max(give[warmup:]), follow_ratio=follow,
                     lag_m=last[0][0] - last[1][0], compliant=mean(static) > 1e-4,
                     stable=all(math.isfinite(value) and value < 1 for value in give))
@@ -144,7 +151,11 @@ def arm(isaac_matched=False, matched_drive=None):
         peak_a = max(abs(q) for t, q in zip(times, angles) if t <= .5)
         peak_d = max(abs(q) for t, q in zip(times, angles) if 1 <= t <= 1.5)
         peaks.append(max(peak_a, peak_d))
+        base_joint_error = max(abs(joints[2*i][0] - target(base_motion(a, warmup), tick * dt))
+                               for tick, joints, _ in rows)
         point.update(base_travel_m=travel, arm_travel_m=arm_travel, follow_ratio=arm_travel/travel,
+                     base_joint_track_max_m=base_joint_error, ride_error_report=readback_m(max(ride)),
+                     velocity_recipe="world_joint_velocity_servo",
                      ride_error_max_m=max(ride), peak_dev_accel_rad=peak_a, peak_dev_decel_rad=peak_d,
                      peak_ref_rad=max(map(abs, reference), default=None), residual_rad=mean(abs(q) for t, q in zip(times, angles) if t > 2) if isaac_matched else angles[-1],
                      stable=all(math.isfinite(q) for q in angles))

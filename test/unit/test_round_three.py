@@ -71,10 +71,10 @@ def test_camera_samples_use_sensor_timestamps_and_segment_both_edges(tmp_path):
     from PIL import Image, ImageDraw
     from common.visual import camera_samples, segment_edges
 
-    for stamp in (1125000000, 1250000000, 1375000000):
+    for stamp in (1000000000, 3490000000, 5980000000):
         (tmp_path / f"{stamp}.ppm").touch()
     paths = camera_samples(tmp_path, .001, 3)
-    assert [step for step, _ in paths] == [1125, 1250, 1375]
+    assert [step for step, _ in paths] == [1000, 3490, 5980]
     image = Image.new("RGB", (120, 80), "gray")
     draw = ImageDraw.Draw(image)
     draw.rectangle((20, 25, 60, 55), fill=(0, 20, 200))
@@ -86,7 +86,7 @@ def test_matched_health_keeps_unstable_values_out_of_deviations():
     from tools.matched import normalize
 
     result = {"item": "A-212", "engine": "gazebo", "measurements": {"points": [
-        {"stiffness_N_per_m": 5000, "solver_health": "healthy", "droop_mm": 19.62},
+        {"stiffness_N_per_m": 5000, "solver_health": "ok", "droop_mm": 19.62},
         {"stiffness_N_per_m": 100000, "solver_health": "unstable", "droop_mm": -33},
     ]}}
     assert normalize(result)["points[5000].droop_mm"] == 19.62

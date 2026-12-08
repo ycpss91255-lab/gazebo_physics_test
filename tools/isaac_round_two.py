@@ -8,7 +8,7 @@ REF = Path(__file__).resolve().parents[1] / "test/isaac_ref"
 
 
 def weld(raw):
-    lanes = [dict(mechanism="loop", lane="impulse", mass_kg=p["mass_kg"],
+    lanes = [dict(mechanism="loop", lane="default", mass_kg=p["mass_kg"],
                   static_give_mean_m=p["static_give_norm_m"], static_give_max_m=p["static_give_norm_m"],
                   motion_give_max_m=p["max_give_norm_motion_m"], follow_ratio=p["follow_ratio"],
                   lag_m=p["max_lag_x_m"], stable=p["stable"]) for p in raw["lanes"] if p["built"]]
@@ -59,7 +59,13 @@ def carry(raw):
 def visual(raw):
     frame = raw["frame"]
     inventory = {k: raw["inventory"][k] for k in ("cubes", "lights", "cameras", "materials")}
-    return {}, dict(inventory=inventory, parts=[], frame=dict(
+    base = raw["key_prims"]["base"]
+    authored = raw["key_prims"]["authored"]
+    parts = [dict(name="base",
+                  pose_err_m=max(abs(a-b) for a, b in zip(base["world_pos"], authored["base_pos"])),
+                  dim_err_m=max(abs(a-b) for a, b in zip(base["extent"], authored["base_dims"])),
+                  ndc=raw["camera_framing"][1]["ndc"])]
+    return {}, dict(inventory=inventory, parts=parts, framing=raw["camera_framing"], frame=dict(
         mean_lum=frame["mean_luminance"], nonblack_frac=frame["nonblack_fraction"],
         channel_std=frame["min_channel_std"], lum_span=frame["luminance_span"]))
 

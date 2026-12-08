@@ -19,6 +19,10 @@ class UnstableDrive(RuntimeError):
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def readback_m(residual):
+    return "< 1e-6 m (readback floor)" if residual < 1e-6 else residual
+
+
 def profile(offset, **parameters):
     return {"offset": offset, **parameters}
 
