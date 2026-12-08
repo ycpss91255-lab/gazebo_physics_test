@@ -1,0 +1,80 @@
+{
+ "A-212": {
+  "committed_measurements_sha": "3d8e719429886e1b",
+  "r14_measurements_sha": "3d8e719429886e1b",
+  "identical": true,
+  "r14_pass": true,
+  "committed_pass": true,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:55:00.698796+00:00"
+ },
+ "B-218": {
+  "committed_measurements_sha": "d594033c84d01848",
+  "r14_measurements_sha": "d594033c84d01848",
+  "identical": true,
+  "r14_pass": true,
+  "committed_pass": true,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:56:43.691326+00:00"
+ },
+ "D1": {
+  "committed_measurements_sha": "be080d330f397540",
+  "r14_measurements_sha": "be080d330f397540",
+  "identical": true,
+  "r14_pass": true,
+  "committed_pass": true,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:58:46.226261+00:00"
+ },
+ "A-212-load": {
+  "committed_measurements_sha": "04eb98b11ae85bf3",
+  "r14_measurements_sha": "04eb98b11ae85bf3",
+  "identical": true,
+  "r14_pass": true,
+  "committed_pass": true,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:59:16.373527+00:00"
+ },
+ "planar-cmd-vel": {
+  "committed_measurements_sha": "3456b81bb086e554",
+  "r14_measurements_sha": "3456b81bb086e554",
+  "identical": true,
+  "r14_pass": true,
+  "committed_pass": true,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:59:38.384626+00:00"
+ },
+ "C-221-artic": {
+  "committed_measurements_sha": "0ad5e70e1c766db6",
+  "r14_measurements_sha": "0ad5e70e1c766db6",
+  "identical": true,
+  "r14_pass": false,
+  "committed_pass": false,
+  "engine": {
+   "gz_sim": "8.11.0",
+   "gz_physics": "7.6.0",
+   "physics_plugin": "dartsim"
+  },
+  "r14_timestamp": "2026-12-08T15:59:41.724815+00:00"
+ }
+}
