@@ -27,7 +27,7 @@ def fixture(world, name, k, d, target, *, mass=10, angular=False, load=0,
                     geometry=box("0.4 0.1 0.1") if angular else "", gravity=not angular and load == 0)
     content += joint("drive", "base", "arm", kind="revolute" if angular else "prismatic",
                      lower=lower, upper=upper, effort=effort, velocity=velocity)
-    world.model(name, content)
+    world.model(name, content, f"0 {4 * len(world.models)} 0 0 0 0")
     world.joints.append(drive(name, "drive", k, d, target, load=load, effort=effort))
 
 
