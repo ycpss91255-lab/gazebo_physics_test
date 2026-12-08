@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from common import laws
+from common.schema import write
 
 
 def result(item):
@@ -59,6 +60,20 @@ def test_p0_uses_full_travel():
 def test_explicit_carry_marks_large_finite_excursions_unstable():
     record = json.loads(Path("test/results/isaac-matched/explicit-pd/D2.json").read_text())
     assert all(point["solver_health"] == "unstable" for point in record["measurements"]["points"])
+
+
+def test_a212_writer_keeps_each_trace_on_one_line(tmp_path):
+    record = result("isaac-matched/native-spring/A-212")
+    path = tmp_path / "A-212.json"
+    write(path, record)
+    encoded = path.read_text()
+    measurements = record["measurements"]
+    rows = measurements["points"] + measurements["damping_control"]["points"]
+    traces = [line.strip().removesuffix(",") for line in encoded.splitlines()
+              if line.lstrip().startswith('"trace": [')]
+    assert traces == ['"trace": ' + json.dumps(row["trace"], separators=(",", ":"))
+                      for row in rows]
+    assert json.loads(encoded) == record
 
 
 @pytest.mark.parametrize("drive", ["native-spring", "explicit-pd"])

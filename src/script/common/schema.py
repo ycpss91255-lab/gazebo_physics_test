@@ -40,6 +40,25 @@ def validate(result):
     json.dumps(result, allow_nan=False)
 
 
+def _format_traces(value, depth=0):
+    indent = "  " * depth
+    separator = ",\n" + indent + "  "
+    if isinstance(value, dict) and value:
+        fields = (
+            json.dumps(key) + ": " + (
+                json.dumps(item, allow_nan=False, separators=(",", ":"))
+                if key == "trace" and isinstance(item, list)
+                else _format_traces(item, depth + 1)
+            )
+            for key, item in value.items()
+        )
+        return "{\n" + indent + "  " + separator.join(fields) + "\n" + indent + "}"
+    if isinstance(value, list) and value:
+        items = (_format_traces(item, depth + 1) for item in value)
+        return "[\n" + indent + "  " + separator.join(items) + "\n" + indent + "]"
+    return json.dumps(value, allow_nan=False)
+
+
 def write(path, result):
     validate(result)
     path = Path(path)
@@ -47,7 +66,9 @@ def write(path, result):
     with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
         temporary = Path(stream.name)
         try:
-            stream.write(json.dumps(result, allow_nan=False, indent=2) + "\n")
+            encoded = (_format_traces(result) if result["item"] == "A-212"
+                       else json.dumps(result, allow_nan=False, indent=2))
+            stream.write(encoded + "\n")
             stream.close()
             temporary.chmod(0o644)
             temporary.replace(path)

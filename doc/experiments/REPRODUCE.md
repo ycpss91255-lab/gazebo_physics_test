@@ -5,9 +5,9 @@ Run from the repository root with the Jazzy Gazebo test image. The results were 
 ```bash
 export PHYSICS_IMAGE="${PHYSICS_IMAGE:-local/gazebo:test}"
 in_gazebo() {
-  docker run --rm --label owner=gazebo-physics-r3 \
+  docker run --rm --label "owner=${PHYSICS_CONTAINER_OWNER:-gazebo-physics-r3}" \
     -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
-    -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+    -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "${PHYSICS_DOCKER_IMAGE:-$PHYSICS_IMAGE}" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
 in_gazebo cmake -S src/plugin/physics_probe -B build
@@ -32,14 +32,18 @@ The 2 s motion phase samples while the plate is moving. The velocity-bearing lan
 
 ## A-212
 
-Use the stream image identified in the A-212 results. Set `PHYSICS_IMAGE` before building the probe and running the A-212 commands.
+Use the stream image identified in the A-212 results. Set `PHYSICS_DOCKER_IMAGE` to its local tag or image ID before building the probe and running the A-212 commands. The neutral tag and image ID are recorded as provenance.
 
 ```bash
-export PHYSICS_IMAGE=local/gazebo-fe914c27:stream
+export PHYSICS_DOCKER_IMAGE="${PHYSICS_DOCKER_IMAGE:-local/gazebo-fe914c27:stream}"
+export PHYSICS_IMAGE="local/gazebo-fe914c27:stream@$(docker image inspect --format '{{.Id}}' "$PHYSICS_DOCKER_IMAGE")"
+export PHYSICS_CONTAINER_OWNER=gazebo_physics_test-112
+in_gazebo cmake -S src/plugin/physics_probe -B build
+in_gazebo cmake --build build --parallel 2
 in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
 ```
 
-Set a nonzero, unused `ROS_DOMAIN_ID`, set `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`, and pass both variables through Docker for a NUC run. The driver records the domain and assigns a separate Gazebo partition to each world. Each case's `trace` records `time_s` and `position_m` after every step.
+Before each NUC run, export a nonzero, unused `ROS_DOMAIN_ID`, set `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`, and export a unique `GZ_PARTITION`. The driver records the domain and assigns a separate Gazebo partition to each world. Each case's `trace` occupies one JSON line and records `time_s` and `position_m` after every step.
 
 Generate the chart from the recorded result with Python and Matplotlib.
 
