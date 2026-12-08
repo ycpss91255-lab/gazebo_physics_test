@@ -20,8 +20,9 @@ def matched_variant(item, matched, requested):
 def record_case_health(data):
     """Record health for repeated solver cases and retain explicit diagnostics."""
     if isinstance(data, dict):
-        for child in data.values():
-            record_case_health(child)
+        for key, child in data.items():
+            if key != "trace":
+                record_case_health(child)
     elif isinstance(data, list):
         for row in data:
             record_case_health(row)

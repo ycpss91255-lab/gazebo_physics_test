@@ -76,6 +76,7 @@ def test_isaac_matched_sag_result_has_every_step(drive):
     assert [row["damping_factor"] for row in controls] == [0.25, 0.5, 1, 2]
     for row in points + controls:
         trace = row["trace"]
+        assert all(sample.keys() == {"time_s", "position_m"} for sample in trace)
         assert [sample["time_s"] for sample in trace] == [step * dt for step in range(1, steps + 1)]
         assert row["droop_mm"] == pytest.approx(
             1000 * (record["params"]["target_m"] - trace[-1]["position_m"]))
