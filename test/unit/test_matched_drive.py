@@ -83,3 +83,15 @@ def test_explicit_collision_overflow_is_recorded_as_solver_divergence(monkeypatc
     monkeypatch.setattr(subprocess, "run", abort)
     with pytest.raises(UnstableDrive, match="collision AABB"):
         World(1/60, 1, matched_drive="explicit-pd").run()
+
+
+def test_divergent_sag_does_not_claim_the_largest_gain_is_stable(monkeypatch):
+    from common.drive import a212
+
+    def samples(world):
+        position = 1.1 if world.joints[0]["k"] >= 100000 else .3 - 98.1 / world.joints[0]["k"]
+        return [(i, [[position, 0, 0, 0] for _ in world.joints], []) for i in range(600)]
+
+    monkeypatch.setattr(World, "run", samples)
+    params, _, _, _ = a212(isaac_matched=True, matched_drive="explicit-pd")
+    assert params["largest_stable_stiffness_N_per_m"] == 10000
