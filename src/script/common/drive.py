@@ -65,8 +65,10 @@ def a212(isaac_matched=False, matched_drive=None):
     spread = max(p["droop_mm"] for p in controls) - min(p["droop_mm"] for p in controls)
     predicted = laws.sag_mm(10, stiffnesses[-1])
     independent = spread <= 0.01 * predicted
+    largest_stable = max((p["stiffness_N_per_m"] for p in points if p["drift_mm"] <= .001
+                          and abs(p["droop_mm"] - p["predicted_mm"]) <= .02 * p["predicted_mm"]), default=None)
     return (dict(isaac_matched=isaac_matched, mass_kg=10, target_m=0.3, sim_time_s=10, target_velocity_mps=0,
-                 largest_stable_stiffness_N_per_m=stiffnesses[-1]),
+                 largest_stable_stiffness_N_per_m=largest_stable),
             dict(points=points, loglog_slope=slope,
                  damping_control=dict(fixed_stiffness=stiffnesses[-1], predicted_mm=predicted,
                      points=controls, droop_spread_mm=spread,
