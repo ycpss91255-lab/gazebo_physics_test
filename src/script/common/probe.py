@@ -118,7 +118,7 @@ class World:
           {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
-    def run(self, *, headless_rendering=False):
+    def run(self, *, headless_rendering=False, timeout=300):
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
@@ -128,7 +128,7 @@ class World:
             if headless_rendering:
                 command.append("--headless-rendering")
             if self.matched_drive == "explicit-pd":
-                process = subprocess.run([*command, str(world)], env=env, check=False, timeout=300,
+                process = subprocess.run([*command, str(world)], env=env, check=False, timeout=timeout,
                                          stderr=subprocess.PIPE, text=True)
                 if process.returncode and "ODE INTERNAL ERROR" in process.stderr and "aabbBound" in process.stderr:
                     raise UnstableDrive("DART/ODE collision AABB overflow (aabbBound assertion)")
@@ -136,7 +136,7 @@ class World:
                     print(process.stderr, end="", file=sys.stderr)
                 process.check_returncode()
             else:
-                subprocess.run([*command, str(world)], env=env, check=True, timeout=300)
+                subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout)
             with (directory / "samples").open() as samples:
                 rows = []
                 for line in samples:

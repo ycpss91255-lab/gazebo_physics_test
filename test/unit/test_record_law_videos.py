@@ -1,11 +1,12 @@
 from pathlib import Path
+from fractions import Fraction
 import sys
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
 
-from record_law_videos import ITEMS, frame_review_times, interaction_case, playback_frames, sample_for_stamp, selected_shots
+from record_law_videos import ITEMS, frame_review_times, interaction_case, regular_shot, sample_for_stamp, selected_shots
 
 
 class RecorderTest(unittest.TestCase):
@@ -36,20 +37,33 @@ class RecorderTest(unittest.TestCase):
         self.assertEqual(frame_review_times("B-218", 8, True), (2, 6))
         self.assertEqual(frame_review_times("A-212", 8, False), (2, 6))
 
+    def test_forklift_clip_includes_the_approach_and_complete_turn(self):
+        self.assertEqual(regular_shot("94").window, (2, 30))
+
     def test_camera_stamp_selects_post_step_sample(self):
         rows = [(i, [], []) for i in range(1, 5)]
         self.assertEqual(sample_for_stamp(rows, 2_000_000, .001), rows[1])
         with self.assertRaises(ValueError):
             sample_for_stamp(rows, 5_000_000, .001)
 
-    def test_playback_keeps_endpoints_and_has_fixed_duration(self):
-        images = [Path(f"{i}.ppm") for i in range(1, 8)]
-        frames = playback_frames(images, count=4)
-        self.assertEqual(frames, [images[i] for i in (0, 2, 4, 6)])
-        self.assertEqual(playback_frames(images[:2], count=4),
-                         [images[0], images[0], images[1], images[1]])
+    def test_capture_clock_has_sixty_frames_per_simulated_second(self):
+        from record_law_videos import frame_times
+
+        stamps = frame_times(Fraction(3, 2), Fraction(7, 2))
+        self.assertEqual(len(stamps), 120)
+        self.assertEqual(stamps[0], Fraction(3, 2))
+        self.assertEqual(stamps[-1] + Fraction(1, 60), Fraction(7, 2))
+        self.assertEqual({b - a for a, b in zip(stamps, stamps[1:])}, {Fraction(1, 60)})
+
+    def test_camera_sampling_uses_a_distinct_frame_near_each_tick(self):
+        from record_law_videos import camera_frames
+
+        images = [Path(f"{i * 1_000_000}.ppm") for i in range(1, 51)]
+        frames = list(camera_frames(images, 0, Fraction(1, 20)))
+        self.assertEqual([path.name for path, _ in frames], ["1000000.ppm", "17000000.ppm", "33000000.ppm"])
+        self.assertEqual([stamp for _, stamp in frames], [0, 1 / 60, 2 / 60])
         with self.assertRaises(ValueError):
-            playback_frames(images[:1], count=4)
+            list(camera_frames(images[:1], 0, Fraction(1, 20)))
 
 
 if __name__ == "__main__":

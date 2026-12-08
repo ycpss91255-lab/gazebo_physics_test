@@ -47,3 +47,15 @@ def test_velocity_carrier_resets_free_link_pose_and_velocity():
     assert not world.joints
     assert world.bodies[0]["mode"] == "overwrite"
     assert world.bodies[0]["motion"][1]["offset"] == 4
+
+
+def test_headless_world_accepts_a_recording_timeout(monkeypatch):
+    from pathlib import Path
+
+    def run(command, *, env, check, timeout):
+        assert timeout == 900
+        Path(command[-1]).with_name("samples").write_text("[1, [], []]\n")
+
+    monkeypatch.setattr("common.probe.subprocess.run", run)
+    world = World(.001, .001)
+    assert world.run(headless_rendering=True, timeout=900) == [[1, [], []]]
