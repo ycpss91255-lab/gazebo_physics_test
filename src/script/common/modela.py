@@ -6,6 +6,8 @@ from xml.etree import ElementTree as ET
 from .l2 import ground, pose_errors
 from .probe import World, box, joint, link, profile, readback_m
 
+WARMUP_S = 2
+
 PARTS = (
     ("chassis", (0, 0, .5), (1.5, 1, 1)),
     ("mast_lower", (.85, 0, 1.40), (.15, .4, 1.8)),
@@ -69,7 +71,7 @@ def build_world(isaac_matched=False, asset=None):
     else:
         converted = {model.attrib["name"]: model for model in ET.parse(asset).findall("world/model")}
         world.models.append(ET.tostring(converted["ground"], encoding="unicode"))
-    targets = [path(step * dt - 2) for step in range(world.steps + 1)]
+    targets = [path(step * dt - WARMUP_S) for step in range(world.steps + 1)]
     content = link("body", 1e7, inertia=1e6, gravity=False)
     parent = "world"
     for index, (child, axis) in enumerate((("axis_x", "1 0 0"), ("axis_y", "0 1 0"), ("body", "0 0 1"))):
@@ -101,7 +103,26 @@ def build_world(isaac_matched=False, asset=None):
         world.models.append(ET.tostring(converted["pallet"], encoding="unicode"))
         pallet_mass = float(converted["pallet"].findtext("link/inertial/mass"))
     world.bodies.append(dict(model="pallet"))
+    if asset is not None:
+        world.bodies.extend(dict(model="forklift", link=name) for name, _ in parts)
     return world, targets, pallet_mass
+
+
+def cube_tracking(rows, targets, parts):
+    tracking = []
+    for index, (name, (rx, ry, rz)) in enumerate(parts):
+        errors = []
+        for step, _, bodies in rows:
+            x, y, yaw = targets[step]
+            cosine, sine = math.cos(yaw), math.sin(yaw)
+            expected = (x + rx * cosine - ry * sine, y + rx * sine + ry * cosine, rz)
+            errors.append(pose_errors(bodies[index], expected, yaw))
+        distance, angle = zip(*errors)
+        peak_distance, peak_angle = max(distance), max(angle)
+        tracking.append(dict(cube=name, max_pos_track_err_m=peak_distance,
+                             mean_pos_track_err_m=mean(distance), max_ang_track_err_deg=peak_angle,
+                             tracks_exact=peak_distance < 1e-4 and peak_angle < 1e-2))
+    return tracking
 
 
 def measure(isaac_matched=False, asset=None):
@@ -125,14 +146,37 @@ def measure(isaac_matched=False, asset=None):
                    pitch_max_deg=max(abs(math.degrees(2*math.asin(b[0][5]))) for _, _, b in rows))
     bodies = []
     initial = [item[:3] for item in rows[0][2]]
-    settle = rows[-round(8/dt):]
+    warmup_steps = round(WARMUP_S / dt)
+    settle_start = warmup_steps + int(.70 * (world.steps - warmup_steps))
+    settle_pairs = list(zip(rows[settle_start - 1:-1], rows[settle_start:]))
     names = [(name, role) for name, role, *_ in CLUTTER] + [("pallet", "pallet")]
     for index, (name, role) in enumerate(names, start=1):
-        settled = mean(b[index][7] for _, _, b in settle)
+        settled = mean(math.dist(previous[2][index][:3], current[2][index][:3]) / dt
+                       for previous, current in settle_pairs)
         bodies.append(dict(name=name, role=role, displacement_m=math.dist(initial[index], rows[-1][2][index][:3]),
                            settle_speed_mps=settled, settled=settled < .05))
+        if asset is not None:
+            bodies[-1].update(max_speed_mps=max(b[index][7] for _, _, b in rows),
+                              final_z_m=rows[-1][2][index][2])
     bound = max(abs(value) for _, _, b in rows for body in b for value in body[:3])
-    return (dict(dt_s=dt, steps=world.steps, warmup_s=2, pallet_mass_kg=pallet_mass, mu=.5, velocity_recipe="world_joint_velocity_servo",
-                 isaac_matched=isaac_matched, fixture="converted" if asset else "primitive"),
-            dict(chassis=chassis, bodies=bodies, pallet_displacement_m=bodies[-1]["displacement_m"],
-                 max_abs_coord_m=bound, stable=math.isfinite(bound) and bound < 1000), [], [])
+    measurements = dict(chassis=chassis, bodies=bodies, pallet_displacement_m=bodies[-1]["displacement_m"],
+                        max_abs_coord_m=bound, stable=math.isfinite(bound) and bound < 1000)
+    if asset is not None:
+        forklift = next(model for model in world.models if model.startswith('<model name="forklift"'))
+        part_links = ET.fromstring(forklift).findall("link")[3:]
+        parts = [("body" if part.attrib["name"] == "chassis" else part.attrib["name"],
+                  tuple(map(float, part.findtext("pose").split()[:3]))) for part in part_links]
+        part_rows = [(step, joints, sample[len(names) + 1:]) for step, joints, sample in rows]
+        cubes = cube_tracking(part_rows, targets, parts)
+        locked = (chassis["z_drift_m"] < 1e-4 and chassis["roll_max_deg"] < 1e-2
+                  and chassis["pitch_max_deg"] < 1e-2)
+        finite = all(math.isfinite(value) for _, _, sample in rows for body in sample for value in body[:8])
+        no_explosion = finite and bound < 1000
+        tracks = all(cube["tracks_exact"] for cube in cubes)
+        settles = all(body["settled"] for body in bodies)
+        measurements.update(cubes=cubes, chassis_locked=locked, no_explosion=no_explosion,
+                            all_cubes_track_exact=tracks, all_obstacles_settled=settles,
+                            stable=no_explosion and tracks and settles and locked)
+    return (dict(dt_s=dt, steps=world.steps, warmup_s=WARMUP_S, pallet_mass_kg=pallet_mass, mu=.5,
+                 velocity_recipe="world_joint_velocity_servo", isaac_matched=isaac_matched,
+                 fixture="converted" if asset else "primitive"), measurements, [], [])

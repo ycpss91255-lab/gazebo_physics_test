@@ -35,3 +35,40 @@ def test_model_a_skip_message_when_local_geometry_is_absent(monkeypatch, tmp_pat
     )
     assert "needs local models" in result.stdout
     assert not output.exists()
+
+
+def test_cube_tracking_rotates_the_rest_offset_and_measures_each_body():
+    import math
+    from common.modela import cube_tracking
+
+    yaw = math.pi / 2
+    expected = (4, 6, .5, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2))
+    rows = [(1, [], [expected]), (2, [], [(4.002, *expected[1:])])]
+    targets = [None, (4, 5, yaw), (4, 5, yaw)]
+    result = cube_tracking(rows, targets, [("chassis", (1, 0, .5))])[0]
+    assert result["cube"] == "chassis"
+    assert abs(result["max_pos_track_err_m"] - .002) < 1e-9
+    assert abs(result["mean_pos_track_err_m"] - .001) < 1e-9
+    assert result["max_ang_track_err_deg"] < 1e-9
+    assert not result["tracks_exact"]
+
+
+def test_settling_uses_readback_differences_over_final_thirty_percent(monkeypatch):
+    from common.modela import measure
+    from common.probe import World
+
+    def run(world):
+        joints = [(0,), (0,), (0,)]
+        chassis = (0, 0, 0, 1, 0, 0, 0, 0)
+        rows = []
+        for index in range(world.steps):
+            position = min(240, max(0, index - 1799)) * world.dt * .12
+            obstacle = (position, 0, 0, 1, 0, 0, 0, 1)
+            rows.append((index + 1, joints, [chassis, *([obstacle] * 9)]))
+        return rows
+
+    monkeypatch.setattr(World, "run", run)
+    _, measurements, _, _ = measure(isaac_matched=True)
+    for body in measurements["bodies"]:
+        assert abs(body["settle_speed_mps"] - .04) < 1e-12
+        assert body["settled"]
