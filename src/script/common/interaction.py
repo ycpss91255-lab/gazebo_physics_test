@@ -35,6 +35,7 @@ def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF")):
     ground(world)
     command = motion(push)
     damping = 2 * math.sqrt(k)
+    cube_damping = .2 if isaac_matched and push else 0
     points = []
     for lane in lanes:
         for with_cube in ((True, False) if push else (True,)):
@@ -51,7 +52,7 @@ def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF")):
             points.append((lane, with_cube, len(world.bodies) - 1))
             if with_cube:
                 payload(world, cube, .3 if push else .2, 1,
-                        (1, y, .15) if push else (0, y, .8))
+                        (1, y, .15) if push else (0, y, .8), damping=cube_damping)
     return world, command, points
 
 
@@ -131,5 +132,5 @@ def measure(mode, isaac_matched=False):
             slopes[lane] = laws.slope(STIFFNESSES, backoff) if len(backoff) == 4 and min(backoff) > 0 else None
         data["backoff_loglog_slope"] = slopes
     return dict(warmup_s=WARMUP, sweep_s=5, settle_s=2, slider_mass_kg=1, cube_mass_kg=1,
-                speed_mps=SPEED, acceleration_mps2=ACCELERATION, mu=.5, cube_damping_N_s_per_m=0,
+                speed_mps=SPEED, acceleration_mps2=ACCELERATION, mu=.5, cube_damping_N_s_per_m=.2 if isaac_matched and mode == "push" else 0,
                 isaac_matched=isaac_matched), data, [], []
