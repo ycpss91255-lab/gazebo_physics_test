@@ -235,7 +235,7 @@ def render(peer=None, peer_sha=None):
     lines = ["# Physics comparison", "",
              f"Isaac recording revision `{(ROOT / 'test/isaac_ref/SHA').read_text().strip()}`.",
              f"MuJoCo peer revision `{peer_sha or 'unavailable'}`.",
-             "Gazebo and MuJoCo recording versions, revisions, and dates appear below.",
+             "Gazebo and MuJoCo recording versions, source revisions, images and UTC dates appear below.",
              "Gazebo recording host AMD Ryzen 9 5950X, x86-64 Linux.", ""]
     rollup = []
     for item, (name, law) in ITEMS.items():
@@ -248,7 +248,12 @@ def render(peer=None, peer_sha=None):
         for engine, result in zip(engines, recordings):
             if result:
                 version = ", ".join(f"{key} {value}" for key, value in result["engine_version"].items())
-                lines.append(f"{engine} {version}, revision `{result['git_sha']}`, {result['timestamp_utc']}.")
+                provenance = [f"revision `{result['git_sha']}`"]
+                if result["image"]:
+                    provenance.append(f"image `{result['image']}`")
+                if result["timestamp_utc"]:
+                    provenance.append(result["timestamp_utc"])
+                lines.append(f"{engine} {version}, {', '.join(provenance)}.")
         lines.append("")
         if gazebo:
             lines.append(f"[Gazebo result](../test/results/{item.lstrip('#')}.json)")
@@ -256,7 +261,14 @@ def render(peer=None, peer_sha=None):
             lines.append(f"[Isaac recording](../{isaac['params']['source_json']})")
         if mujoco:
             name = item if (peer / f"{item}.json").exists() else item.lstrip("#")
-            lines.append(f"[MuJoCo result](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/{peer_sha}/test/results/{name}.json)")
+            base = f"https://github.com/ycpss91255-lab/mujoco_physics_test/blob/{peer_sha}"
+            lines.append(f"[MuJoCo result]({base}/test/results/{name}.json)")
+            images = mujoco["artifacts"].get("png", [])
+            video = mujoco["artifacts"].get("mp4")
+            if images:
+                lines.append(f"[MuJoCo frame]({base}/{images[0]})")
+            if video:
+                lines.append(f"[MuJoCo video]({base}/{video})")
         if gazebo:
             for artifact in gazebo["artifacts"].get("png", []):
                 lines.append(f"[Gazebo frame](../{artifact})")
