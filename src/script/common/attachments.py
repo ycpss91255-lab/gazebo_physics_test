@@ -87,10 +87,10 @@ def base_motion(a, warmup=0):
     return profile(0, start=warmup, acceleration=a, end=warmup+.5, next=cruise)
 
 
-def arm(isaac_matched=False):
+def arm(isaac_matched=False, matched_drive=None):
     dt = 1/60 if isaac_matched else .001
     warmup = 1 if isaac_matched else 0
-    world = World(dt, warmup + 2.5)
+    world = World(dt, warmup + 2.5, matched_drive=matched_drive)
     mass, length = 2, .4
     inertia = mass * .2**2 / 6 + mass * length**2
     trials = []

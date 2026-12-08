@@ -169,13 +169,13 @@ def a189(isaac_matched=False):
             data, [], ["Gazebo's drive spec stores angular gains per radian."])
 
 
-def tracking_run(stored, isaac_matched=False):
+def tracking_run(stored, isaac_matched=False, matched_drive=None):
     dt, inertia = (1/60 if isaac_matched else 0.0001), 0.1
     k = laws.engine_gain(stored, "hinge") if isaac_matched else stored
     d = critical(stored, inertia)
     if isaac_matched:
         d = laws.engine_gain(d, "hinge")
-    world = World(dt, 7.5)
+    world = World(dt, 7.5, matched_drive=matched_drive)
     fixture(world, "step", k, d, profile(0, step=0.5, end=3), angular=True, mass=1,
             lower=-math.pi, upper=math.pi, implicit_mass=inertia if isaac_matched else 0)
     # Keep the same joint and simulated re-seat phase by composing target segments.
@@ -215,15 +215,15 @@ def tracking_run(stored, isaac_matched=False):
                 ref=dict(rms_mrad=ref_rms, max_mrad=ref_peak))
 
 
-def a216(isaac_matched=False):
-    sweep = [tracking_run(k, isaac_matched) for k in (500, 5000, 50000)]
-    repeats = [sweep[1], tracking_run(5000, isaac_matched), tracking_run(5000, isaac_matched)]
+def a216(isaac_matched=False, matched_drive=None):
+    sweep = [tracking_run(k, isaac_matched, matched_drive) for k in (500, 5000, 50000)]
+    repeats = [sweep[1], tracking_run(5000, isaac_matched, matched_drive), tracking_run(5000, isaac_matched, matched_drive)]
     rms = [p["sine"]["rms_tracking_error_mrad"] for p in sweep]
     ss_repeat = [p["step"]["steady_state_error_rad"] * 1000 for p in repeats]
     rms_repeat = [p["sine"]["rms_tracking_error_mrad"] for p in repeats]
     rms_spread = max(rms_repeat) - min(rms_repeat)
     ss_spread = max(ss_repeat) - min(ss_repeat)
-    slopes = [math.log10(b / a) for a, b in zip(rms, rms[1:])]
+    slopes = [math.log10(b / a) if a > 0 and b > 0 else None for a, b in zip(rms, rms[1:])]
     return (dict(isaac_matched=isaac_matched, dt_s=sweep[0]["dt_s"], steps=round(7.5/sweep[0]["dt_s"]), sim_time_s=7.5, inertia_kg_m2=0.1, target_velocity_radps=0),
             dict(stiffness_sweep=sweep, lane="primary", decade_slopes=slopes,
                  repeatability=dict(runs=3, rms_per_run=rms_repeat, ss_per_run=ss_repeat,
@@ -232,11 +232,12 @@ def a216(isaac_matched=False):
             [], ["Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step."])
 
 
-def a219(isaac_matched=False):
-    world = World(1/60 if isaac_matched else .001, 10)
+def a219(isaac_matched=False, matched_drive=None):
+    native = matched_drive == "native-spring"
+    world = World(1/60 if isaac_matched else .001, 10, matched_drive=matched_drive)
     k, mass = 100000, 10
     damping = critical(k, mass)
-    caps = (1e6, 117.72, 49.05)
+    caps = (1e6, 117.72) if native else (1e6, 117.72, 49.05)
     for i, cap in enumerate(caps):
         fixture(world, f"effort_{i}", k, damping, profile(0.5), lower=-2, upper=2, effort=cap)
     for i, limit in enumerate((1000, 0.3)):
@@ -259,16 +260,20 @@ def a219(isaac_matched=False):
                            settled_position_m=q, droop_mm=droop, applied_drive_force_N=applied,
                            requested_drive_force_N=mean(abs(row[2]) for row in values[-round(1/world.dt):]),
                            held_target=held, stalled_at_lower_limit=stalled))
-    high, low = (max(abs(row[1]) for row in lane[round(.5/world.dt):]) for lane in samples[3:5])
+        if native:
+            points[-1].update(applied_drive_force_N=None, requested_drive_force_N=None,
+                              effort_cap_evaluated=False)
+    high, low = (max(abs(row[1]) for row in lane[round(.5/world.dt):]) for lane in samples[len(caps):len(caps)+2])
     limited = low < high * 0.1
     passed = low <= 0.315 and high > 10 * low
-    q = samples[5][-1][0]
-    peak = max(row[0] for row in samples[5])
+    q = samples[-1][-1][0]
+    peak = max(row[0] for row in samples[-1])
     overshoot = (peak - 0.5) * 1000
     offset = (q - 0.5) * 1000
     return (dict(isaac_matched=isaac_matched, dt_s=world.dt, steps=world.steps, sim_time_s=10, stiffness_N_per_m=k,
                  mass_kg=mass, target_velocity_mps=0,
-                 applied_force_method="JointForceCmd clipped to native SDF limit"),
+                 applied_force_method=("Passive spring equilibrium only; SDF effort caps constrain commanded force"
+                                       if native else "JointForceCmd clipped to native SDF limit")),
             dict(effort_clamp=dict(predicted_droop_when_held_mm=predicted, points=points),
                  velocity_clamp=dict(supported=limited, reason=None if limited else
                                      f"DART force mode measured {low:.6g} vs {high:.6g} m/s",

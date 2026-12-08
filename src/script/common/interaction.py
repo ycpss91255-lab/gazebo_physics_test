@@ -33,10 +33,10 @@ def motion(push):
                                 acceleration=-ACCELERATION, duration=2.5))
 
 
-def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF")):
+def setup(k, mode, isaac_matched=False, lanes=("noFF", "FF"), matched_drive=None):
     push = mode == "push"
     dt = 1/60 if isaac_matched else round(min(.001, .1 / math.sqrt(k)), 9)
-    world = World(dt, 8)
+    world = World(dt, 8, matched_drive=matched_drive)
     ground(world)
     command = motion(push)
     damping = 2 * math.sqrt(k)
@@ -121,11 +121,11 @@ def carry_points(samples, commands, points, k, dt, isaac_matched):
     return results
 
 
-def measure(mode, isaac_matched=False):
+def measure(mode, isaac_matched=False, matched_drive=None):
     all_points = []
     for k in STIFFNESSES:
         lanes = ("FF",) if isaac_matched else ("noFF", "FF")
-        world, command, points = setup(k, mode, isaac_matched, lanes)
+        world, command, points = setup(k, mode, isaac_matched, lanes, matched_drive)
         samples = world.run()
         commands = [target(command, command_time(step, world.dt, isaac_matched)) for step, _, _ in samples]
         if mode == "push":

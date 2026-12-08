@@ -4,7 +4,8 @@ from functools import partial
 from pathlib import Path
 
 from common import attachments, drive, interaction, kinematic, modela, visual
-from common.cli import execute
+from common.cli import DRIVE_ITEMS, execute, matched_variant
+from common.probe import MATCHED_DRIVES
 
 EXPERIMENTS = (
     ("P0", "probe_velocity_semantics", kinematic.p0),
@@ -31,17 +32,28 @@ def main():
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--item", action="append", choices=[item for item, _, _ in EXPERIMENTS])
     parser.add_argument("--isaac-matched", action="store_true")
+    parser.add_argument("--matched-drive", choices=MATCHED_DRIVES)
     args = parser.parse_args()
+    if args.matched_drive and not args.isaac_matched:
+        parser.error("--matched-drive requires --isaac-matched")
+    if args.matched_drive and args.item and set(args.item) - DRIVE_ITEMS:
+        parser.error("--matched-drive is available for " + ", ".join(sorted(DRIVE_ITEMS)))
     matched = args.isaac_matched
     if matched and args.item and "P0" in args.item:
         parser.error("P0 has no Isaac recording")
     out = args.out_dir or Path("test/results/isaac-matched" if matched else "test/results")
+    if args.matched_drive and not args.out_dir:
+        out /= args.matched_drive
     results = []
     for item, driver, measure in EXPERIMENTS:
         if (args.item and item not in args.item) or (matched and item == "P0"):
             continue
-        experiment = partial(measure, isaac_matched=True) if matched else measure
-        results.append(execute(item, driver, experiment, out / f"{item.lstrip('#')}.json"))
+        variant = matched_variant(item, matched, args.matched_drive)
+        if args.matched_drive and not variant:
+            continue
+        options = {"matched_drive": variant} if variant else {}
+        experiment = partial(measure, isaac_matched=True, **options) if matched else measure
+        results.append(execute(item, driver, experiment, out / f"{item.lstrip('#')}.json", matched_drive=variant))
     return 0 if all(results) else 1
 
 
