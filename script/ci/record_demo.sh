@@ -14,9 +14,14 @@ output=.demo-artifacts
 mkdir -p "$output"
 rm -f -- "$output/demo.mp4"
 
+mounts=()
+if [[ -n ${PHYSICS_FFMPEG:-} ]]; then
+  mounts=(-v "$(realpath "$PHYSICS_FFMPEG"):/usr/local/bin/ffmpeg:ro")
+fi
+
 docker run --rm --label "owner=${PHYSICS_VIDEO_OWNER:-gazebo-physics-video}" \
   --user "${PHYSICS_DOCKER_USER:-$(id -u):$(id -g)}" \
-  -v "$PWD:/work" -w /work --entrypoint bash "$image" -ec '
+  "${mounts[@]}" -v "$PWD:/work" -w /work --entrypoint bash "$image" -ec '
     source /opt/ros/jazzy/setup.bash
     export LIBGL_ALWAYS_SOFTWARE=1
     cmake -S src/plugin/physics_probe -B build
