@@ -303,7 +303,7 @@ class Probe final : public System, public ISystemConfigure,
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
           << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce;
-      if (body.mode == "velocity_only") {
+      if (body.mode == "velocity_only" || body.mode == "observe_twist") {
         const auto angular = link.WorldAngularVelocity(ecm).value();
         out << ',' << velocity.Y() << ',' << angular.X() << ',' << angular.Y() << ',' << angular.Z();
       }

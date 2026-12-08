@@ -125,11 +125,12 @@ class World:
           {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
-    def run(self, *, headless_rendering=False, timeout=300):
+    def run(self, *, headless_rendering=False, timeout=300, extra_env=None, check_stdout=None):
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
-            env = dict(os.environ, GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
+            env = {**os.environ, **(extra_env or {})}
+            env.update(GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
                        GZ_SIM_SYSTEM_PLUGIN_PATH=os.environ.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps), *self.sim_options]
             if headless_rendering:
@@ -142,6 +143,10 @@ class World:
                 if process.stderr:
                     print(process.stderr, end="", file=sys.stderr)
                 process.check_returncode()
+            elif check_stdout:
+                process = subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout,
+                                         stdout=subprocess.PIPE, text=True)
+                check_stdout(process.stdout)
             else:
                 subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout)
             with (directory / "samples").open() as samples:
