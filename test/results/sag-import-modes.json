@@ -9,7 +9,7 @@
   },
   "driver": "src/script/exp_sag_import_modes.py",
   "git_sha": "ede6c6020815f5a811877d4e2bb29d85dcdbef67",
-  "image": "yunchien/gazebo-fe914c27:stream",
+  "image": "local/gazebo-fe914c27:stream",
   "timestamp_utc": "2026-12-08T18:56:43.069272+00:00",
   "params": {
     "gravity": 9.81,
