@@ -1,0 +1,67 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "urdf-inertial-fidelity",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_import_fidelity.py",
+  "git_sha": "69f345474fc3aec18bc555f3471c6477cffc9dc2",
+  "image": "osrf/ros:jazzy-desktop-full",
+  "timestamp_utc": "2026-12-08T16:52:34.977771+00:00",
+  "params": {
+    "gravity": 9.81,
+    "expected": {
+      "mass_kg": 7.5,
+      "inertia_diagonal_kg_m2": [
+        0.021,
+        0.034,
+        0.047
+      ],
+      "collider_world_xyz_m": [
+        0.3,
+        -0.2,
+        0.65
+      ]
+    },
+    "preserve_fixed_joint": true
+  },
+  "measurements": {
+    "mass_kg": 7.5,
+    "inertia_diagonal_kg_m2": [
+      0.021,
+      0.034,
+      0.047
+    ],
+    "collider_world_xyz_m": [
+      0.3,
+      -0.2,
+      0.65
+    ]
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "mass_preserved",
+      "pass": true
+    },
+    {
+      "id": "inertia_preserved",
+      "pass": true
+    },
+    {
+      "id": "collider_origin_preserved",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}
