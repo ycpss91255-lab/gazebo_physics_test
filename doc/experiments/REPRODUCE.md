@@ -6,6 +6,7 @@ Run from the repository root with the Jazzy Gazebo test image. The results were 
 export PHYSICS_IMAGE=cyc/gazebo:test
 in_gazebo() {
   docker run --rm --label owner=gazebo-physics-r3 \
+    -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
@@ -41,6 +42,18 @@ Generate the chart from the recorded result with Python and Matplotlib.
 
 ```bash
 python3 tools/plot_a212.py test/results/A-212.json doc/experiments/charts/A-212-sag-time.png
+```
+
+Run each Isaac-matched command with its own unused ROS domain. Both record 600 steps per case at 1/60 s.
+
+```bash
+in_gazebo python3 src/script/exp_l25_sag_sweep.py --isaac-matched --matched-drive native-spring \
+  --out test/results/isaac-matched/native-spring/A-212.json
+in_gazebo python3 src/script/exp_l25_sag_sweep.py --isaac-matched --matched-drive explicit-pd \
+  --out test/results/isaac-matched/explicit-pd/A-212.json
+python3 tools/plot_a212.py test/results/isaac-matched/native-spring/A-212.json \
+  doc/experiments/charts/A-212-sag-time-60hz.png \
+  --explicit-pd test/results/isaac-matched/explicit-pd/A-212.json
 ```
 
 The five stiffnesses give approximately 19.62, 9.81, 0.981, 0.1962, and 0.0981 mm of sag. The slope is −1, compared with −1.156 in the pinned Isaac sweep. At 1 MN/m, the numerical spread across four damping factors is far below 0.001 mm. The pinned Isaac recording gives 0.0379 mm at the highest stiffness and about 0.072 mm spread across its damping control. [Gazebo result](../../test/results/A-212.json) · [Isaac recording](../../test/isaac_ref/A-212-sag.json)
