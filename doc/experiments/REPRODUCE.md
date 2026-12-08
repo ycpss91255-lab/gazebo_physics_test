@@ -27,7 +27,7 @@ Run an individual experiment with the command in its section using the same `in_
 in_gazebo python3 src/script/probe_velocity_semantics.py --out test/results/P0.json
 ```
 
-The 2 s motion phase samples while the plate is moving. G1 uses a world-anchored dead-beat velocity servo. G2 overwrites the pose and velocity of a free 1,000,000 kg link. `WorldPoseCmd` alone is the static teleport control. [Result](../../test/results/P0.json)
+The 2 s motion phase samples while the plate is moving. The velocity-bearing lanes in P0, B-215, B-218 and B-220 overwrite a free gravity-disabled link's pose and velocity before every step. The link has 10⁶ kg mass and 10⁵ kg·m² diagonal inertia. The probe transforms world velocity to the current link frame. The static teleport control commands pose alone. [Result](../../test/results/P0.json)
 
 ## A-212
 
@@ -75,7 +75,7 @@ The per-radian and per-metre gain ratios are 1. Applied loads of 1 N·m and 10 N
 in_gazebo python3 src/script/exp_l2_kinematic_substitution.py --out test/results/B-215.json
 ```
 
-G1 and the static teleport track the six-second trajectory under contact for all four shapes. G2 is a diagnostic cross-check and showed about 1.64 mm peak tracking error and 0.0092° peak angular error. [Result](../../test/results/B-215.json)
+The velocity-bearing free link and static teleport track the six-second translation and yaw under contact for all four shapes. The rotating-link regression checks this trajectory in the test image. [Result](../../test/results/B-215.json)
 
 ## B-218
 
@@ -83,7 +83,7 @@ G1 and the static teleport track the six-second trajectory under contact for all
 in_gazebo python3 src/script/exp_l2_carry_speed_limit.py --out test/results/B-218.json
 ```
 
-The measured G1 thresholds bracket the predicted boundary within 10% at μ = 0.2, 0.5, and 1.0. The carried lag matches the Coulomb prediction. At 0.6 m/s the teleport payload falls after moving about 0.249 m backward at μ = 0.5 and 1.0. The movement magnitude is 8.3% of the 3 m plate travel, above the 5% control limit. [Result](../../test/results/B-218.json)
+The measured state-overwrite thresholds bracket the predicted boundary within 10% at μ = 0.2, 0.5, and 1.0. The carried lag matches the Coulomb prediction. At 0.6 m/s the teleport payload falls after moving about 0.249 m backward at μ = 0.5 and 1.0. The full-window movement is 8.3% of the 3 m plate travel, above the 5% control limit. The payload shows no measurable tangential motion before its footprint reaches the trailing edge. The JSON records plate velocity and the support, descent and landing checkpoints. [Result](../../test/results/B-218.json)
 
 Record the two velocity-bearing lanes from the ogre2 camera after building the probe. The camera runs with EGL and software OpenGL. The side-by-side video shows the 0.9× and 1.1× critical-speed cases at μ = 0.5.
 
@@ -99,12 +99,13 @@ The output is `.demo-artifacts/demo.mp4`. Attach it inline in the pull request.
 in_gazebo python3 src/script/exp_l2_push_dynamic.py --out test/results/B-220.json
 ```
 
-G1 displaces the cube by about 1.216 m, inside the 1.2 ±0.02 m band. The largest loaded plate error is about 0.202 mm and the peak cube speed is about 0.602 m/s, both above their limits. The teleport tracks exactly and the cube remains on the ground with negligible displacement. [Result](../../test/results/B-220.json)
+The state-overwrite lane keeps the peak plate error to 4.05 × 10⁻¹⁰ m, moves the cube 1.216 m, and peaks at 0.400 m/s. The teleport tracks exactly and the cube remains on the ground with negligible displacement. The comparison records the native SDF flag, overwrite and heavy-servo trials and explains the original servo speed spike. [Result](../../test/results/B-220.json)
 
 ## Verification and comparison
 
 ```bash
 PYTHONPATH=src/script python3 -m pytest -q test/unit
+in_gazebo env PYTHONPATH=src/script python3 -m pytest -q test/integration
 sha256sum --check test/laws.sha256
 python3 tools/compare.py
 python3 tools/isaac_adapter.py A-212 --out /tmp/isaac-A-212.json

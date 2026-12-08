@@ -22,7 +22,7 @@ ITEMS = {
 }
 
 NOTES = {
-    "P0": "Isaac has no standalone P0 recording. Gazebo records G2 as a diagnostic lane.",
+    "P0": "Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and velocity overwrite as B-215, B-218, and B-220.",
     "A-212": "Isaac artifact (implicit drive, dt = 1/60). See [sag and damping evidence](experiments/REPRODUCE.md#a-212).",
     "A-216": "Isaac's damping ratio is 7.57 at dt = 1/60 s. Its slope describes the discretization regime.",
     "A-219": "Isaac artifact (implicit drive, dt = 1/60) for hold droop. Isaac's reported force includes the limit reaction. See [drive-limit evidence](experiments/REPRODUCE.md#a-219).",
@@ -31,11 +31,56 @@ NOTES = {
 }
 
 
+PUSH_INVESTIGATION = """### B-220 recipe investigation
+
+All trials used the same plate, cube, friction, sweep and settle phases. The flag trial used SDF 1.11. Errors use the actual post-physics plate pose.
+
+| Trial | Step (ms) | Plate error (m) | Cube travel (m) | Cube peak (m/s) | Outcome |
+|---|---:|---:|---:|---:|---|
+| Original 1 kg joint servo | 1 | 2.02451e-4 | 1.216110 | 0.602446 | Plate error and cube peak fail |
+| (a) 1 kg free link with `<kinematic>true</kinematic>` | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Same measured motion as the unflagged control |
+| (a) Matched free-link control without the flag | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Plate error fails |
+| (b) Pose and velocity overwrite, 10⁶ kg, original inertia | 1 | 1.95818e-8 | 1.216110 | 0.400023 | B-220 tracked within its bands. B-215 exposed inertia and velocity-frame errors. |
+| (c) Dead-beat servo, 10⁶ kg, quarter timestep | 0.25 | 3.75e-5 | 1.216259 | 0.400000 | Plate error still fails |
+
+The A/B flag trial used identical `WorldPoseCmd`, `LinearVelocityCmd` and `AngularVelocityCmd` commands. DART gave identical measured error, displacement and peak speed with and without the flag. Its SDF construction sets mobility from model-level `Static()`. [gz-physics 7.6.0 source](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc)
+
+At 3.002 s in the original servo run, the plate moved at 0.602451 m/s and the cube at 0.602446 m/s. The previous tracking lag of 0.202451 mm adds 0.202451 m/s to the 0.4 m/s target in the dead-beat update at 1 ms. The spike came from servo catch-up at contact. The prescribed constant sweep and the existing speed band agree with the overwrite run.
+
+The selected recipe resets the gravity-free link to the start-of-step pose and finite-difference velocity at each step. It uses 10⁶ kg with 10⁵ kg·m² diagonal inertia. An initial B-215 trial still showed 1.636 mm position error at half rotation because Gazebo rotates link-frame velocity commands into world coordinates. The probe now transforms the world target velocity into the current link frame before sending the command. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2741)
+"""
+
+
+def teleport_investigation(gazebo):
+    controls = gazebo["measurements"]["teleport_control"]
+    point = next(p for p in controls if p["mu"] == 0.5 and p["commanded_velocity_mps"] == 0.6)
+    trace = point["travel_history"]
+    lines = [
+        "### B-218 teleport phase trace",
+        "",
+        "The static control sends a pose command at every step. Gazebo applies it as a free-group pose update. The plate reports zero speed in each control, and the payload stays at its starting x while the nominal footprint is fully supported. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2450)",
+        "",
+        "The 0.6 m/s, μ = 0.5 run records the following checkpoints.",
+        "",
+        "| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for key, label in (("trailing_edge_overhang", "Nominal footprint reaches trailing edge"),
+                       ("first_below_top_support", "Payload drops below support height"),
+                       ("first_near_ground", "Payload approaches the ground"),
+                       ("end", "Last constant-speed sample")):
+        event = trace[key]
+        lines.append(f"| {label} | {event['time_s']:.3f} | {event['plate_travel_m']:.4f} | "
+                     f"{event['payload_travel_m']:+.6f} | {event['payload_z_m']:.5f} |")
+    return [*lines, "",
+            "Backward motion develops as support is lost and continues through the fall and landing. This timing is consistent with edge contact and subsequent ground motion. The full-window measure includes both phases and still exceeds 5% at μ = 0.5 and 1.0. The supported-phase diagnostic shows zero measured tangential carry. The formal check still uses the complete sweep.", ""]
+
+
 DEVIATIONS = {
     "A-212": "Isaac departs from static sag and damping independence.",
     "A-219": "Isaac exceeds the held-sag and low-speed tolerances.",
     "B-218": "Isaac departs from the high-friction lag law. Gazebo exceeds two teleport transfer limits.",
-    "B-220": "Gazebo exceeds the loaded plate tracking and cube speed limits.",
+
 }
 
 
@@ -153,7 +198,10 @@ def render():
             lines.extend(carry_rows(gazebo, isaac))
         if item in NOTES:
             lines.extend([NOTES[item], ""])
+        if item == "B-220":
+            lines.extend([PUSH_INVESTIGATION, ""])
         if item == "B-218":
+            lines.extend(teleport_investigation(gazebo))
             lines.extend(["See [the pull request](https://github.com/ycpss91255-lab/gazebo_physics_test/pulls?q=head%3Afeat%2Fphysics-r1) for the camera recording.", ""])
         deviations = [engine for engine, result in (("Isaac", isaac), ("Gazebo", gazebo))
                       if result is not None and not result["pass"]]

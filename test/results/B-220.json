@@ -8,31 +8,34 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
-  "git_sha": "acbc67b06393537e82f06926c25002993e63c309",
+  "git_sha": "b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7",
   "image": "cyc/gazebo:test",
-  "timestamp_utc": "2026-12-08T00:19:33.745200+00:00",
+  "timestamp_utc": "2026-12-08T00:35:13.198244+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
     "steps": 8000,
-    "sim_time_s": 8
+    "sim_time_s": 8,
+    "velocity_recipe": "free_link_state_overwrite",
+    "carrier_mass_kg": 1000000.0,
+    "carrier_diagonal_inertia_kg_m2": 100000.0
   },
   "measurements": {
     "lanes": [
       {
         "recipe": "velocity",
-        "plate_max_pos_error_m": 0.000202451234679768,
-        "plate_lock_error_m": 0.0,
-        "plate_max_angle_error_deg": 0.0,
-        "plate_max_pos_error_during_contact_m": 0.000202451234679768,
-        "contact_frames": 2880,
+        "plate_max_pos_error_m": 4.049185177232742e-10,
+        "plate_lock_error_m": 3.825495475950902e-12,
+        "plate_max_angle_error_deg": 3.434899813045921e-08,
+        "plate_max_pos_error_during_contact_m": 4.049185177232742e-10,
+        "contact_frames": 3001,
         "cube": {
           "start_x_m": 1,
-          "final_x_m": 2.2161104888687215,
-          "displacement_m": 1.2161104888687215,
+          "final_x_m": 2.2161104894407835,
+          "displacement_m": 1.2161104894407835,
           "geometric_expected_m": 1.2000000000000002,
-          "peak_speed_mps": 0.602446136610402,
-          "final_z_m": 0.14999999019000138
+          "peak_speed_mps": 0.40000000000018004,
+          "final_z_m": 0.14999999018998708
         }
       },
       {
@@ -57,14 +60,14 @@
     {
       "id": "velocity_plate_error",
       "predicted": 1e-06,
-      "observed": 0.000202451234679768,
+      "observed": 4.049185177232742e-10,
       "tolerance": "strict upper bound",
-      "pass": false
+      "pass": true
     },
     {
       "id": "velocity_contact_frames",
       "predicted": 0,
-      "observed": 2880,
+      "observed": 3001,
       "tolerance": "strict lower bound",
       "pass": true
     },
@@ -74,7 +77,7 @@
         0.145,
         0.155
       ],
-      "observed": 0.14999999019000138,
+      "observed": 0.14999999018998708,
       "tolerance": "inclusive interval",
       "pass": true
     },
@@ -84,7 +87,7 @@
         1.18,
         1.22
       ],
-      "observed": 1.2161104888687215,
+      "observed": 1.2161104894407835,
       "tolerance": "inclusive interval",
       "pass": true
     },
@@ -94,9 +97,9 @@
         0.36,
         0.48
       ],
-      "observed": 0.602446136610402,
+      "observed": 0.40000000000018004,
       "tolerance": "inclusive interval",
-      "pass": false
+      "pass": true
     },
     {
       "id": "teleport_plate_error",
@@ -127,14 +130,14 @@
     {
       "id": "plate_lock_error",
       "predicted": 1e-06,
-      "observed": 0.0,
+      "observed": 3.825495475950902e-12,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "plate_angle_error",
       "predicted": 0.0001,
-      "observed": 0.0,
+      "observed": 3.434899813045921e-08,
       "tolerance": "strict upper bound",
       "pass": true
     }
@@ -146,5 +149,5 @@
     "trace": null
   },
   "error": null,
-  "pass": false
+  "pass": true
 }

@@ -8,27 +8,23 @@ Recording host AMD Ryzen 9 5950X, x86-64 Linux.
 
 Travel = plate travel − v²/(2μg), within 10%. Teleport travel < 5%.
 
-Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `d5b02f9c6982cee24bb1051594ccf580362e3e74`, recorded 2026-12-08T00:17:14.139933+00:00.
+Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7`, recorded 2026-12-08T00:35:01.415581+00:00.
 
 [Gazebo result](../test/results/P0.json)
 
 | Check | Predicted · tolerance | Isaac 6.2.0 | Gazebo |
 |---|---|---|---|
 | payload_travel_mu_0.2_v_0.5 | 0.9362895 · rel 0.1 | — | 0.9365394 (Δ +0.02669%) ✓ |
-| payload_travel_mu_0.2_v_1.8 | 2.774312 · rel 0.1 | — | 2.775212 (Δ +0.03243%) ✓ |
+| payload_travel_mu_0.2_v_1.8 | 2.774312 · rel 0.1 | — | 2.775212 (Δ +0.03244%) ✓ |
 | payload_travel_mu_0.5_v_0.5 | 0.9745158 · rel 0.1 | — | 0.9747657 (Δ +0.02564%) ✓ |
 | payload_travel_mu_0.5_v_1.8 | 3.269725 · rel 0.1 | — | 3.270625 (Δ +0.02752%) ✓ |
 | teleport_mu_0.2_v_0.5 | 0.05 · strict upper bound | — | 0 (Δ -0.05) ✓ |
 | teleport_mu_0.2_v_1.8 | 0.05 · strict upper bound | — | 0.008357338 (Δ -0.04164) ✓ |
 | teleport_mu_0.5_v_0.5 | 0.05 · strict upper bound | — | 0 (Δ -0.05) ✓ |
 | teleport_mu_0.5_v_1.8 | 0.05 · strict upper bound | — | 0.01030475 (Δ -0.0397) ✓ |
-| g2_payload_travel_mu_0.2_v_0.5 | 0.9362895 · rel 0.1 | — | 0.9358176 (Δ -0.0504%) ✓ |
-| g2_payload_travel_mu_0.2_v_1.8 | 2.774312 · rel 0.1 | — | 2.796295 (Δ +0.7924%) ✓ |
-| g2_payload_travel_mu_0.5_v_0.5 | 0.9745158 · rel 0.1 | — | 0.9741557 (Δ -0.03695%) ✓ |
-| g2_payload_travel_mu_0.5_v_1.8 | 3.269725 · rel 0.1 | — | 3.293068 (Δ +0.7139%) ✓ |
 | **Law pass** | | **N/A (no recording)** | **PASS** |
 
-Isaac has no standalone P0 recording. Gazebo records G2 as a diagnostic lane.
+Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and velocity overwrite as B-215, B-218, and B-220.
 
 ## A-212 · Single-joint sag
 
@@ -188,19 +184,19 @@ Isaac stores angular gains per degree. The table shows SI values after one conve
 
 Position <10⁻⁶ m, angle <10⁻⁴°, with contact on all shapes.
 
-Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `acbc67b06393537e82f06926c25002993e63c309`, recorded 2026-12-08T00:19:28.892459+00:00.
+Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7`, recorded 2026-12-08T00:35:08.366300+00:00.
 
 [Gazebo result](../test/results/B-215.json) · [Isaac recording](../test/isaac_ref/B-215-hold.json)
 
 | Check | Predicted · tolerance | Isaac 6.2.0 | Gazebo |
 |---|---|---|---|
-| velocity_leaf_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [8.443197e-13, 5.187044e-09, 5999] ✓ |
+| velocity_leaf_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.408809e-10, 5.169769e-09, 5999] ✓ |
 | velocity_leaf_link_finite | True · finite | — | True ✓ |
-| velocity_internal_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [8.443088e-13, 8.755566e-09, 5999] ✓ |
+| velocity_internal_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.40881e-10, 5.169767e-09, 5999] ✓ |
 | velocity_internal_link_finite | True · finite | — | True ✓ |
-| velocity_base_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [8.440335e-13, 8.438456e-09, 5999] ✓ |
+| velocity_base_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.408804e-10, 7.499909e-09, 5999] ✓ |
 | velocity_base_link_finite | True · finite | — | True ✓ |
-| velocity_odd_shape_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [9.484705e-13, 6.270279e-06, 6000] ✓ |
+| velocity_odd_shape_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.342608e-10, 9.326744e-09, 6000] ✓ |
 | velocity_odd_shape_finite | True · finite | — | True ✓ |
 | teleport_leaf_link_pose | [1e-06, 0.0001, 0] · position and angle strictly below bounds, contact frames > 0 | — | [1.831027e-15, 9.174122e-14, 195] ✓ |
 | teleport_leaf_link_finite | True · finite | — | True ✓ |
@@ -224,7 +220,7 @@ Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `acbc67b06393537e82f06926c2
 
 Critical speed = √(2μgL), L = 1.1 m. Carried lag = v²/(2μg), both within 10%.
 
-Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `f5ac4969875c020b63d03dce8b4cf184424deba6`, recorded 2026-12-08T00:20:46.854437+00:00.
+Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7`, recorded 2026-12-08T00:35:46.430522+00:00.
 
 [Gazebo result](../test/results/B-218.json) · [Isaac recording](../test/isaac_ref/B-218-carry.json)
 
@@ -235,23 +231,23 @@ Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `f5ac4969875c020b63d03dce8b
 | critical_speed_mu_1.0 | 4.645643 · bracket within 10% | [3.6, 4.5] ✓ | [4.181079, 4.413361] ✓ |
 | slip_mu_0.2_v_0.6 | 0.09174312 · rel 0.1 | 0.08731968 (Δ -4.822%) ✓ | 0.09144327 (Δ -0.3268%) ✓ |
 | slip_mu_0.2_v_1.2 | 0.3669725 · rel 0.1 | 0.3609512 (Δ -1.641%) ✓ | 0.3663727 (Δ -0.1634%) ✓ |
-| slip_mu_0.2_v_1.7659555 | 0.79475 · rel 0.1 | — | 0.7938671 (Δ -0.1111%) ✓ |
-| slip_mu_0.2_v_1.8 | 0.8256881 · rel 0.1 | 0.8239892 (Δ -0.2058%) ✓ | 0.8247883 (Δ -0.109%) ✓ |
-| slip_mu_0.2_v_1.8698353 | 0.891 · rel 0.1 | — | 0.8900651 (Δ -0.1049%) ✓ |
-| slip_mu_0.2_v_1.973715 | 0.99275 · rel 0.1 | — | 0.987801 (Δ -0.4985%) ✓ |
+| slip_mu_0.2_v_1.7659555 | 0.79475 · rel 0.1 | — | 0.793867 (Δ -0.1111%) ✓ |
+| slip_mu_0.2_v_1.8 | 0.8256881 · rel 0.1 | 0.8239892 (Δ -0.2058%) ✓ | 0.8247882 (Δ -0.109%) ✓ |
+| slip_mu_0.2_v_1.8698353 | 0.891 · rel 0.1 | — | 0.890065 (Δ -0.1049%) ✓ |
+| slip_mu_0.2_v_1.973715 | 0.99275 · rel 0.1 | — | 0.9877776 (Δ -0.5009%) ✓ |
 | slip_mu_0.5_v_1.2 | 0.146789 · rel 0.1 | 0.1376059 (Δ -6.256%) ✓ | 0.1461895 (Δ -0.4084%) ✓ |
 | slip_mu_0.5_v_1.8 | 0.3302752 · rel 0.1 | 0.3176215 (Δ -3.831%) ✓ | 0.3293753 (Δ -0.2725%) ✓ |
-| slip_mu_0.5_v_2.4 | 0.587156 · rel 0.1 | 0.5723536 (Δ -2.521%) ✓ | 0.5859565 (Δ -0.2043%) ✓ |
-| slip_mu_0.5_v_2.7922209 | 0.79475 · rel 0.1 | — | 0.7933544 (Δ -0.1756%) ✓ |
-| slip_mu_0.5_v_2.9564692 | 0.891 · rel 0.1 | — | 0.8895222 (Δ -0.1659%) ✓ |
-| slip_mu_0.5_v_3 | 0.9174312 · rel 0.1 | 0.9024356 (Δ -1.635%) ✓ | 0.9159318 (Δ -0.1634%) ✓ |
+| slip_mu_0.5_v_2.4 | 0.587156 · rel 0.1 | 0.5723536 (Δ -2.521%) ✓ | 0.5859563 (Δ -0.2043%) ✓ |
+| slip_mu_0.5_v_2.7922209 | 0.79475 · rel 0.1 | — | 0.7933541 (Δ -0.1756%) ✓ |
+| slip_mu_0.5_v_2.9564692 | 0.891 · rel 0.1 | — | 0.8895219 (Δ -0.1659%) ✓ |
+| slip_mu_0.5_v_3 | 0.9174312 · rel 0.1 | 0.9024356 (Δ -1.635%) ✓ | 0.9159314 (Δ -0.1635%) ✓ |
 | slip_mu_1.0_v_1.2 | 0.0733945 · rel 0.1 | 0.06220122 (Δ -15.25%) ✗ | 0.07279557 (Δ -0.816%) ✓ |
-| slip_mu_1.0_v_1.8 | 0.1651376 · rel 0.1 | 0.1469152 (Δ -11.03%) ✗ | 0.1642388 (Δ -0.5443%) ✓ |
+| slip_mu_1.0_v_1.8 | 0.1651376 · rel 0.1 | 0.1469152 (Δ -11.03%) ✗ | 0.1642389 (Δ -0.5443%) ✓ |
 | slip_mu_1.0_v_2.4 | 0.293578 · rel 0.1 | 0.2651536 (Δ -9.682%) ✓ | 0.2923791 (Δ -0.4084%) ✓ |
 | slip_mu_1.0_v_3 | 0.4587156 · rel 0.1 | 0.4119184 (Δ -10.2%) ✗ | 0.4572164 (Δ -0.3268%) ✓ |
-| slip_mu_1.0_v_3.6 | 0.6605505 · rel 0.1 | 0.5793559 (Δ -12.29%) ✗ | 0.6587506 (Δ -0.2725%) ✓ |
-| slip_mu_1.0_v_3.9487967 | 0.79475 · rel 0.1 | — | 0.7927909 (Δ -0.2465%) ✓ |
-| slip_mu_1.0_v_4.1810788 | 0.891 · rel 0.1 | — | 0.8889793 (Δ -0.2268%) ✓ |
+| slip_mu_1.0_v_3.6 | 0.6605505 · rel 0.1 | 0.5793559 (Δ -12.29%) ✗ | 0.6587507 (Δ -0.2725%) ✓ |
+| slip_mu_1.0_v_3.9487967 | 0.79475 · rel 0.1 | — | 0.7927769 (Δ -0.2483%) ✓ |
+| slip_mu_1.0_v_4.1810788 | 0.891 · rel 0.1 | — | 0.8889104 (Δ -0.2345%) ✓ |
 | friction_monotonic | True · strictly increasing | True ✓ | True ✓ |
 | teleport_mu_0.2_v_0.6 | 0.05 · strict upper bound | — | 0.02844409 (Δ -0.02156) ✓ |
 | teleport_mu_0.2_v_1.8 | 0.05 · strict upper bound | — | 0.003293489 (Δ -0.04671) ✓ |
@@ -270,31 +266,65 @@ Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `f5ac4969875c020b63d03dce8b
 
 Isaac's high-friction lag is short (friction-patch artifact). Its recording has no teleport lane.
 
+### B-218 teleport phase trace
+
+The static control sends a pose command at every step. Gazebo applies it as a free-group pose update. The plate reports zero speed in each control, and the payload stays at its starting x while the nominal footprint is fully supported. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2450)
+
+The 0.6 m/s, μ = 0.5 run records the following checkpoints.
+
+| Event | Sim time (s) | Plate travel (m) | Payload travel (m) | Payload z (m) |
+|---|---:|---:|---:|---:|
+| Nominal footprint reaches trailing edge | 2.501 | 0.9006 | +0.000000 | 0.80000 |
+| Payload drops below support height | 2.800 | 1.0800 | -0.011759 | 0.78973 |
+| Payload approaches the ground | 3.178 | 1.3068 | -0.146230 | 0.10431 |
+| Last constant-speed sample | 6.000 | 3.0000 | -0.248846 | 0.10000 |
+
+Backward motion develops as support is lost and continues through the fall and landing. This timing is consistent with edge contact and subsequent ground motion. The full-window measure includes both phases and still exceeds 5% at μ = 0.5 and 1.0. The supported-phase diagnostic shows zero measured tangential carry. The formal check still uses the complete sweep.
+
 See [the pull request](https://github.com/ycpss91255-lab/gazebo_physics_test/pulls?q=head%3Afeat%2Fphysics-r1) for the camera recording.
 
 ## B-220 · L2 push
 
 Geometric push 1.2 ±0.02 m, peak speed 0.36–0.48 m/s, final height 0.15 ±0.005 m.
 
-Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `acbc67b06393537e82f06926c25002993e63c309`, recorded 2026-12-08T00:19:33.745200+00:00.
+Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `b78b2d7d5f9d07f3712f52db0dd24bc7c4c580a7`, recorded 2026-12-08T00:35:13.198244+00:00.
 
 [Gazebo result](../test/results/B-220.json) · [Isaac recording](../test/isaac_ref/B-220-push.json)
 
 | Check | Predicted · tolerance | Isaac 6.2.0 | Gazebo |
 |---|---|---|---|
-| velocity_plate_error | 1e-06 · strict upper bound | — | 0.0002024512 (Δ +0.0002015) ✗ |
-| velocity_contact_frames | 0 · strict lower bound | — | 2880 (Δ +2880) ✓ |
+| velocity_plate_error | 1e-06 · strict upper bound | — | 4.049185e-10 (Δ -9.996e-07) ✓ |
+| velocity_contact_frames | 0 · strict lower bound | — | 3001 (Δ +3001) ✓ |
 | velocity_cube_height | [0.145, 0.155] · inclusive interval | — | 0.15 ✓ |
 | velocity_displacement | [1.18, 1.22] · inclusive interval | — | 1.21611 ✓ |
-| velocity_peak_speed | [0.36, 0.48] · inclusive interval | — | 0.6024461 ✗ |
+| velocity_peak_speed | [0.36, 0.48] · inclusive interval | — | 0.4 ✓ |
 | teleport_plate_error | 1e-06 · strict upper bound | 6.000596e-08 (Δ -9.4e-07) ✓ | 0 (Δ -1e-06) ✓ |
 | teleport_contact_frames | 0 · strict lower bound | 182 (Δ +182) ✓ | 1001 (Δ +1001) ✓ |
 | teleport_cube_height | [0.145, 0.155] · inclusive interval | 0.1500006 ✓ | 0.15 ✓ |
-| plate_lock_error | 1e-06 · strict upper bound | — | 0 (Δ -1e-06) ✓ |
-| plate_angle_error | 0.0001 · strict upper bound | — | 0 (Δ -0.0001) ✓ |
+| plate_lock_error | 1e-06 · strict upper bound | — | 3.825495e-12 (Δ -1e-06) ✓ |
+| plate_angle_error | 0.0001 · strict upper bound | — | 3.4349e-08 (Δ -9.997e-05) ✓ |
 | teleport_displacement | [1.18, 1.22] · inclusive interval | 1.193331 ✓ | — |
 | teleport_peak_speed | [0.36, 0.48] · inclusive interval | 0.4000802 ✓ | — |
-| **Law pass** | | **PASS** | **FAIL** |
+| **Law pass** | | **PASS** | **PASS** |
+
+### B-220 recipe investigation
+
+All trials used the same plate, cube, friction, sweep and settle phases. The flag trial used SDF 1.11. Errors use the actual post-physics plate pose.
+
+| Trial | Step (ms) | Plate error (m) | Cube travel (m) | Cube peak (m/s) | Outcome |
+|---|---:|---:|---:|---:|---|
+| Original 1 kg joint servo | 1 | 2.02451e-4 | 1.216110 | 0.602446 | Plate error and cube peak fail |
+| (a) 1 kg free link with `<kinematic>true</kinematic>` | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Same measured motion as the unflagged control |
+| (a) Matched free-link control without the flag | 1 | 2.04989e-4 | 1.203719 | 0.401151 | Plate error fails |
+| (b) Pose and velocity overwrite, 10⁶ kg, original inertia | 1 | 1.95818e-8 | 1.216110 | 0.400023 | B-220 tracked within its bands. B-215 exposed inertia and velocity-frame errors. |
+| (c) Dead-beat servo, 10⁶ kg, quarter timestep | 0.25 | 3.75e-5 | 1.216259 | 0.400000 | Plate error still fails |
+
+The A/B flag trial used identical `WorldPoseCmd`, `LinearVelocityCmd` and `AngularVelocityCmd` commands. DART gave identical measured error, displacement and peak speed with and without the flag. Its SDF construction sets mobility from model-level `Static()`. [gz-physics 7.6.0 source](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.6.0/dartsim/src/SDFFeatures.cc)
+
+At 3.002 s in the original servo run, the plate moved at 0.602451 m/s and the cube at 0.602446 m/s. The previous tracking lag of 0.202451 mm adds 0.202451 m/s to the 0.4 m/s target in the dead-beat update at 1 ms. The spike came from servo catch-up at contact. The prescribed constant sweep and the existing speed band agree with the overwrite run.
+
+The selected recipe resets the gravity-free link to the start-of-step pose and finite-difference velocity at each step. It uses 10⁶ kg with 10⁵ kg·m² diagonal inertia. An initial B-215 trial still showed 1.636 mm position error at half rotation because Gazebo rotates link-frame velocity commands into world coordinates. The probe now transforms the world target velocity into the current link frame before sending the command. [Gazebo Sim 8.11.0 source](https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.11.0/src/systems/physics/Physics.cc#L2741)
+
 
 ## Roll-up
 
@@ -308,4 +338,4 @@ Gazebo 8.11.0 / gz-physics 7.6.0 / dartsim, revision `acbc67b06393537e82f06926c2
 | A-189 | PASS | PASS | Both engines meet the applicable laws |
 | B-215 | PASS | PASS | Both engines meet the applicable laws |
 | B-218 | FAIL | FAIL | Isaac departs from the high-friction lag law. Gazebo exceeds two teleport transfer limits. |
-| B-220 | PASS | FAIL | Gazebo exceeds the loaded plate tracking and cube speed limits. |
+| B-220 | PASS | PASS | Both engines meet the applicable laws |
