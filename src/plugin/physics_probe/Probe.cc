@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <memory>
 #include <string>
@@ -92,7 +93,8 @@ class Probe final : public System, public ISystemConfigure,
     dt = spec.get<double>("dt");
     if (const auto topic = spec.get_optional<std::string>("camera_topic")) {
       // A transport connection keeps the camera active so its SDF frame saver runs.
-      camera.Subscribe<gz::msgs::Image>(*topic, [](const gz::msgs::Image &) {});
+      std::function<void(const gz::msgs::Image &)> subscriber = [](const gz::msgs::Image &) {};
+      camera.Subscribe(*topic, subscriber);
     }
   }
 
