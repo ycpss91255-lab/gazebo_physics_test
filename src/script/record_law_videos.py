@@ -188,11 +188,6 @@ def regular_shot(item):
                        metric("Teleport cube travel", "lanes.1.cube.displacement_m", "m")),
                       body_hud((1, "G2 cube", 1), (3, "Teleport cube", 1)),
                       title="DART · G2 velocity vs static pose command"),
-        "C-221": Shot(lambda: attachments.weld()[1], (1, 27, 1.7), (0, -4.3, 1.5),
-                      (metric("Static spring give", "lanes.9.static_give_mean_m", "m"),
-                       metric("Follow ratio", "lanes.9.follow_ratio", "")),
-                      lambda _, joints, b: f"10 kg payload seam give {1000*(b[18][2]-.6-b[19][2]):.3f} mm",
-                      title="10 kg spring control  |  10 kN/m  |  predicted give 9.81 mm"),
         "C-229": Shot(lambda: attachments.arm()[1], (1.15, 4, .3), (0, -4.8, 1.6),
                       (metric("Peak deflection", "revolute.1.peak_dev_accel_rad", "rad"),
                        metric("Base / arm follow ratio", "revolute.1.follow_ratio", "")),
@@ -337,6 +332,38 @@ def load_reference(item):
     return record.get("measurements", record)
 
 
+def seam_hud(index, time, joints, bodies):
+    anchor, child = bodies[2 * index:2 * index + 2]
+    return f"10 kg payload seam give {1000 * (anchor[2] - .6 - child[2]):.3f} mm"
+
+
+def selected_shots(item, reference, event_clock=False):
+    if item in ("P0", "B-218"):
+        return list(carry_shots(item, reference, event_clock))
+    if item == "B-220-engines":
+        shots = []
+        for config in ("dart-1ms", "bullet-featherstone-1ms"):
+            ref = next(trial["lanes"][0] for trial in reference["trials"] if trial["configuration"] == config)
+            shot = Shot(partial(teleport_case, config, reference["isaac_displacement_m"]),
+                        (1.25, 0, .35), (0, -4.3, 1.7),
+                        (metric("Static teleport cube travel", "cube_displacement_m", "m"),),
+                        body_hud((1, "Cube", 1)), title=config)
+            shots.append((shot, ref))
+        return shots
+    if item == "C-221":
+        return [
+            (Shot(lambda: attachments.weld()[1], (1, 3 * lane, 1.7), (0, -4.3, 1.5),
+                  (metric("Static seam give", f"lanes.{lane}.static_give_mean_m", "m"),
+                   metric("Follow ratio", f"lanes.{lane}.follow_ratio", "")),
+                  partial(seam_hud, lane), title=title), reference)
+            for lane, title in ((1, "10 kg detachable fixed joint"),
+                                (9, "10 kg spring control  |  10 kN/m  |  predicted give 9.81 mm"))
+        ]
+    if item == "A-216":
+        reference = reference["stiffness_sweep"][0]
+    return [(regular_shot(item), reference)]
+
+
 def record_item(item, output, event_clock=False):
     reference = load_reference(item)
     movie = output / (("gazebo_physics_test-6" if event_clock else item) + ".mp4")
@@ -346,23 +373,7 @@ def record_item(item, output, event_clock=False):
         if item in ("D1-viz", "209"):
             checks = visual_footage(item, reference, temp, movie)
         else:
-            if item in ("P0", "B-218"):
-                shots = list(carry_shots(item, reference, event_clock))
-            elif item == "B-220-engines":
-                shots = []
-                for config in ("dart-1ms", "bullet-featherstone-1ms"):
-                    ref = next(trial["lanes"][0] for trial in reference["trials"] if trial["configuration"] == config)
-                    shot = Shot(partial(teleport_case, config, reference["isaac_displacement_m"]),
-                                (1.25, 0, .35), (0, -4.3, 1.7),
-                                (metric("Static teleport cube travel", "cube_displacement_m", "m"),),
-                                body_hud((1, "Cube", 1)), title=config)
-                    shots.append((shot, ref))
-            else:
-                shot = regular_shot(item)
-                if item == "A-216":
-                    reference = reference["stiffness_sweep"][0]
-                shots = [(shot, reference)]
-            checks = footage(item, shots, temp, movie)
+            checks = footage(item, selected_shots(item, reference, event_clock), temp, movie)
     probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
                         "-show_entries", "stream=codec_name:format=duration", "-of", "json", str(movie)]))
     duration = float(probe["format"]["duration"])
