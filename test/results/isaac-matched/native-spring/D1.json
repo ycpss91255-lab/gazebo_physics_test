@@ -8,9 +8,9 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "a433af4742eda5b0be17ee53ae029a3dd9f1c2e8",
-  "image": "physics-codex-679669/gazebo:941f33fc7cb2",
-  "timestamp_utc": "2026-12-08T02:08:58.702935+00:00",
+  "git_sha": "9708e38ffe028169201e439072ea9f98a2de4a7c",
+  "image": "gazebo:issue-41-r2-headless",
+  "timestamp_utc": "2026-12-08T19:22:43.268475+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -23,6 +23,7 @@
     "mu": 0.5,
     "cube_damping_N_s_per_m": 0.2,
     "isaac_matched": true,
+    "ros_domain_id": 185,
     "matched_drive": "native-spring",
     "dt_s": 0.016666666666666666,
     "lane": "isaac-matched"
@@ -34,6 +35,12 @@
         "damping": 200.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 0,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 8.00000032000003,
@@ -52,6 +59,13 @@
           "peak_speed_mps": 0.4548434607741835,
           "final_z_m": 0.14997077737625797
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 14.943009328458379,
+          "backoff_contact_mm": 14.943009328458379,
+          "control_following_lag_mm": 8.000000320000256,
+          "contact_reaction_mm": 6.943009008458123,
+          "steady_lag_mm": 0.6821725796170038
+        },
         "solver_health": "ok"
       },
       {
@@ -59,6 +73,12 @@
         "damping": 200.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 1,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 3.2000002497661733e-07,
@@ -77,6 +97,13 @@
           "peak_speed_mps": 0.4548434639771614,
           "final_z_m": 0.14997103136805406
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 6.943009012954748,
+          "backoff_contact_mm": 6.943009012954748,
+          "control_following_lag_mm": 3.125000226249952,
+          "contact_reaction_mm": 3.8180087867047963,
+          "steady_lag_mm": 0.7119780434615253
+        },
         "solver_health": "ok"
       },
       {
@@ -84,6 +111,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 2,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 2.5298222293275914,
@@ -102,6 +135,13 @@
           "peak_speed_mps": 0.4777635090930559,
           "final_z_m": 0.1499710756933
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 7.8799464147318865,
+          "backoff_contact_mm": 7.8799464147318865,
+          "control_following_lag_mm": 2.5298222293277384,
+          "contact_reaction_mm": 5.350124185404148,
+          "steady_lag_mm": 0.04993319983884378
+        },
         "solver_health": "ok"
       },
       {
@@ -109,6 +149,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 3,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 1.0119280188566668e-07,
@@ -127,6 +173,13 @@
           "peak_speed_mps": 0.47776350909305443,
           "final_z_m": 0.14997109567864628
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 5.350124286597202,
+          "backoff_contact_mm": 5.350124286597202,
+          "control_following_lag_mm": 1.7872623981978197,
+          "contact_reaction_mm": 3.5628618883993823,
+          "steady_lag_mm": 0.031113158964024556
+        },
         "solver_health": "ok"
       },
       {
@@ -134,6 +187,12 @@
         "damping": 2000.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 4,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.8000000319999917,
@@ -152,6 +211,13 @@
           "peak_speed_mps": 0.4947062472327279,
           "final_z_m": 0.14997109428569444
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 5.73627122411724,
+          "backoff_contact_mm": 5.73627122411724,
+          "control_following_lag_mm": 0.8000000320000922,
+          "contact_reaction_mm": 4.936271192117148,
+          "steady_lag_mm": 0.021884454816430605
+        },
         "solver_health": "ok"
       },
       {
@@ -159,6 +225,12 @@
         "damping": 2000.0,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 5,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 3.200000174751104e-08,
@@ -177,6 +249,13 @@
           "peak_speed_mps": 0.49470624723272605,
           "final_z_m": 0.14997107623400116
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 4.936271224117217,
+          "backoff_contact_mm": 4.936271224117217,
+          "control_following_lag_mm": 0.7119971807871828,
+          "contact_reaction_mm": 4.224274043330034,
+          "steady_lag_mm": 0.017731109013285895
+        },
         "solver_health": "ok"
       },
       {
@@ -184,6 +263,12 @@
         "damping": 6324.555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 6,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.2529822229327585,
@@ -202,6 +287,13 @@
           "peak_speed_mps": 0.49891795957294116,
           "final_z_m": 0.14997107566410406
         },
+        "isaac_metrics": {
+          "backoff_overall_mm": 5.036449674185817,
+          "backoff_contact_mm": 5.036449674185817,
+          "control_following_lag_mm": 0.2529822229331291,
+          "contact_reaction_mm": 4.783467451252688,
+          "steady_lag_mm": 0.014644029026415298
+        },
         "solver_health": "ok"
       },
       {
@@ -209,6 +301,12 @@
         "damping": 6324.555320336759,
         "dt_s": 0.016666666666666666,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-ebacd85338cc6b3e677e9a12edabc0468dc14adf5cbc324ef765d0e8ab18560f.json.gz",
+          "case_index": 7,
+          "sample_count": 480
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 1.011932279712599e-08,
@@ -226,6 +324,13 @@
           "displacement_m": 1.2072018221214713,
           "peak_speed_mps": 0.49891795957294016,
           "final_z_m": 0.14997107585204508
+        },
+        "isaac_metrics": {
+          "backoff_overall_mm": 4.783467461372259,
+          "backoff_contact_mm": 4.783467461372259,
+          "control_following_lag_mm": 0.24364869164039682,
+          "contact_reaction_mm": 4.539818769731863,
+          "steady_lag_mm": 0.013506756301725117
         },
         "solver_health": "ok"
       }
