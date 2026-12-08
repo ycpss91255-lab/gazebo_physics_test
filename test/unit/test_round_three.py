@@ -132,9 +132,9 @@ def test_d1_recording_exposes_encoder_to_the_simulator(tmp_path, monkeypatch):
     mock_docker.write_text("""#!/bin/bash
 set -eu
 case "$*" in
-    *PHYSICS_FFMPEG=/physics-ffmpeg*)
-        mkdir -p test/results/artifacts
-        printf 'video' > test/results/artifacts/D1-side-by-side.mp4
+    *my-encoder:/usr/local/bin/ffmpeg:ro*)
+        mkdir -p .demo-artifacts/law-videos
+        printf 'video' > .demo-artifacts/law-videos/D1.mp4
         ;;
     *) exit 42 ;;
 esac
@@ -142,6 +142,7 @@ esac
     mock_docker.chmod(0o755)
     monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
     monkeypatch.setenv("PHYSICS_FFMPEG", str(encoder))
+    monkeypatch.setenv("PHYSICS_VIDEO_IMAGE", "fixture")
     subprocess.run(["bash", str(target), "d1"], check=True)
     assert (fake_repo / ".demo-artifacts/demo.mp4").read_text() == "video"
 
