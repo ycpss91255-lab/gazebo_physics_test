@@ -40,6 +40,44 @@ EXTRA_NOTES = {
 }
 
 
+ASSET_CHECKS = {
+    "verify_collision_import": "test/.verify-collision-import.json",
+    "verify_decomp_pocket": "test/.verify-decomp-pocket.json",
+    "verify_import_fidelity": "test/.verify-import-fidelity.json",
+    "verify_pallet_entry_map": "test/.pallet-entry-map.json",
+    "verify_real_asset_collision": "test/.verify-real-asset-collision.json",
+    "verify_real_pallet_insertion": "test/.verify-real-pallet-insertion.json",
+    "verify_urdf_mesh_collision_path": "test/.verify-urdf-mesh-collision.json",
+}
+OPENBASE_COMMANDS = ("cmd_vel_planar_move", "cmd_vel_planar_standalone", "cmd_vel_planar_standalone_l2")
+
+
+def coverage_rows(tracked):
+    inventory = {
+        **{item: (f"test/{item}.py", result) for item, result in ASSET_CHECKS.items()},
+        "velocity_test": ("src/script/velocity_test.py", None),
+        **{item: (f"src/script/{item}.py", None) for item in OPENBASE_COMMANDS},
+        "warehouse_pushback": ("src/scene/warehouse_pushback.yaml", None),
+    }
+    rows = []
+    for item, (source, result) in inventory.items():
+        statuses = []
+        for engine in PINS:
+            if result in tracked[engine]:
+                status = link(engine, result, "Recorded")
+                if source in tracked[engine]:
+                    status += " · " + link(engine, source, "script")
+            elif source in tracked[engine]:
+                status = link(engine, source, "Scene only" if source.endswith(".yaml") else "Script only")
+            elif item in OPENBASE_COMMANDS and MUJOCO_ROS_RESULT in tracked[engine]:
+                status = link(engine, MUJOCO_ROS_RESULT, "Partial · primitive chassis ROS tracking")
+            else:
+                status = "missing"
+            statuses.append(status)
+        rows.append("| " + " | ".join([item, *statuses]) + " |")
+    return rows
+
+
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
@@ -79,7 +117,7 @@ def summarize(result):
 
 def cell(row):
     if row is None:
-        return "—"
+        return "missing"
     passed = row["pass"]
     marker = {True: "✓", False: "✗", None: "N/A"}[passed]
     observation = row.get("observed")
@@ -182,7 +220,8 @@ def articulation(result, laws):
 def push_lanes(roots, isaac, gazebo, mujoco):
     path = "test/results/B-220-teleport.json"
     evidence = json.loads(raw(roots["gazebo"], "gazebo", path))
-    reference = isaac["measurements"]["lanes"][0]["cube"]["displacement_m"]
+    ix = next(lane for lane in isaac["measurements"]["lanes"] if lane["recipe"] == "teleport")
+    reference = ix["cube"]["displacement_m"]
     mj = next(lane for lane in mujoco["measurements"]["lanes"] if lane["recipe"] == "teleport")
     lines = [
         "### B-220 pose-only engine lanes", "",
@@ -229,24 +268,23 @@ def evidence_links(engine, path, result, tracked, item):
 
 
 def render(roots):
-    gazebo = roots["gazebo"]
-    if git(gazebo, "rev-parse", "HEAD").decode().strip() != PINS["gazebo"]:
-        raise ValueError("Check out the pinned Gazebo revision to load its comparison helpers.")
-    subprocess.run(["git", "-C", str(gazebo), "diff", "--quiet", "HEAD", "--", "tools", "src/script/common"],
-                   check=True)
-    sys.path.insert(0, str(gazebo.resolve()))
+    project = Path(__file__).resolve().parents[1]
+    sys.path[:0] = [str(project), str(project / "src/script")]
     comparison = importlib.import_module("tools.compare")
     laws = comparison.laws
     isaac = isaac_normalized(roots, comparison)
     isaac.update(extra_isaac(roots, laws))
     tracked = {engine: set(git(roots[engine], "ls-tree", "-r", "--name-only", PINS[engine]).decode().splitlines())
                for engine in PINS}
+    tracked["mujoco"].update(p for p in (MUJOCO_ROS_RESULT, MUJOCO_ROS_CHART)
+                             if git(roots["mujoco"], "ls-tree", MUJOCO_ROS_PIN, "--", p))
     lines = ["# Simulator differences", "", "## Evidence revisions", ""]
     lines.extend(f"- {engine} `{PINS[engine.lower()]}`" for engine in ENGINES)
     lines.append(f"- MuJoCo R14 ROS trace and tracking chart `{MUJOCO_ROS_PIN}`")
     lines += ["", "Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. "
               "Max − min is the absolute cross-engine spread for reported numeric observations in the row's units. "
-              "A dash marks unavailable or nonnumeric evidence.", ""]
+              "`missing` marks an absent matching case. N/A marks an ungraded check. "
+              "A dash marks an unavailable observation, prediction, or numeric spread.", ""]
     details = []
     summary = []
     for item, (name, law) in {**comparison.ITEMS, **EXTRAS}.items():
@@ -276,7 +314,13 @@ def render(roots):
             details.extend(push_lanes(roots, *results))
         summary.append("| " + " | ".join([item, *map(summarize, results), agreement]) + " |")
     lines += ["## Roll-up", "", "| Item | Isaac | Gazebo | MuJoCo | Behavioral agreement |",
-              "|---|---|---|---|---|", *summary, "", *details]
+              "|---|---|---|---|---|", *summary, "",
+              "## Additional Isaac experiment coverage", "",
+              "Statuses describe the pinned physics repositories. Recorded means archived output exists. "
+              "Script only and Scene only identify source without archived output. "
+              "The partial OpenBase entries link primitive chassis ROS tracking in place of an OpenBase asset run.",
+              "", "| Item | Isaac | Gazebo | MuJoCo |", "|---|---|---|---|",
+              *coverage_rows(tracked), "", *details]
     return "\n".join(lines)
 
 

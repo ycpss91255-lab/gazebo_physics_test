@@ -115,7 +115,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: python3 tools/test_check_sim_differences.py
+      - run: python3 -m unittest discover -s tools
+        env:
+          PYTHONPATH: src/script
       - name: Compare simulator differences across repositories
         env:
           REPOSITORY: ${{ github.event.repository.name }}

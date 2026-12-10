@@ -22,12 +22,13 @@ def arm(raw):
                   ride_error_max_m="ride_along_anchor_err_max_m",
                   peak_dev_accel_rad="hold_peak_dev_accel_rad", peak_dev_decel_rad="hold_peak_dev_decel_rad",
                   residual_rad="hold_residual_rad", stable="stable")
-    revolute = [{key: p[value] for key, value in fields.items()} for p in raw["lanes"]]
+    revolute = [{key: p[value] for key, value in fields.items()} |
+                {"config_K": int(p["tag"].split("_")[0][1:])} for p in raw["lanes"]]
     for point in revolute:
         for gain in ("K", "D"):
             point[gain] = laws.engine_gain(point[gain], "hinge")
-    ratios = [dict(peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
-              for p in raw["disturbance_scales_with_accel"].values()]
+    ratios = [dict(config_K=int(tag.removeprefix("k_")), peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
+              for tag, p in raw["disturbance_scales_with_accel"].items()]
     history = json.loads((REF / "C-229-hierarchy-6.0.1.json").read_text())["lanes"][0]
     return {}, dict(revolute=revolute, accel_monotonic=ratios, hierarchy=dict(lanes=[
         dict(base_driver="physics", follow_ratio=history["follow_ratio"], base_travel_m=history["base_travel_x_m"],
