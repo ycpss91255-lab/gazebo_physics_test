@@ -1,0 +1,207 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "f6e204f589daaf74e1155b766151e4efe7a125bb",
+  "image": "gazebo-issue-115:ci",
+  "timestamp_utc": "2026-12-08T17:55:57.234161+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 2520,
+    "warmup_s": 2,
+    "pallet_mass_kg": 25.0,
+    "mu": 0.5,
+    "velocity_recipe": "world_joint_velocity_servo",
+    "isaac_matched": true,
+    "fixture": "converted",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 3.13046815026003e-10,
+      "track_ang_max_deg": 8.753671985766767e-08,
+      "tracking_source": "DART generalized x, y and yaw",
+      "link_pose_track_ang_max_deg": 8.753671985766767e-08,
+      "z_drift_report": "< 1e-6 m (readback floor)",
+      "link_pose_track_pos_max_m": 3.13046815026003e-10,
+      "z_drift_m": 0,
+      "roll_max_deg": 0.0,
+      "pitch_max_deg": 0.0
+    },
+    "bodies": [
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 4.187432142984051,
+        "settle_speed_mps": 1.2029479698566811e-05,
+        "settled": true,
+        "max_speed_mps": 0.4888667971772487,
+        "final_z_m": 0.10999873836727564,
+        "solver_health": "ok"
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.9664486582742713,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "max_speed_mps": 0.4888667971772487,
+        "final_z_m": 0.10999650517626651,
+        "solver_health": "ok"
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 1.3570637757213926e-06,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "max_speed_mps": 9.978144894092888e-07,
+        "final_z_m": 0.15999879017684343,
+        "solver_health": "ok"
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.8582508447339106,
+        "settle_speed_mps": 1.309943819702374e-07,
+        "settled": true,
+        "max_speed_mps": 0.2788637839150326,
+        "final_z_m": 0.2999990028906175,
+        "solver_health": "ok"
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 0.18872601823128657,
+        "settle_speed_mps": 9.042170703659031e-08,
+        "settled": true,
+        "max_speed_mps": 0.2539464754790589,
+        "final_z_m": 0.34999941190363215,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 0.8472778340778677,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "max_speed_mps": 3.928102640276109,
+        "final_z_m": 0.1499971661401323,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.1051391220220803,
+        "settle_speed_mps": 0.0009983649268513473,
+        "settled": true,
+        "max_speed_mps": 4.526726467244879,
+        "final_z_m": 0.14213587819591977,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 0.7222781128565027,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "max_speed_mps": 3.6257792274291916,
+        "final_z_m": 0.12499688736149729,
+        "solver_health": "ok"
+      },
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.67956790043459,
+        "settle_speed_mps": 1.1111353365842815e-05,
+        "settled": true,
+        "max_speed_mps": 0.4045576005939476,
+        "final_z_m": 0.07499759846242703,
+        "solver_health": "ok"
+      }
+    ],
+    "pallet_displacement_m": 4.67956790043459,
+    "max_abs_coord_m": 6.8873066958945754,
+    "stable": true,
+    "cubes": [
+      {
+        "cube": "body",
+        "max_pos_track_err_m": 3.13046815026003e-10,
+        "mean_pos_track_err_m": 1.0626946059024611e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_lower",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627169690465e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_upper",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627169690465e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "carriage",
+        "max_pos_track_err_m": 1.4117622378184602e-09,
+        "mean_pos_track_err_m": 1.0854994919003859e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "left_fork",
+        "max_pos_track_err_m": 2.3011615820926213e-09,
+        "mean_pos_track_err_m": 1.0846673631069248e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "right_fork",
+        "max_pos_track_err_m": 2.2188366437344137e-09,
+        "mean_pos_track_err_m": 1.1466858928124208e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      }
+    ],
+    "chassis_locked": true,
+    "no_explosion": true,
+    "all_cubes_track_exact": true,
+    "all_obstacles_settled": true
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}
