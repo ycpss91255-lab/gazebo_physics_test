@@ -3027,7 +3027,8 @@
       "preview": {
         "ros_domain_id": 190,
         "gz_partition": "d455-06ec427005f54144a875e24b3227b047"
-      }
+      },
+      "ros_automatic_discovery_range": "LOCALHOST"
     },
     "workstation_replay": {
       "host": "Local workstation (WSL2)",
@@ -3218,7 +3219,26 @@
           }
         }
       ],
-      "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB"
+      "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+      "ros_automatic_discovery_range": "LOCALHOST",
+      "image_config_digest": "sha256:894d8607c587763879e50d7ea0ac22d6031f0f981f8b64da0cd8b1e32e2b8dcf"
+    },
+    "workstation_video": {
+      "host": "Local workstation (WSL2)",
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "image_digest": "sha256:08c7d00a0dca3fd8fb91ee8de818bb0406246f7d28e0c68696ed727346b8a2db",
+      "gazebo_sim": "8.11.0",
+      "gz_sensors": "8.2.2",
+      "gz_rendering": "8.2.3",
+      "mesa": "25.2.8",
+      "gl_renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+      "render_device": null,
+      "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+      "image_config_digest": "sha256:894d8607c587763879e50d7ea0ac22d6031f0f981f8b64da0cd8b1e32e2b8dcf",
+      "ros_domain_id": 175,
+      "gz_partition": "d455-e9ea4de0c70d465aa571dbed8e2266c2",
+      "ros_automatic_discovery_range": "LOCALHOST",
+      "driver_preload": "libd3d12core.so"
     },
     "gz_sim": "8.11.0",
     "gz_physics": "unrecorded (historical archive)"
@@ -3226,5 +3246,31 @@
   "sources": {
     "runs, cases, preview": "nuc_archive",
     "workstation_replay": "Local workstation (WSL2), one launch per case"
+  },
+  "workstation_video": {
+    "capture": "Separate one-pair X11 screen capture on local WSL2 workstation. Latest displayed panels held at 60 fps, no interpolation.",
+    "motion": "Red box x = 1.1 sin(1.8 t) m via Gazebo set_pose, t in simulation seconds",
+    "sensor_target_hz": 30,
+    "launch_rtf": 0.7663781671929373,
+    "displayed": {
+      "/d455/depth_0": {
+        "distinct_captures": 112,
+        "distinct_payloads": 104
+      },
+      "/d455/rgb_0": {
+        "distinct_captures": 112,
+        "distinct_payloads": 104
+      }
+    },
+    "manifest": "artifacts/d455-proof/workstation-frames.jsonl",
+    "unique_desktop_rgb24_sha256": 111,
+    "ffprobe": {
+      "avg_frame_rate": "60/1",
+      "duration": "6.000000",
+      "nb_read_frames": "360"
+    },
+    "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "mpdecimate_retained_frames": 357,
+    "sha256_mp4": "d240b550cdaac669d086ff8fcf26b0d93a0f9b206681d58991b0a940686720db"
   }
 }

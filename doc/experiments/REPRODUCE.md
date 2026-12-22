@@ -586,6 +586,24 @@ PY
 
 Each `run_env` sweep lists launches in the same order as its `runs`.
 
+### Local WSL2 video evidence
+
+The separate one-pair recording used a temporary variant of the preview
+collector. On each simulation clock message it requested a pose for the
+red box through `/world/d455/set_pose`, with x = 1.1 sin(1.8 t) m, y = −2 m
+and z = 0.5 m. Each atomic frame file carried the simulation timestamp and
+SHA-256 of the raw topic payload. The preview updated each panel from the
+latest such file and grabbed the X11 desktop after the window refreshed.
+The heading stayed fixed.
+
+For zero-based frame i, select the last desktop capture at or before
+i / 60 seconds from the start of the clip. The [manifest](../../test/results/artifacts/d455-proof/workstation-frames.jsonl)
+stores that desktop's relative wall time in `display_ns`, the SHA-256 of
+its 1280×720 RGB24 pixels before encoding, and the timestamp and payload
+hash of each displayed topic. Repeated hashes are expected. Use the
+FFprobe and mpdecimate commands above for the encoded file. The archived
+NUC proof script requires unique desktop frames and does not apply here.
+
 ## Cartpole engine pair
 
 The driver requires the pinned Newton USD at
