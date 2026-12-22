@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
   "git_sha": "7ff1922345e68ab7caf6c6dc1bd418b8531d4a00",
-  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:11:04.287548+00:00",
   "params": {
     "gravity": 9.81,
@@ -5694,5 +5693,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "local/gazebo:941f33fc7cb2",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

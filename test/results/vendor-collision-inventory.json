@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_vendor_collision.py",
   "git_sha": "05af4b1793ce76fe84fe89ef70a3d9728af720dd",
-  "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
   "timestamp_utc": "2026-12-08T17:34:14.499809+00:00",
   "params": {
     "gravity": 9.81,
@@ -417,5 +416,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_d2_fine_timestep.py",
   "git_sha": "5109e1d919cd69d6657ae3921af1820d316d6a3b",
-  "image": "gazebo:r10n-physics",
   "timestamp_utc": "2026-12-08T16:54:19.811918+00:00",
   "params": {
     "gravity": 9.81,
@@ -218,5 +217,10 @@
     "trace": null
   },
   "error": null,
-  "pass": false
+  "pass": false,
+  "run_env": {
+    "image": "gazebo:r10n-physics",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

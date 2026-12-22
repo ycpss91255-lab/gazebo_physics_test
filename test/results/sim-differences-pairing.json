@@ -1,9 +1,5 @@
 {
   "task": "Archived report verification",
-  "host": "local workstation (WSL2)",
-  "gpu": "NVIDIA GeForce RTX 5070 Ti",
-  "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
-  "renderer_used": false,
   "pins": {
     "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
     "gazebo": "766cc7afa38504febcd9c371c15ca61f9abb7ffb",
@@ -80,5 +76,13 @@
       "gazebo_steady": 0.2529822,
       "mujoco_steady": 0.2529822
     }
-  ]
+  ],
+  "run_env": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "renderer_used": false
+  }
 }

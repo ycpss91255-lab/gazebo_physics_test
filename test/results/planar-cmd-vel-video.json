@@ -14,8 +14,6 @@
         "unit": "rad",
         "matches": true
       },
-      "ros_domain_id": 29,
-      "gz_partition": "planar-c6de35c6e98440bf9a989a0ab458787f",
       "command_start_sim_s": 1.0,
       "command_contact_samples": 240,
       "source_frames": [
@@ -1222,8 +1220,6 @@
         "unit": "rad",
         "matches": true
       },
-      "ros_domain_id": 64,
-      "gz_partition": "planar-8bdb32782e0b4295b78bd6b10f46384d",
       "command_start_sim_s": 1.0,
       "command_contact_samples": 240,
       "source_frames": [
@@ -2436,10 +2432,22 @@
     "frames_kept": 594
   },
   "video_sha256": "251609c94600a3428e0718d274379eec27e9ee47ebf574224b7734d74722d5a7",
-  "run_environment": {
+  "run_env": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
     "host": "local workstation (WSL2, NUCs offline)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti",
     "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
-    "rendering": "software"
+    "rendering": "software",
+    "cases": {
+      "straight via ROS 2 /cmd_vel": {
+        "ros_domain_id": 29,
+        "gz_partition": "planar-c6de35c6e98440bf9a989a0ab458787f"
+      },
+      "arc via ROS 2 /cmd_vel": {
+        "ros_domain_id": 64,
+        "gz_partition": "planar-8bdb32782e0b4295b78bd6b10f46384d"
+      }
+    }
   }
 }

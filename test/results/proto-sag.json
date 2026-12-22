@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_proto_sag.py",
   "git_sha": "bb964b913615b1074cffc8d58d239e29b232fafa",
-  "image": "osrf/ros:jazzy-desktop-full",
   "timestamp_utc": "2026-12-08T16:59:10.684304+00:00",
   "params": {
     "gravity": 9.81,
@@ -360,5 +359,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "osrf/ros:jazzy-desktop-full",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

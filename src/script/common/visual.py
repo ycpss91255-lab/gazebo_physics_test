@@ -295,10 +295,14 @@ def viz(isaac_matched=False, *, record_ramp=None, video=True):
     mp4 = None
     if video:
         mp4 = relative(encode_video(composite, folder / "D1-side-by-side.mp4", encoder=encoder))
+    return viz_result(isaac_matched, fps, frames, quality, relative(gif), mp4, video)
+
+
+def viz_result(isaac_matched, fps, frames, quality, gif, mp4, video):
     return (dict(isaac_matched=isaac_matched, fps=fps, speed_mps=SPEED,
                  cube_damping_Ns_per_m=.2 if isaac_matched else 0),
-            dict(frames=frames, frame_checks=quality, gif=relative(gif), mp4=mp4,
-                 video_requested=video, ros_domain_id=os.environ.get("ROS_DOMAIN_ID"),
+            dict(frames=frames, frame_checks=quality, gif=gif, mp4=mp4,
+                 video_requested=video,
                  artifacts=dict(png=[frames[8]["png"], frames[40]["png"]],
                                 mp4=mp4)), [], [])
 

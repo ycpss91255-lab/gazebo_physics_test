@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
   "git_sha": "2029af60a2b2b98cab58aaad0691ca4537439660",
-  "image": "gazebo-issue-115:ci",
   "timestamp_utc": "2026-12-08T17:48:10.284897+00:00",
   "params": {
     "gravity": 9.81,
@@ -1946,8 +1945,6 @@
     ],
     "gif": "test/results/artifacts/isaac-matched/D1-side-by-side.gif",
     "mp4": "test/results/artifacts/isaac-matched/D1-side-by-side.mp4",
-    "video_requested": true,
-    "ros_domain_id": "72",
     "artifacts": {
       "png": [
         "test/results/artifacts/isaac-matched/D1-10000-08.png",
@@ -1977,5 +1974,12 @@
     "trace": null
   },
   "error": null,
-  "pass": false
+  "pass": false,
+  "run_env": {
+    "image": "gazebo-issue-115:ci",
+    "ros_domain_id": "72",
+    "video_requested": true,
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0"
+  }
 }

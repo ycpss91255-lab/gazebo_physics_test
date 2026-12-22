@@ -7,13 +7,27 @@ from pathlib import Path
 import subprocess
 from tempfile import NamedTemporaryFile
 
-from .engine_version import gazebo_version
+from .engine_version import gazebo_version, messaging_versions
 from .probe import ROOT
 
 SCHEMA = "physics_test.result.v1"
-FIELDS = {"schema", "item", "engine", "engine_version", "driver", "git_sha", "image",
+FIELDS = {"schema", "item", "engine", "engine_version", "driver", "git_sha",
           "timestamp_utc", "params", "measurements", "laws", "checks", "pass",
           "expected_engine_differences", "artifacts", "error"}
+
+
+def run_env(versions=None):
+    if versions is None:
+        versions = gazebo_version()
+    values = dict(image=os.environ.get("PHYSICS_IMAGE", "unspecified"),
+                  ros_domain_id=os.environ.get("ROS_DOMAIN_ID"),
+                  gz_partition=os.environ.get("GZ_PARTITION"),
+                  ros_automatic_discovery_range=os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE"),
+                  host=os.environ.get("PHYSICS_HOST"), gpu=os.environ.get("PHYSICS_GPU"),
+                  renderer=os.environ.get("PHYSICS_RENDERER"))
+    values.update({key: versions[key] for key in ("gz_sim", "gz_physics")})
+    values.update(messaging_versions())
+    return {key: value for key, value in values.items() if value is not None}
 
 
 def passes(result):
@@ -28,6 +42,8 @@ def passes(result):
 def validate(result):
     if not isinstance(result, dict) or FIELDS - result.keys() or result["schema"] != SCHEMA:
         raise ValueError("incomplete physics_test.result.v1 result")
+    if not isinstance(result.get("run_env"), dict) and "image" not in result:
+        raise ValueError("missing run environment")
     if result["engine"] not in {"gazebo", "mujoco", "isaac"}:
         raise ValueError("unknown engine")
     for verdict in result["laws"] + result["checks"]:
@@ -60,9 +76,14 @@ def gazebo_result(item, driver, params, measurements, laws, *, checks=(), differ
                GIT_CONFIG_VALUE_0=str(ROOT))
     sha = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                   text=True, env=env).strip()
-    result = dict(schema=SCHEMA, item=item, engine="gazebo", engine_version=gazebo_version(),
+    versions = gazebo_version()
+    metadata = run_env(versions)
+    if "video_requested" in measurements:
+        measurements = measurements.copy()
+        metadata["video_requested"] = measurements.pop("video_requested")
+    result = dict(schema=SCHEMA, item=item, engine="gazebo", engine_version=versions,
                   driver=f"src/script/{driver}.py", git_sha=sha,
-                  image=os.environ.get("PHYSICS_IMAGE", "unspecified"),
+                  run_env=metadata,
                   timestamp_utc=datetime.now(timezone.utc).isoformat(), params={"gravity": 9.81, **params},
                   measurements=measurements, laws=list(laws), checks=list(checks),
                   expected_engine_differences=list(differences),

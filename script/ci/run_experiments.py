@@ -10,7 +10,7 @@ from time import monotonic
 
 from common.cli import DRIVE_ITEMS
 from common.probe import MATCHED_DRIVES
-from common.schema import validate, write
+from common.schema import validate
 from run_all import EXPERIMENTS
 
 STANDALONE = {
@@ -72,7 +72,6 @@ def compare(observed, expected, label, scale=0, floor=1e-8):
 
 
 def verify_identity(fresh, committed):
-    validate(fresh)
     if fresh["engine"] != "gazebo" or fresh["item"] != committed["item"] or fresh["params"] != committed["params"]:
         raise ValueError("result identity or prescribed parameters differ from the committed result")
     if fresh["error"] is not None:
@@ -138,7 +137,6 @@ def verify_diagnostic(item, fresh, committed):
                 if label == "bullet-featherstone-1ms static" and not lane["within_5_percent"]:
                     raise ValueError("pose-only Bullet lane exceeds 5% of the Isaac displacement")
         return
-    validate(fresh)
     if fresh["params"] != committed["params"] or fresh["error"] is not None:
         raise ValueError("articulation diagnostic failed or changed parameters")
     keys = ("mechanism", "lane", "mass_kg")
@@ -187,6 +185,14 @@ def verify_model_skip(item, module):
             raise ValueError("driver did not report the missing local models")
 
 
+def replay_fields(path, *, diagnostic=False):
+    result = json.loads(path.read_text())
+    if not diagnostic:
+        validate(result)
+    result.pop("run_env", None)
+    return result
+
+
 def run(item, module, output):
     baseline = Path(f"{item}.json")
     options = ("--fine-control",) if item == "convex-pocket-fine" else ()
@@ -204,17 +210,9 @@ def run(item, module, output):
     completed = subprocess.run(command)
     if not path.is_file():
         raise ValueError(f"driver exited {completed.returncode} without writing a result")
-    fresh = json.loads(path.read_text())
-    fresh["ros_domain_id"] = int(os.environ["ROS_DOMAIN_ID"])
-    if item == "B-220-teleport":
-        path.write_text(json.dumps(fresh, indent=2, allow_nan=False) + "\n")
-    else:
-        write(path, fresh)
-    committed = json.loads((BASELINES / baseline).read_text())
-    if item == "A-212-load":
-        committed["params"]["ros_domain_id"] = os.environ["ROS_DOMAIN_ID"]
-    elif item == "isaac-matched/D1-viz":
-        committed["measurements"].update(ros_domain_id=os.environ["ROS_DOMAIN_ID"], video_requested=True)
+    diagnostic = item == "B-220-teleport"
+    fresh = replay_fields(path, diagnostic=diagnostic)
+    committed = replay_fields(BASELINES / baseline, diagnostic=diagnostic)
     if item == "convex-pocket":
         verify_matched(fresh, committed)
         if completed.returncode != 1 or fresh["pass"] is not False:

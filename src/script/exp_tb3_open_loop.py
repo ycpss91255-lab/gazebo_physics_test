@@ -15,6 +15,7 @@ from uuid import uuid4
 import xml.etree.ElementTree as ET
 
 from common.engine_version import gazebo_version
+from common.schema import run_env
 from common.probe import World, box, link
 
 MODEL = Path("converted/tb3-wheel-colliders/sphere.sdf")
@@ -197,7 +198,7 @@ def run_group(model, track, engine, route, damping, substeps, domains, repeats):
     for repeat in range(repeats):
         domain = next(domains)
         world.partition = f"tb3-132-{uuid4().hex}"
-        run = dict(ros_domain_id=domain, gz_partition=world.partition)
+        run = dict(run_env=dict(ros_domain_id=domain, gz_partition=world.partition))
         try:
             samples = world.run(env={**os.environ, "ROS_DOMAIN_ID": str(domain),
                                       "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST"},
@@ -244,24 +245,29 @@ def main(argv=None):
         parser.error("ROS_DOMAIN_ID must be between 1 and 232")
     domains = (1 + (first_domain - 1 + offset) % 232 for offset in itertools.count())
     groups = []
+    environments = []
     for engine, route, damping, substeps in itertools.product(
             args.engine, args.route, args.damping, args.substeps):
         group = run_group(model, track, engine, route, damping, substeps, domains, args.repeats)
         if route == "straight":
             speed = HZ / LEG_TICKS
             group["drive_lag_prediction_mm"] = 1000 * speed * reflected_inertia(model) / math.degrees(damping)
+        environments.append(dict(runs=[run.pop("run_env") for run in group["runs"]]))
         groups.append(group)
         print(engine, route, damping, substeps, group["mean_endpoint_error_mm"], flush=True)
     version = gazebo_version()
     del version["physics_plugin"]
+    metadata = run_env(version)
+    metadata.update(groups=environments, ros_discovery_range="LOCALHOST",
+                    workstation=dict(location=args.location, renderer_query=args.renderer_query,
+                                     gpu=args.gpu, renderer=args.renderer, simulation="headless"))
     result = dict(issue=132, versions=version, model=str(MODEL),
                   straight_reflected_inertia_kg_m2=reflected_inertia(model),
-                  workstation=dict(location=args.location, renderer_query=args.renderer_query,
-                                   gpu=args.gpu, renderer=args.renderer, simulation="headless"),
+                  run_env=metadata,
                   drive_interpretation="Backward Euler velocity target with equal-load rolling inertia on both routes. Engine motor resolves contact.",
                   model_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                   wheel_radius_m=RADIUS, wheel_track_m=track, command_hz=HZ, settle_s=1,
-                  ros_discovery_range="LOCALHOST", velocity_drive_inertia_kg_m2=reflected_inertia(model),
+                  velocity_drive_inertia_kg_m2=reflected_inertia(model),
                   schedule_ticks_left_right={route: schedule(route, track) for route in ROUTES},
                   law=dict(name="no-slip differential drive", endpoints_xy_m=ENDPOINTS,
                            trace_xy_yaw={route: ideal_trace(route, track) for route in ROUTES}),

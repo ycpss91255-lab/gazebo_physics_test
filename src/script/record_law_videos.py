@@ -19,7 +19,7 @@ import exp_drive_precision_load as loaded_drive
 import exp_planar_drive as planar
 import exp_planar_cmd_vel as planar_cmd_vel
 
-from common import attachments, b220_teleport, drive, interaction, kinematic, modela, visual
+from common import attachments, b220_teleport, drive, interaction, kinematic, modela, schema, visual
 from common.l2 import target
 from common.probe import ROOT, World, box
 
@@ -326,6 +326,7 @@ def footage(item, shots, temp, movie):
     font = ImageFont.truetype(str(font_dir / "DejaVuSans.ttf"), 17)
     heading = ImageFont.truetype(str(font_dir / "DejaVuSans-Bold.ttf"), 22)
     comparisons = {}
+    environments = {}
     capture_dirs = [temp / f"camera-{i}" for i in range(len(shots))]
     for folder in capture_dirs:
         folder.mkdir()
@@ -334,8 +335,8 @@ def footage(item, shots, temp, movie):
         actual, frames = capture(shot, folder)
         caption, metrics = result_hud(shot.metrics, actual, reference)
         if item == "planar-cmd-vel":
-            metrics.update(ros_domain_id=actual["ros_domain_id"], gz_partition=actual["gz_partition"],
-                           command_start_sim_s=actual["command_start_sim_s"],
+            environments[shot.title] = actual["run_env"]
+            metrics.update(command_start_sim_s=actual["command_start_sim_s"],
                            command_contact_samples=actual["command_contact_samples"],
                            source_frames=[dict(stamp_ns=int(path.stem), sha256=sha256(path.read_bytes()).hexdigest())
                                           for path, _, _ in frames])
@@ -357,7 +358,7 @@ def footage(item, shots, temp, movie):
             canvas.save(temp / f"{index:04}.png")
             index += 1
     encode(temp, movie)
-    return comparisons
+    return comparisons, environments
 
 
 def visual_footage(item, reference, temporary, movie):
@@ -485,10 +486,11 @@ def record_item(item, output, event_clock=False):
     print(f"Recording {item}", flush=True)
     with TemporaryDirectory(prefix="law-video-") as path:
         temp = Path(path)
+        environments = {}
         if item in ("D1-viz", "209"):
             checks = visual_footage(item, reference, temp, movie)
         else:
-            checks = footage(item, selected_shots(item, reference, event_clock), temp, movie)
+            checks, environments = footage(item, selected_shots(item, reference, event_clock), temp, movie)
     probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
                         "-show_entries", "stream=codec_name,avg_frame_rate,nb_frames:format=duration", "-of", "json", str(movie)]))
     duration = float(probe["format"]["duration"])
@@ -499,7 +501,9 @@ def record_item(item, output, event_clock=False):
     for number, time in enumerate(frame_review_times(item, duration, event_clock), 1):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(time), "-i", str(movie), "-frames:v", "1",
                         str(output / f"{movie.stem}-{number}.png")], check=True)
-    proof = dict(duration_s=duration, checks=checks)
+    proof = dict(duration_s=duration, checks=checks, run_env=schema.run_env())
+    if environments:
+        proof["run_env"].update(cases=environments, ros_automatic_discovery_range="LOCALHOST")
     if item == "planar-cmd-vel":
         progress = subprocess.check_output([
             "ffmpeg", "-v", "error", "-nostats", "-progress", "pipe:1", "-i", str(movie),

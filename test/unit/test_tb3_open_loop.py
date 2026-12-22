@@ -87,16 +87,24 @@ def test_tb3_result_provenance(monkeypatch, tmp_path):
     path.write_text("<model><link><inertial><mass>1.6</mass></inertial></link></model>")
     monkeypatch.setattr(sweep, "model_path", lambda: path)
     monkeypatch.setattr(sweep, "load_model", lambda p: (p.read_text(), 0.288))
-    monkeypatch.setattr(sweep, "gazebo_version", lambda: {"physics_plugin": "test"})
-    monkeypatch.setattr(sweep, "run_group", lambda *args: {"runs": [], "effective_gain_nm_s_per_rad": 1,
-                                                         "mean_endpoint_error_mm": 0})
+    monkeypatch.setattr(sweep, "gazebo_version", lambda: {"gz_sim": "8.11.0", "gz_physics": "7.6.0", "physics_plugin": "test"})
+    monkeypatch.setenv("ROS_DOMAIN_ID", "101")
+    monkeypatch.setattr(sweep.World, "run", lambda *args, **kwargs: [])
+    monkeypatch.setattr(sweep, "measure", lambda *args: (dict(endpoint_error_mm=0, path_length_m=1), []))
     output = tmp_path / "result.json"
     assert sweep.main(["--out", str(output), "--gpu", "gpu", "--renderer", "renderer",
                        "--location", "local workstation (WSL2)", "--renderer-query", "surfaceless EGL GL_RENDERER",
-                       "--engine", "dart", "--route", "straight", "--damping", "1", "--substeps", "10"]) == 0
+                       "--engine", "dart", "--route", "straight", "--damping", "1", "--substeps", "10", "--repeats", "1"]) == 0
     result = json.loads(output.read_text())
+    env = result["run_env"]
+    assert env["ros_discovery_range"] == "LOCALHOST"
+    assert env["gz_sim"] == result["versions"]["gz_sim"]
+    trial = env["groups"][0]["runs"][0]
+    assert trial["ros_domain_id"] == 101
+    assert trial["gz_partition"].startswith("tb3-132-")
+    assert not trial.keys() & result["groups"][0]["runs"][0].keys()
     assert result["model_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
-    assert result["workstation"]["location"] == "local workstation (WSL2)"
-    assert result["workstation"]["renderer_query"] == "surfaceless EGL GL_RENDERER"
+    assert result["run_env"]["workstation"]["location"] == "local workstation (WSL2)"
+    assert result["run_env"]["workstation"]["renderer_query"] == "surfaceless EGL GL_RENDERER"
     assert result["references"]["isaac"]["damping_1_nm_s_per_rad"] == pytest.approx(180 / math.pi)
     assert result["references"]["isaac"]["unarchived_configurations"] == "Isaac data pending (paused)"

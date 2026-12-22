@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_drive_precision_load.py",
   "git_sha": "8ca5dbb8cc9b6f9c3fed745fc41543a998e3c941",
-  "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
   "timestamp_utc": "2026-12-08T18:14:50.233562+00:00",
   "params": {
     "gravity": 9.81,
@@ -17,8 +16,7 @@
     "target_m": 0.3,
     "mass_kg": 0.1,
     "payload_mass_kg": 10,
-    "steady_window_s": 1,
-    "ros_domain_id": "193"
+    "steady_window_s": 1
   },
   "measurements": {
     "points": [
@@ -32124,5 +32122,11 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
+    "ros_domain_id": "193",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

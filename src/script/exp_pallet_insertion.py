@@ -157,11 +157,14 @@ def main():
                               initial_velocity_mps=VELOCITY, fork_width_m=.08,
                               fork_height_m=.06, fork_length_m=1.4, fork_center_z_m=.05, front_face_x_m=FACE_X,
                               start_gap_m=GAP, lane_spacing_m=2.2, entry_threshold_m=ENTRY,
-                              decomposition=conversion, ros_domain_id=int(os.environ["ROS_DOMAIN_ID"]),
-                              host=os.getenv("EXPERIMENT_HOST"), gpu=os.getenv("HOST_GPU"), renderer=renderer),
+                              decomposition=conversion),
                          dict(lanes=points, isaac_best_penetration_m=[max(v) for v in ISAAC_PENETRATION_M.values()]
                               + ["Isaac data pending (paused)"]),
                          [law], checks=checks, differences=differences(points))
+    data["run_env"]["renderer"] = renderer
+    for key, variable in (("host", "EXPERIMENT_HOST"), ("gpu", "HOST_GPU")):
+        if os.getenv(variable):
+            data["run_env"][key] = os.environ[variable]
     write(args.out, data)
     return 0 if data["pass"] else 1
 

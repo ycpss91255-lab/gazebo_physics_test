@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_urdf_mesh_collision.py",
   "git_sha": "91818fc3e98cf127dfd83f5238668b44aaf6f889",
-  "image": "gazebo-issue-115:ci@sha256:f6fdafba55f4aece0d77075fb9435b6634d772a81b02f0bc9954d8533a232884",
   "timestamp_utc": "2026-12-08T18:37:23.824555+00:00",
   "params": {
     "gravity": 9.81,
@@ -350,5 +349,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "gazebo-issue-115:ci@sha256:f6fdafba55f4aece0d77075fb9435b6634d772a81b02f0bc9954d8533a232884",
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0"
+  }
 }

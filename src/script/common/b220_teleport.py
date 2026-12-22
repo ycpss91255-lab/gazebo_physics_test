@@ -2,10 +2,10 @@
 import argparse
 import json
 import math
-import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from .schema import run_env
 from .engine_version import gazebo_version
 from .l2 import carrier, ground, linear, payload, target
 from .probe import ROOT, World, box
@@ -105,7 +105,7 @@ def record(out, *, configuration=None, trace=None):
                            lanes=summarize(world, rows, isaac_displacement=isaac_displacement)))
         if trace:
             trace.write_text(json.dumps(rows, allow_nan=False))
-    result = dict(engine_version=versions, image=os.environ.get("PHYSICS_IMAGE"),
+    result = dict(engine_version=versions, run_env=run_env(versions),
                   isaac_displacement_m=isaac_displacement, trials=trials)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

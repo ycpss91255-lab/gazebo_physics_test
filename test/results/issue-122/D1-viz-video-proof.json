@@ -1,5 +1,4 @@
 {
-  "ros_domain_id": "73",
   "ffprobe": {
     "programs": [],
     "streams": [
@@ -3048,5 +3047,10 @@
       }
     ]
   },
-  "video_sha256": "c1aee31f291120ad385e24859a600a744dcb7f11c8567eadada4e928aac62a94"
+  "video_sha256": "c1aee31f291120ad385e24859a600a744dcb7f11c8567eadada4e928aac62a94",
+  "run_env": {
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0",
+    "ros_domain_id": "73"
+  }
 }

@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_planar_cmd_vel.py",
   "git_sha": "b5cb34a2a341c0637523c90369a6d8b8cc1da0fd",
-  "image": "local/gazebo-07683713:stream",
   "timestamp_utc": "2026-12-22T03:29:14.598405+00:00",
   "params": {
     "gravity": 9.81,
@@ -22,8 +21,7 @@
     "half_height_m": 0.075,
     "height_tolerance_m": 0.002,
     "ground_mu": 0.0,
-    "chassis_mu": 0.0,
-    "ros_automatic_discovery_range": "LOCALHOST"
+    "chassis_mu": 0.0
   },
   "measurements": {
     "cases": [
@@ -3886,8 +3884,6 @@
         "position_error_m": 0.008333413000003675,
         "heading_error_rad": 2.88003522248909e-34,
         "max_height_error_m": 0.0014194134195263386,
-        "ros_domain_id": 94,
-        "gz_partition": "planar-5debcf58f20d458697f95504986270f2",
         "publish_sim_time_ns": [
           999999960,
           1099999956,
@@ -7790,8 +7786,6 @@
         "position_error_m": 0.014714662867380213,
         "heading_error_rad": 0.008333413000001455,
         "max_height_error_m": 0.0014194134195263386,
-        "ros_domain_id": 100,
-        "gz_partition": "planar-396a21f32eea44689f4e2918d9804fd5",
         "publish_sim_time_ns": [
           999999960,
           1099999956,
@@ -7976,10 +7970,24 @@
   },
   "error": null,
   "pass": true,
-  "run_environment": {
+  "run_env": {
     "host": "local workstation (WSL2, NUCs offline)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti",
     "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
-    "rendering": "software"
+    "rendering": "software",
+    "image": "local/gazebo-07683713:stream",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "cases": {
+      "straight": {
+        "ros_domain_id": 94,
+        "gz_partition": "planar-5debcf58f20d458697f95504986270f2"
+      },
+      "arc": {
+        "ros_domain_id": 100,
+        "gz_partition": "planar-396a21f32eea44689f4e2918d9804fd5"
+      }
+    },
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
   }
 }

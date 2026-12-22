@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_collision_import.py",
   "git_sha": "f17d38d0b5a49189261a4a41a5c4a85c74f5a2b8",
-  "image": "local/gazebo-fe914c27:stream",
   "timestamp_utc": "2026-12-08T16:51:53.026784+00:00",
   "params": {
     "gravity": 9.81,
@@ -139,5 +138,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "local/gazebo-fe914c27:stream",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

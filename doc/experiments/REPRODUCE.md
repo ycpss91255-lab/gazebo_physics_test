@@ -23,6 +23,30 @@ Reserve ROS domain 73 for the `mujoco_ros_io` default. The CI experiments script
 
 Run an individual experiment with the command in its section using the same `in_gazebo` function.
 
+## Run environment
+
+Gazebo drivers use `common.schema.run_env()` to record execution metadata in
+the top-level `run_env` object. Set `PHYSICS_IMAGE` and, when known,
+`PHYSICS_HOST`, `PHYSICS_GPU` and `PHYSICS_RENDERER` to portable labels.
+Pass these variables into the container along with `ROS_DOMAIN_ID`,
+`ROS_AUTOMATIC_DISCOVERY_RANGE` and `GZ_PARTITION`. Use an unused nonzero
+domain, localhost discovery and a unique partition per run.
+
+The driver reads `gz_sim` and `gz_physics` from the same ROS vendor packages
+as `engine_version`. It also records `gz_transport` and `gz_msgs` when their
+package descriptions include upstream versions. Archived results retain
+their original versions. TB3 stores workstation details in
+`run_env.workstation` and mirrors the group and repeat order in
+`run_env.groups[].runs[]`.
+
+The outer identifiers describe the launch environment. Planar trials use
+their own `run_env.cases` entries keyed by case name or video shot title.
+Each entry records the actual `ros_domain_id` and `gz_partition`.
+Publisher timestamps stay in `measurements.cases[].publish_sim_time_ns`.
+Replay drops only the top-level `run_env` before comparing results. Keep
+prescribed inputs in `params` and observations in `measurements`, including
+when adding a driver or an Isaac-matched variant.
+
 ## P0
 
 ```bash
@@ -212,7 +236,7 @@ in_gazebo python3 src/script/exp_l25_dynamic_interaction.py --mode viz --out tes
 
 D1 visual acceptance encodes an H.264 MP4 by default. It fails before simulation if the executable in `PHYSICS_FFMPEG` or, when unset, `ffmpeg` on `PATH` is unavailable.
 
-Use `--mode viz --no-video` to run D1 visual acceptance without encoding the MP4. The JSON records `measurements.video_requested: false` and a null MP4 path. The sampled PNGs, GIF, and visual checks are still produced. The default MP4 plays the 32 sampled panels at 8 fps.
+Use `--mode viz --no-video` to run D1 visual acceptance without encoding the MP4. The JSON records `run_env.video_requested: false` and a null MP4 path. The sampled PNGs, GIF, and visual checks are still produced. The default MP4 plays the 32 sampled panels at 8 fps.
 
 For a real-time D1 push clip, run `bash script/ci/record_demo.sh d1` with the [video image](VIDEOS.md#record-locally). To use a standalone FFmpeg binary, pass its path in `PHYSICS_FFMPEG`. The image still supplies ffprobe.
 

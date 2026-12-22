@@ -1,5 +1,4 @@
 {
-  "ros_domain_id": 120,
   "fps": 60,
   "metrics": {
     "10 kg payload on each lift": {
@@ -1720,5 +1719,10 @@
   "camera_distinct_rgb_frames": 111,
   "composited_distinct_rgb_frames": 240,
   "max_abs_stamp_error_ms": 7.966667,
-  "mp4_sha256": "8e93fd370e0b042820ff3441f9dfb6217e8b13cc5e3ed646d06e5b7ad11cc55b"
+  "mp4_sha256": "8e93fd370e0b042820ff3441f9dfb6217e8b13cc5e3ed646d06e5b7ad11cc55b",
+  "run_env": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "ros_domain_id": 120
+  }
 }

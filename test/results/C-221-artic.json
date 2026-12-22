@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_l2_loop_joint_artic.py",
   "git_sha": "c67d68d74c8d14a0075b517615ca095f8ed7c9ff",
-  "image": "unspecified",
   "timestamp_utc": "2026-12-08T13:21:33.383167+00:00",
   "params": {
     "gravity": 9.81,
@@ -9374,5 +9373,10 @@
     "trace": null
   },
   "error": null,
-  "pass": false
+  "pass": false,
+  "run_env": {
+    "image": "unspecified",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }
