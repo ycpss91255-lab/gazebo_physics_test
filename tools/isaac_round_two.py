@@ -22,12 +22,13 @@ def arm(raw):
                   ride_error_max_m="ride_along_anchor_err_max_m",
                   peak_dev_accel_rad="hold_peak_dev_accel_rad", peak_dev_decel_rad="hold_peak_dev_decel_rad",
                   residual_rad="hold_residual_rad", stable="stable")
-    revolute = [{key: p[value] for key, value in fields.items()} for p in raw["lanes"]]
+    revolute = [{key: p[value] for key, value in fields.items()} |
+                {"config_K": int(p["tag"].split("_")[0][1:])} for p in raw["lanes"]]
     for point in revolute:
         for gain in ("K", "D"):
             point[gain] = laws.engine_gain(point[gain], "hinge")
-    ratios = [dict(peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
-              for p in raw["disturbance_scales_with_accel"].values()]
+    ratios = [dict(config_K=int(tag.removeprefix("k_")), peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
+              for tag, p in raw["disturbance_scales_with_accel"].items()]
     history = json.loads((REF / "C-229-hierarchy-6.0.1.json").read_text())["lanes"][0]
     return {}, dict(revolute=revolute, accel_monotonic=ratios, hierarchy=dict(lanes=[
         dict(base_driver="physics", follow_ratio=history["follow_ratio"], base_travel_m=history["base_travel_x_m"],
@@ -35,13 +36,14 @@ def arm(raw):
 
 
 def push(raw):
+    lane = "FF" if raw["feedforward"] else "noFF"
     points = []
     for p in raw["points"]:
         k = p["stiffness"]
-        points.append(dict(stiffness=k, drive_lane="noFF", damping=p["damping_critical"],
+        points.append(dict(stiffness=k, drive_lane=lane, damping=p["damping_critical"],
                            control=dict(max_lag_mm=p["control_following_lag_mm"],
-                                        predicted_lag_mm=laws.ramp_lag_mm(raw["sweep_velocity_mps"],
-                                                                         raw["slider_mass_kg"], k)),
+                                        predicted_lag_mm=0 if raw["feedforward"] else laws.ramp_lag_mm(
+                                            raw["sweep_velocity_mps"], raw["slider_mass_kg"], k)),
                            cube=dict(max_lag_mm=p["backoff_overall_mm"], max_contact_lag_mm=p["backoff_contact_mm"],
                                      contact_frames=p["contact_frames"], displacement_m=p["cube_displacement_x_m"],
                                      peak_speed_mps=p["cube_max_speed_mps"], final_z_m=p["cube_final_z_m"])))
@@ -49,9 +51,10 @@ def push(raw):
 
 
 def carry(raw):
+    lane = "FF" if raw["feedforward"] else "noFF"
     fields = dict(travel_m="carrier_travel_x_m", err_max_mm="carrier_track_err_max_mm",
                   err_plateau_mean_mm="carrier_track_err_plateau_mm", err_settle_mm="carrier_track_err_settle_mm")
-    points = [dict(stiffness=p["stiffness"], damping=p["damping_critical"], drive_lane="noFF",
+    points = [dict(stiffness=p["stiffness"], damping=p["damping_critical"], drive_lane=lane,
                    carrier={key: p[value] for key, value in fields.items()},
                    payload=dict(travel_m=p["payload_travel_x_m"], lag_mm=p["payload_lag_mm"],
                                 final_z_m=p["payload_z_final_m"], riding=p["payload_rode"]))

@@ -1,0 +1,84 @@
+{
+  "task": "Archived report verification",
+  "host": "local workstation (WSL2)",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+  "renderer_used": false,
+  "pins": {
+    "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
+    "gazebo": "766cc7afa38504febcd9c371c15ca61f9abb7ffb",
+    "mujoco": "c973e30df5f4d86d95128ba224101f2715abbef2",
+    "mujoco_ros": "e2b94c33fda12235b714c6afb580c46ba312e43f"
+  },
+  "report_sha256": "254366ef264abf2ec7fe83ed069c8bcedb0fd03393dc121bfd6bc9a73d7d131c",
+  "identical_reports": [
+    "gazebo",
+    "isaac",
+    "mujoco"
+  ],
+  "D1_viz": {
+    "frames": 192,
+    "rows": 120,
+    "three_engines": 8,
+    "two_engines": 56,
+    "one_engine": 56
+  },
+  "D1_lag_mm": [
+    {
+      "case": "control_lag · FF, K=10000, D=200",
+      "law": "0.08 · strict upper bound",
+      "isaac_6_2_0_max": 3.887446,
+      "gazebo_steady": 1.391266e-12,
+      "mujoco_steady": 1.280377e-12
+    },
+    {
+      "case": "control_lag · FF, K=100000, D=632.455532",
+      "law": "0.02529822 · strict upper bound",
+      "isaac_6_2_0_max": 2.397858,
+      "gazebo_steady": 5.569037e-06,
+      "mujoco_steady": 1.871017e-12
+    },
+    {
+      "case": "control_lag · FF, K=1e+06, D=2000",
+      "law": "0.008 · strict upper bound",
+      "isaac_6_2_0_max": 0.7999196,
+      "gazebo_steady": 1.435607e-12,
+      "mujoco_steady": 1.363906e-12
+    },
+    {
+      "case": "control_lag · FF, K=1e+07, D=6324.55532",
+      "law": "0.002529822 · strict upper bound",
+      "isaac_6_2_0_max": 0.2531401,
+      "gazebo_steady": 1.708195e-13,
+      "mujoco_steady": 1.696464e-12
+    },
+    {
+      "case": "control_lag · noFF, K=10000, D=200",
+      "law": "8 · rel 0.03",
+      "isaac_6_2_0_max": "Isaac data pending (paused)",
+      "gazebo_steady": 8.0,
+      "mujoco_steady": 8.0
+    },
+    {
+      "case": "control_lag · noFF, K=100000, D=632.455532",
+      "law": "2.529822 · rel 0.03",
+      "isaac_6_2_0_max": "Isaac data pending (paused)",
+      "gazebo_steady": 2.529817,
+      "mujoco_steady": 2.529822
+    },
+    {
+      "case": "control_lag · noFF, K=1e+06, D=2000",
+      "law": "0.8 · rel 0.03",
+      "isaac_6_2_0_max": "Isaac data pending (paused)",
+      "gazebo_steady": 0.8,
+      "mujoco_steady": 0.8
+    },
+    {
+      "case": "control_lag · noFF, K=1e+07, D=6324.55532",
+      "law": "0.2529822 · rel 0.03",
+      "isaac_6_2_0_max": "Isaac data pending (paused)",
+      "gazebo_steady": 0.2529822,
+      "mujoco_steady": 0.2529822
+    }
+  ]
+}

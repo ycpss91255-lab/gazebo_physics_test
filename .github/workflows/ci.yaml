@@ -121,7 +121,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: python3 tools/test_check_sim_differences.py
+          fetch-depth: 0
+      - run: python3 -m unittest discover -s tools
+      - name: Check Gazebo evidence is reachable from this revision
+        run: |
+          pin=$(python3 -c 'from tools.generate_sim_differences import PINS; print(PINS["gazebo"])')
+          git merge-base --is-ancestor "$pin" HEAD
       - name: Compare simulator differences across repositories
         env:
           REPOSITORY: ${{ github.event.repository.name }}

@@ -62,8 +62,11 @@ def test_ci_schedules_every_top_level_baseline(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["run_experiments", "--out-dir", str(tmp_path)])
     assert run_experiments.main() == 0
     assert skips == run_experiments.MODEL_DRIVERS
-    video_proofs = {"A-212-load-video-proof", "openbase-fixed-twist-video", "planar-cmd-vel-video"}
-    baselines = {path.stem for path in Path("test/results").glob("*.json")} - video_proofs
+    evidence = {
+        "A-212-load-video-proof", "openbase-fixed-twist-video", "planar-cmd-vel-video",
+        "sim-differences-pairing",
+    }
+    baselines = {path.stem for path in Path("test/results").glob("*.json")} - evidence
     assert baselines == {item for item in runs if "/" not in item} | skips.keys()
 
 
