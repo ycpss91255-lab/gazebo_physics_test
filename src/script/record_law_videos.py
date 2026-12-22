@@ -191,6 +191,12 @@ def record_load_precision():
     return {"points": loaded_drive.data(loaded_drive.build_world().run())}
 
 
+def load_gap_hud(time, joints, bodies):
+    stiff = loaded_drive.payload_gap_mm(*bodies[:2])
+    soft = loaded_drive.payload_gap_mm(*bodies[2:4])
+    return f"Payload gap   |   100 kN/m {stiff:+.3f} mm   |   5 kN/m {soft:+.3f} mm"
+
+
 def record_planar_drive():
     world, targets = planar.build_world()
     return {"cases": planar.summarize(world.run(), targets)}
@@ -246,9 +252,9 @@ def regular_shot(item):
                     metric("Peak carrier error", "points.0.carrier.err_max_mm", "mm")),
                    body_hud((0, "Carrier", 0), (1, "Payload", 0)), title="10 kN/m · no feed-forward"),
         "A-212-load": Shot(record_load_precision, (0, .45, .32), (2.1, -1.65, 1.2),
-                           (metric("100 kN/m settled error", "points.0.droop_mm", "mm"),
-                            metric("5 kN/m settled error", "points.1.droop_mm", "mm")),
-                           joint_hud((0, "Stiff lift", "m"), (1, "Soft lift", "m")),
+                           (metric("100 kN/m steady gap", "points.0.payload_gap_mm", "mm"),
+                            metric("5 kN/m steady gap", "points.1.payload_gap_mm", "mm")),
+                           load_gap_hud,
                            title="10 kg payload on each lift", window=(0, 4), camera_rate=FPS),
         "planar-drive": Shot(record_planar_drive, (1, 1.5, 0), (2, -3.8, 5),
                              (metric("Straight error", "cases.0.position_error_m", "m"),
