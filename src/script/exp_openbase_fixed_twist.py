@@ -75,7 +75,8 @@ def main():
     minimal, wheeled = model_paths()
     missing = [path.name for path in (minimal, wheeled) if not path.is_file()]
     if missing:
-        parser.error(f"needs local models: convert the staged OpenBase URDFs to tmp/ under ISAAC_TEST_MODELS ({', '.join(missing)})")
+        print(f"openbase-fixed-twist: needs local models: convert the staged OpenBase URDFs to tmp/ under ISAAC_TEST_MODELS ({', '.join(missing)})")
+        return
 
     frames = args.frames.resolve() if args.frames is not None else None
     cases = {}

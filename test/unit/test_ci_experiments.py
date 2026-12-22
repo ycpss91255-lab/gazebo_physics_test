@@ -54,6 +54,35 @@ def test_ci_rejects_isaac_matched_measurement_drift():
         verify_matched(fresh, reference)
 
 
+def test_ci_schedules_every_top_level_baseline(monkeypatch, tmp_path):
+    runs = set()
+    skips = {}
+    monkeypatch.setattr(run_experiments, "run", lambda item, module, output: runs.add(item))
+    monkeypatch.setattr(run_experiments, "verify_model_skip", lambda item, module: skips.update({item: module}))
+    monkeypatch.setattr(sys, "argv", ["run_experiments", "--out-dir", str(tmp_path)])
+    assert run_experiments.main() == 0
+    assert skips == run_experiments.MODEL_DRIVERS
+    video_proofs = {"A-212-load-video-proof", "openbase-fixed-twist-video"}
+    baselines = {path.stem for path in Path("test/results").glob("*.json")} - video_proofs
+    assert baselines == {item for item in runs if "/" not in item} | skips.keys()
+
+
+def test_ci_replays_known_coarse_pocket_failure(monkeypatch, tmp_path):
+    baseline = Path("test/results/convex-pocket.json")
+    result = json.loads(baseline.read_text())
+
+    def replay(command):
+        Path(command[-1]).write_text(json.dumps(result))
+        return run_experiments.subprocess.CompletedProcess(command, 1)
+
+    monkeypatch.setenv("ROS_DOMAIN_ID", "17")
+    monkeypatch.setattr(run_experiments.subprocess, "run", replay)
+    run_experiments.run("convex-pocket", "exp_convex_pocket", tmp_path)
+    result["laws"][0]["observed"][1] = 0.3
+    with pytest.raises(ValueError, match="verdict"):
+        run_experiments.run("convex-pocket", "exp_convex_pocket", tmp_path)
+
+
 @pytest.mark.parametrize("item, section", [
     ("A-212-load", "params"),
     ("isaac-matched/D1-viz", "measurements"),

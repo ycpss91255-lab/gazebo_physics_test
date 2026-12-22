@@ -22,9 +22,15 @@ STANDALONE = {
     "planar-drive": "exp_planar_drive",
     "planar-cmd-vel": "exp_planar_cmd_vel",
     "D2-fine-dt": "exp_d2_fine_timestep",
+    "convex-pocket": "exp_convex_pocket",
+    "convex-pocket-fine": "exp_convex_pocket",
+    "sag-import-modes": "exp_sag_import_modes",
     "urdf-inertial-fidelity": "exp_import_fidelity",
 }
 MODEL_DRIVERS = {
+    "proto-sag": "exp_proto_sag",
+    "openbase-fixed-twist": "exp_openbase_fixed_twist",
+    "urdf-mesh-collision": "exp_urdf_mesh_collision",
     "pallet-entry-map": "exp_pallet_entry_map",
     "vendor-collision-inventory": "exp_vendor_collision",
 }
@@ -112,7 +118,7 @@ def compare_measurements(actual, expected, label):
 def verify_matched(fresh, committed):
     verify_identity(fresh, committed)
     if any(fresh[key] != committed[key] for key in ("pass", "laws", "checks")):
-        raise ValueError("Isaac-matched verdicts differ from the committed result")
+        raise ValueError("Replay verdicts differ from the committed result")
     compare_measurements(fresh["measurements"], committed["measurements"], "measurements")
 
 
@@ -181,7 +187,7 @@ def verify_model_skip(item, module):
 
 def run(item, module, output):
     baseline = Path(f"{item}.json")
-    options = ()
+    options = ("--fine-control",) if item == "convex-pocket-fine" else ()
     if item in MATCHED:
         _, baseline, options = MATCHED[item]
     path = output / f"{item}.json"
@@ -207,6 +213,11 @@ def run(item, module, output):
         committed["params"]["ros_domain_id"] = os.environ["ROS_DOMAIN_ID"]
     elif item == "isaac-matched/D1-viz":
         committed["measurements"].update(ros_domain_id=os.environ["ROS_DOMAIN_ID"], video_requested=True)
+    if item == "convex-pocket":
+        verify_matched(fresh, committed)
+        if completed.returncode != 1 or fresh["pass"] is not False:
+            raise ValueError("expected the recorded coarse-step height law failure")
+        return
     if item in MATCHED:
         verify_matched(fresh, committed)
     elif item in {"B-220-teleport", "C-221-artic"}:
@@ -240,7 +251,7 @@ def main():
                 status = "Skip — needs local models (`ISAAC_TEST_MODELS`)"
             else:
                 run(item, experiments[item], args.out_dir)
-                status = "Pass"
+                status = "Matched recorded height law failure" if item == "convex-pocket" else "Pass"
         except (ValueError, OSError, subprocess.CalledProcessError, KeyError) as error:
             print(f"{item}: {error}", file=sys.stderr, flush=True)
             status = "Fail"
