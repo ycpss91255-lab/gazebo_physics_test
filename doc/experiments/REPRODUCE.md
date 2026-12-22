@@ -547,10 +547,25 @@ in_gazebo python3 src/script/exp_d455_camera_cost.py \
   --image-digest "$D455_IMAGE_DIGEST" --measurement-host "$D455_HOST" \
   --preview-proof build/d455-preview-proof.json --out test/results/d455-camera-cost.json
 in_gazebo python3 tools/plot_results.py test/results/artifacts/d455-camera-cost.png \
-  --title 'Gazebo D455 camera cost | Ogre2 EGL' d455 test/results/d455-camera-cost.json
+  --title 'D455 camera cost on the NUC | Ogre2 EGL
+Unarchived comparisons — Isaac data pending (paused)' d455 test/results/d455-camera-cost.json
 ```
 
-[Result](../../test/results/d455-camera-cost.json)
+The chart uses the original three-launch NUC summaries in `cases`. The
+[measurement JSON](../../test/results/d455-camera-cost.json) also stores the
+single-launch WSL2 validation under `workstation_replay`. Both sweeps use
+the same camera settings and measurement window. The preview belongs to
+the original NUC sweep.
+
+For the workstation replay, replace the DRM device and group options with
+`--device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12`
+and prepend `/usr/lib/wsl/lib` to `LD_LIBRARY_PATH` after sourcing Jazzy
+inside the container. Use a writable build directory, set `D455_HOST` to
+`Local workstation (WSL2)` and pass `--repeats 1` with eight unused domains.
+Write the replay to a separate output file and retain its `environment`,
+`warmup_steps`, `measurement_steps`, `runs` and `cases` together with the
+host GPU string. Check `environment.gl_renderer` against the Ogre2 logs.
+WSL2 exposed no per-client DRM VRAM counter on this run.
 
 ## Cartpole engine pair
 
