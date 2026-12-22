@@ -75,3 +75,16 @@ def test_camera_teardown_requires_complete_capture(tmp_path, monkeypatch):
     (tmp_path / "16666666.ppm").unlink()
     with pytest.raises(RuntimeError, match="320"):
         run_capture(world)
+
+
+def test_pallet_baseline_records_synchronous_decomposition():
+    import json
+    from pathlib import Path
+
+    result = json.loads(Path("test/results/pallet-insertion.json").read_text())
+    settings = result["params"]["decomposition"]
+    assert settings["async_acd"] is False
+    assert settings["rank_tolerance"] == 1e-7
+    assert settings["hulls_returned"] == settings["hulls_kept"] + settings["dropped_rank_lt3"]
+    assert settings["hulls_kept"] == 64
+    assert settings["dropped_rank_lt3"] == 0
