@@ -106,3 +106,27 @@ def test_sag_pairs_align_isaac_and_gazebo_stiffness_fields():
         }})
 
     assert quantities(stiffness=1e6) == quantities() == {"points[1e+06].droop_mm": .1}
+
+
+def test_sag_records_every_probe_step_in_every_case(monkeypatch):
+    from common.drive import a212
+
+    def samples(world):
+        world.steps = 3
+        return [(step, [[0.1 * step + 0.01 * index] for index in range(len(world.joints))], [])
+                for step in range(1, 4)]
+
+    monkeypatch.setattr(World, "run", samples)
+    _, measurements, _, _ = a212()
+    points = measurements["points"]
+    controls = measurements["damping_control"]["points"]
+    for point in points:
+        assert len(point["trace"]) == point["steps"]
+        assert [sample["time_s"] for sample in point["trace"]] == [
+            step * point["dt_s"] for step in range(1, 4)]
+        assert point["trace"][-1]["position_m"] == point["settled_position_m"]
+    for index, control in enumerate(controls):
+        assert control["trace"] == [
+            {"time_s": step * points[-1]["dt_s"], "position_m": 0.1 * step + 0.01 * index}
+            for step in range(1, 4)]
+    assert points[-1]["trace"] == controls[2]["trace"]
