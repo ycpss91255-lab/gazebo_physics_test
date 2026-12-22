@@ -12,6 +12,8 @@ from uuid import uuid4
 from common import laws, schema
 from common.probe import World, box, link
 
+GZ_EXCLUDED_ROS_DOMAINS = frozenset({73})
+
 DT = 1 / 60
 DURATION = 4
 SETTLE = 1
@@ -97,7 +99,12 @@ def stop_process(process):
 
 def run_case(command, domain=None):
     if domain is None:
-        domain = SystemRandom().randint(1, 101)
+        rng = SystemRandom()
+        domain = rng.randint(1, 101)
+        while domain in GZ_EXCLUDED_ROS_DOMAINS:
+            domain = rng.randint(1, 101)
+    elif int(domain) in GZ_EXCLUDED_ROS_DOMAINS:
+        raise ValueError(f"ROS_DOMAIN_ID={domain} is excluded")
     world = build_world()
     env = dict(os.environ, ROS_DOMAIN_ID=str(domain), ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST",
                GZ_PARTITION=f"planar-{uuid4().hex}")
@@ -133,7 +140,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    domains = SystemRandom().sample(range(1, 102), len(CASES))
+    available = [domain for domain in range(1, 102) if domain not in GZ_EXCLUDED_ROS_DOMAINS]
+    domains = SystemRandom().sample(available, len(CASES))
     measurements = [dict(case=name, **run_case(command, domain))
                     for (name, command), domain in zip(CASES, domains)]
     checks = []

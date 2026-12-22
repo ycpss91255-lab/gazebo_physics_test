@@ -1,12 +1,31 @@
 set -euo pipefail
 
+GZ_EXCLUDED_ROS_DOMAINS=(73)
+
+_ros_domain_excluded() {
+  local excluded
+  for excluded in "${GZ_EXCLUDED_ROS_DOMAINS[@]}"; do
+    if [[ "$1" == "$excluded" ]]; then return 0; fi
+  done
+  return 1
+}
+
+if _ros_domain_excluded "${ROS_DOMAIN_ID:-}"; then
+  echo "ROS_DOMAIN_ID=$ROS_DOMAIN_ID is excluded" >&2
+  exit 1
+fi
+domain=$((1 + RANDOM % 101))
+while _ros_domain_excluded "$domain"; do
+  domain=$((1 + RANDOM % 101))
+done
+
 image=gazebo-issue-115:ci
 out=.ci-experiments
 mkdir -p "$out"
 docker run --rm --label owner=gazebo_physics_test-115 \
   --user "$(id -u):$(id -g)" --volume "$PWD:/work" --workdir /work \
   --env HOME=/tmp --env PHYSICS_IMAGE="$image" --env PYTHONPATH=src/script \
-  --env ROS_DOMAIN_ID="$((1 + RANDOM % 101))" --env ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+  --env ROS_DOMAIN_ID="$domain" --env ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
   --env GZ_PARTITION="experiments-$(cat /proc/sys/kernel/random/uuid)" \
   --env LIBGL_ALWAYS_SOFTWARE=1 --env LP_NUM_THREADS=2 \
   --env PHYSICS_ARTIFACT_DIR="$out/artifacts" --entrypoint bash "$image" -ec '
