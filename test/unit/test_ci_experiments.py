@@ -61,14 +61,19 @@ def test_ci_schedules_every_top_level_baseline(monkeypatch, tmp_path):
     monkeypatch.setattr(run_experiments, "verify_model_skip", lambda item, module: skips.update({item: module}))
     monkeypatch.setattr(sys, "argv", ["run_experiments", "--out-dir", str(tmp_path)])
     assert run_experiments.main() == 0
+    summary = (tmp_path / "summary.md").read_text()
+    assert "d455-camera-cost" in run_experiments.HOST_SKIPS
+    for item, reason in run_experiments.HOST_SKIPS.items():
+        assert item not in runs
+        assert f"| {item} | Skip — {reason} |" in summary
+        runs.add(item)
     assert skips == run_experiments.MODEL_DRIVERS
     evidence = {
         "A-212-load-video-proof", "openbase-fixed-twist-video", "planar-cmd-vel-video",
         "sim-differences-pairing",
     }
     baselines = {path.stem for path in Path("test/results").glob("*.json")} - evidence
-    assert baselines == {item for item in runs if "/" not in item} | skips.keys() | run_experiments.HOST_SKIPS.keys()
-    assert "| d455-camera-cost | Skip — needs a dedicated render host" in (tmp_path / "summary.md").read_text()
+    assert baselines == {item for item in runs if "/" not in item} | skips.keys()
 
 
 def test_ci_replays_known_coarse_pocket_failure(monkeypatch, tmp_path):
