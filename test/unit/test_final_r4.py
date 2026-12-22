@@ -70,3 +70,20 @@ def test_matched_tables_key_viz_readings_by_reference_physics_step():
 
     lines = matched_rows("D1-viz", Path("test/results"), None, adapt("D1-viz"))
     assert any(line.startswith("| frames[10000,step 60].t_s | 1 | 1 (+0.0%) |") for line in lines)
+
+
+@pytest.mark.parametrize("engine", ["isaac", "gazebo", "mujoco"])
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_d1_relative_backoff_at_every_gain(engine, sign):
+    record = recorded("D1")
+    data = record["measurements"]
+    if engine == "isaac":
+        data["points"] = [p for p in data["points"] if p["drive_lane"] == "FF"]
+        data["backoff_loglog_slope"] = {}
+    for fraction, expected in [(0.15, True), (0.150001, False)]:
+        for point in data["points"]:
+            pred = laws.push_backoff_mm(.5, 1, 0, .4, point["stiffness"])
+            point["cube"]["contact_backoff_mm"] = pred + sign * fraction * pred
+        checks = laws.grade("D1", record["params"], data, engine)
+        assert [row["pass"] for row in checks if row["id"].startswith("backoff_")] == [
+            expected for point in data["points"]]

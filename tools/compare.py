@@ -46,7 +46,7 @@ NOTES = {
     "B-218": "At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.",
     "C-221": "Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.",
     "C-229": "Isaac's absolute joint-angle peaks are unexplained. The [6.0.1 unjointed trace](../test/isaac_ref/C-229-hierarchy-6.0.1.json) provides the hierarchy reference.",
-    "D1": "Isaac 6.2.0 reports maximum following lag with feed-forward (FF). Gazebo and MuJoCo report steady lag with and without FF. Isaac’s maxima cannot establish the steady contact increment.",
+    "D1": "Isaac 6.2.0 reports maximum following lag with feed-forward (FF). The 6.0.1 noFF archive lacks an unloaded control trace. Gazebo and MuJoCo report steady lag with and without FF. Isaac’s maxima cannot establish the steady contact increment.",
     "D2": "The Isaac 6.2.0 sweep uses feed-forward. Isaac’s fine-step control reduces payload lag at 1e5 and 1e6 N/m, while lag grows at 1e7 N/m. [Fine-step evidence](../test/isaac_ref/D2-fine-dt-6.0.1.json).",
     "D1-viz": "The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded plate position x within 4 mm (10 ms at 0.4 m/s). Ranges show the matched commands. Repeated hold samples retain their timestamps. Sample times use each engine’s clock, including a 1 s Isaac warm-up, so time spreads are omitted.",
     "#209": "Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend on the renderer.",
