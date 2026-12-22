@@ -8,8 +8,8 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "76b2dc6ce2fdd703a7eecc40899f9fe1eb8133ab",
-  "timestamp_utc": "2026-12-08T02:09:58.868043+00:00",
+  "git_sha": "c483d58316777bcd64645b07b505a1ae5ed96d2d",
+  "timestamp_utc": "2026-12-22T01:45:39.884385+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -30,6 +30,12 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-0e1e206ab09d13299bad7c08d2dfc88f6b96062f8646026622e72ddd8668608b.json.gz",
+          "case_index": 0,
+          "sample_count": 8000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 8.000000000001405,
@@ -54,6 +60,12 @@
         "damping": 200.0,
         "dt_s": 0.001,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-0e1e206ab09d13299bad7c08d2dfc88f6b96062f8646026622e72ddd8668608b.json.gz",
+          "case_index": 1,
+          "sample_count": 8000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 1.3912662760768868e-12,
@@ -78,6 +90,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-0580981c89756a615ee1a51bcbc939b65b4cd12ff74c7adf2f9ddf2c65ee5a55.json.gz",
+          "case_index": 0,
+          "sample_count": 25298
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 2.5298165449740284,
@@ -102,6 +120,12 @@
         "damping": 632.4555320336759,
         "dt_s": 0.000316228,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-0580981c89756a615ee1a51bcbc939b65b4cd12ff74c7adf2f9ddf2c65ee5a55.json.gz",
+          "case_index": 1,
+          "sample_count": 25298
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -5.569036826485963e-06,
@@ -126,6 +150,12 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-7f725f9707e534ec835c094201e6bbc0feeb353d3845747c76c4c4f979e7f562.json.gz",
+          "case_index": 0,
+          "sample_count": 80000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.7999999999985745,
@@ -150,6 +180,12 @@
         "damping": 2000.0,
         "dt_s": 0.0001,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-7f725f9707e534ec835c094201e6bbc0feeb353d3845747c76c4c4f979e7f562.json.gz",
+          "case_index": 1,
+          "sample_count": 80000
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -1.4356071886822973e-12,
@@ -174,6 +210,12 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "noFF",
+        "feed_forward": false,
+        "time_series": {
+          "path": "D1-timeseries-bdf263c3be7e666b43b4a39d57f501ed0670c4ad7406aff82590b554956c01df.json.gz",
+          "case_index": 0,
+          "sample_count": 252980
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": 0.25298221281329747,
@@ -198,6 +240,12 @@
         "damping": 6324.555320336759,
         "dt_s": 3.1623e-05,
         "drive_lane": "FF",
+        "feed_forward": true,
+        "time_series": {
+          "path": "D1-timeseries-bdf263c3be7e666b43b4a39d57f501ed0670c4ad7406aff82590b554956c01df.json.gz",
+          "case_index": 1,
+          "sample_count": 252980
+        },
         "stable": true,
         "control": {
           "steady_lag_mm": -1.7081953023591573e-13,
@@ -607,7 +655,13 @@
   "error": null,
   "pass": true,
   "run_env": {
-    "image": "local/gazebo:941f33fc7cb2",
+    "image": "local/gazebo-de9ff0dc:stream",
+    "ros_domain_id": "164",
+    "gz_partition": "unique per world",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
     "gz_sim": "8.11.0",
     "gz_physics": "7.6.0"
   }

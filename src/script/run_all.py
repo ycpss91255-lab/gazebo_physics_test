@@ -52,9 +52,14 @@ def main():
         if args.matched_drive and not variant:
             continue
         options = {"matched_drive": variant} if variant else {}
-        experiment = partial(measure, isaac_matched=True, **options) if matched else measure
         directory = out / variant if variant and not args.out_dir and not args.matched_drive else out
-        results.append(execute(item, driver, experiment, directory / f"{item.lstrip('#')}.json", matched_drive=variant))
+        result_path = directory / f"{item.lstrip('#')}.json"
+        if matched:
+            options["isaac_matched"] = True
+        if item == "D1":
+            options["trace_output"] = result_path
+        experiment = partial(measure, **options) if options else measure
+        results.append(execute(item, driver, experiment, result_path, matched_drive=variant))
         if item == "B-220" and not matched:
             b220_teleport.record(directory / "B-220-teleport.json")
     return 0 if all(results) else 1
