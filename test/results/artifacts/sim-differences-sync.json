@@ -1,0 +1,141 @@
+{
+  "task": "D1 archived comparison",
+  "run_env": {
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "renderer": "none",
+    "hardware_gl_target": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "not run",
+    "gz_physics": "not run"
+  },
+  "pins": {
+    "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
+    "gazebo": "87412bcc6975d671d465322cfe73eb12cf49bd1b",
+    "mujoco": "90d37c1aed3e7787ba81a27195b890f877758bca"
+  },
+  "mujoco_supplements": {
+    "test/results/162.json": "dbdca89e3b06e88da1e7561daf7e3c4c88fa0678",
+    "test/results/pallet-insertion.json": "2153aaf41ef2766ccdd036fca28a20665380bfe4"
+  },
+  "report_sha256": "6fb7c45ab69419492cdde4a95812941a04ce652f305eb584875c832ff2fdc02f",
+  "relative_tolerance": 0.15,
+  "steady_contact_backoff_mm": {
+    "isaac": "Isaac data pending (paused)",
+    "gazebo": [
+      {
+        "lane": "noFF",
+        "k_N_per_m": 10000.0,
+        "observed": 0.4904933957963369,
+        "predicted": 0.4905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 100000.0,
+        "observed": 0.049048258057014404,
+        "predicted": 0.04905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 1000000.0,
+        "observed": 0.0049048350219319525,
+        "predicted": 0.004905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 10000000.0,
+        "observed": 0.0004904837772729542,
+        "predicted": 0.0004905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 10000.0,
+        "observed": 0.49047512495989065,
+        "predicted": 0.4905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 100000.0,
+        "observed": 0.049048262465288435,
+        "predicted": 0.04905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 1000000.0,
+        "observed": 0.004904835153924613,
+        "predicted": 0.004905,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 10000000.0,
+        "observed": 0.0004904837813747506,
+        "predicted": 0.0004905,
+        "verdict": "PASS"
+      }
+    ],
+    "mujoco": [
+      {
+        "lane": "noFF",
+        "k_N_per_m": 10000,
+        "observed": 0.5456278546084068,
+        "predicted": 0.4985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 100000,
+        "observed": 0.05309408765772572,
+        "predicted": 0.04985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 1000000,
+        "observed": 0.005245314479257468,
+        "predicted": 0.004985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "noFF",
+        "k_N_per_m": 10000000,
+        "observed": 0.0006074156323408464,
+        "predicted": 0.0004985,
+        "verdict": "FAIL"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 10000,
+        "observed": 0.5456357819055766,
+        "predicted": 0.4985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 100000,
+        "observed": 0.0530918463619835,
+        "predicted": 0.04985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 1000000,
+        "observed": 0.0052424287173153845,
+        "predicted": 0.004985,
+        "verdict": "PASS"
+      },
+      {
+        "lane": "FF",
+        "k_N_per_m": 10000000,
+        "observed": 0.0006073646640857238,
+        "predicted": 0.0004985,
+        "verdict": "FAIL"
+      }
+    ]
+  }
+}
