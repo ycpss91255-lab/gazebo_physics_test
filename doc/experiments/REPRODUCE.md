@@ -5,7 +5,7 @@ Run from the repository root with the Jazzy Gazebo test image. The results were 
 ```bash
 export PHYSICS_IMAGE=local/gazebo:test
 in_gazebo() {
-  docker run --rm --label owner=gazebo-physics-r3 \
+  docker run --rm --label "owner=${PHYSICS_OWNER:-gazebo-physics-r3}" \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
 }
@@ -155,6 +155,20 @@ field describes a kinematic target. The Gazebo trial tests the pose-only recipe
 directly and shares the Isaac geometry, sweep and reference displacement. The
 [attempt measurements](../../test/results/B-220-teleport.json) give both displacements
 for all ten configurations.
+
+## Planar chassis via ROS 2
+
+```bash
+export PHYSICS_OWNER=gazebo_physics_test-106
+in_gazebo python3 src/script/exp_planar_cmd_vel.py --out test/results/planar-cmd-vel.json
+in_gazebo python3 src/script/record_law_videos.py --out .demo-artifacts/planar --item planar-cmd-vel
+```
+
+Use a Jazzy image with Gazebo Harmonic, `ros-jazzy-ros-gz-bridge`, and the probe built as above. The recording also requires ogre2 headless rendering, FFmpeg, Pillow and DejaVu Sans. Each trial allocates a nonzero ROS domain, uses localhost discovery, and assigns a unique Gazebo partition. Its result records both identifiers and the publisher timestamps.
+
+The experiment writes the result JSON and exits 1 when any graded law or check fails. The recorded trials pass all four integrated-twist laws and all 14 contact, settling and publication checks.
+
+The 0.15 m tall box drops under gravity from a center height of 0.100 m onto the floor. The external publisher waits at least one simulated second and sends the trial twist at 10 Hz. Both surfaces use `mu=mu2=0` to avoid sliding drag while retaining normal contact. The probe checks ground contact and center height in the final 0.25 s before the command and throughout the four-second command interval. [Results and chart](charts/planar-cmd-vel.md)
 
 ## C-221
 
