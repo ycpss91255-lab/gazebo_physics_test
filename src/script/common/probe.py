@@ -125,7 +125,7 @@ class World:
           {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
-    def run(self, *, headless_rendering=False, timeout=300, env=None):
+    def run(self, *, headless_rendering=False, timeout=300, env=None, check_stdout=None):
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
@@ -143,6 +143,10 @@ class World:
                 if process.stderr:
                     print(process.stderr, end="", file=sys.stderr)
                 process.check_returncode()
+            elif check_stdout:
+                process = subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout,
+                                         stdout=subprocess.PIPE, text=True)
+                check_stdout(process.stdout)
             else:
                 subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout)
             with (directory / "samples").open() as samples:

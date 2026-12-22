@@ -310,3 +310,77 @@ vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
+
+## #132 TurtleBot3 paired open-loop engine sweep
+
+Prepare a private model directory outside the repository. Start with the staged
+`local/isaac_physics_test_ws/data/tb3-converter-engines/asset/turtlebot3_waffle_pi.urdf`.
+Remove visuals and set the URDF Gazebo extension `preserveFixedJoint` to true for
+both `caster_back_{left,right}_joint` joints before running `gz sdf -p`.
+Keep the resulting model element alone, name it `waffle_pi`, and set its pose to
+`0 0 0.03 0 0 0` (0.03 m spawn height). Keep the original inertias, caster
+geometry and 0.288 m wheel track. Replace each wheel collision geometry with a
+0.033 m radius sphere. Replace the wheel and caster collision surfaces with
+the following explicit values under `surface/friction`, setting
+`surface/bounce/restitution_coefficient` to zero.
+
+| Collision | ode/mu | ode/mu2 | bullet/friction | bullet/friction2 | torsional/coefficient |
+|---|---:|---:|---:|---:|---:|
+| Both wheels and the driver-created ground | 1 | 1 | 1 | 1 | 0 |
+| Both rear casters | 0.01 | 0.01 | 0.01 | 0.01 | 0 |
+
+Bullet combines spinning friction as `s_a * mu_b + s_b * mu_a`. Omitting
+torsional friction on the robot leaves the SDF default of 1 active even on
+ground with zero torsional friction. Save the model as
+`converted/tb3-wheel-colliders/sphere.sdf` under the directory pointed to by
+`ISAAC_TEST_MODELS`. With the probe built as above, run from the repository root.
+Set GPU and RENDERER to the host GPU description and container GL renderer.
+Set LOCATION and QUERY to the run location and renderer query method. The
+recorded values were `local workstation (WSL2)` and `surfaceless EGL GL_RENDERER`.
+
+```bash
+docker run --rm --network none --label owner=gazebo_physics_test-132 \
+  -v "$PWD:/work" -w /work -v "$ISAAC_TEST_MODELS:/models:ro" \
+  -e ISAAC_TEST_MODELS=/models -e ROS_DOMAIN_ID=115 \
+  -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e GZ_PARTITION="tb3-132-$(cat /proc/sys/kernel/random/uuid)" \
+  --entrypoint bash "$PHYSICS_IMAGE" -ec 'source /opt/ros/jazzy/setup.bash
+  python3 src/script/exp_tb3_open_loop.py --out test/results/132.json --gpu "$1" --renderer "$2" \
+    --location "$3" --renderer-query "$4"' bash "$GPU" "$RENDERER" "$LOCATION" "$QUERY"
+```
+
+Each trial uses a separate domain and partition. At a 60 Hz command rate,
+drive straight for 364 ticks per metre and turn left for 94 ticks per quarter
+turn. Repeat the leg and turn 12 times for the square. Measure XY endpoint
+distance in the settled start frame immediately after the last command.
+
+The archived Isaac issues give the routes and reference settings. The tick
+schedule follows the reconstruction in [MuJoCo #134](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/134).
+Turn speed accounts for the Waffle Pi track of 288 mm versus 160 mm on the Burger.
+
+For damping D, convert to `d = D * 180 / pi` N·m·s/rad. For both routes use
+the equal-load straight rolling estimate `I = I_wheel + mass * radius² / 2`
+(0.000866815 kg·m²). Backward Euler on `I * dw/dt = d * (target - w)`
+gives the next velocity command `w + dt * K * (target - w) / I`, where
+`K = d / (1 + dt * d / I)`. The probe sends this speed to the engine's
+joint motor. K describes the predictor. Contact forces and motor impulses
+come from the engine. The approximation neglects yaw inertia and changes
+in wheel loading. Applying the predicted torque directly at D = 1 and 600 Hz
+caused a DART collision AABB assertion and a Bullet straight error of 41.6 m.
+With perfect rolling and post-step velocity integration, summing the decaying
+speed deficit predicts straight lag approaching `v * I / d` metres.
+
+Compare state hashes within a host, model and build. The earlier free-wheel
+runs at `425cc9d` and `b539069` changed both host and model SHA-256
+(`1ef1a5ea…` to `7889fcd9…`). All six 60 Hz Bullet Featherstone groups
+differed in that comparison. It cannot isolate a host effect. The current
+drive has no matching second-host baseline.
+
+Regenerate the charts, measured pose replay and hash manifests from the
+committed JSON. Use Matplotlib 3.11.2, Pillow 13.0.0, DejaVu Sans regular and
+bold, FFmpeg with libx264 and ffprobe. Pixel hashes depend on the font files
+and rasterizer. Each video frame represents one 60 Hz command interval.
+
+```bash
+python3 script/tb3_charts.py
+python3 script/tb3_replay.py ./132.mp4
+```
