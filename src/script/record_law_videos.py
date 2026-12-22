@@ -182,8 +182,7 @@ def teleport_case(configuration, ref):
     return b220_teleport.summarize(world, world.run(), isaac_displacement=ref)[0]
 
 
-def interaction_case(mode):
-    stiffness = 10000
+def interaction_case(mode, stiffness=10000):
     world, command, points = interaction.setup(stiffness, mode, lanes=("noFF",))
     samples = world.run()
     commands = [target(command, step * world.dt) for step, _, _ in samples]
@@ -249,10 +248,6 @@ def regular_shot(item):
                        metric("Base / arm follow ratio", "revolute.1.follow_ratio", "")),
                       joint_hud((2, "Base travel", "m"), (3, "Hinge angle", "rad")),
                       title="5 m/s² accelerating base  |  1000 N m/rad hinge"),
-        "D1": Shot(partial(interaction_case, "push"), (1.2, .1, .35), (0, -4.4, 1.7),
-                   (metric("Contact back-off", "points.0.cube.contact_backoff_mm", "mm"),
-                    metric("Cube travel", "points.0.cube.displacement_m", "m")),
-                   body_hud((0, "Loaded pusher", 0), (1, "Cube", 1)), title="10 kN/m · no feed-forward"),
         "D2": Shot(partial(interaction_case, "carry"), (2.3, 0, .45), (0, -7.6, 3.2),
                    (metric("Payload travel", "points.0.payload.travel_m", "m"),
                     metric("Final lag", "points.0.payload.lag_mm", "mm"),
@@ -343,8 +338,12 @@ def footage(item, shots, temp, movie):
         comparisons[shot.title] = metrics
         tracks.append((shot, caption, frames))
     index = 0
+    sources = []
     for shot, caption, frames in tracks:
         for path, time, telemetry in frames:
+            if item == "D1":
+                sources.append(dict(frame=index, case=shot.title, display_time_s=time,
+                                    source_stamp_ns=int(path.stem), sha256=sha256(path.read_bytes()).hexdigest()))
             with Image.open(path) as source:
                 image = source.convert("RGB")
             if visual.statistics(image)["lum_span"] < 20:
@@ -357,6 +356,10 @@ def footage(item, shots, temp, movie):
             draw.text((18, SIZE[1] + 80), caption, font=font, fill="#ace6ff")
             canvas.save(temp / f"{index:04}.png")
             index += 1
+    if sources:
+        if len({frame["sha256"] for frame in sources}) != len(sources):
+            raise RuntimeError("Duplicate D1 source camera frames")
+        comparisons["source_frames"] = sources
     encode(temp, movie)
     return comparisons, environments
 
@@ -433,6 +436,17 @@ def seam_hud(index, time, joints, bodies):
 def selected_shots(item, reference, event_clock=False):
     if item in ("P0", "B-218"):
         return list(carry_shots(item, reference, event_clock))
+    if item == "D1":
+        return [
+            (Shot(partial(interaction_case, "push", stiffness), (1.2, .1, .35), (0, -4.4, 1.7),
+                  (metric("Contact back-off", "points.0.cube.contact_backoff_mm", "mm"),
+                   metric("Cube travel", "points.0.cube.displacement_m", "m")),
+                  body_hud((0, "Loaded pusher", 0), (1, "Cube", 1)),
+                  title=f"{stiffness:,.0f} N/m · no feed-forward", window=(1.05, 6)),
+             {"points": [next(case for case in reference["points"]
+                              if case["stiffness"] == stiffness and case["drive_lane"] == "noFF")]})
+            for stiffness in (min(interaction.STIFFNESSES), max(interaction.STIFFNESSES))
+        ]
     if item == "B-220-engines":
         shots = []
         for config in ("dart-1ms", "bullet-featherstone-1ms"):
@@ -504,7 +518,7 @@ def record_item(item, output, event_clock=False):
     proof = dict(duration_s=duration, checks=checks, run_env=schema.run_env())
     if environments:
         proof["run_env"].update(cases=environments, ros_automatic_discovery_range="LOCALHOST")
-    if item == "planar-cmd-vel":
+    if item in ("planar-cmd-vel", "D1"):
         progress = subprocess.check_output([
             "ffmpeg", "-v", "error", "-nostats", "-progress", "pipe:1", "-i", str(movie),
             "-vf", "mpdecimate=hi=0:lo=0:frac=0", "-fps_mode", "passthrough", "-f", "null", "-",
