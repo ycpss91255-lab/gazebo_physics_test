@@ -224,6 +224,25 @@ def summarize_cases(runs, cases):
     return results
 
 
+def read_captures(records, frames, clock):
+    while True:
+        offset = records.tell()
+        line = records.readline()
+        if not line.endswith("\n"):
+            records.seek(offset)
+            break
+        fields = line.split()
+        if not fields:
+            continue
+        if fields[0] == "clock":
+            clock = int(fields[1])
+        elif fields[0] in frames:
+            frames[fields[0]].append((int(fields[1]), fields[2]))
+        elif fields[0] == "invalid":
+            raise RuntimeError(f"Invalid image metadata for {fields[1]}")
+    return clock
+
+
 def run_case(mode, count, args, directory, domain):
     partition = f"d455-{uuid.uuid4().hex}"
     os.environ.update(ROS_DOMAIN_ID=str(domain), ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST",
@@ -248,16 +267,7 @@ def run_case(mode, count, args, directory, domain):
             nonlocal clock
             if time.monotonic() > timeout or sim.poll() is not None or subscriber.poll() is not None:
                 raise RuntimeError(f"{world.stem}: timed out or child exited. See {directory}")
-            for line in records:
-                fields = line.split()
-                if not fields:
-                    continue
-                if fields[0] == "clock":
-                    clock = int(fields[1])
-                elif fields[0] in frames:
-                    frames[fields[0]].append((int(fields[1]), fields[2]))
-                elif fields[0] == "invalid":
-                    raise RuntimeError(f"Invalid image metadata for {fields[1]}")
+            clock = read_captures(records, frames, clock)
             time.sleep(0.002)
 
         while not clock or not all(frames.values()):

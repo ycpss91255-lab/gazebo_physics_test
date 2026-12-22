@@ -45,3 +45,24 @@ def test_case_summary_preserves_per_stream_spread_and_missing_baseline():
     assert one["repetitions"] == 3
     assert one["rtf"] == {"median": 0.8, "min": 0.7, "max": 0.9}
     assert one["streams"]["/d455/depth_0"]["wall_capture_hz"] == one["slowest_stream_wall_hz"]
+
+
+def test_capture_log_waits_for_newline_across_polls(tmp_path):
+    from exp_d455_camera_cost import read_captures
+
+    log = tmp_path / "capture.log"
+    frames = {"/depth": []}
+    log.write_text("clock 1\nclock 2")
+    with log.open() as records, log.open("a") as writer:
+        clock = read_captures(records, frames, 0)
+        assert clock == 1
+        for fragment in ("3\n/depth 4", "5 abc", "def"):
+            writer.write(fragment)
+            writer.flush()
+            clock = read_captures(records, frames, clock)
+            assert clock == 23
+            assert frames["/depth"] == []
+        writer.write("\nclock 67\n")
+        writer.flush()
+        assert read_captures(records, frames, clock) == 67
+        assert frames["/depth"] == [(45, "abcdef")]
