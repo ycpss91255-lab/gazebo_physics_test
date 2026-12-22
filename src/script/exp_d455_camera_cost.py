@@ -32,6 +32,7 @@ ISAAC = {
     "first_pair_increment_mib": 2145.2,
     "app_wall_hz": 59.77,
     "distinct_wall_captures_hz_per_stream": 29.99,
+    "unarchived_configurations_and_metrics": "Isaac data pending (paused)",
 }
 
 
@@ -243,6 +244,40 @@ def read_captures(records, frames, clock):
     return clock
 
 
+def combine_results(archive, replay, host_gpu):
+    def extract(sweep):
+        env = dict(sweep["environment"], renderer=sweep["renderer"], launches=[])
+        data = {key: sweep[key] for key in ("warmup_steps", "measurement_steps", "cases")}
+        data["runs"] = []
+        for run in sweep["runs"]:
+            values = run.copy()
+            env["launches"].append({key: values.pop(key) for key in (
+                "ros_domain_id", "gz_partition", "image_digest", "host_load_average")})
+            data["runs"].append(values)
+        return env, data
+
+    nuc_env, nuc = extract(archive)
+    local_env, local = extract(replay)
+    local_env["host_gpu"] = host_gpu
+    preview = archive["preview"].copy()
+    nuc_env["preview"] = {key: preview.pop(key) for key in ("ros_domain_id", "gz_partition")}
+    report = {key: value for key, value in archive.items()
+              if key not in ("environment", "renderer", "workstation_replay")}
+    report.update(nuc, preview=preview, workstation_replay=local,
+                  run_env={"nuc_archive": nuc_env, "workstation_replay": local_env},
+                  sources={"runs, cases, preview": "nuc_archive",
+                           "workstation_replay": "Local workstation (WSL2), one launch per case"})
+    return report
+
+
+def server_environment(render_home):
+    env = dict(os.environ, HOME=str(render_home))
+    if env.get("GALLIUM_DRIVER") == "d3d12":
+        preload = "/usr/lib/wsl/lib/libd3d12core.so"
+        env["LD_PRELOAD"] = f"{preload} {env.get('LD_PRELOAD', '')}".strip()
+    return env
+
+
 def run_case(mode, count, args, directory, domain):
     partition = f"d455-{uuid.uuid4().hex}"
     os.environ.update(ROS_DOMAIN_ID=str(domain), ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST",
@@ -259,7 +294,7 @@ def run_case(mode, count, args, directory, domain):
     render_home.mkdir()
     load_start = os.getloadavg()
     with (process(collector, capture_log, cwd=directory) as subscriber,
-          process(server, server_log, env={**os.environ, "HOME": str(render_home)}) as sim,
+          process(server, server_log, env=server_environment(render_home)) as sim,
           capture_log.open() as records):
         timeout = time.monotonic() + args.timeout
 

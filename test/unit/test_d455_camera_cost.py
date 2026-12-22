@@ -66,3 +66,31 @@ def test_capture_log_waits_for_newline_across_polls(tmp_path):
         writer.flush()
         assert read_captures(records, frames, clock) == 67
         assert frames["/depth"] == [(45, "abcdef")]
+
+
+def test_report_separates_launch_identifiers_from_workstation_measurements():
+    from exp_d455_camera_cost import combine_results
+
+    def sweep(host, domain):
+        return {"environment": {"host": host}, "runs": [
+            {"ros_domain_id": domain, "gz_partition": host, "image_digest": host,
+             "host_load_average": {}, "rtf": 0.5}], "cases": [], "warmup_steps": 120,
+            "measurement_steps": 600, "renderer": "ogre2 EGL"}
+
+    archive = sweep("archive", 191)
+    archive["preview"] = {"ros_domain_id": 190, "gz_partition": "preview"}
+    report = combine_results(archive, sweep("local", 146), "GPU")
+    assert report["run_env"]["workstation_replay"]["host_gpu"] == "GPU"
+    assert report["run_env"]["workstation_replay"]["launches"][0]["ros_domain_id"] == 146
+    assert report["run_env"]["nuc_archive"]["launches"][0]["ros_domain_id"] == 191
+    assert report["workstation_replay"]["runs"] == report["runs"] == [{"rtf": 0.5}]
+
+
+def test_server_preloads_d3d12_only_for_wsl_driver(monkeypatch):
+    from exp_d455_camera_cost import server_environment
+
+    monkeypatch.setenv("LD_PRELOAD", "existing.so")
+    monkeypatch.setenv("GALLIUM_DRIVER", "radeonsi")
+    assert server_environment(".")["LD_PRELOAD"] == "existing.so"
+    monkeypatch.setenv("GALLIUM_DRIVER", "d3d12")
+    assert server_environment(".")["LD_PRELOAD"] == "/usr/lib/wsl/lib/libd3d12core.so existing.so"

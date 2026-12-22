@@ -491,7 +491,7 @@ unchanged.
 [Depth camera implementation](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/DepthCameraSensor.cc#L310)
 [Sensor scheduler](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/Sensor.cc#L485)
 
-### Preview and recording proof
+### Archived NUC preview and recording proof
 
 Run the preview in an environment with Tk, Pillow, NumPy, and a 1280×720 X11
 display, such as Xvfb. If using Docker, pass the display socket and `DISPLAY`
@@ -507,7 +507,7 @@ python3 src/script/exp_d455_camera_cost.py --collector build/d455/d455_capture \
 While the two panels and their live clock are visible, capture the display
 with FFmpeg. Take a contiguous segment after the clock starts updating, and
 encode the exact same segment used to hash the lossless desktop frames.
-These commands show the 168-frame proof window used in the PR. Wait for the
+These commands show the 168-frame proof window from the NUC. Wait for the
 preview launch to finish before copying the complete sensor trace.
 
 ```bash
@@ -545,10 +545,10 @@ Run the benchmark and render its chart with Matplotlib available.
 in_gazebo python3 src/script/exp_d455_camera_cost.py \
   --collector build/d455/d455_capture --domain-start 191 --repeats 3 \
   --image-digest "$D455_IMAGE_DIGEST" --measurement-host "$D455_HOST" \
-  --preview-proof build/d455-preview-proof.json --out test/results/d455-camera-cost.json
+  --preview-proof build/d455-preview-proof.json --out build/d455-nuc.json
 in_gazebo python3 tools/plot_results.py test/results/artifacts/d455-camera-cost.png \
   --title 'D455 camera cost on the NUC | Ogre2 EGL
-Unarchived comparisons — Isaac data pending (paused)' d455 test/results/d455-camera-cost.json
+Unarchived comparisons — Isaac data pending (paused)' d455 build/d455-nuc.json
 ```
 
 The chart uses the original three-launch NUC summaries in `cases`. The
@@ -562,10 +562,29 @@ For the workstation replay, replace the DRM device and group options with
 and prepend `/usr/lib/wsl/lib` to `LD_LIBRARY_PATH` after sourcing Jazzy
 inside the container. Use a writable build directory, set `D455_HOST` to
 `Local workstation (WSL2)` and pass `--repeats 1` with eight unused domains.
-Write the replay to a separate output file and retain its `environment`,
-`warmup_steps`, `measurement_steps`, `runs` and `cases` together with the
-host GPU string. Check `environment.gl_renderer` against the Ogre2 logs.
-WSL2 exposed no per-client DRM VRAM counter on this run.
+Write the replay to `build/d455-local.json` and check `environment.gl_renderer`
+against the Ogre2 logs. WSL2 exposed no per-client DRM VRAM counter.
+The harness temporarily preloads libd3d12core for the D3D12 server until
+#137 resolves the shutdown crash tracked in gazebo #82.
+
+Set `D455_GPU` to the host GPU, driver and memory string. Combine the two
+raw sweeps before adding the separate workstation video evidence.
+
+```bash
+PYTHONPATH=src/script python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+from exp_d455_camera_cost import combine_results
+
+archive = json.loads(Path("build/d455-nuc.json").read_text())
+replay = json.loads(Path("build/d455-local.json").read_text())
+report = combine_results(archive, replay, os.environ["D455_GPU"])
+Path("build/d455-report.json").write_text(json.dumps(report, indent=2) + "\n")
+PY
+```
+
+Each `run_env` sweep lists launches in the same order as its `runs`.
 
 ## Cartpole engine pair
 
