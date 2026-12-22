@@ -1,0 +1,63 @@
+{
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_read_frames": "600"
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "frames_retained": 600,
+  "source_composite_unique_sha256": 600,
+  "unique_raw_camera_sha256": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+  ],
+  "panels": [
+    {
+      "engine": "dart",
+      "variant": "cylinder",
+      "ros_domain_id": 188,
+      "gz_partition": "tb3-camera-a84341e89bc247fbaed87f168f5bb1c1",
+      "travel_m": 1.6364983568305342
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "cylinder",
+      "ros_domain_id": 162,
+      "gz_partition": "tb3-camera-69acb4251d4d41099d146f6f3f333d32",
+      "travel_m": 1.632991146952821
+    },
+    {
+      "engine": "dart",
+      "variant": "hull",
+      "ros_domain_id": 212,
+      "gz_partition": "tb3-camera-fe0be684ff4c4646ba27468d8c6c7d64",
+      "travel_m": 1.5226663897678523
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "hull",
+      "ros_domain_id": 207,
+      "gz_partition": "tb3-camera-88777e83845f44b3900ab30a2d7230a8",
+      "travel_m": 1.6535522000994236
+    },
+    {
+      "engine": "dart",
+      "variant": "sphere",
+      "ros_domain_id": 190,
+      "gz_partition": "tb3-camera-3170a7ef3824498c8b40b11edae59cd1",
+      "travel_m": 1.636720637859328
+    },
+    {
+      "engine": "bullet-featherstone",
+      "variant": "sphere",
+      "ros_domain_id": 216,
+      "gz_partition": "tb3-camera-d2c88a88d33a41948e4c1ec82ab6203b",
+      "travel_m": 1.6330975193115738
+    }
+  ]
+}
