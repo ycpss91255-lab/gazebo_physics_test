@@ -476,3 +476,4 @@ cart–pole velocity cross term, plus the pole gravitational potential
 relative to the downward position. The initial posture perturbs the unstable
 upright equilibrium. See the [result and traces](../../test/results/cartpole-engine-pair.json)
 and [charts](../../test/results/artifacts/cartpole-engine-pair.png).
+The charts show Gazebo traces only. For Isaac per-step traces, cart travel and energy, the status is **Isaac data pending (paused)**.
