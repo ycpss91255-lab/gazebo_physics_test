@@ -21,7 +21,7 @@ SPAWN_HEIGHT = .1
 HALF_HEIGHT = .075
 HEIGHT_TOLERANCE = .002
 REST_SPEED = .01
-FRICTION = .5
+FRICTION = 0.0
 CASES = (("straight", (.5, 0, 0)), ("arc", (.5, 0, .5)))
 
 
@@ -158,7 +158,7 @@ def main():
              publish_hz=PUBLISH_HZ, spawn_height_m=SPAWN_HEIGHT, half_height_m=HALF_HEIGHT,
              height_tolerance_m=HEIGHT_TOLERANCE, ground_mu=FRICTION, chassis_mu=FRICTION,
              ros_automatic_discovery_range="LOCALHOST"),
-        dict(cases=measurements), tracking_laws, checks=checks,
+        dict(cases=measurements, isaac="Isaac data pending (paused)"), tracking_laws, checks=checks,
     )
     schema.write(args.out, result)
     return 0 if result["pass"] else 1

@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import math
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,18 +9,32 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
 
+from common.laws import integrate_twist
 from exp_planar_cmd_vel import DURATION, DT, PUBLISH_HZ, build_world, main, measure
 
 
 class PlanarCmdVelTest(unittest.TestCase):
-    def test_main_fails_when_grounded_chassis_misses_integrated_twist(self):
-        stationary = [0, 0, .075, 1, 0, 0, 0, 0, True]
-        moving = [.005, 0, .075, 1, 0, 0, 0, .3, True]
-        rows = [(0, [], [stationary])] + [
-            (step, [], [moving]) for step in range(1, round(DURATION / DT) + 1)
-        ]
+    def test_chassis_and_floor_have_no_sliding_drag(self):
+        chassis, floor = build_world().models
+        for surface in (chassis, floor):
+            ode = ElementTree.fromstring(surface).find(".//friction/ode")
+            for coefficient in ("mu", "mu2"):
+                self.assertEqual(float(ode.findtext(coefficient)), 0)
 
+    def test_main_accepts_one_step_latency(self):
+        self.check_tracking(1, True)
+
+    def test_main_rejects_excessive_latency(self):
+        self.check_tracking(6, False)
+
+    def check_tracking(self, delay, passes):
         def run_case(command, domain):
+            rows = []
+            for step in range(round(DURATION / DT) + 1):
+                t = max(0, step - delay) * DT
+                x, y, yaw = integrate_twist((0, 0, 0), command, t, True)
+                body = [x, y, .075, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2), .5 if t else 0, True]
+                rows.append((step, [], [body]))
             return dict(measure(rows, command, start=1), ros_domain_id=domain,
                         publish_sim_time_ns=[round(index * 1e9 / PUBLISH_HZ)
                                              for index in range(DURATION * PUBLISH_HZ)])
@@ -32,12 +47,13 @@ class PlanarCmdVelTest(unittest.TestCase):
                 exit_code = main()
             result = json.loads(out.read_text())
 
-        self.assertEqual(exit_code, 1)
-        self.assertFalse(result["pass"])
+        self.assertEqual(exit_code, 0 if passes else 1)
+        self.assertEqual(result["pass"], passes)
+        self.assertEqual(result["measurements"]["isaac"], "Isaac data pending (paused)")
         self.assertTrue(all(check["pass"] for check in result["checks"]))
         self.assertEqual({law["id"]: law["pass"] for law in result["laws"]}, {
-            "straight position": False, "straight heading": True,
-            "arc position": False, "arc heading": False,
+            "straight position": passes, "straight heading": True,
+            "arc position": passes, "arc heading": passes,
         })
 
     def test_velocity_control_uses_a_free_chassis(self):
