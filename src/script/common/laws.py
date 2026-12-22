@@ -701,7 +701,7 @@ def _coverage(item, data, engine):
         _one_key(data["hierarchy"]["lanes"], "base_driver",
                  ("physics", "teleport") if engine == "gazebo" else ("physics",))
     elif item in ("D1", "D2"):
-        lanes = ("noFF",) if isaac else ("noFF", "FF")
+        lanes = ("FF",) if isaac else ("noFF", "FF")
         require_cases(data["points"], ("drive_lane", "stiffness"), product(lanes, (1e4, 1e5, 1e6, 1e7)))
         if item == "D1" and not isaac and set(data["backoff_loglog_slope"]) != set(lanes):
             raise ValueError("both back-off slopes required")

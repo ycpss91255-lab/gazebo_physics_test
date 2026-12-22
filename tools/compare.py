@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -28,7 +30,7 @@ ITEMS = {
     "B-220": ("L2 push", "Geometric push 1.2 ±0.02 m, peak speed 0.36–0.48 m/s, final height 0.15 ±0.005 m."),
     "C-221": ("L2 weld", "Rigid tree and loop attachment, with spring give mg/k as a control."),
     "C-229": ("L2 base and arm", "Jointed arm follows and matches the driven-pendulum ODE. The unjointed arm stays."),
-    "D1": ("L2.5 push", "Following lag 2v√(m/k), contact back-off F/k, cube travel 1.2 m."),
+    "D1": ("L2.5 push", "Following lag 2v√(m/k) without feed-forward and zero ideally with feed-forward, contact back-off F/k, cube travel 1.2 m."),
     "D2": ("L2.5 delivery", "Payload lag <1 mm. Carrier follows the loaded ODE."),
     "D1-viz": ("D1 visualization", "Frame statistics, steady following lag and visible reference gap."),
     "#209": ("Visual and metric acceptance", "Scene inventory, pose, dimensions, projection and frame statistics."),
@@ -44,9 +46,9 @@ NOTES = {
     "B-218": "At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.",
     "C-221": "Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.",
     "C-229": "Isaac's absolute joint-angle peaks are unexplained. The [6.0.1 unjointed trace](../test/isaac_ref/C-229-hierarchy-6.0.1.json) provides the hierarchy reference.",
-    "D1": "Isaac’s low-gain lag differs and its maxima cannot establish the steady contact increment.",
-    "D2": "Isaac’s fine-step control reduces payload lag at 1e5 and 1e6 N/m, while lag grows at 1e7 N/m. [Fine-step evidence](../test/isaac_ref/D2-fine-dt-6.0.1.json).",
-    "D1-viz": "The Isaac source is a 6.0.1 render trace. Compare command, plate, cube and image luminance at the recorded ticks.",
+    "D1": "Isaac 6.2.0 reports maximum following lag with feed-forward (FF). Gazebo and MuJoCo report steady lag with and without FF. Isaac’s maxima cannot establish the steady contact increment.",
+    "D2": "The Isaac 6.2.0 sweep uses feed-forward. Isaac’s fine-step control reduces payload lag at 1e5 and 1e6 N/m, while lag grows at 1e7 N/m. [Fine-step evidence](../test/isaac_ref/D2-fine-dt-6.0.1.json).",
+    "D1-viz": "The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded plate position x within 4 mm (10 ms at 0.4 m/s). Ranges show the matched commands. Repeated hold samples retain their timestamps. Sample times use each engine’s clock, including a 1 s Isaac warm-up, so time spreads are omitted.",
     "#209": "Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend on the renderer.",
     "#94": "The primitive fixed-link assembly models the unavailable Isaac USD. The pallet mass is assumed to be 15 kg.",
 
@@ -135,21 +137,104 @@ def status(result):
     return "N/A" if result is None else "PASS" if result["pass"] else "FAIL"
 
 
+def case_parameters(result, metric, index):
+    item, data = result["item"], result["measurements"]
+    if item in ("D1", "D2") and metric in {
+        "stable", "control_lag", "cube_travel", "cube_height", "backoff",
+        "payload_lag", "riding", "settle", "carrier",
+    }:
+        p = data["points"][index]
+        return f"{p['drive_lane']}, K={p['stiffness']:g}, D={p['damping']:.9g}"
+    if item == "A-189":
+        if metric in ("stored_K", "stored_D", "bias_K", "effective_gain"):
+            p = data["dynamic" if metric == "effective_gain" else "cases"][index]
+            kind = {"hinge": "revolute", "slide": "prismatic"}.get(p["joint_kind"], p["joint_kind"])
+            path = " · import" if p.get("path") == "import_path" else ""
+            return f"{kind}, K={p['config_K']:g}{path}"
+        if metric == "range":
+            return ("lower bound", "upper bound")[index]
+    if item == "A-216" and metric == "slope":
+        a, b = data["stiffness_sweep"][index:index + 2]
+        return f"K={a['K_Nm_per_rad']:g} to {b['K_Nm_per_rad']:g}"
+    if item == "A-219" and metric in ("held", "hold_droop", "drive_force", "effort_source"):
+        return f"cap={data['effort_clamp']['points'][index]['max_force_N']:g} N"
+    if item == "C-221" and metric in {
+        "stable", "tree_static", "tree_motion", "tree_follow", "loop_static", "loop_follow", "spring",
+    }:
+        p = data["lanes"][index]
+        lane = p.get("lane", "default")
+        if result["engine"] == "mujoco":
+            lane = {"default": "impulse", "default_ramp": "ramp"}.get(lane, lane)
+        if result["engine"] == "isaac":
+            lane = "impulse"
+        return f"{p['mechanism']}, {lane}, {p['mass_kg']:g} kg"
+    if item == "C-229":
+        if metric in ("follow", "ride", "residual", "stable", "peak"):
+            p = data["revolute"][index]
+            return f"K={p.get('config_K', p['K']):g}, acceleration={p['accel']:g} m/s²"
+        if metric == "acceleration_ratio":
+            p = data["accel_monotonic"][index]
+            gain = p.get("config_K", p.get("K"))
+            if gain is None:
+                gain = data["revolute"][2 * index]["K"]
+            return f"K={gain:g}"
+    if item == "D1-viz" and metric in {
+        "mean_lum", "nonblack_frac", "channel_std", "lum_span", "sample_time", "lag", "contact", "gap",
+    }:
+        p = data["frames"][index]
+        return p.get("command_label", f"K={p['k']:g}, x={p['cmd_x_m']:.9g} m, t={p['t_s']:.9g} s")
+    return None
+
+
+def align_viz_frames(results):
+    aligned = []
+    samples = []
+    for engine, result in enumerate(results):
+        if not result or result.get("item") != "D1-viz":
+            aligned.append(result)
+            continue
+        data = result["measurements"]
+        frames = [frame.copy() for frame in data["frames"]]
+        aligned.append(dict(result, measurements=dict(data, frames=frames)))
+        for frame in frames:
+            samples.append((frame["k"], frame["cmd_x_m"], frame["t_s"], engine, frame))
+
+    groups = []
+    for gain, x, _, engine, frame in sorted(samples, key=lambda sample: sample[:4]):
+        if (not groups or gain != groups[-1][0] or x - groups[-1][1] > 0.004
+                or engine in groups[-1][2]):
+            groups.append((gain, x, {}))
+        groups[-1][2][engine] = frame
+
+    counts = Counter((gain, low) for gain, low, _ in groups)
+    for gain, low, frames in groups:
+        high = max(frame["cmd_x_m"] for frame in frames.values())
+        position = f"{low:.9g}" if low == high else f"{low:.9g}–{high:.9g}"
+        label = f"K={gain:g}, x={position} m"
+        if counts[gain, low] > 1:
+            label += f", t={next(iter(frames.values()))['t_s']:.9g} s"
+        for frame in frames.values():
+            frame["command_label"] = label
+    return aligned
+
+
 def items_by_id(result):
     if result is None:
         return {}
     rows = {}
     for row in result["laws"] + result["checks"]:
         label = row["id"]
-        if result["item"] == "A-189" and label.startswith("stored_"):
-            _, quantity, index = label.split("_")
-            point = result["measurements"]["cases"][int(index)]
-            kind = "revolute" if point["joint_kind"] == "hinge" else point["joint_kind"]
-            lane = " · import" if point.get("path") == "import_path" else ""
-            label = f"{kind} {point['config_K']:g} · gain {quantity}{lane}"
+        match = re.fullmatch(r"(.+)_(\d+)", label)
+        if match:
+            metric, index = match.groups()
+            parameters = case_parameters(result, metric, int(index))
+            if parameters is not None:
+                label = f"{metric} · {parameters}"
         if (result["engine"] == "gazebo" and result["item"] == "C-221" and
-                label.startswith(("loop_static_", "tree_static_", "tree_motion_")) and row["observed"] < 1e-6):
+                label.startswith(("loop_static ·", "tree_static ·", "tree_motion ·")) and row["observed"] < 1e-6):
             row = {**row, "observed": "< 1e-6 m (readback floor)"}
+        if label in rows:
+            raise ValueError(f"Duplicate {result['item']} measurement for {result['engine']}: {label}")
         rows[label] = row
     return rows
 
@@ -157,18 +242,25 @@ def items_by_id(result):
 def carry_rows(gazebo, isaac):
     content = ["| μ | Predicted critical speed (m/s) | Isaac bracket (m/s) | Gazebo bracket (m/s) |",
                "|---|---|---|---|"]
-    for gz, ix in zip(gazebo["measurements"]["thresholds"], isaac["measurements"]["thresholds"]):
-        prediction = gz["predicted_v_crit_mps"]
+    gz_points, ix_points = ({p["mu"]: p for p in result["measurements"]["thresholds"]}
+                            for result in (gazebo, isaac))
+    for mu in sorted(gz_points.keys() | ix_points.keys()):
+        gz, ix = gz_points.get(mu), ix_points.get(mu)
+        if mu >= 1:
+            ix_status = "N/A (orientation unavailable)" if ix else "missing"
+            gz_status = "See pitch cases above" if gz else "missing"
+            content.append(f"| {mu} | N/A (tipping regime) | {ix_status} | {gz_status} |")
+            continue
+        prediction = (gz or ix)["predicted_v_crit_mps"]
 
         def bracket(point):
+            if point is None:
+                return "missing"
             values = [point["carried_max_v"], point["failed_min_v"]]
             delta = [(value / prediction - 1) * 100 for value in values]
             return f"{format_value(values)} ({delta[0]:+.1f}%, {delta[1]:+.1f}%)"
 
-        if gz["mu"] >= 1:
-            content.append(f"| {gz['mu']} | N/A (tipping regime) | N/A (orientation unavailable) | See pitch cases above |")
-        else:
-            content.append(f"| {gz['mu']} | {prediction:.5f} | {bracket(ix)} | {bracket(gz)} |")
+        content.append(f"| {mu} | {prediction:.5f} | {bracket(ix)} | {bracket(gz)} |")
     return [*content, ""]
 
 
@@ -288,7 +380,7 @@ def render(peer=None, peer_sha=None):
         isaac = adapt(item) if item in FILES else None
         mujoco = recording(peer, item) if peer else None
         recordings = [isaac, gazebo, mujoco]
-        rows = [items_by_id(result) for result in recordings]
+        rows = [items_by_id(result) for result in align_viz_frames(recordings)]
         lines.extend([f"## {item} · {name}", "", law, ""])
         for engine, result in zip(engines, recordings):
             if result:
@@ -325,7 +417,7 @@ def render(peer=None, peer_sha=None):
             entries = [group.get(key) for group in rows]
             reference = entries[1] or entries[2] or entries[0]
             prediction = f"{format_value(reference['predicted'])} · {reference['tolerance']}"
-            cells = [observed(row) if row else "—" for row in entries]
+            cells = [observed(row) if row else "missing" for row in entries]
             lines.append("| " + " | ".join([key, prediction, *cells]) + " |")
         statuses = [status(result) for result in recordings]
         lines.extend(["| **Law pass** | | " + " | ".join(f"**{value}**" for value in statuses) + " |", ""])
