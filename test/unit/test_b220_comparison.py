@@ -70,7 +70,7 @@ def test_run_all_writes_b220_teleport_evidence(tmp_path, monkeypatch, options, e
     monkeypatch.setattr(sys, "argv", ["run_all.py", "--out-dir", str(tmp_path), *options])
     monkeypatch.setattr(run_all, "execute", lambda *args, **kwargs: True)
     monkeypatch.setattr(TeleportWorld, "run", lambda world: [])
-    monkeypatch.setattr("common.b220_teleport.gazebo_version", lambda: {"physics_plugin": "dartsim"})
+    monkeypatch.setattr("common.b220_teleport.gazebo_version", lambda: {"gz_sim": "8.11.0", "gz_physics": "7.6.0", "physics_plugin": "dartsim"})
     monkeypatch.setattr("common.b220_teleport.summarize", lambda *args, **kwargs: [])
     assert run_all.main() == 0
     artifact = tmp_path / "B-220-teleport.json"

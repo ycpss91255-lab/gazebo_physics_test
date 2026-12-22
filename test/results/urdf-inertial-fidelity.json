@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_import_fidelity.py",
   "git_sha": "69f345474fc3aec18bc555f3471c6477cffc9dc2",
-  "image": "osrf/ros:jazzy-desktop-full",
   "timestamp_utc": "2026-12-08T16:52:34.977771+00:00",
   "params": {
     "gravity": 9.81,
@@ -63,5 +62,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "osrf/ros:jazzy-desktop-full",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

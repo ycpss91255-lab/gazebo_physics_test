@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_modela_stability.py",
   "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
-  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:12:34.513370+00:00",
   "params": {
     "gravity": 9.81,
@@ -234,5 +233,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "local/gazebo:941f33fc7cb2",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

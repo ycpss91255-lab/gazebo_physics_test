@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 from pathlib import Path
 from statistics import mean, pstdev
 
@@ -91,7 +90,7 @@ def main():
     result = schema.gazebo_result(
         "A-212-load", "exp_drive_precision_load",
         dict(dt_s=DT, target_m=TARGET_M, mass_kg=PLATFORM_MASS, payload_mass_kg=PAYLOAD_MASS,
-             steady_window_s=STEADY_WINDOW_S, ros_domain_id=os.environ.get("ROS_DOMAIN_ID")),
+             steady_window_s=STEADY_WINDOW_S),
         dict(points=rows), laws.load_precision(rows) + gap_checks,
     )
     schema.write(args.out, result)

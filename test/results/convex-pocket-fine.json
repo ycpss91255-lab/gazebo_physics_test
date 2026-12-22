@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_convex_pocket.py",
   "git_sha": "49d85fcfa590136f69cd7e53e183814ae5107cc2",
-  "image": "gazebo:issue-41-r2-headless",
   "timestamp_utc": "2026-12-08T17:36:07.392431+00:00",
   "params": {
     "gravity": 9.81,
@@ -10591,5 +10590,10 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "gazebo:issue-41-r2-headless",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

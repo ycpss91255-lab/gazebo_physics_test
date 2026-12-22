@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_traj_tracking.py",
   "git_sha": "94d24f2eccb94910377f3d2f3f6450442275cd68",
-  "image": "local/gazebo:941f33fc7cb2",
   "timestamp_utc": "2026-12-08T02:06:12.968946+00:00",
   "params": {
     "gravity": 9.81,
@@ -151,5 +150,10 @@
     "trace": null
   },
   "error": null,
-  "pass": false
+  "pass": false,
+  "run_env": {
+    "image": "local/gazebo:941f33fc7cb2",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

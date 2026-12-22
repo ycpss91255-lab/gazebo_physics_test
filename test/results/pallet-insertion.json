@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_pallet_insertion.py",
   "git_sha": "30949d3a043c4a4ac90104f3c02886666389adb8",
-  "image": "sha256:708a9ddf1cb71ede65086b1c95cde508a1e3a5343b92b3e4ac27b6073b5b93fe",
   "timestamp_utc": "2026-12-22T06:11:25.713639+00:00",
   "params": {
     "gravity": 9.81,
@@ -54,11 +53,7 @@
       "pallet_friction_mu": 0.5,
       "pallet_friction_mu2": 0.5,
       "pallet_restitution": 0
-    },
-    "ros_domain_id": 192,
-    "host": "local workstation (WSL2)",
-    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
-    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)"
+    }
   },
   "measurements": {
     "lanes": [
@@ -5123,5 +5118,14 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "sha256:708a9ddf1cb71ede65086b1c95cde508a1e3a5343b92b3e4ac27b6073b5b93fe",
+    "ros_domain_id": 192,
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

@@ -3,7 +3,6 @@
     "gz_sim": "8.11.0",
     "gz_physics": "7.6.0"
   },
-  "image": "local/gazebo:941f33fc7cb2",
   "isaac_displacement_m": 1.193331241607666,
   "trials": [
     {
@@ -398,5 +397,10 @@
         }
       ]
     }
-  ]
+  ],
+  "run_env": {
+    "image": "local/gazebo:941f33fc7cb2",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  }
 }

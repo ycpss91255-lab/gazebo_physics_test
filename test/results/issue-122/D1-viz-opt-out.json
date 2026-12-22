@@ -9,7 +9,6 @@
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
   "git_sha": "2029af60a2b2b98cab58aaad0691ca4537439660",
-  "image": "gazebo-issue-115:ci",
   "timestamp_utc": "2026-12-08T17:47:01.728267+00:00",
   "params": {
     "gravity": 9.81,
@@ -1817,8 +1816,6 @@
     ],
     "gif": "test/results/artifacts/D1-side-by-side.gif",
     "mp4": null,
-    "video_requested": false,
-    "ros_domain_id": "71",
     "artifacts": {
       "png": [
         "test/results/artifacts/D1-10000-08.png",
@@ -5696,5 +5693,12 @@
     "trace": null
   },
   "error": null,
-  "pass": true
+  "pass": true,
+  "run_env": {
+    "image": "gazebo-issue-115:ci",
+    "ros_domain_id": "71",
+    "video_requested": false,
+    "gz_sim": "8.15.0",
+    "gz_physics": "7.6.0"
+  }
 }

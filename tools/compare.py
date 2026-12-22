@@ -294,7 +294,10 @@ def recording(directory, item):
     result = json.loads(path.read_text())
     validate(result)
     if "isaac-matched" not in directory.parts:
-        result["laws"] = laws.grade(item, result["params"], result["measurements"], result["engine"])
+        data = result["measurements"]
+        if "video_requested" in result.get("run_env", {}):
+            data = dict(data, video_requested=result["run_env"]["video_requested"])
+        result["laws"] = laws.grade(item, result["params"], data, result["engine"])
         result["pass"] = passes(result)
     return result
 
@@ -386,8 +389,9 @@ def render(peer=None, peer_sha=None):
             if result:
                 version = ", ".join(f"{key} {value}" for key, value in result["engine_version"].items())
                 provenance = [f"revision `{result['git_sha']}`"]
-                if result["image"]:
-                    provenance.append(f"image `{result['image']}`")
+                image = result.get("run_env", {}).get("image", result.get("image"))
+                if image:
+                    provenance.append(f"image `{image}`")
                 if result["timestamp_utc"]:
                     provenance.append(result["timestamp_utc"])
                 lines.append(f"{engine} {version}, {', '.join(provenance)}.")

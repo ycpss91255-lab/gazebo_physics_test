@@ -132,8 +132,8 @@ def run_case(command, domain=None):
     if not stamps:
         raise RuntimeError("No /cmd_vel publications recorded")
     start = round(stamps[0] / (1e9 * DT))
-    return dict(**measure(rows, command, start=start), ros_domain_id=domain,
-                gz_partition=world.partition, publish_sim_time_ns=stamps)
+    return dict(**measure(rows, command, start=start), publish_sim_time_ns=stamps,
+                run_env=dict(ros_domain_id=domain, gz_partition=world.partition))
 
 
 def main():
@@ -144,6 +144,7 @@ def main():
     domains = SystemRandom().sample(available, len(CASES))
     measurements = [dict(case=name, **run_case(command, domain))
                     for (name, command), domain in zip(CASES, domains)]
+    environments = {row["case"]: row.pop("run_env") for row in measurements}
     checks = []
     tracking_laws = []
     for row in measurements:
@@ -164,10 +165,10 @@ def main():
         "planar-cmd-vel", "exp_planar_cmd_vel",
         dict(dt_s=DT, duration_s=DURATION, settle_s=SETTLE, settle_check_s=SETTLE_CHECK,
              publish_hz=PUBLISH_HZ, spawn_height_m=SPAWN_HEIGHT, half_height_m=HALF_HEIGHT,
-             height_tolerance_m=HEIGHT_TOLERANCE, ground_mu=FRICTION, chassis_mu=FRICTION,
-             ros_automatic_discovery_range="LOCALHOST"),
+             height_tolerance_m=HEIGHT_TOLERANCE, ground_mu=FRICTION, chassis_mu=FRICTION),
         dict(cases=measurements, isaac="Isaac data pending (paused)"), tracking_laws, checks=checks,
     )
+    result["run_env"].update(cases=environments, ros_automatic_discovery_range="LOCALHOST")
     schema.write(args.out, result)
     return 0 if result["pass"] else 1
 

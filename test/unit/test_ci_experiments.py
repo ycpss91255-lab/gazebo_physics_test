@@ -86,23 +86,21 @@ def test_ci_replays_known_coarse_pocket_failure(monkeypatch, tmp_path):
         run_experiments.run("convex-pocket", "exp_convex_pocket", tmp_path)
 
 
-@pytest.mark.parametrize("item, section", [
-    ("A-212-load", "params"),
-    ("isaac-matched/D1-viz", "measurements"),
-])
-def test_ci_checks_current_run_metadata(item, section, monkeypatch, tmp_path):
-    result = json.loads(Path(f"test/results/{item}.json").read_text())
-    result[section]["ros_domain_id"] = "17"
-    if section == "measurements":
-        result[section]["video_requested"] = True
-
-    def replay(command):
-        (tmp_path / f"{item}.json").write_text(json.dumps(result))
-        return run_experiments.subprocess.CompletedProcess(command, 0)
-
-    monkeypatch.setenv("ROS_DOMAIN_ID", "17")
-    monkeypatch.setattr(run_experiments.subprocess, "run", replay)
-    run_experiments.run(item, "run_all", tmp_path)
-    result[section]["ros_domain_id"] = "0"
-    with pytest.raises(ValueError, match="parameters|ros_domain_id"):
-        run_experiments.run(item, "run_all", tmp_path)
+@pytest.mark.parametrize("item", ["A-212-load", "isaac-matched/D1-viz", "planar-cmd-vel"])
+def test_ci_ignores_only_run_environment(item, tmp_path):
+    reference = json.loads(Path(f"test/results/{item}.json").read_text())
+    fresh = deepcopy(reference)
+    fresh["run_env"] = dict(image="another", ros_domain_id=17, gz_partition="new")
+    path = tmp_path / "fresh.json"
+    path.write_text(json.dumps(fresh))
+    fresh = run_experiments.replay_fields(path)
+    reference = run_experiments.replay_fields(Path(f"test/results/{item}.json"))
+    assert "run_env" not in fresh
+    assert json.loads(path.read_text())["run_env"]["ros_domain_id"] == 17
+    verify_matched(fresh, reference)
+    fresh["measurements"]["unexpected"] = True
+    with pytest.raises(ValueError, match="different fields"):
+        verify_matched(fresh, reference)
+    fresh["params"]["unexpected"] = True
+    with pytest.raises(ValueError, match="parameters"):
+        verify_result(fresh, reference)

@@ -35,7 +35,7 @@ class PlanarCmdVelTest(unittest.TestCase):
                 x, y, yaw = integrate_twist((0, 0, 0), command, t, True)
                 body = [x, y, .075, math.cos(yaw / 2), 0, 0, math.sin(yaw / 2), .5 if t else 0, True]
                 rows.append((step, [], [body]))
-            return dict(measure(rows, command, start=1), ros_domain_id=domain,
+            return dict(measure(rows, command, start=1), run_env=dict(ros_domain_id=domain, gz_partition=str(domain)),
                         publish_sim_time_ns=[round(index * 1e9 / PUBLISH_HZ)
                                              for index in range(DURATION * PUBLISH_HZ)])
 
@@ -43,10 +43,15 @@ class PlanarCmdVelTest(unittest.TestCase):
             out = Path(directory) / "result.json"
             with patch("sys.argv", ["exp_planar_cmd_vel.py", "--out", str(out)]), \
                  patch("exp_planar_cmd_vel.run_case", side_effect=run_case), \
-                 patch("exp_planar_cmd_vel.schema.gazebo_version", return_value="8.11.0"):
+                 patch("exp_planar_cmd_vel.schema.gazebo_version", return_value=dict(gz_sim="8.11.0", gz_physics="7.6.0")):
                 exit_code = main()
             result = json.loads(out.read_text())
 
+        self.assertEqual(set(result["run_env"]["cases"]), {"straight", "arc"})
+        for row in result["measurements"]["cases"]:
+            self.assertIn("publish_sim_time_ns", row)
+            self.assertFalse({"ros_domain_id", "gz_partition", "run_env"}.intersection(row))
+            self.assertGreater(result["run_env"]["cases"][row["case"]]["ros_domain_id"], 0)
         self.assertEqual(exit_code, 0 if passes else 1)
         self.assertEqual(result["pass"], passes)
         self.assertEqual(result["measurements"]["isaac"], "Isaac data pending (paused)")
