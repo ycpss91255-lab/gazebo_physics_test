@@ -1,9 +1,13 @@
+#include <gz/msgs/pose.pb.h>
+#include <gz/msgs/boolean.pb.h>
 #include <gz/msgs/clock.pb.h>
 #include <gz/msgs/image.pb.h>
 #include <gz/transport/Node.hh>
 #include <openssl/sha.h>
 
+#include <cmath>
 #include <filesystem>
+#include <functional>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -18,10 +22,22 @@ int main(int argc, char **argv)
 
   gz::transport::Node node;
   std::mutex output;
-  const bool preview = std::string(argv[1]) == "preview";
+  const bool moving = std::string(argv[1]) == "record";
+  const bool preview = moving || std::string(argv[1]) == "preview";
   if (!node.Subscribe<gz::msgs::Clock>("/world/d455/clock", [&](const auto &message)
       {
         const auto &stamp = message.sim();
+        if (moving)
+        {
+          gz::msgs::Pose pose;
+          pose.set_name("red");
+          pose.mutable_position()->set_x(1.1 * std::sin(1.8 * (stamp.sec() + stamp.nsec() * 1e-9)));
+          pose.mutable_position()->set_y(-2);
+          pose.mutable_position()->set_z(0.5);
+          pose.mutable_orientation()->set_w(1);
+          std::function<void(const gz::msgs::Boolean &, const bool)> done = [](const auto &, bool) {};
+          node.Request("/world/d455/set_pose", pose, done);
+        }
         std::lock_guard lock(output);
         std::cout << "clock " << stamp.sec() * 1000000000LL + stamp.nsec() << std::endl;
       }))
@@ -57,7 +73,7 @@ int main(int argc, char **argv)
           {
             const std::string filename = topic.substr(topic.rfind('/') + 1) + ".frame";
             std::ofstream file(filename + ".tmp", std::ios::binary);
-            file << hash.str() << "\n" << pixels;
+            file << stamp.sec() * 1000000000LL + stamp.nsec() << " " << hash.str() << "\n" << pixels;
             file.close();
             std::filesystem::rename(filename + ".tmp", filename);
           }

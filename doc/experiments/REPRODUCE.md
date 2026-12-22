@@ -588,21 +588,75 @@ Each `run_env` sweep lists launches in the same order as its `runs`.
 
 ### Local WSL2 video evidence
 
-The separate one-pair recording used a temporary variant of the preview
-collector. On each simulation clock message it requested a pose for the
-red box through `/world/d455/set_pose`, with x = 1.1 sin(1.8 t) m, y = −2 m
-and z = 0.5 m. Each atomic frame file carried the simulation timestamp and
-SHA-256 of the raw topic payload. The preview updated each panel from the
-latest such file and grabbed the X11 desktop after the window refreshed.
-The heading stayed fixed.
+Run this separate one-pair launch from the repository root with the Jazzy
+stream image built from Gazebo `182dadc6d` in `PHYSICS_IMAGE`. Set
+`PERF_LOCK` to the workspace’s shared `locks/perf-measure.lock`. Choose an unused nonzero domain for each
+run. The container needs about 1 GiB of temporary storage
+for the raw desktop. The stream image needs Xvfb, Tk, Pillow with ImageTk
+and XCB, NumPy, FFmpeg and FFprobe. The example installs the extra packages
+in the disposable container.
 
-For zero-based frame i, select the last desktop capture at or before
-i / 60 seconds from the start of the clip. The [manifest](../../test/results/artifacts/d455-proof/workstation-frames.jsonl)
-stores that desktop's relative wall time in `display_ns`, the SHA-256 of
-its 1280×720 RGB24 pixels before encoding, and the timestamp and payload
-hash of each displayed topic. Repeated hashes are expected. Use the
-FFprobe and mpdecimate commands above for the encoded file. The archived
-NUC proof script requires unique desktop frames and does not apply here.
+```bash
+export D455_IMAGE_DIGEST=$(docker image inspect "$PHYSICS_IMAGE" --format '{{.Id}}')
+out=$(mktemp -d)
+export out PHYSICS_IMAGE
+flock "${PERF_LOCK:?set the shared performance lock path}" bash -e <<'LOCKED'
+cut -d' ' -f1 /proc/loadavg > "$out/before"
+trap 'cut -d" " -f1 /proc/loadavg > "$out/after"' EXIT
+docker run --rm -i --label ws=gazebo_ws --label owner=gazebo_physics_test-125 --device /dev/dxg \
+  -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 -e D455_IMAGE_DIGEST \
+  -e ROS_DOMAIN_ID=177 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+  -e GZ_PARTITION="d455-launch-$(cat /proc/sys/kernel/random/uuid)" -e GZ_IP=127.0.0.1 \
+  -e HOME=/tmp -e LP_NUM_THREADS=8 --user 0:0 -v "$PWD:/work:ro" -w /work \
+  -v "$out:/out" --entrypoint bash "$PHYSICS_IMAGE" -e <<'CAPTURE'
+source /opt/ros/jazzy/setup.bash
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+apt-get update
+apt-get install -y --no-install-recommends xvfb python3-pil.imagetk python3-tk python3-numpy ffmpeg
+cmake -S src/plugin/d455_capture -B /tmp/d455
+cmake --build /tmp/d455 --parallel 1
+export DISPLAY=:85
+Xvfb :85 -screen 0 1280x720x24 -nolisten tcp &
+python3 src/script/exp_d455_camera_cost.py --collector /tmp/d455/d455_capture \
+  --domain-start "$ROS_DOMAIN_ID" --steps 480 --warmup 60 --record \
+  --measurement-host "Local workstation (WSL2)" --image-digest "$D455_IMAGE_DIGEST" \
+  --out /out/video.json --work-dir /tmp/live
+run=/tmp/live/run-01
+grep -F 'GL_RENDERER = D3D12 (NVIDIA GeForce RTX 5070 Ti)' "$run/render-home/.gz/rendering/ogre2.log"
+manifest=/out/artifacts/d455-proof/workstation-frames.jsonl
+mkdir -p "$(dirname "$manifest")"
+cp "$run/workstation-frames.jsonl" "$manifest"
+ffmpeg -v error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 60 \
+  -i "$run/desktop.rgb" -c:v libx264 -threads 3 -crf 14 -pix_fmt yuv420p \
+  -movflags +faststart /out/d455.mp4
+ffprobe -v error -count_frames -select_streams v:0 \
+  -show_entries stream=avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json /out/d455.mp4 >/out/probe.json
+ffmpeg -i /out/d455.mp4 -vf mpdecimate=hi=0:lo=0:frac=0 -fps_mode vfr \
+  -f null - 2>/out/decimate.log
+python3 src/script/d455_preview_proof.py --recording /out/d455.mp4 \
+  --run-json /out/video.json --ffprobe /out/probe.json --mpdecimate /out/decimate.log \
+  --manifest "$manifest" --results-dir /out --out /out/proof.json
+CAPTURE
+LOCKED
+cat "$out/before" "$out/after" "$out/proof.json"
+```
+
+Only `--record` requests pose updates for the red box through
+`/world/d455/set_pose` on each simulation clock message. The position is
+(1.1 sin(1.8 t), −2, 0.5) m at simulation time t in seconds. A background
+worker reads timestamped depth and RGB files from the subscriber. Each
+panel keeps its latest image until a new one is ready. The wall and
+simulation clocks refresh before each timed X11 desktop grab.
+
+The [manifest](../../test/results/artifacts/d455-proof/workstation-frames.jsonl)
+indexes grabs from zero. Each row records elapsed monotonic nanoseconds at
+grab start, the SHA-256 of the unencoded RGB24 screen, and both displayed
+topic timestamps and payload hashes. The runner checks these pairs against
+the subscriber log. The proof requires 360 different screen hashes, each
+grab within half a frame of its scheduled time, 60 fps from FFprobe and
+all 360 frames retained by mpdecimate. The 30 Hz simulation sensors can
+repeat between grabs. Live timing and hashes vary between runs.
 
 ## Cartpole engine pair
 

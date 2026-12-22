@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -10,6 +11,7 @@ from statistics import median
 import tempfile
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 
 
@@ -288,7 +290,8 @@ def run_case(mode, count, args, directory, domain):
     clock = 0
     capture_log = directory / f"{world.stem}-capture.log"
     server_log = directory / f"{world.stem}-server.log"
-    collector = [str(args.collector.resolve()), "preview" if args.preview else "measure", *frames]
+    action = "record" if args.record else "preview" if args.preview else "measure"
+    collector = [str(args.collector.resolve()), action, *frames]
     server = ["gz", "sim", "-s", "-r", "-v", "3", "--headless-rendering", str(world)]
     render_home = directory / "render-home"
     render_home.mkdir()
@@ -317,6 +320,18 @@ def run_case(mode, count, args, directory, domain):
         begin = time.monotonic()
         next_sample = begin
         memory = []
+        if args.record:
+            from PIL import ImageGrab
+
+            def refresh(elapsed):
+                nonlocal clock
+                clock = read_captures(records, frames, clock)
+                return display(elapsed, clock, loader)
+
+            with ThreadPoolExecutor(max_workers=1) as loader:
+                display(0, clock, loader)
+                record_desktop(directory, refresh, lambda: ImageGrab.grab(xdisplay=os.environ["DISPLAY"]))
+            display = None
         while clock < end_target:
             tick()
             now = time.monotonic()
@@ -326,7 +341,7 @@ def run_case(mode, count, args, directory, domain):
                     memory.append(sample)
                 next_sample = now + 0.25
             if display is not None:
-                display(frames, now - begin, clock)
+                display(now - begin, clock)
         wall_seconds = time.monotonic() - begin
         end = clock
         cpu_end, _ = group_telemetry(sim.pid)
@@ -334,6 +349,12 @@ def run_case(mode, count, args, directory, domain):
         drain_until = time.monotonic() + 0.35
         while time.monotonic() < drain_until:
             tick()
+        if args.record:
+            for line in (directory / "workstation-frames.jsonl").read_text().splitlines():
+                row = json.loads(line)
+                for topic, values in frames.items():
+                    if (row[topic]["sim_ns"], row[topic]["sha256"]) not in values:
+                        raise RuntimeError(f"Displayed {topic} frame missing from subscriber log")
         captures = {topic: summarize_stream(values, start, end, wall_seconds)
                     for topic, values in frames.items()}
         if any(not stream["distinct_captures"] for stream in captures.values()):
@@ -353,6 +374,34 @@ def run_case(mode, count, args, directory, domain):
                 "No render client in the simulator" if count == 0 else "No per-client DRM VRAM counter exposed"),
             "streams": captures,
         }
+
+
+def record_desktop(directory, refresh, grab, count=360):
+    with ((directory / "desktop.rgb").open("wb") as video,
+          (directory / "workstation-frames.jsonl").open("w") as manifest,
+          ThreadPoolExecutor(max_workers=1) as writer):
+        def save(index, timestamp, image, sources):
+            pixels = image.tobytes()
+            video.write(pixels)
+            row = {"frame": index, "display_ns": timestamp,
+                   "rgb24_sha256": hashlib.sha256(pixels).hexdigest()}
+            for topic, (stamp, digest) in sources.items():
+                row[topic] = {"sim_ns": stamp, "sha256": digest}
+            manifest.write(json.dumps(row) + "\n")
+
+        pending = []
+        start = time.monotonic_ns()
+        for i in range(count):
+            deadline = start + i * 1_000_000_000 // 60
+            time.sleep(max(0, deadline - time.monotonic_ns() - 8_000_000) / 1e9)
+            sources = refresh((time.monotonic_ns() - start) / 1e9)
+            time.sleep(max(0, deadline - time.monotonic_ns()) / 1e9)
+            timestamp = time.monotonic_ns()
+            if i == 0:
+                start = timestamp
+            pending.append(writer.submit(save, i, timestamp - start, grab(), sources.copy()))
+        for task in pending:
+            task.result()
 
 
 def preview_window(directory):
@@ -378,29 +427,42 @@ def preview_window(directory):
     rendered = {}
     trace = (directory / "preview-sources.jsonl").open("w", buffering=1)
 
-    def update(frames, elapsed, clock):
-        for topic, panel in panels.items():
-            if not frames[topic] or rendered.get(topic) == frames[topic][-1]:
-                continue
-            stamp, digest = frames[topic][-1]
-            if rendered.get(topic, (None, None))[1] != digest:
-                filename = topic.rsplit("/", 1)[-1] + ".frame"
-                source_hash, pixels = (directory / filename).read_bytes().split(b"\n", 1)
-                if source_hash.decode() != digest:
+    def load(previous):
+        images = {}
+        for topic in panels:
+            filename = topic.rsplit("/", 1)[-1] + ".frame"
+            with (directory / filename).open("rb") as source:
+                stamp, digest = source.readline().decode().split()
+                if previous.get(topic) == (int(stamp), digest):
                     continue
-                if topic.endswith("depth_0"):
-                    depth = np.frombuffer(pixels, dtype="<f4").reshape(720, 1280)
-                    mapped = np.where(np.isfinite(depth), np.clip((6 - depth) / 5.4, 0, 1), 0)
-                    image = Image.fromarray((mapped * 255).astype(np.uint8))
-                else:
-                    image = Image.frombytes("RGB", (1280, 800), pixels)
-                image.thumbnail((600, 420))
+                pixels = source.read()
+            if topic.endswith("depth_0"):
+                depth = np.frombuffer(pixels, dtype="<f4").reshape(720, 1280)
+                mapped = np.where(np.isfinite(depth), np.clip((6 - depth) / 5.4, 0, 1), 0)
+                image = Image.fromarray((mapped * 255).astype(np.uint8))
+            else:
+                image = Image.frombytes("RGB", (1280, 800), pixels)
+            image.thumbnail((600, 420), Image.Resampling.BILINEAR)
+            images[topic] = (int(stamp), digest, image)
+        return images
+
+    pending = None
+
+    def update(elapsed, clock, loader=None):
+        nonlocal pending
+        if pending is None or pending.done():
+            images = load(rendered) if pending is None else pending.result()
+            for topic, (stamp, digest, image) in images.items():
+                panel = panels[topic]
                 panel.image = ImageTk.PhotoImage(image)
                 panel.configure(image=panel.image)
-            rendered[topic] = (stamp, digest)
-            trace.write(json.dumps({"topic": topic, "sim_ns": stamp, "sha256": digest}) + "\n")
+                rendered[topic] = (stamp, digest)
+                trace.write(json.dumps({"topic": topic, "sim_ns": stamp, "sha256": digest}) + "\n")
+            if loader:
+                pending = loader.submit(load, rendered.copy())
         heading.configure(text=f"Gazebo D455    Wall {elapsed:06.3f} s    Simulation {clock / 1e9:06.3f} s")
         root.update()
+        return rendered
 
     return update
 
@@ -415,11 +477,13 @@ def main():
     parser.add_argument("--warmup", type=int, default=120)
     parser.add_argument("--timeout", type=float, default=240)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--record", action="store_true", help="Record six seconds of moving X11 preview")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--image-digest", required=True)
     parser.add_argument("--measurement-host", required=True)
     parser.add_argument("--preview-proof", type=Path)
     args = parser.parse_args()
+    args.preview = args.preview or args.record
     cases = [("depth-rgb", 1)] if args.preview else [
         (mode, count) for mode in ("depth", "depth-rgb") for count in (0, 1, 2, 4)]
     repeats = 1 if args.preview else args.repeats
