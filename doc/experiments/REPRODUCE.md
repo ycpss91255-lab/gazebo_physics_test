@@ -19,6 +19,8 @@ The mount must allow the image user to write the build and output directories. G
 in_gazebo python3 src/script/run_all.py --out-dir test/results
 ```
 
+Reserve ROS domain 73 for the `mujoco_ros_io` default. The CI experiments script and planar command driver draw from 1–101, skipping 73. The planar batch uses a distinct domain per case. Setting `ROS_DOMAIN_ID=73` for the CI script or passing `domain=73` to `run_case()` fails before launch. For drivers that inherit `ROS_DOMAIN_ID`, choose an unused nonzero domain other than 73.
+
 Run an individual experiment with the command in its section using the same `in_gazebo` function.
 
 ## P0
