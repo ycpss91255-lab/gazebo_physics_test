@@ -475,11 +475,13 @@ def _dynamic_push(params, data, engine):
     checks = []
     for i, p in enumerate(data["points"]):
         control, cube = p["control"], p["cube"]
-        lag = control["max_lag_mm"] if engine == "isaac" else control["steady_lag_mm"]
+        lag = control.get("max_lag_mm") if engine == "isaac" else control["steady_lag_mm"]
         prediction = ramp_lag_mm(0.4, 1, p["stiffness"])
         if engine != "isaac":
             checks.append(_truth(f"stable_{i}", p["stable"] and cube["contact_frames"] > 0))
-        if p["drive_lane"] == "noFF":
+        if engine == "isaac" and p["drive_lane"] == "noFF" and lag is None:
+            checks.append(unavailable(f"control_lag_{i}", "No unloaded control trace"))
+        elif p["drive_lane"] == "noFF":
             checks.append(near(f"control_lag_{i}", lag, prediction, 0.03))
         else:
             checks.append(below(f"control_lag_{i}", abs(lag), max(0.001, prediction * 0.01)))
@@ -489,7 +491,7 @@ def _dynamic_push(params, data, engine):
             damping = params.get("cube_damping_N_s_per_m", 0 if engine == "gazebo" else 0.2)
             pred = push_backoff_mm(params.get("mu", 0.5), params.get("cube_mass_kg", 1),
                                    damping, params.get("speed_mps", 0.4), p["stiffness"])
-            tolerance = max(0.15 * abs(pred), 0.0002 if p["stiffness"] >= 1e7 else 0)
+            tolerance = 0.15 * abs(pred)
             checks.append(band(f"backoff_{i}", cube["contact_backoff_mm"],
                                pred - tolerance, pred + tolerance))
         else:
@@ -702,6 +704,8 @@ def _coverage(item, data, engine):
                  ("physics", "teleport") if engine == "gazebo" else ("physics",))
     elif item in ("D1", "D2"):
         lanes = ("FF",) if isaac else ("noFF", "FF")
+        if item == "D1" and isaac and any(p["drive_lane"] == "noFF" for p in data["points"]):
+            lanes = ("noFF", "FF")
         require_cases(data["points"], ("drive_lane", "stiffness"), product(lanes, (1e4, 1e5, 1e6, 1e7)))
         if item == "D1" and not isaac and set(data["backoff_loglog_slope"]) != set(lanes):
             raise ValueError("both back-off slopes required")
