@@ -333,6 +333,7 @@ class Probe final : public System, public ISystemConfigure,
       out << ']';
     }
     out << "]\n";
+    if (spec.get_optional<std::string>("camera_output")) out.flush();
   }
 
  private:

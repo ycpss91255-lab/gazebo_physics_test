@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -125,7 +126,7 @@ class World:
           {''.join(self.systems)}{''.join(models)}</world></sdf>""")
         return world
 
-    def run(self, *, headless_rendering=False, timeout=300, env=None, check_stdout=None):
+    def run(self, *, headless_rendering=False, timeout=300, env=None, check_stdout=None, validate_capture=None):
         with TemporaryDirectory(prefix="gz-physics-") as name:
             directory = Path(name)
             world = self.write(directory)
@@ -143,10 +144,13 @@ class World:
                 if process.stderr:
                     print(process.stderr, end="", file=sys.stderr)
                 process.check_returncode()
-            elif check_stdout:
-                process = subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout,
-                                         stdout=subprocess.PIPE, text=True)
-                check_stdout(process.stdout)
+            elif check_stdout or (headless_rendering and validate_capture):
+                process = subprocess.run([*command, str(world)], env=env, check=False, timeout=timeout,
+                                         stdout=subprocess.PIPE if check_stdout else None, text=True)
+                if not (headless_rendering and validate_capture and process.returncode == -signal.SIGSEGV):
+                    process.check_returncode()
+                if check_stdout:
+                    check_stdout(process.stdout)
             else:
                 subprocess.run([*command, str(world)], env=env, check=True, timeout=timeout)
             with (directory / "samples").open() as samples:
@@ -160,4 +164,8 @@ class World:
                         raise
             if len(rows) != self.steps:
                 raise RuntimeError(f"expected {self.steps} probe samples, received {len(rows)}")
+            if headless_rendering and validate_capture:
+                validate_capture(rows)
+                if process.returncode:
+                    print("Gazebo SIGSEGV after complete camera capture and probe trace", file=sys.stderr)
             return rows

@@ -101,6 +101,19 @@ def record_camera(world, frames):
     world.real_time_factor = .06
 
 
+def run_capture(world):
+    def validate(rows):
+        if [row[0] for row in rows] != list(range(1, STEPS + 1)):
+            raise RuntimeError("Incomplete probe iteration sequence")
+        expected_size = len(b"P6\n1280 720\n255\n") + 1280 * 720 * 3
+        ticks = sorted(round(int(path.stem) * 1e-9 / DT) for path in world.camera_output.glob("*.ppm")
+                       if path.stat().st_size == expected_size)
+        if [tick for tick in ticks if tick % FRAME_STEPS == 0] != list(range(FRAME_STEPS, STEPS + 1, FRAME_STEPS)):
+            raise RuntimeError(f"Expected {FRAMES} complete even-tick camera frames")
+
+    return world.run(headless_rendering=True, validate_capture=validate)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the staged vendor pallet fork-insertion comparison")
     parser.add_argument("--out", required=True, type=Path)
@@ -116,7 +129,7 @@ def main():
     world = build_world(fixture)
     if args.frames:
         record_camera(world, args.frames.resolve())
-    points = summarize(world.run(headless_rendering=bool(args.frames)))
+    points = summarize(run_capture(world) if args.frames else world.run())
     free_expected = VELOCITY * (FRAMES - 1) * FRAME_STEPS * DT - GAP
     free_actual = points[0]["best_penetration_m"]
     law = {"id": "free_prong_coasts_at_initial_velocity", "predicted": free_expected,
