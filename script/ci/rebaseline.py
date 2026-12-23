@@ -3,8 +3,14 @@ import csv
 import gzip
 import io
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/script"))
+
+from run_all import EXPERIMENTS
+
+RUN_ALL = {Path(item.lstrip("#") + ".json") for item, _, _ in EXPERIMENTS}
 MISSING = object()
 
 
@@ -66,8 +72,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "summary.csv").open("w") as summary:
         totals = csv.writer(summary, lineterminator="\n")
-        totals.writerow(["experiment", "old_sim", "new_sim", "verdicts", "flips", "inventory", "integers", "max_abs"])
-        counts = [0, 0, 0, 0]
+        totals.writerow(["experiment", "old_sim", "new_sim", "verdicts", "flips", "inventory", "integers",
+                         "laws_excluding_issue_122", "law_flips_excluding_issue_122",
+                         "run_all_law_rows", "run_all_pass_changes", "max_abs"])
+        counts = [0] * 8
         peak = 0
         for path in sorted(args.old.rglob("*.json")):
             name = path.relative_to(args.old)
@@ -80,7 +88,8 @@ def main():
                 raise ValueError(name)
             output = args.output / name.with_suffix(".csv.gz")
             output.parent.mkdir(parents=True, exist_ok=True)
-            verdicts = flips = inventory = integers = maximum = 0
+            verdicts = flips = inventory = integers = laws = law_flips = maximum = 0
+            core_rows = core_changes = 0
             with output.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as stream:
                 with io.TextIOWrapper(stream) as text:
                     writer = csv.writer(text, lineterminator="\n")
@@ -88,18 +97,24 @@ def main():
                     for row in compare(old, new):
                         key, a, b, absolute, _, change = row
                         writer.writerow(row)
-                        if key.startswith(("laws.", "checks.")) and key.endswith(".pass") and type(a) is bool:
+                        law = key.startswith("laws.") and key.endswith(".pass")
+                        if law and name in RUN_ALL:
+                            core_rows += change != "added"
+                            core_changes += bool(change)
+                        if (law or key.startswith("checks.") and key.endswith(".pass")) and type(a) is bool:
                             verdicts += 1
                             flips += change == "verdict"
+                            if law and name.parts[0] != "issue-122":
+                                laws += 1
+                                law_flips += change == "verdict"
                         inventory += change in ("added", "removed")
                         integers += change == "integer"
                         maximum = max(maximum, absolute or 0)
-            stats = [verdicts, flips, inventory, integers]
+            stats = [verdicts, flips, inventory, integers, laws, law_flips, core_rows, core_changes]
             counts = [a + b for a, b in zip(counts, stats)]
             peak = max(peak, maximum)
-            totals.writerow([name.with_suffix(""),
-                             old.get("run_env", {}).get("gz_sim", "unrecorded"), sim,
-                             *stats, maximum])
+            previous = old.get("run_env", {}).get("gz_sim") or old.get("versions", {}).get("gz_sim", "unrecorded")
+            totals.writerow([name.with_suffix(""), previous, sim, *stats, maximum])
         totals.writerow(["Total", "", "", *counts, peak])
 
 
