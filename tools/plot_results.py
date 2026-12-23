@@ -35,6 +35,18 @@ def d455_series(document, metric):
     return curves
 
 
+def d455_metrics(document):
+    last = ("physics_wall_hz", "Physics updates", "Steps/s", 60)
+    if any(case["render_vram_peak_sample_mib"] is not None for case in document["cases"]):
+        last = ("render_vram_peak_sample_mib", "Sampled peak render VRAM", "MiB", None)
+    return (
+        ("rtf", "Real-time factor", "RTF", 1),
+        ("slowest_stream_wall_hz", "Slowest stream", "Wall captures/s", 1 / document["sensor_period_s"]),
+        ("gazebo_mean_cpu_cores", "Gazebo server CPU", "CPU cores", None),
+        last,
+    )
+
+
 def render_d455(document, output, title):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
@@ -42,12 +54,7 @@ def render_d455(document, output, title):
     figure = Figure(figsize=(10, 7), layout="constrained")
     FigureCanvasAgg(figure)
     figure.suptitle(f"{title}\nMedian and observed min–max")
-    metrics = (
-        ("rtf", "Real-time factor", "RTF", 1),
-        ("slowest_stream_wall_hz", "Slowest stream", "Wall captures/s", 1 / document["sensor_period_s"]),
-        ("gazebo_mean_cpu_cores", "Gazebo server CPU", "CPU cores", None),
-        ("render_vram_peak_sample_mib", "Sampled peak render VRAM", "MiB", None),
-    )
+    metrics = d455_metrics(document)
     counts = sorted({case["pairs"] for case in document["cases"]})
     for axis, (metric, name, unit, reference) in zip(figure.subplots(2, 2).flat, metrics):
         for curve, color, marker in zip(d455_series(document, metric), ("#237a89", "#af521f"), ("o", "s")):

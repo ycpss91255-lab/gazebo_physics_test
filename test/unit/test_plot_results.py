@@ -46,3 +46,12 @@ def test_d455_plots_median_with_asymmetric_min_max_whiskers():
     assert depth.lower == [1, 0.5]
     assert depth.upper == [1, 0.8]
     assert combined.y == [0.3]
+
+
+def test_d455_chart_uses_physics_when_vram_unavailable():
+    from plot_results import d455_metrics
+
+    doc = {"sensor_period_s": 1 / 30, "cases": [{"render_vram_peak_sample_mib": None}]}
+    assert d455_metrics(doc)[-1][0] == "physics_wall_hz"
+    doc["cases"].append({"render_vram_peak_sample_mib": {"median": 123}})
+    assert d455_metrics(doc)[-1][0] == "render_vram_peak_sample_mib"
