@@ -72,7 +72,7 @@ def test_report_separates_launch_identifiers_from_workstation_measurements():
     from exp_d455_camera_cost import combine_results
 
     def sweep(host, domain):
-        return {"environment": {"host": host}, "runs": [
+        return {"environment": {"host": host, "gazebo_sim": "8.16.0", "gz_physics": "7.6.0"}, "runs": [
             {"ros_domain_id": domain, "gz_partition": host, "image_digest": host,
              "host_load_average": {}, "rtf": 0.5}], "cases": [], "warmup_steps": 120,
             "measurement_steps": 600, "renderer": "ogre2 EGL"}
@@ -80,6 +80,8 @@ def test_report_separates_launch_identifiers_from_workstation_measurements():
     archive = sweep("archive", 191)
     archive["preview"] = {"ros_domain_id": 190, "gz_partition": "preview"}
     report = combine_results(archive, sweep("local", 146), "GPU")
+    assert report["run_env"]["gz_sim"] == "8.16.0"
+    assert report["run_env"]["gz_physics"] == "7.6.0"
     assert report["run_env"]["workstation_replay"]["host_gpu"] == "GPU"
     assert report["run_env"]["workstation_replay"]["launches"][0]["ros_domain_id"] == 146
     assert report["run_env"]["nuc_archive"]["launches"][0]["ros_domain_id"] == 191
@@ -94,3 +96,11 @@ def test_server_preloads_d3d12_only_for_wsl_driver(monkeypatch):
     assert server_environment(".")["LD_PRELOAD"] == "existing.so"
     monkeypatch.setenv("GALLIUM_DRIVER", "d3d12")
     assert server_environment(".")["LD_PRELOAD"] == "/usr/lib/wsl/lib/libd3d12core.so existing.so"
+
+
+def test_current_sensor_cadence():
+    from exp_d455_camera_cost import sensor_period
+
+    assert sensor_period("8.2.2") == 0.033
+    period = sensor_period("8.4.0")
+    assert summarize_stream([], 0, 1_000_000_000, 2, period)["expected_wall_hz_at_measured_rtf"] == 15

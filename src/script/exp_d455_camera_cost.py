@@ -20,7 +20,6 @@ SENSORS = {
     "rgb": ("camera", 1280, 800, 90, 65, 0.1, 20, "R8G8B8"),
 }
 TARGET_HZ = 30
-SENSOR_PERIOD_S = 0.033
 RGB_OFFSET_M = 0.095
 RENDER_LOG = Path(".gz/rendering/ogre2.log")
 SIM_STEP_NS = 16_666_667
@@ -29,6 +28,7 @@ ISAAC = {
         "https://github.com/ycpss91255-lab/isaac_physics_test/issues/31",
         "https://github.com/ycpss91255-lab/isaac_physics_test/issues/35",
     ],
+    "unarchived": "Isaac data pending (paused)",
     "configuration": "S1, RTX 5090, four depth+RGB pairs",
     "peak_vram_mib": 4738,
     "first_pair_increment_mib": 2145.2,
@@ -104,7 +104,11 @@ def world_sdf(mode, count):
     </world></sdf>"""
 
 
-def summarize_stream(frames, start, end, wall_seconds):
+def sensor_period(version):
+    return {"8.2.2": 0.033, "8.4.0": 1 / TARGET_HZ}[version]
+
+
+def summarize_stream(frames, start, end, wall_seconds, period=0.033):
     in_window = {(stamp, digest) for stamp, digest in frames if start <= stamp < end}
     captures = len({stamp for stamp, _ in in_window})
     return {
@@ -114,7 +118,7 @@ def summarize_stream(frames, start, end, wall_seconds):
         "sim_capture_hz": captures * 1e9 / (end - start),
         "target_wall_captures": wall_seconds * TARGET_HZ,
         "target_sim_captures": (end - start) * TARGET_HZ / 1e9,
-        "expected_wall_hz_at_measured_rtf": (end - start) / 1e9 / wall_seconds / SENSOR_PERIOD_S,
+        "expected_wall_hz_at_measured_rtf": (end - start) / 1e9 / wall_seconds / period,
     }
 
 
@@ -175,12 +179,14 @@ def sensor_profiles():
     return profiles
 
 
+def library_version(vendor, major):
+    library = Path(f"/opt/ros/jazzy/opt/gz_{vendor}_vendor/lib/libgz-{vendor}{major}.so.{major}")
+    return library.resolve(strict=True).name.split(".so.")[-1]
+
+
 def environment(args, run_directory):
-    versions = {}
-    vendors = {"gazebo_sim": "sim", "gz_sensors": "sensors", "gz_rendering": "rendering"}
-    for key, vendor in vendors.items():
-        library = Path(f"/opt/ros/jazzy/opt/gz_{vendor}_vendor/lib/libgz-{vendor}8.so.8")
-        versions[key] = library.resolve().name.split(".so.")[-1] if library.exists() else None
+    versions = {"gazebo_sim": library_version("sim", 8), "gz_physics": library_version("physics", 7),
+                "gz_sensors": library_version("sensors", 8), "gz_rendering": library_version("rendering", 8)}
     log = (run_directory / RENDER_LOG).read_text()
     renderer = re.search(r"GL_RENDERER = (.+)", log)
     mesa = re.search(r"GL_VERSION = .*Mesa ([^\s-]+)", log)
@@ -258,17 +264,29 @@ def combine_results(archive, replay, host_gpu):
             data["runs"].append(values)
         return env, data
 
-    nuc_env, nuc = extract(archive)
+    if "run_env" in archive:
+        nuc_env = archive["run_env"]["nuc_archive"]
+        nuc = {}
+        preview = archive["preview"]
+    else:
+        nuc_env, nuc = extract(archive)
+        preview = archive["preview"].copy()
+        nuc_env["preview"] = {key: preview.pop(key) for key in ("ros_domain_id", "gz_partition")}
     local_env, local = extract(replay)
     local_env["host_gpu"] = host_gpu
-    preview = archive["preview"].copy()
-    nuc_env["preview"] = {key: preview.pop(key) for key in ("ros_domain_id", "gz_partition")}
+    for key in ("sensor_period_s", "cadence_law", "cadence_observation"):
+        if key in replay:
+            local[key] = replay[key]
     report = {key: value for key, value in archive.items()
               if key not in ("environment", "renderer", "workstation_replay")}
     report.update(nuc, preview=preview, workstation_replay=local,
-                  run_env={"nuc_archive": nuc_env, "workstation_replay": local_env},
+                  run_env={"gz_sim": local_env["gazebo_sim"], "gz_physics": local_env["gz_physics"],
+                           "nuc_archive": nuc_env, "workstation_replay": local_env},
                   sources={"runs, cases, preview": "nuc_archive",
-                           "workstation_replay": "Local workstation (WSL2), one launch per case"})
+                           "workstation_replay": "Local workstation (WSL2)"})
+    report["isaac_reference"] = ISAAC
+    if "workstation_video" in archive.get("run_env", {}):
+        report["run_env"]["workstation_video"] = archive["run_env"]["workstation_video"]
     return report
 
 
@@ -355,7 +373,7 @@ def run_case(mode, count, args, directory, domain):
                 for topic, values in frames.items():
                     if (row[topic]["sim_ns"], row[topic]["sha256"]) not in values:
                         raise RuntimeError(f"Displayed {topic} frame missing from subscriber log")
-        captures = {topic: summarize_stream(values, start, end, wall_seconds)
+        captures = {topic: summarize_stream(values, start, end, wall_seconds, args.period)
                     for topic, values in frames.items()}
         if any(not stream["distinct_captures"] for stream in captures.values()):
             raise RuntimeError(f"{world.stem}: measured stream delivered no frames")
@@ -492,17 +510,17 @@ def main():
         parser.error("reserve nonzero ROS domains through 232 and use a positive measurement window")
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", args.image_digest):
         parser.error("--image-digest must be the full Docker image SHA-256")
-    if not args.preview and args.preview_proof is None:
-        parser.error("provide --preview-proof from d455_preview_proof.py")
+    version = library_version("sensors", 8)
+    args.period = sensor_period(version)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     result = {
         "experiment": "D455 depth and RGB cost",
         "isaac_reference": ISAAC,
         "renderer": "ogre2 EGL",
         "target_sim_capture_hz": TARGET_HZ,
-        "sensor_period_s": SENSOR_PERIOD_S,
-        "cadence_law": "Wall capture Hz = (1 / 0.033 s) × RTF with full delivery",
-        "cadence_observation": "Gazebo Sensors 8.2.2 truncates the nominal 30 Hz period to 33 ms (30.303 Hz).",
+        "sensor_period_s": args.period,
+        "cadence_law": f"Wall capture Hz = {1 / args.period:.6g} × RTF with full delivery",
+        "cadence_observation": f"Gazebo Sensors {version} schedules {1 / args.period:.3f} Hz in simulation.",
         "sensor_profiles": sensor_profiles(),
         "physics_step_ns": SIM_STEP_NS,
         "warmup_steps": args.warmup,
