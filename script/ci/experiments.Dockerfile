@@ -1,4 +1,4 @@
-FROM ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2
+FROM ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646
 USER root
 ADD --chmod=644 --checksum=sha256:bada363088184dcd7df13d13eec419bb8ef11d0ce360528719093bf7d7e98ee5 https://raw.githubusercontent.com/ycpss91255-lab/gazebo/a45291a709881a3a046bfb2dca46040e6a2fa3e1/script/ci/ros/snapshot.asc /etc/apt/keyrings/ros-snapshot.asc
 RUN rm /etc/apt/sources.list.d/gazebo-stable.list && \

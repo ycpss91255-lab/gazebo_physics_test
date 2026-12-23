@@ -1,19 +1,23 @@
 # Reproduce Gazebo physics experiments
 
 Build the experiment image from the repository root. The base is
-`ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2`.
+`ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646`.
 It supplies Gazebo Sim 8.16.0, gz-physics 7.9.0, gz-transport 13.7.1,
 gz-msgs 10.4.0 and gz-launch 7.1.2. The experiment layer adds the probe
 build tools, Pillow, FFmpeg and the Jazzy bridge from the 2026-11-16 snapshot.
-Only the planar publisher and bridge source Jazzy. The rc2 `/usr/bin/gz`
+The base no longer includes `ros_bridge`. Only `planar-cmd-vel` needs
+`ros_gz_bridge/parameter_bridge` from the Jazzy snapshot. CI checks for
+that executable before running the suite. Only the planar publisher and
+bridge source Jazzy. The rc3 `/usr/bin/gz`
 wrapper handles `libd3d12core.so` when `GALLIUM_DRIVER=d3d12`.
 No harness `LD_PRELOAD` workaround is needed.
 
 ```bash
-export PHYSICS_OWNER=gazebo_physics_test-137
-export PHYSICS_IMAGE="gzws/$PHYSICS_OWNER:rc2"
+export PHYSICS_OWNER=gazebo_physics_test-145
+export PHYSICS_IMAGE="gzws/$PHYSICS_OWNER:rc3"
 docker buildx build --builder gazebo_ws --load --label ws=gazebo_ws --label "owner=${PHYSICS_OWNER:?}" \
   --tag "$PHYSICS_IMAGE" - < script/ci/experiments.Dockerfile
+export PHYSICS_BASE=$(awk 'NR == 1 {print $2}' script/ci/experiments.Dockerfile)
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 in_gazebo() {
   : "${ROS_DOMAIN_ID:?Set an unused nonzero domain other than 73}"
@@ -21,12 +25,21 @@ in_gazebo() {
   docker run --rm --label ws=gazebo_ws --label "owner=${PHYSICS_OWNER:?}" \
     -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
     -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
-    -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "${PHYSICS_DOCKER_IMAGE:-$PHYSICS_IMAGE}" \
+    --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro \
+    -e GALLIUM_DRIVER=d3d12 -e LD_LIBRARY_PATH=/usr/lib/wsl/lib \
+    -e PHYSICS_IMAGE="$PHYSICS_BASE" -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "${PHYSICS_DOCKER_IMAGE:-$PHYSICS_IMAGE}" \
     -ec 'exec "$@"' bash "$@"
 }
 in_gazebo cmake -S src/plugin/physics_probe -B build
 in_gazebo cmake --build build --parallel 2
 ```
+
+These flags target headless WSL2. Set an unused `ROS_DOMAIN_ID` before
+each invocation. Verify `in_gazebo xvfb-run -a glxinfo -B` reports
+`D3D12 (NVIDIA GeForce RTX 5070 Ti)` on the reference workstation.
+Set `PHYSICS_RENDERER`, `PHYSICS_GPU` and `PHYSICS_HOST` to the measured
+renderer, host GPU and workstation label. The local image tag launches
+the experiment layer. Results record the immutable Gazebo base reference.
 
 The mount must allow the image user to write the build and output directories. Gazebo Sim 8.11.0 publishes link-pose changes above a 1 µm translation threshold. Physical pose residuals below that threshold appear as `< 1e-6 m (readback floor)` in the result. Numeric readbacks remain available for grading and diagnosis. Joint coordinates resolve the constrained motion independently of ECM pose publication. The runner allocates a new `GZ_PARTITION` for each world. Each driver writes its result even when a physical check fails and returns exit status 1 for a failed check.
 
@@ -320,7 +333,7 @@ The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulativ
 
 ## VLP-16 LiDAR cost and cadence
 
-Use the pinned rc2 experiments image above with Gazebo Sim 8.16.0,
+Use the pinned rc3 experiments image above with Gazebo Sim 8.16.0,
 gz-physics 7.9.0, hardware GL and a private cgroup. Its `/usr/bin/gz` wrapper
 handles the D3D12 shutdown crash in [gazebo #82](https://github.com/ycpss91255-lab/gazebo/issues/82).
 The harness leaves library preloading to the wrapper.
@@ -338,7 +351,7 @@ does not require a rendering context.
 ```bash
 PERF_LOCK="$HOME/gazebo_ws/locks/perf-measure.lock"
 export LIDAR_OWNER=gazebo_physics_test-124
-export PHYSICS_IMAGE="gzws/$LIDAR_OWNER:rc2"
+export PHYSICS_IMAGE="gzws/$LIDAR_OWNER:rc3"
 export HOST_GPU ROS_DOMAIN_ID ISAAC_TEST_MODELS
 docker buildx build --builder gazebo_ws --load \
   --label ws=gazebo_ws --label owner="$LIDAR_OWNER" \
@@ -461,7 +474,7 @@ Review the [comparison report](../COMPARISON.md) for per-law verdicts and the [r
 
 ## Vendor collision inventory
 
-Run on the NUC with the local USD conversions under
+Run locally with the local USD conversions under
 `$ISAAC_TEST_MODELS/converted/vendor-collision/<asset>/model.sdf` and their
 relative OBJ files. The OBJ faces must reference vertex normals. The driver
 validates the SDF, compares the file inventory and dimensions with Isaac, and
@@ -470,10 +483,11 @@ entities at the final step, compares the geometry kinds with the mapped Isaac
 collider kinds, and records simulator errors and exit status.
 
 ```bash
-export PHYSICS_IMAGE=sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006
 vendor_gazebo() {
-  docker run --rm --ulimit core=0 --label owner=gazebo_physics_test-97 \
-    -e PHYSICS_IMAGE -e ISAAC_TEST_MODELS=/models \
+  docker run --rm --ulimit core=0 --label ws=gazebo_ws --label "owner=$PHYSICS_OWNER" \
+    -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION="vendor-$(cat /proc/sys/kernel/random/uuid)" \
+    -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
+    -e PHYSICS_IMAGE="$PHYSICS_BASE" -e ISAAC_TEST_MODELS=/models \
     -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro" -v "$PWD:/work" \
     -w /work --entrypoint bash "$PHYSICS_IMAGE" \
     -ec 'exec "$@"' bash "$@"
@@ -524,9 +538,9 @@ In one shell, run the block twice, once with `job=sweep` and once with
 `job=video`. The variables `sweep_dir` and `video_dir` retain the two output
 directories. Keep both directories until the report has been assembled.
 Reserve 24 consecutive domains for the sweep and a separate one for video.
-The driver generates a unique Gazebo partition per launch. The rc2 gz wrapper handles the D3D12 preload (gazebo #82). WSL2 exposed no per-client DRM VRAM counter.
+The driver generates a unique Gazebo partition per launch. The rc3 gz wrapper handles the D3D12 preload (gazebo #82). WSL2 exposed no per-client DRM VRAM counter.
 
-Start from the repository root with the rc2 experiment image in `PHYSICS_IMAGE`. Set
+Start from the repository root with the rc3 experiment image in `PHYSICS_IMAGE`. Set
 `PERF_LOCK` to the workspace’s shared `locks/perf-measure.lock`. Choose an unused nonzero domain for each
 run. The container needs about 1 GiB of temporary storage
 for the raw desktop. The stream image needs Xvfb, Tk, Pillow with ImageTk
@@ -662,12 +676,13 @@ ground with zero torsional friction. Save the model as
 `ISAAC_TEST_MODELS`. With the probe built as above, run from the repository root.
 Set GPU and RENDERER to the host GPU description and container GL renderer.
 Set LOCATION and QUERY to the run location and renderer query method. The
-recorded values were `local workstation (WSL2)` and `surfaceless EGL GL_RENDERER`.
+recorded values were `local workstation (WSL2)` and `glxinfo -B`.
 
 ```bash
-docker run --rm --network none --label owner=gazebo_physics_test-132 \
+docker run --rm --network none --label ws=gazebo_ws --label "owner=$PHYSICS_OWNER" \
+  -e PHYSICS_IMAGE="$PHYSICS_BASE" -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
   -v "$PWD:/work" -w /work -v "$ISAAC_TEST_MODELS:/models:ro" \
-  -e ISAAC_TEST_MODELS=/models -e ROS_DOMAIN_ID=115 \
+  -e ISAAC_TEST_MODELS=/models -e ROS_DOMAIN_ID=75 \
   -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e GZ_PARTITION="tb3-132-$(cat /proc/sys/kernel/random/uuid)" \
   --entrypoint bash "$PHYSICS_IMAGE" -ec '
   python3 src/script/exp_tb3_open_loop.py --out test/results/132.json --gpu "$1" --renderer "$2" \
@@ -735,9 +750,6 @@ these Docker arguments before the image name, continuing the shell command.
 Export `PHYSICS_HOST`, `PHYSICS_GPU` and `PHYSICS_RENDERER` with the observed
 workstation, GPU and container GL renderer strings. Use the same hardware
 GL settings for the renderer check and the run.
-In this wrapper replace `-e PHYSICS_IMAGE` with
-`-e PHYSICS_IMAGE="$(docker image inspect --format '{{.Id}}' "$PHYSICS_IMAGE")"`
-to record the immutable image ID while launching by tag.
 
 ```bash
 --label ws=gazebo_ws -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \

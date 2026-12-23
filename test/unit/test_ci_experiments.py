@@ -68,12 +68,13 @@ def test_ci_schedules_every_top_level_baseline(monkeypatch, tmp_path):
         assert f"| {item} | Skip — {reason} |" in summary
         runs.add(item)
     assert skips == run_experiments.MODEL_DRIVERS
+    assert skips["issue-83/94-local"] == "exp_modela_stability"
     evidence = {
         "A-212-load-video-proof", "openbase-fixed-twist-video", "planar-cmd-vel-video",
         "sim-differences-pairing",
     }
     baselines = {path.stem for path in Path("test/results").glob("*.json")} - evidence
-    assert baselines == {item for item in runs if "/" not in item} | skips.keys()
+    assert baselines == {item for item in runs | skips.keys() if "/" not in item}
 
 
 def test_ci_replays_known_coarse_pocket_failure(monkeypatch, tmp_path):
@@ -126,3 +127,9 @@ def test_isolated_replays(monkeypatch, tmp_path):
     assert len({domain for domain, _ in runs}) == 2
     assert all(domain not in {"73", "0"} for domain, _ in runs)
     assert len({partition for _, partition in runs}) == 2
+
+
+def test_rc3_pin():
+    image = Path("script/ci/experiments.Dockerfile").read_text().splitlines()[0]
+    assert image == ("FROM ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:"
+                     "2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646")
