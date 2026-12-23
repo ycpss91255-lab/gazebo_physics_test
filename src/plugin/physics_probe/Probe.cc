@@ -11,6 +11,9 @@
 
 #include <boost/property_tree/json_parser.hpp>
 #include <sdf/Box.hh>
+#include <sdf/Mesh.hh>
+#include <gz/common/Mesh.hh>
+#include <gz/common/SubMesh.hh>
 #include <gz/msgs/image.pb.h>
 #include <gz/plugin/Register.hh>
 #include <gz/transport/Node.hh>
@@ -313,11 +316,15 @@ class Probe final : public System, public ISystemConfigure,
       const auto velocity = link.WorldLinearVelocity(ecm).value_or(gz::math::Vector3d::Zero);
       bool touching = false;
       double normalForce = 0;
+      std::vector<std::pair<double, double>> depths;
       if (const auto *contacts = ecm.Component<c::ContactSensorData>(body.collision)) {
         for (const auto &contact : contacts->Data().contact()) {
           if (contact.collision1().id() != body.partner &&
               contact.collision2().id() != body.partner) continue;
           touching = true;
+          if (body.mode == "mesh_support")
+            for (int i = 0; i < std::min(contact.normal_size(), contact.depth_size()); ++i)
+              depths.emplace_back(contact.depth(i), contact.normal(i).z());
           for (int i = 0; i < std::min(contact.normal_size(), contact.wrench_size()); ++i) {
             const auto &normal = contact.normal(i);
             const auto &force = contact.wrench(i).body_1_wrench().force();
@@ -329,6 +336,13 @@ class Probe final : public System, public ISystemConfigure,
       out << separator << '[' << pose.Pos().X() << ',' << pose.Pos().Y() << ',' << pose.Pos().Z()
           << ',' << pose.Rot().W() << ',' << pose.Rot().X() << ',' << pose.Rot().Y()
           << ',' << pose.Rot().Z() << ',' << velocity.Length() << ',' << touching << ',' << velocity.X() << ',' << velocity.Z() << ',' << normalForce;
+      if (body.mode == "mesh_support") {
+        out << ",[";
+        for (size_t i = 0; i < depths.size(); ++i)
+          out << (i ? "," : "") << '[' << depths[i].first << ',' << depths[i].second << ']';
+        out << ']';
+        if (info.iterations == 1) WriteSupportMesh(ecm, body.partner);
+      }
       if (body.mode == "velocity_only" || body.mode == "observe_twist") {
         const auto angular = link.WorldAngularVelocity(ecm).value();
         out << ',' << velocity.Y() << ',' << angular.X() << ',' << angular.Y() << ',' << angular.Z();
@@ -355,6 +369,32 @@ class Probe final : public System, public ISystemConfigure,
   }
 
  private:
+  void WriteSupportMesh(const EntityComponentManager &ecm, Entity collision) {
+    const auto *geometry = ecm.Component<c::Geometry>(collision);
+    const auto *shape = geometry ? geometry->Data().MeshShape() : nullptr;
+    const auto *mesh = shape ? loadMesh(*shape) : nullptr;
+    if (!mesh || mesh->Name().find("_CONVEX_") == std::string::npos)
+      throw std::runtime_error("Missing optimized collision mesh");
+    const auto transform = worldPose(collision, ecm);
+    out << ",[";
+    const char *separator = "";
+    for (unsigned int j = 0; j < mesh->SubMeshCount(); ++j) {
+      const auto part = mesh->SubMeshByIndex(j).lock();
+      if (part->IndexCount() % 3) throw std::runtime_error("Expected collision triangles");
+      for (unsigned int k = 0; k < part->IndexCount(); k += 3) {
+        out << separator << '[';
+        for (unsigned int i = 0; i < 3; ++i) {
+          const auto vertex = part->Vertex(part->Index(k + i)) * shape->Scale();
+          const auto v = transform.Pos() + transform.Rot() * vertex;
+          out << (i ? "," : "") << '[' << v.X() << ',' << v.Y() << ',' << v.Z() << ']';
+        }
+        out << ']';
+        separator = ",";
+      }
+    }
+    out << ']';
+  }
+
   void WriteCollisionInventory(const EntityComponentManager &ecm) {
     std::ofstream inventory(spec.get<std::string>("collision_inventory"));
     inventory << '[';

@@ -1,5 +1,6 @@
 import argparse
-from math import hypot
+from math import acos, degrees, hypot, inf
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -10,6 +11,7 @@ from common.schema import gazebo_result, write
 ITEM = "convex-pocket"
 DT = 1 / 60
 STEPS = 210
+HALF_SIZE = (.15, .2, .15)
 DROP_Z = 1.1
 ENTER_Z = .58
 VOXEL_RESOLUTION = 500000
@@ -84,6 +86,65 @@ def build_world(directory, *, dt=DT):
     return world
 
 
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def cross(a, b):
+    x, y, z = a
+    i, j, k = b
+    return y*k - z*j, z*i - x*k, x*j - y*i
+
+
+def box_axes(pose):
+    w, x, y, z = pose[3:7]
+    return ((1 - 2*(y*y + z*z), 2*(x*y + w*z), 2*(x*z - w*y)),
+            (2*(x*y - w*z), 1 - 2*(x*x + z*z), 2*(y*z + w*x)),
+            (2*(x*z + w*y), 2*(y*z - w*x), 1 - 2*(x*x + y*y)))
+
+
+def vertical_interval(triangle, axes, center):
+    edges = [tuple(x - y for x, y in zip(vertex, triangle[i-1], strict=True))
+             for i, vertex in enumerate(triangle)]
+    directions = [*axes, cross(edges[0], edges[1])]
+    directions.extend(cross(edge, axis) for edge in edges for axis in axes)
+    low, high = -inf, inf
+    for direction in directions:
+        radius = sum(h * abs(dot(direction, axis))
+                     for h, axis in zip(HALF_SIZE, axes, strict=True))
+        projected = [dot(direction, vertex) - dot(direction, center) for vertex in triangle]
+        a, b = min(projected) - radius, max(projected) + radius
+        dz = direction[2]
+        if abs(dz) < 1e-14:
+            if a > 1e-14 or b < -1e-14:
+                return None
+            continue
+        bounds = a / dz, b / dz
+        low, high = max(low, min(bounds)), min(high, max(bounds))
+        if low > high + 1e-12:
+            return None
+    return low, high
+
+
+def support(triangles, pose):
+    axes = box_axes(pose)
+    center = pose[0], pose[1], 0
+    intervals = (vertical_interval(triangle, axes, center) for triangle in triangles)
+    return max(interval[1] for interval in intervals if interval is not None)
+
+
+def height_breakdown(triangles, pose, contacts, predicted):
+    level = support(triangles, [*pose[:3], 1, 0, 0, 0])
+    posed = support(triangles, pose)
+    depth = max(d / abs(nz) for d, nz in contacts if abs(nz) > 1e-9)
+    tilt = degrees(acos(max(-1, min(1, box_axes(pose)[2][2]))))
+    terms = dict(geometry=1000 * (level - predicted), pose=1000 * (posed - level),
+                 contact=-1000 * depth, residual=1000 * (pose[2] - posed + depth))
+    return dict(level_top_mm=1000 * (level - HALF_SIZE[2]), posed_center_mm=1000 * posed,
+                tilt_deg=tilt, terms_mm=terms, gap_mm=1000 * (pose[2] - predicted),
+                final_pose_xyz_wxyz=pose[:7], contacts_depth_m_normal_z=contacts)
+
+
 def summarize(rows):
     heights = list(zip(*([body[2] for body in row[2]] for row in rows), strict=True))
     return [dict(lane=name, max_convex_hulls=cap,
@@ -94,7 +155,18 @@ def summarize(rows):
 
 def measure(dt=DT):
     with TemporaryDirectory(prefix="gz-convex-pocket-") as directory:
-        return summarize(build_world(Path(directory), dt=dt).run())
+        world = build_world(Path(directory), dt=dt)
+        world.partition = os.environ.get("GZ_PARTITION")
+        for body, (name, *_) in zip(world.bodies, LANES, strict=True):
+            body.update(mode="mesh_support", partner=f"pocket_{name}")
+        rows = world.run()
+        points = summarize(rows)
+        for point, first, last in zip(points, rows[0][2], rows[-1][2], strict=True):
+            predicted = point["predicted_center_z_m"]
+            point["height_breakdown"] = height_breakdown(first[13], last[:7], last[12], predicted)
+            point["isaac_gap_mm"] = 1000 * (point["isaac_center_z_m"] - predicted)
+            point["isaac_terms_mm"] = "Isaac data pending (paused)"
+        return points
 
 
 def main():

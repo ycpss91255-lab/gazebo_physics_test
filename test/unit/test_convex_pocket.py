@@ -42,3 +42,45 @@ def test_fine_step_control_preserves_total_simulated_time(tmp_path):
     world = build_world(tmp_path, dt=.001)
     assert world.dt == .001
     assert world.steps == 3500
+
+
+def test_height_terms_sum_to_measured_gap_with_tilt_and_oblique_contact():
+    import math
+    import exp_convex_pocket as pocket
+
+    floor = [[-1, -1, .306], [1, -1, .306], [0, 1, .306]]
+    wall = [[.21, -1, .6], [.5, -1, .6], [.21, 1, .6]]
+    angle = .1
+    pose = [0, 0, .44, math.cos(angle / 2), math.sin(angle / 2), 0, 0]
+    result = pocket.height_breakdown([floor, wall], pose, [[.002, -.5], [.003, 1]], .45)
+    terms = result["terms_mm"]
+    assert math.isclose(result["level_top_mm"], 306)
+    assert math.isclose(result["tilt_deg"], math.degrees(angle))
+    assert math.isclose(terms["geometry"], 6)
+    assert math.isclose(terms["pose"], 200 * math.sin(angle) + 150 * (math.cos(angle) - 1))
+    assert terms["contact"] == -4
+    assert math.isclose(sum(terms.values()), 1000 * (.44 - .45))
+
+
+def test_support_clips_sloped_triangle_at_probe_edge():
+    from exp_convex_pocket import support
+
+    triangle = [[-.5, -1, 0], [.5, 0, 1], [-.5, 1, 0]]
+    assert abs(support([triangle], [0, 0, 0, 1, 0, 0, 0]) - .8) < 1e-10
+
+
+def test_measure_uses_first_mesh_and_last_contacts(monkeypatch):
+    import exp_convex_pocket as pocket
+
+    def run(world):
+        assert [body.get("partner") for body in world.bodies] == ["pocket_" + lane[0] for lane in pocket.LANES]
+        triangle = [[-1, -1, .3], [1, -1, .3], [0, 1, .3]]
+        start = [0, 0, 1.1, 1, 0, 0, 0, 0, 0, 0, 0, 0, [], [triangle]]
+        end = [0, 0, .44, 1, 0, 0, 0, 0, 1, 0, 0, 10, [[.008, 1]]]
+        return [(1, [], [start] * 3), (210, [], [end] * 3)]
+
+    monkeypatch.setattr(pocket.World, "run", run)
+    lane = pocket.measure()[1]
+    assert abs(lane["height_breakdown"]["terms_mm"]["residual"] + 2) < 1e-9
+    assert abs(lane["isaac_gap_mm"] - 12.5) < 1e-9
+    assert lane["isaac_terms_mm"] == "Isaac data pending (paused)"
