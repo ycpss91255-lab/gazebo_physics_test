@@ -22,7 +22,10 @@
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0",
     "load_avg_1m_before": 10.33,
-    "load_avg_1m_after": 10.06
+    "load_avg_1m_after": 10.06,
+    "converted_asset_sha256": {
+      "converted/proto-sag.sdf": "1dfe5cbef0a2163e0a1c0990e792a4f3096310d2594b8926b9e7b5ebc671d067"
+    }
   },
   "timestamp_utc": "2026-12-23T03:21:38.375663+00:00",
   "params": {
