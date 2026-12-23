@@ -32,13 +32,36 @@ Rebuild the probe directory with CMake to produce both the plugin and `physics_s
 
 The first command leaves the glibc arena limit unset. The second limits the allocator to one arena for both launchers. This can change how allocations from different threads interleave. Compare the distributions separately. The time chart shows the first default blocking trial. The endpoint chart shows the single-arena comparison. The video is a separate live Gazebo run with a moving Ogre2 camera. Its manifest records the simulation clock after every step. Gazebo stores the step duration in integer nanoseconds.
 
-The compressed CSV in `test/results/issue-83` lists changed measurement and comparison fields against the 8.11.0 archive. Indices start at zero. Empty cells indicate absent trials. The default batches used 50 processes per launcher in the archive and 40 here to reserve domains for the new controls. The one-arena sample sizes match. Differences between independent draws include sampling variation.
-
 Omit all three counts for one blocking run. Add `--stock-cli` to that single run to launch the converted fixture with the CLI. Primitive lanes continue to use the CLI.
 
 The scalar measurements come from the first blocking trial. `measurements.repeatability` and `measurements.cli_repeatability` report each launcher's sample. The final entry in `expected_engine_differences` includes the additional blocking control. Each SHA-256 covers every parsed probe row in step order, encoded with Python's default `json.dumps(rows).encode()`. Observed ranges are sample extrema. Future trials can fall outside them.
 
 Gazebo measures displacement from step 1. The archived Isaac drop starts are approximately 13.5 mm lower, inferred from displacement and final height. For drops compare final height against the archive. For other bodies compare displacement. Subtract the archived value from each endpoint for the signed difference range.
+
+### Default blocking depends on launch layout
+
+The commands above specify the trial design. A single observed trace applies only to the tested combination of mounts, build path and environment. The default allocator leaves DART sensitive to heap layout even with blocking steps.
+
+| Gazebo Sim 8.16.0 launch | Blocking trials + post-CLI controls | Trace prefix | heavy_backstop (m) | baffle_wall (m) | light_a (m) |
+|---|---:|---|---:|---:|---:|
+| Recorded batch, separate build | 40 + 10 | `5911414deec0` | 0.7661096899 | 0.09216560583 | 4.187468447 |
+| Independent run of the documented command, repository build | 40 + 10 | `50862ab0e8d4` | 0.7555099486 | 0.0866356969 | 4.186392923 |
+
+The independent run used a writable checkout at `/work` and `PHYSICS_PROBE_BUILD=/work/build`. To approximate the recorded layout, mount the checkout read-only at `/work`, mount a writable scratch directory at `/run83` and direct `--out` there. In the rc2 container, work from `/work` with `HOME=/tmp`, `PYTHONPATH=/work/src/script` and `PHYSICS_PROBE_BUILD=/run83/build`. Build with `cmake -S src/plugin/physics_probe -B /run83/build` and `cmake --build /run83/build`. The independent check using the separate build and a ROS-sourcing start wrapper recovered `5911414deec0` in 4/4 trials. These checks changed several launch details together and cannot identify any single setting as sufficient.
+
+### Comparing the archives
+
+The native batches in the 8.11.0 archive (`f7a7c5c`) and 8.16.0 results share **12 complete SHA-256 hashes** across launchers and allocator settings, excluding preload diagnostics. Examples shown as prefixes include `ba923f1e`, `c9f7f96e`, `cc5ec71a`, `35e846a5`, `94855698` and `d1499592`. An independent 8.16.0 default CLI batch also reproduced the 8.11.0 default CLI majority trace `b1135517` in 15/40 trials.
+
+Independent 8.16.0 samples reversed all three apparent trends relative to 8.11.0. These backstop travel extrema reflect launch layout and sampling. The batches cannot establish a version effect.
+
+| Backstop travel (m) | 8.11.0 archive | 8.16.0 recorded | 8.16.0 independent |
+|---|---:|---:|---:|
+| Default CLI maximum | 0.89701 | 0.96243 | 0.8815 |
+| One-arena CLI maximum | 0.88154 | 0.86489 | 0.9555 |
+| One-arena blocking minimum | 0.75556 | 0.72871 | 0.7730 |
+
+The compressed CSV in `test/results/issue-83` lists changed measurement and comparison fields against the 8.11.0 archive. Indices start at zero. Empty cells indicate absent trials. The default batches used 50 processes per launcher in the archive and 40 here to reserve domains for the new controls. The one-arena sample sizes match. Differences between independent draws include sampling variation.
 
 ## Why the trajectories split
 
