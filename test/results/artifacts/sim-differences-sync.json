@@ -1,5 +1,5 @@
 {
-  "task": "D1 archived comparison",
+  "task": "Simulator differences archive sync #146",
   "run_env": {
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti",
@@ -10,14 +10,10 @@
   },
   "pins": {
     "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
-    "gazebo": "87412bcc6975d671d465322cfe73eb12cf49bd1b",
-    "mujoco": "90d37c1aed3e7787ba81a27195b890f877758bca"
+    "gazebo": "0e60b50c5f3069e461a5481d7ab65af372b36667",
+    "mujoco": "3bb3b2360645a34744800297b6d9762818f9b862"
   },
-  "mujoco_supplements": {
-    "test/results/162.json": "dbdca89e3b06e88da1e7561daf7e3c4c88fa0678",
-    "test/results/pallet-insertion.json": "2153aaf41ef2766ccdd036fca28a20665380bfe4"
-  },
-  "report_sha256": "6fb7c45ab69419492cdde4a95812941a04ce652f305eb584875c832ff2fdc02f",
+  "report_sha256": "2a7ade3ecc90128f12d304f42581521ab5373eb644ca9815ead68ac0d5cd97fb",
   "relative_tolerance": 0.15,
   "steady_contact_backoff_mm": {
     "isaac": "Isaac data pending (paused)",
@@ -97,7 +93,7 @@
       {
         "lane": "noFF",
         "k_N_per_m": 1000000,
-        "observed": 0.005245314479257468,
+        "observed": 0.005245314479257357,
         "predicted": 0.004985,
         "verdict": "PASS"
       },
@@ -125,7 +121,7 @@
       {
         "lane": "FF",
         "k_N_per_m": 1000000,
-        "observed": 0.0052424287173153845,
+        "observed": 0.005242428717315384,
         "predicted": 0.004985,
         "verdict": "PASS"
       },
@@ -137,5 +133,4580 @@
         "verdict": "FAIL"
       }
     ]
+  },
+  "previous_pins": {
+    "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
+    "gazebo": "87412bcc6975d671d465322cfe73eb12cf49bd1b",
+    "mujoco": "90d37c1aed3e7787ba81a27195b890f877758bca"
+  },
+  "gazebo_evidence": {
+    "test/results/issue-83/94-local.json": "570c8ce4728b1b5961a5cc0c8102c3a64fbfa76a",
+    "test/results/convex-pocket.json": "05bfbb6ce2a883aebcad2abf9bec226c10a537ad",
+    "test/results/convex-pocket-fine.json": "05bfbb6ce2a883aebcad2abf9bec226c10a537ad"
+  },
+  "isaac_unarchived": "Isaac data pending (paused)",
+  "changed_checks": {
+    "gazebo #209 channel_std": {
+      "old": {
+        "id": "channel_std",
+        "predicted": 10,
+        "observed": 26.73141764436805,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std",
+        "predicted": 10,
+        "observed": 26.854808360619312,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo #209 mean_lum": {
+      "old": {
+        "id": "mean_lum",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 161.98555555555555,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 162.07972764756946,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo #94 heavy_backstop": {
+      "old": {
+        "id": "heavy_backstop",
+        "predicted": 0.05,
+        "observed": 0.004517256431429366,
+        "tolerance": "strict upper bound",
+        "pass": true
+      },
+      "new": {
+        "id": "heavy_backstop",
+        "predicted": 0.05,
+        "observed": 0.0045172564496941256,
+        "tolerance": "strict upper bound",
+        "pass": true
+      }
+    },
+    "gazebo #94 light_a": {
+      "old": {
+        "id": "light_a",
+        "predicted": 0.05,
+        "observed": 4.1690461618781464e-05,
+        "tolerance": "strict upper bound",
+        "pass": true
+      },
+      "new": {
+        "id": "light_a",
+        "predicted": 0.05,
+        "observed": 4.1690461621730196e-05,
+        "tolerance": "strict upper bound",
+        "pass": true
+      }
+    },
+    "gazebo #94 light_b": {
+      "old": {
+        "id": "light_b",
+        "predicted": 0.05,
+        "observed": 0.0016356999005510801,
+        "tolerance": "strict upper bound",
+        "pass": true
+      },
+      "new": {
+        "id": "light_b",
+        "predicted": 0.05,
+        "observed": 0.0016356999018391546,
+        "tolerance": "strict upper bound",
+        "pass": true
+      }
+    },
+    "gazebo #94 pallet": {
+      "old": {
+        "id": "pallet",
+        "predicted": 0.05,
+        "observed": 0.0003007161373445002,
+        "tolerance": "strict upper bound",
+        "pass": true
+      },
+      "new": {
+        "id": "pallet",
+        "predicted": 0.05,
+        "observed": 0.00030071613734449946,
+        "tolerance": "strict upper bound",
+        "pass": true
+      }
+    },
+    "gazebo A-212-load contact_force_100000": {
+      "old": {
+        "id": "contact_force_100000",
+        "predicted": 98.10000000000001,
+        "observed": 98.10000000000002,
+        "tolerance": "rel 0.02",
+        "pass": true
+      },
+      "new": {
+        "id": "contact_force_100000",
+        "predicted": 98.10000000000001,
+        "observed": 98.0999999999997,
+        "tolerance": "rel 0.02",
+        "pass": true
+      }
+    },
+    "gazebo A-212-load contact_force_5000": {
+      "old": {
+        "id": "contact_force_5000",
+        "predicted": 98.10000000000001,
+        "observed": 98.10000000000002,
+        "tolerance": "rel 0.02",
+        "pass": true
+      },
+      "new": {
+        "id": "contact_force_5000",
+        "predicted": 98.10000000000001,
+        "observed": 98.10000000000022,
+        "tolerance": "rel 0.02",
+        "pass": true
+      }
+    },
+    "gazebo B-215 velocity_leaf_link_pose": {
+      "old": {
+        "id": "velocity_leaf_link_pose",
+        "predicted": [
+          1e-06,
+          0.0001,
+          0
+        ],
+        "observed": [
+          1.408809441024107e-10,
+          5.1697690565534676e-09,
+          5999
+        ],
+        "tolerance": "position and angle strictly below bounds, contact frames > 0",
+        "pass": true
+      },
+      "new": {
+        "id": "velocity_leaf_link_pose",
+        "predicted": [
+          1e-06,
+          0.0001,
+          0
+        ],
+        "observed": [
+          1.408809441024107e-10,
+          5.169768833813651e-09,
+          5999
+        ],
+        "tolerance": "position and angle strictly below bounds, contact frames > 0",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_0": {
+      "old": {
+        "id": "channel_std_0",
+        "predicted": 10,
+        "observed": 23.93649837297654,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_0",
+        "predicted": 10,
+        "observed": 23.607901230726686,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_1": {
+      "old": {
+        "id": "channel_std_1",
+        "predicted": 10,
+        "observed": 24.723248320182655,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_1",
+        "predicted": 10,
+        "observed": 24.725308727240698,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_10": {
+      "old": {
+        "id": "channel_std_10",
+        "predicted": 10,
+        "observed": 52.090018215374414,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_10",
+        "predicted": 10,
+        "observed": 52.10035865650531,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_11": {
+      "old": {
+        "id": "channel_std_11",
+        "predicted": 10,
+        "observed": 52.09494851336679,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_11",
+        "predicted": 10,
+        "observed": 52.10388603985318,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_12": {
+      "old": {
+        "id": "channel_std_12",
+        "predicted": 10,
+        "observed": 52.14057931233484,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_12",
+        "predicted": 10,
+        "observed": 52.1487539266797,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_13": {
+      "old": {
+        "id": "channel_std_13",
+        "predicted": 10,
+        "observed": 52.094721168329414,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_13",
+        "predicted": 10,
+        "observed": 52.106613110820625,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_14": {
+      "old": {
+        "id": "channel_std_14",
+        "predicted": 10,
+        "observed": 52.097481809241536,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_14",
+        "predicted": 10,
+        "observed": 52.106969833871325,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_15": {
+      "old": {
+        "id": "channel_std_15",
+        "predicted": 10,
+        "observed": 52.0975178062779,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_15",
+        "predicted": 10,
+        "observed": 52.10570530039118,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_16": {
+      "old": {
+        "id": "channel_std_16",
+        "predicted": 10,
+        "observed": 52.09688544506046,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_16",
+        "predicted": 10,
+        "observed": 52.10661880160446,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_17": {
+      "old": {
+        "id": "channel_std_17",
+        "predicted": 10,
+        "observed": 52.096879682878466,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_17",
+        "predicted": 10,
+        "observed": 52.10649639781708,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_18": {
+      "old": {
+        "id": "channel_std_18",
+        "predicted": 10,
+        "observed": 52.09656943768306,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_18",
+        "predicted": 10,
+        "observed": 52.1067579686496,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_19": {
+      "old": {
+        "id": "channel_std_19",
+        "predicted": 10,
+        "observed": 52.0967937800879,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_19",
+        "predicted": 10,
+        "observed": 52.106190169765696,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_2": {
+      "old": {
+        "id": "channel_std_2",
+        "predicted": 10,
+        "observed": 24.72650172609818,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_2",
+        "predicted": 10,
+        "observed": 24.727674578897634,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_20": {
+      "old": {
+        "id": "channel_std_20",
+        "predicted": 10,
+        "observed": 52.09714346164511,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_20",
+        "predicted": 10,
+        "observed": 52.10576840115548,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_21": {
+      "old": {
+        "id": "channel_std_21",
+        "predicted": 10,
+        "observed": 52.097600170789605,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_21",
+        "predicted": 10,
+        "observed": 52.10697584982234,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_22": {
+      "old": {
+        "id": "channel_std_22",
+        "predicted": 10,
+        "observed": 52.09715799684536,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_22",
+        "predicted": 10,
+        "observed": 52.105806238789135,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_23": {
+      "old": {
+        "id": "channel_std_23",
+        "predicted": 10,
+        "observed": 52.09659387015735,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_23",
+        "predicted": 10,
+        "observed": 52.10643149641966,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_24": {
+      "old": {
+        "id": "channel_std_24",
+        "predicted": 10,
+        "observed": 52.09665096692816,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_24",
+        "predicted": 10,
+        "observed": 52.10611650292889,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_25": {
+      "old": {
+        "id": "channel_std_25",
+        "predicted": 10,
+        "observed": 52.096928790615706,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_25",
+        "predicted": 10,
+        "observed": 52.10650669117512,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_26": {
+      "old": {
+        "id": "channel_std_26",
+        "predicted": 10,
+        "observed": 52.0971205742736,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_26",
+        "predicted": 10,
+        "observed": 52.10658881128788,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_27": {
+      "old": {
+        "id": "channel_std_27",
+        "predicted": 10,
+        "observed": 52.097152746161804,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_27",
+        "predicted": 10,
+        "observed": 52.10605198117054,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_28": {
+      "old": {
+        "id": "channel_std_28",
+        "predicted": 10,
+        "observed": 52.09711994538958,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_28",
+        "predicted": 10,
+        "observed": 52.10716463696815,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_29": {
+      "old": {
+        "id": "channel_std_29",
+        "predicted": 10,
+        "observed": 52.096498036238266,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_29",
+        "predicted": 10,
+        "observed": 52.1059237376724,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_3": {
+      "old": {
+        "id": "channel_std_3",
+        "predicted": 10,
+        "observed": 24.7257567693693,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_3",
+        "predicted": 10,
+        "observed": 24.72690686780065,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_30": {
+      "old": {
+        "id": "channel_std_30",
+        "predicted": 10,
+        "observed": 52.09648337327578,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_30",
+        "predicted": 10,
+        "observed": 52.106472120729556,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_31": {
+      "old": {
+        "id": "channel_std_31",
+        "predicted": 10,
+        "observed": 52.09737264390888,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_31",
+        "predicted": 10,
+        "observed": 52.10672401029686,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_32": {
+      "old": {
+        "id": "channel_std_32",
+        "predicted": 10,
+        "observed": 23.632419106295064,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_32",
+        "predicted": 10,
+        "observed": 23.607901230726686,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_33": {
+      "old": {
+        "id": "channel_std_33",
+        "predicted": 10,
+        "observed": 23.63155630208951,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_33",
+        "predicted": 10,
+        "observed": 23.630277222672834,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_34": {
+      "old": {
+        "id": "channel_std_34",
+        "predicted": 10,
+        "observed": 23.629228673491944,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_34",
+        "predicted": 10,
+        "observed": 23.625397856772736,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_35": {
+      "old": {
+        "id": "channel_std_35",
+        "predicted": 10,
+        "observed": 23.628850684903053,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_35",
+        "predicted": 10,
+        "observed": 23.631444577334662,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_36": {
+      "old": {
+        "id": "channel_std_36",
+        "predicted": 10,
+        "observed": 23.626594860871894,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_36",
+        "predicted": 10,
+        "observed": 23.626436552621687,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_37": {
+      "old": {
+        "id": "channel_std_37",
+        "predicted": 10,
+        "observed": 31.029916306225353,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_37",
+        "predicted": 10,
+        "observed": 30.49760749277058,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_38": {
+      "old": {
+        "id": "channel_std_38",
+        "predicted": 10,
+        "observed": 39.96186646699938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_38",
+        "predicted": 10,
+        "observed": 39.85197697600774,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_39": {
+      "old": {
+        "id": "channel_std_39",
+        "predicted": 10,
+        "observed": 45.825994469344835,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_39",
+        "predicted": 10,
+        "observed": 45.479129230277124,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_4": {
+      "old": {
+        "id": "channel_std_4",
+        "predicted": 10,
+        "observed": 24.725108914815532,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_4",
+        "predicted": 10,
+        "observed": 24.72701235749921,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_40": {
+      "old": {
+        "id": "channel_std_40",
+        "predicted": 10,
+        "observed": 50.72095803244106,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_40",
+        "predicted": 10,
+        "observed": 50.58390992850357,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_41": {
+      "old": {
+        "id": "channel_std_41",
+        "predicted": 10,
+        "observed": 51.9746000165213,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_41",
+        "predicted": 10,
+        "observed": 51.983637867736306,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_42": {
+      "old": {
+        "id": "channel_std_42",
+        "predicted": 10,
+        "observed": 51.986625453436176,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_42",
+        "predicted": 10,
+        "observed": 51.99717188678613,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_43": {
+      "old": {
+        "id": "channel_std_43",
+        "predicted": 10,
+        "observed": 51.98894847301511,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_43",
+        "predicted": 10,
+        "observed": 51.999028329468096,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_44": {
+      "old": {
+        "id": "channel_std_44",
+        "predicted": 10,
+        "observed": 52.01886139031938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_44",
+        "predicted": 10,
+        "observed": 52.024964287200056,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_45": {
+      "old": {
+        "id": "channel_std_45",
+        "predicted": 10,
+        "observed": 52.01812582847938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_45",
+        "predicted": 10,
+        "observed": 52.025932727653135,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_46": {
+      "old": {
+        "id": "channel_std_46",
+        "predicted": 10,
+        "observed": 52.018143367274945,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_46",
+        "predicted": 10,
+        "observed": 52.026544398827205,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_47": {
+      "old": {
+        "id": "channel_std_47",
+        "predicted": 10,
+        "observed": 52.01748626568198,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_47",
+        "predicted": 10,
+        "observed": 52.02676210323987,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_48": {
+      "old": {
+        "id": "channel_std_48",
+        "predicted": 10,
+        "observed": 52.016878593378415,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_48",
+        "predicted": 10,
+        "observed": 52.02589977581521,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_49": {
+      "old": {
+        "id": "channel_std_49",
+        "predicted": 10,
+        "observed": 52.017901539274504,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_49",
+        "predicted": 10,
+        "observed": 52.027286264041564,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_5": {
+      "old": {
+        "id": "channel_std_5",
+        "predicted": 10,
+        "observed": 31.826427864422154,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_5",
+        "predicted": 10,
+        "observed": 31.305699099796016,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_50": {
+      "old": {
+        "id": "channel_std_50",
+        "predicted": 10,
+        "observed": 52.01799719533296,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_50",
+        "predicted": 10,
+        "observed": 52.02601724332406,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_51": {
+      "old": {
+        "id": "channel_std_51",
+        "predicted": 10,
+        "observed": 52.018029110040814,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_51",
+        "predicted": 10,
+        "observed": 52.0264812160523,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_52": {
+      "old": {
+        "id": "channel_std_52",
+        "predicted": 10,
+        "observed": 52.017972234095474,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_52",
+        "predicted": 10,
+        "observed": 52.026369146756835,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_53": {
+      "old": {
+        "id": "channel_std_53",
+        "predicted": 10,
+        "observed": 52.01779765081093,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_53",
+        "predicted": 10,
+        "observed": 52.026816396024465,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_54": {
+      "old": {
+        "id": "channel_std_54",
+        "predicted": 10,
+        "observed": 52.0170849143806,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_54",
+        "predicted": 10,
+        "observed": 52.026563748846776,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_55": {
+      "old": {
+        "id": "channel_std_55",
+        "predicted": 10,
+        "observed": 52.017214937197274,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_55",
+        "predicted": 10,
+        "observed": 52.02562279842448,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_56": {
+      "old": {
+        "id": "channel_std_56",
+        "predicted": 10,
+        "observed": 52.01831943096074,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_56",
+        "predicted": 10,
+        "observed": 52.02720861485788,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_57": {
+      "old": {
+        "id": "channel_std_57",
+        "predicted": 10,
+        "observed": 52.01829277296793,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_57",
+        "predicted": 10,
+        "observed": 52.02585506023793,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_58": {
+      "old": {
+        "id": "channel_std_58",
+        "predicted": 10,
+        "observed": 52.01745054963046,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_58",
+        "predicted": 10,
+        "observed": 52.02629609882339,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_59": {
+      "old": {
+        "id": "channel_std_59",
+        "predicted": 10,
+        "observed": 52.0173705012666,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_59",
+        "predicted": 10,
+        "observed": 52.026358503741875,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_6": {
+      "old": {
+        "id": "channel_std_6",
+        "predicted": 10,
+        "observed": 40.504134903383495,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_6",
+        "predicted": 10,
+        "observed": 40.39553313897178,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_60": {
+      "old": {
+        "id": "channel_std_60",
+        "predicted": 10,
+        "observed": 52.017472825605566,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_60",
+        "predicted": 10,
+        "observed": 52.02637885089828,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_61": {
+      "old": {
+        "id": "channel_std_61",
+        "predicted": 10,
+        "observed": 52.01768678761645,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_61",
+        "predicted": 10,
+        "observed": 52.026754021960045,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_62": {
+      "old": {
+        "id": "channel_std_62",
+        "predicted": 10,
+        "observed": 52.017981267137095,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_62",
+        "predicted": 10,
+        "observed": 52.025773487843345,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_63": {
+      "old": {
+        "id": "channel_std_63",
+        "predicted": 10,
+        "observed": 52.01833979556098,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_63",
+        "predicted": 10,
+        "observed": 52.02714969403293,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_7": {
+      "old": {
+        "id": "channel_std_7",
+        "predicted": 10,
+        "observed": 46.23922590426241,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_7",
+        "predicted": 10,
+        "observed": 45.90017418285202,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_8": {
+      "old": {
+        "id": "channel_std_8",
+        "predicted": 10,
+        "observed": 51.04224116424361,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_8",
+        "predicted": 10,
+        "observed": 50.90527068252064,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz channel_std_9": {
+      "old": {
+        "id": "channel_std_9",
+        "predicted": 10,
+        "observed": 52.07788784467616,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "channel_std_9",
+        "predicted": 10,
+        "observed": 52.087230150974456,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_16": {
+      "old": {
+        "id": "gap_16",
+        "predicted": [
+          11.744344739647849,
+          15.744344739647849
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_16",
+        "predicted": [
+          11.74434138297784,
+          15.74434138297784
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_17": {
+      "old": {
+        "id": "gap_17",
+        "predicted": [
+          11.744476940730346,
+          15.744476940730346
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_17",
+        "predicted": [
+          11.744478563349992,
+          15.744478563349992
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_18": {
+      "old": {
+        "id": "gap_18",
+        "predicted": [
+          11.744503417587909,
+          15.744503417587909
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_18",
+        "predicted": [
+          11.744503075881065,
+          15.744503075881065
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_19": {
+      "old": {
+        "id": "gap_19",
+        "predicted": [
+          11.744508719930845,
+          15.744508719930845
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_19",
+        "predicted": [
+          11.744508733208141,
+          15.744508733208141
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_20": {
+      "old": {
+        "id": "gap_20",
+        "predicted": [
+          11.744509781674108,
+          15.744509781674108
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_20",
+        "predicted": [
+          11.744509802210818,
+          15.744509802210818
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_21": {
+      "old": {
+        "id": "gap_21",
+        "predicted": [
+          11.744509994211112,
+          15.744509994211112
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_21",
+        "predicted": [
+          11.74450999313097,
+          15.74450999313097
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_22": {
+      "old": {
+        "id": "gap_22",
+        "predicted": [
+          11.744510036721245,
+          15.744510036721245
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_22",
+        "predicted": [
+          11.744510037242444,
+          15.744510037242444
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_23": {
+      "old": {
+        "id": "gap_23",
+        "predicted": [
+          11.744510045205297,
+          15.744510045205297
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_23",
+        "predicted": [
+          11.744510045426718,
+          15.744510045426718
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_24": {
+      "old": {
+        "id": "gap_24",
+        "predicted": [
+          11.744510046887875,
+          15.744510046887875
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_24",
+        "predicted": [
+          11.744510046892188,
+          15.744510046892188
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_25": {
+      "old": {
+        "id": "gap_25",
+        "predicted": [
+          11.744510047214973,
+          15.744510047214973
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_25",
+        "predicted": [
+          11.744510047221443,
+          15.744510047221443
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_26": {
+      "old": {
+        "id": "gap_26",
+        "predicted": [
+          11.744510047274641,
+          15.744510047274641
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_26",
+        "predicted": [
+          11.744510047276439,
+          15.744510047276439
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_27": {
+      "old": {
+        "id": "gap_27",
+        "predicted": [
+          11.74451004728794,
+          15.74451004728794
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_27",
+        "predicted": [
+          11.744510047287582,
+          15.744510047287582
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_31": {
+      "old": {
+        "id": "gap_31",
+        "predicted": [
+          11.744510047289019,
+          15.744510047289019
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_31",
+        "predicted": [
+          11.74451004728866,
+          15.74451004728866
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_4": {
+      "old": {
+        "id": "gap_4",
+        "predicted": [
+          10.950483522435643,
+          14.950483522435643
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_4",
+        "predicted": [
+          10.950483522435732,
+          14.950483522435732
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_6": {
+      "old": {
+        "id": "gap_6",
+        "predicted": [
+          10.950483522435373,
+          14.950483522435373
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_6",
+        "predicted": [
+          10.950483522435285,
+          14.950483522435285
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_8": {
+      "old": {
+        "id": "gap_8",
+        "predicted": [
+          10.950483522436272,
+          14.950483522436272
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_8",
+        "predicted": [
+          10.950483522436452,
+          14.950483522436452
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz gap_9": {
+      "old": {
+        "id": "gap_9",
+        "predicted": [
+          10.950483522436093,
+          14.950483522436093
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "gap_9",
+        "predicted": [
+          10.950483522436272,
+          14.950483522436272
+        ],
+        "observed": 13,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_16": {
+      "old": {
+        "id": "lag_16",
+        "predicted": 8.4905,
+        "observed": 8.490397885661416,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_16",
+        "predicted": 8.4905,
+        "observed": 8.4903958121203,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_17": {
+      "old": {
+        "id": "lag_17",
+        "predicted": 8.4905,
+        "observed": 8.490479551234609,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_17",
+        "predicted": 8.4905,
+        "observed": 8.490480553587698,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_18": {
+      "old": {
+        "id": "lag_18",
+        "predicted": 8.4905,
+        "observed": 8.490495906983808,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_18",
+        "predicted": 8.4905,
+        "observed": 8.490495695898659,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_19": {
+      "old": {
+        "id": "lag_19",
+        "predicted": 8.4905,
+        "observed": 8.490499182440159,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_19",
+        "predicted": 8.4905,
+        "observed": 8.490499190642042,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_20": {
+      "old": {
+        "id": "lag_20",
+        "predicted": 8.4905,
+        "observed": 8.490499838318843,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_20",
+        "predicted": 8.4905,
+        "observed": 8.49049985100514,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_21": {
+      "old": {
+        "id": "lag_21",
+        "predicted": 8.4905,
+        "observed": 8.490499969610932,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_21",
+        "predicted": 8.4905,
+        "observed": 8.490499968943688,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_22": {
+      "old": {
+        "id": "lag_22",
+        "predicted": 8.4905,
+        "observed": 8.490499995871037,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_22",
+        "predicted": 8.4905,
+        "observed": 8.490499996193002,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_23": {
+      "old": {
+        "id": "lag_23",
+        "predicted": 8.4905,
+        "observed": 8.490500001111956,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_23",
+        "predicted": 8.4905,
+        "observed": 8.490500001248735,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_24": {
+      "old": {
+        "id": "lag_24",
+        "predicted": 8.4905,
+        "observed": 8.490500002151347,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_24",
+        "predicted": 8.4905,
+        "observed": 8.490500002154011,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_25": {
+      "old": {
+        "id": "lag_25",
+        "predicted": 8.4905,
+        "observed": 8.490500002353407,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_25",
+        "predicted": 8.4905,
+        "observed": 8.490500002357404,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_26": {
+      "old": {
+        "id": "lag_26",
+        "predicted": 8.4905,
+        "observed": 8.490500002390267,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_26",
+        "predicted": 8.4905,
+        "observed": 8.490500002391377,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_27": {
+      "old": {
+        "id": "lag_27",
+        "predicted": 8.4905,
+        "observed": 8.490500002398482,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_27",
+        "predicted": 8.4905,
+        "observed": 8.49050000239826,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_31": {
+      "old": {
+        "id": "lag_31",
+        "predicted": 8.4905,
+        "observed": 8.490500002399148,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_31",
+        "predicted": 8.4905,
+        "observed": 8.490500002398926,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_39": {
+      "old": {
+        "id": "lag_39",
+        "predicted": 0.8,
+        "observed": 0.800000000000245,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_39",
+        "predicted": 0.8,
+        "observed": 0.8000000000003005,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_4": {
+      "old": {
+        "id": "lag_4",
+        "predicted": 8.0,
+        "observed": 7.99999999999984,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_4",
+        "predicted": 8.0,
+        "observed": 7.999999999999896,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_40": {
+      "old": {
+        "id": "lag_40",
+        "predicted": 0.8,
+        "observed": 0.7999999999998009,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_40",
+        "predicted": 0.8,
+        "observed": 0.7999999999999119,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_42": {
+      "old": {
+        "id": "lag_42",
+        "predicted": 0.8,
+        "observed": 0.7999999999999119,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_42",
+        "predicted": 0.8,
+        "observed": 0.7999999999998009,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_48": {
+      "old": {
+        "id": "lag_48",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999985236,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_48",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999980795,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_49": {
+      "old": {
+        "id": "lag_49",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999978575,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_49",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999983016,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_50": {
+      "old": {
+        "id": "lag_50",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999985236,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_50",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999983016,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_52": {
+      "old": {
+        "id": "lag_52",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999623303,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_52",
+        "predicted": 0.8049050000000001,
+        "observed": 0.804904999985645,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_53": {
+      "old": {
+        "id": "lag_53",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999980795,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_53",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999978575,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_54": {
+      "old": {
+        "id": "lag_54",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999960811,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_54",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999965252,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_58": {
+      "old": {
+        "id": "lag_58",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999980795,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_58",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999983016,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_59": {
+      "old": {
+        "id": "lag_59",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999849789,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_59",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049050003100522,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_6": {
+      "old": {
+        "id": "lag_6",
+        "predicted": 8.0,
+        "observed": 7.999999999999674,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_6",
+        "predicted": 8.0,
+        "observed": 7.999999999999618,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_60": {
+      "old": {
+        "id": "lag_60",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999983016,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_60",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999978575,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_61": {
+      "old": {
+        "id": "lag_61",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999958591,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_61",
+        "predicted": 0.8049050000000001,
+        "observed": 0.8049049999960811,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_8": {
+      "old": {
+        "id": "lag_8",
+        "predicted": 8.0,
+        "observed": 8.00000000000023,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_8",
+        "predicted": 8.0,
+        "observed": 8.000000000000341,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz lag_9": {
+      "old": {
+        "id": "lag_9",
+        "predicted": 8.0,
+        "observed": 8.000000000000117,
+        "tolerance": "rel 0.03",
+        "pass": true
+      },
+      "new": {
+        "id": "lag_9",
+        "predicted": 8.0,
+        "observed": 8.00000000000023,
+        "tolerance": "rel 0.03",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_0": {
+      "old": {
+        "id": "mean_lum_0",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.2263773148148,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_0",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.44313271604938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_1": {
+      "old": {
+        "id": "mean_lum_1",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.88739197530865,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_1",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.90394097222222,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_10": {
+      "old": {
+        "id": "mean_lum_10",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.49476080246913,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_10",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.60797453703702,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_11": {
+      "old": {
+        "id": "mean_lum_11",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 137.49517554012345,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_11",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 137.491356095679,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_12": {
+      "old": {
+        "id": "mean_lum_12",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.3277314814815,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_12",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.40261188271606,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_13": {
+      "old": {
+        "id": "mean_lum_13",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52507330246914,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_13",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52674961419754,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_14": {
+      "old": {
+        "id": "mean_lum_14",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5132214506173,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_14",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51575231481482,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_15": {
+      "old": {
+        "id": "mean_lum_15",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51401041666668,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_15",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5210763888889,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_16": {
+      "old": {
+        "id": "mean_lum_16",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51623842592593,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_16",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51814814814816,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_17": {
+      "old": {
+        "id": "mean_lum_17",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51612461419754,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_17",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5186323302469,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_18": {
+      "old": {
+        "id": "mean_lum_18",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51751543209878,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_18",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51760802469136,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_19": {
+      "old": {
+        "id": "mean_lum_19",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5166087962963,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_19",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51955439814816,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_2": {
+      "old": {
+        "id": "mean_lum_2",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.88491512345678,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_2",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.90216435185187,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_20": {
+      "old": {
+        "id": "mean_lum_20",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51539930555555,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_20",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52124807098767,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_21": {
+      "old": {
+        "id": "mean_lum_21",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5133622685185,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_21",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51642554012346,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_22": {
+      "old": {
+        "id": "mean_lum_22",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51520833333333,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_22",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52118441358024,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_23": {
+      "old": {
+        "id": "mean_lum_23",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51718942901235,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_23",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5188175154321,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_24": {
+      "old": {
+        "id": "mean_lum_24",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51692901234568,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_24",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5201176697531,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_25": {
+      "old": {
+        "id": "mean_lum_25",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5161863425926,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_25",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51870177469135,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_26": {
+      "old": {
+        "id": "mean_lum_26",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5152584876543,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_26",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51791859567902,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_27": {
+      "old": {
+        "id": "mean_lum_27",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51543595679013,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_27",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52024305555557,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_28": {
+      "old": {
+        "id": "mean_lum_28",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51532407407407,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_28",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51614583333333,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_29": {
+      "old": {
+        "id": "mean_lum_29",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51773533950617,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_29",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.52084297839505,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_3": {
+      "old": {
+        "id": "mean_lum_3",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.88562307098766,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_3",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.9027662037037,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_30": {
+      "old": {
+        "id": "mean_lum_30",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5176774691358,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_30",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5186651234568,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_31": {
+      "old": {
+        "id": "mean_lum_31",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.51390625,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_31",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.5175038580247,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_32": {
+      "old": {
+        "id": "mean_lum_32",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.38709104938272,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_32",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.44313271604938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_33": {
+      "old": {
+        "id": "mean_lum_33",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.38778935185186,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_33",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.4042939814815,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_34": {
+      "old": {
+        "id": "mean_lum_34",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.38948688271606,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_34",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.40770447530863,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_35": {
+      "old": {
+        "id": "mean_lum_35",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.38963927469135,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_35",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.4035648148148,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_36": {
+      "old": {
+        "id": "mean_lum_36",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.39114197530864,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_36",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 150.40703125,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_37": {
+      "old": {
+        "id": "mean_lum_37",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 148.85953896604937,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_37",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.0070273919753,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_38": {
+      "old": {
+        "id": "mean_lum_38",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 146.35894290123457,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_38",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 146.40064429012347,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_39": {
+      "old": {
+        "id": "mean_lum_39",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 144.53177662037038,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_39",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 144.67885416666667,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_4": {
+      "old": {
+        "id": "mean_lum_4",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.88596257716048,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_4",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 149.90253086419753,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_40": {
+      "old": {
+        "id": "mean_lum_40",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 142.69461419753085,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_40",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 142.76662808641976,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_41": {
+      "old": {
+        "id": "mean_lum_41",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 140.85006365740742,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_41",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 140.8434587191358,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_42": {
+      "old": {
+        "id": "mean_lum_42",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.00830054012346,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_42",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.10763695987654,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_43": {
+      "old": {
+        "id": "mean_lum_43",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.01214699074075,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_43",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.0034375,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_44": {
+      "old": {
+        "id": "mean_lum_44",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.83515625,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_44",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 138.9152584876543,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_45": {
+      "old": {
+        "id": "mean_lum_45",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94179591049382,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_45",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94836612654322,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_46": {
+      "old": {
+        "id": "mean_lum_46",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94140817901234,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_46",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94569058641974,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_47": {
+      "old": {
+        "id": "mean_lum_47",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9438638117284,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_47",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9449614197531,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_48": {
+      "old": {
+        "id": "mean_lum_48",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94624228395062,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_48",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94827932098767,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_49": {
+      "old": {
+        "id": "mean_lum_49",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94234375,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_49",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94313271604938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_5": {
+      "old": {
+        "id": "mean_lum_5",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 148.34855902777778,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_5",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 148.50403935185184,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_50": {
+      "old": {
+        "id": "mean_lum_50",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94190972222222,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_50",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94766010802468,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_51": {
+      "old": {
+        "id": "mean_lum_51",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94199652777777,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_51",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94609953703704,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_52": {
+      "old": {
+        "id": "mean_lum_52",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94229166666668,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_52",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9466589506173,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_53": {
+      "old": {
+        "id": "mean_lum_53",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94251929012347,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_53",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9448051697531,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_54": {
+      "old": {
+        "id": "mean_lum_54",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9452160493827,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_54",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94572337962964,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_55": {
+      "old": {
+        "id": "mean_lum_55",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9451022376543,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_55",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94937692901235,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_56": {
+      "old": {
+        "id": "mean_lum_56",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94067708333333,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_56",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9433449074074,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_57": {
+      "old": {
+        "id": "mean_lum_57",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9410300925926,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_57",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9485474537037,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_58": {
+      "old": {
+        "id": "mean_lum_58",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94402391975308,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_58",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94673418209877,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_59": {
+      "old": {
+        "id": "mean_lum_59",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94436535493827,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_59",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9467110339506,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_6": {
+      "old": {
+        "id": "mean_lum_6",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 145.85820601851853,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_6",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 145.90134259259258,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_60": {
+      "old": {
+        "id": "mean_lum_60",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94395447530863,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_60",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.9464236111111,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_61": {
+      "old": {
+        "id": "mean_lum_61",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94313271604938,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_61",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94492283950618,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_62": {
+      "old": {
+        "id": "mean_lum_62",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94212770061728,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_62",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94885030864197,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_63": {
+      "old": {
+        "id": "mean_lum_63",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94058063271606,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_63",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 139.94342978395062,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_7": {
+      "old": {
+        "id": "mean_lum_7",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 144.03250578703702,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_7",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 144.16982831790122,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_8": {
+      "old": {
+        "id": "mean_lum_8",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 142.18315200617283,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_8",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 142.26116319444444,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz mean_lum_9": {
+      "old": {
+        "id": "mean_lum_9",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 140.34744405864197,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "mean_lum_9",
+        "predicted": [
+          12,
+          245
+        ],
+        "observed": 140.3371026234568,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_0": {
+      "old": {
+        "id": "sample_time_0",
+        "predicted": 0.009000000000000001,
+        "observed": 0.009000000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_0",
+        "predicted": 0.0,
+        "observed": 0.0,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_1": {
+      "old": {
+        "id": "sample_time_1",
+        "predicted": 0.153,
+        "observed": 0.153,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_1",
+        "predicted": 0.167,
+        "observed": 0.167,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_10": {
+      "old": {
+        "id": "sample_time_10",
+        "predicted": 1.609,
+        "observed": 1.609,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_10",
+        "predicted": 1.6,
+        "observed": 1.6,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_11": {
+      "old": {
+        "id": "sample_time_11",
+        "predicted": 1.7690000000000001,
+        "observed": 1.7690000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_11",
+        "predicted": 1.7670000000000001,
+        "observed": 1.7670000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_12": {
+      "old": {
+        "id": "sample_time_12",
+        "predicted": 1.929,
+        "observed": 1.929,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_12",
+        "predicted": 1.934,
+        "observed": 1.934,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_13": {
+      "old": {
+        "id": "sample_time_13",
+        "predicted": 2.089,
+        "observed": 2.089,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_13",
+        "predicted": 2.084,
+        "observed": 2.084,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_14": {
+      "old": {
+        "id": "sample_time_14",
+        "predicted": 2.249,
+        "observed": 2.249,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_14",
+        "predicted": 2.25,
+        "observed": 2.25,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_15": {
+      "old": {
+        "id": "sample_time_15",
+        "predicted": 2.4090000000000003,
+        "observed": 2.4090000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_15",
+        "predicted": 2.4170000000000003,
+        "observed": 2.4170000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_16": {
+      "old": {
+        "id": "sample_time_16",
+        "predicted": 2.569,
+        "observed": 2.569,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_16",
+        "predicted": 2.567,
+        "observed": 2.567,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_17": {
+      "old": {
+        "id": "sample_time_17",
+        "predicted": 2.729,
+        "observed": 2.729,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_17",
+        "predicted": 2.734,
+        "observed": 2.734,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_18": {
+      "old": {
+        "id": "sample_time_18",
+        "predicted": 2.8890000000000002,
+        "observed": 2.8890000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_18",
+        "predicted": 2.884,
+        "observed": 2.884,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_19": {
+      "old": {
+        "id": "sample_time_19",
+        "predicted": 3.049,
+        "observed": 3.049,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_19",
+        "predicted": 3.0500000000000003,
+        "observed": 3.0500000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_2": {
+      "old": {
+        "id": "sample_time_2",
+        "predicted": 0.329,
+        "observed": 0.329,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_2",
+        "predicted": 0.317,
+        "observed": 0.317,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_20": {
+      "old": {
+        "id": "sample_time_20",
+        "predicted": 3.209,
+        "observed": 3.209,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_20",
+        "predicted": 3.217,
+        "observed": 3.217,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_21": {
+      "old": {
+        "id": "sample_time_21",
+        "predicted": 3.369,
+        "observed": 3.369,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_21",
+        "predicted": 3.367,
+        "observed": 3.367,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_22": {
+      "old": {
+        "id": "sample_time_22",
+        "predicted": 3.529,
+        "observed": 3.529,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_22",
+        "predicted": 3.5340000000000003,
+        "observed": 3.5340000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_23": {
+      "old": {
+        "id": "sample_time_23",
+        "predicted": 3.689,
+        "observed": 3.689,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_23",
+        "predicted": 3.7,
+        "observed": 3.7,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_24": {
+      "old": {
+        "id": "sample_time_24",
+        "predicted": 3.849,
+        "observed": 3.849,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_24",
+        "predicted": 3.85,
+        "observed": 3.85,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_25": {
+      "old": {
+        "id": "sample_time_25",
+        "predicted": 4.009,
+        "observed": 4.009,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_25",
+        "predicted": 4.017,
+        "observed": 4.017,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_26": {
+      "old": {
+        "id": "sample_time_26",
+        "predicted": 4.1690000000000005,
+        "observed": 4.1690000000000005,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_26",
+        "predicted": 4.184,
+        "observed": 4.184,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_27": {
+      "old": {
+        "id": "sample_time_27",
+        "predicted": 4.345,
+        "observed": 4.345,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_27",
+        "predicted": 4.3340000000000005,
+        "observed": 4.3340000000000005,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_28": {
+      "old": {
+        "id": "sample_time_28",
+        "predicted": 4.505,
+        "observed": 4.505,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_28",
+        "predicted": 4.5,
+        "observed": 4.5,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_29": {
+      "old": {
+        "id": "sample_time_29",
+        "predicted": 4.665,
+        "observed": 4.665,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_29",
+        "predicted": 4.667,
+        "observed": 4.667,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_3": {
+      "old": {
+        "id": "sample_time_3",
+        "predicted": 0.489,
+        "observed": 0.489,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_3",
+        "predicted": 0.484,
+        "observed": 0.484,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_30": {
+      "old": {
+        "id": "sample_time_30",
+        "predicted": 4.825,
+        "observed": 4.825,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_30",
+        "predicted": 4.817,
+        "observed": 4.817,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_31": {
+      "old": {
+        "id": "sample_time_31",
+        "predicted": 4.985,
+        "observed": 4.985,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_31",
+        "predicted": 4.984,
+        "observed": 4.984,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_32": {
+      "old": {
+        "id": "sample_time_32",
+        "predicted": 0.008700000000000001,
+        "observed": 0.008700000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_32",
+        "predicted": 0.0,
+        "observed": 0.0,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_33": {
+      "old": {
+        "id": "sample_time_33",
+        "predicted": 0.1527,
+        "observed": 0.1527,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_33",
+        "predicted": 0.16670000000000001,
+        "observed": 0.16670000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_34": {
+      "old": {
+        "id": "sample_time_34",
+        "predicted": 0.3287,
+        "observed": 0.3287,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_34",
+        "predicted": 0.31670000000000004,
+        "observed": 0.31670000000000004,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_35": {
+      "old": {
+        "id": "sample_time_35",
+        "predicted": 0.4887,
+        "observed": 0.4887,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_35",
+        "predicted": 0.4834,
+        "observed": 0.4834,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_36": {
+      "old": {
+        "id": "sample_time_36",
+        "predicted": 0.6487,
+        "observed": 0.6487,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_36",
+        "predicted": 0.65,
+        "observed": 0.65,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_37": {
+      "old": {
+        "id": "sample_time_37",
+        "predicted": 0.8087000000000001,
+        "observed": 0.8087000000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_37",
+        "predicted": 0.8,
+        "observed": 0.8,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_38": {
+      "old": {
+        "id": "sample_time_38",
+        "predicted": 0.9687,
+        "observed": 0.9687,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_38",
+        "predicted": 0.9667,
+        "observed": 0.9667,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_39": {
+      "old": {
+        "id": "sample_time_39",
+        "predicted": 1.1287,
+        "observed": 1.1287,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_39",
+        "predicted": 1.1167,
+        "observed": 1.1167,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_4": {
+      "old": {
+        "id": "sample_time_4",
+        "predicted": 0.649,
+        "observed": 0.649,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_4",
+        "predicted": 0.65,
+        "observed": 0.65,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_40": {
+      "old": {
+        "id": "sample_time_40",
+        "predicted": 1.2887,
+        "observed": 1.2887,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_40",
+        "predicted": 1.2834,
+        "observed": 1.2834,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_41": {
+      "old": {
+        "id": "sample_time_41",
+        "predicted": 1.4487,
+        "observed": 1.4487,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_41",
+        "predicted": 1.4500000000000002,
+        "observed": 1.4500000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_42": {
+      "old": {
+        "id": "sample_time_42",
+        "predicted": 1.6087,
+        "observed": 1.6087,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_42",
+        "predicted": 1.6,
+        "observed": 1.6,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_43": {
+      "old": {
+        "id": "sample_time_43",
+        "predicted": 1.7687000000000002,
+        "observed": 1.7687000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_43",
+        "predicted": 1.7667000000000002,
+        "observed": 1.7667000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_44": {
+      "old": {
+        "id": "sample_time_44",
+        "predicted": 1.9287,
+        "observed": 1.9287,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_44",
+        "predicted": 1.9334,
+        "observed": 1.9334,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_45": {
+      "old": {
+        "id": "sample_time_45",
+        "predicted": 2.0887000000000002,
+        "observed": 2.0887000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_45",
+        "predicted": 2.0834,
+        "observed": 2.0834,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_46": {
+      "old": {
+        "id": "sample_time_46",
+        "predicted": 2.2487,
+        "observed": 2.2487,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_46",
+        "predicted": 2.25,
+        "observed": 2.25,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_47": {
+      "old": {
+        "id": "sample_time_47",
+        "predicted": 2.4087,
+        "observed": 2.4087,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_47",
+        "predicted": 2.4167,
+        "observed": 2.4167,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_48": {
+      "old": {
+        "id": "sample_time_48",
+        "predicted": 2.5687,
+        "observed": 2.5687,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_48",
+        "predicted": 2.5667,
+        "observed": 2.5667,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_49": {
+      "old": {
+        "id": "sample_time_49",
+        "predicted": 2.7287000000000003,
+        "observed": 2.7287000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_49",
+        "predicted": 2.7334,
+        "observed": 2.7334,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_5": {
+      "old": {
+        "id": "sample_time_5",
+        "predicted": 0.809,
+        "observed": 0.809,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_5",
+        "predicted": 0.8,
+        "observed": 0.8,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_50": {
+      "old": {
+        "id": "sample_time_50",
+        "predicted": 2.8887,
+        "observed": 2.8887,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_50",
+        "predicted": 2.8834,
+        "observed": 2.8834,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_51": {
+      "old": {
+        "id": "sample_time_51",
+        "predicted": 3.0487,
+        "observed": 3.0487,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_51",
+        "predicted": 3.0500000000000003,
+        "observed": 3.0500000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_52": {
+      "old": {
+        "id": "sample_time_52",
+        "predicted": 3.2087000000000003,
+        "observed": 3.2087000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_52",
+        "predicted": 3.2167000000000003,
+        "observed": 3.2167000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_53": {
+      "old": {
+        "id": "sample_time_53",
+        "predicted": 3.3687,
+        "observed": 3.3687,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_53",
+        "predicted": 3.3667000000000002,
+        "observed": 3.3667000000000002,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_54": {
+      "old": {
+        "id": "sample_time_54",
+        "predicted": 3.5287,
+        "observed": 3.5287,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_54",
+        "predicted": 3.5334000000000003,
+        "observed": 3.5334000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_55": {
+      "old": {
+        "id": "sample_time_55",
+        "predicted": 3.6887000000000003,
+        "observed": 3.6887000000000003,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_55",
+        "predicted": 3.7,
+        "observed": 3.7,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_56": {
+      "old": {
+        "id": "sample_time_56",
+        "predicted": 3.8487,
+        "observed": 3.8487,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_56",
+        "predicted": 3.85,
+        "observed": 3.85,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_57": {
+      "old": {
+        "id": "sample_time_57",
+        "predicted": 4.0087,
+        "observed": 4.0087,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_57",
+        "predicted": 4.0167,
+        "observed": 4.0167,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_58": {
+      "old": {
+        "id": "sample_time_58",
+        "predicted": 4.1847,
+        "observed": 4.1847,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_58",
+        "predicted": 4.1834,
+        "observed": 4.1834,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_59": {
+      "old": {
+        "id": "sample_time_59",
+        "predicted": 4.3447000000000005,
+        "observed": 4.3447000000000005,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_59",
+        "predicted": 4.3334,
+        "observed": 4.3334,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_6": {
+      "old": {
+        "id": "sample_time_6",
+        "predicted": 0.969,
+        "observed": 0.969,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_6",
+        "predicted": 0.967,
+        "observed": 0.967,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_60": {
+      "old": {
+        "id": "sample_time_60",
+        "predicted": 4.504700000000001,
+        "observed": 4.504700000000001,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_60",
+        "predicted": 4.5,
+        "observed": 4.5,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_61": {
+      "old": {
+        "id": "sample_time_61",
+        "predicted": 4.6647,
+        "observed": 4.6647,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_61",
+        "predicted": 4.6667000000000005,
+        "observed": 4.6667000000000005,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_62": {
+      "old": {
+        "id": "sample_time_62",
+        "predicted": 4.8247,
+        "observed": 4.8247,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_62",
+        "predicted": 4.8167,
+        "observed": 4.8167,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_63": {
+      "old": {
+        "id": "sample_time_63",
+        "predicted": 4.9847,
+        "observed": 4.9847,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_63",
+        "predicted": 4.9834000000000005,
+        "observed": 4.9834000000000005,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_7": {
+      "old": {
+        "id": "sample_time_7",
+        "predicted": 1.129,
+        "observed": 1.129,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_7",
+        "predicted": 1.117,
+        "observed": 1.117,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_8": {
+      "old": {
+        "id": "sample_time_8",
+        "predicted": 1.289,
+        "observed": 1.289,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_8",
+        "predicted": 1.284,
+        "observed": 1.284,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "gazebo D1-viz sample_time_9": {
+      "old": {
+        "id": "sample_time_9",
+        "predicted": 1.449,
+        "observed": 1.449,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      },
+      "new": {
+        "id": "sample_time_9",
+        "predicted": 1.45,
+        "observed": 1.45,
+        "tolerance": "rel 1e-08",
+        "pass": true
+      }
+    },
+    "mujoco #184 payload_gap_100000": {
+      "old": null,
+      "new": {
+        "id": "payload_gap_100000",
+        "predicted": -4.954050000000005,
+        "observed": -4.9540501898328735,
+        "tolerance": "rel 0.02",
+        "pass": true
+      }
+    },
+    "mujoco #184 payload_gap_5000": {
+      "old": null,
+      "new": {
+        "id": "payload_gap_5000",
+        "predicted": -4.954050000000005,
+        "observed": -4.954050034987571,
+        "tolerance": "rel 0.02",
+        "pass": true
+      }
+    },
+    "mujoco D1 backoff_2": {
+      "old": {
+        "id": "backoff_2",
+        "predicted": [
+          0.00423725,
+          0.00573275
+        ],
+        "observed": 0.005245314479257468,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "backoff_2",
+        "predicted": [
+          0.00423725,
+          0.00573275
+        ],
+        "observed": 0.005245314479257357,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "mujoco D1 backoff_6": {
+      "old": {
+        "id": "backoff_6",
+        "predicted": [
+          0.00423725,
+          0.00573275
+        ],
+        "observed": 0.0052424287173153845,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "backoff_6",
+        "predicted": [
+          0.00423725,
+          0.00573275
+        ],
+        "observed": 0.005242428717315384,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    },
+    "mujoco D1 slope_noFF": {
+      "old": {
+        "id": "slope_noFF",
+        "predicted": [
+          -1.1,
+          -0.9
+        ],
+        "observed": -0.9865506336981185,
+        "tolerance": "inclusive interval",
+        "pass": true
+      },
+      "new": {
+        "id": "slope_noFF",
+        "predicted": [
+          -1.1,
+          -0.9
+        ],
+        "observed": -0.9865506336981194,
+        "tolerance": "inclusive interval",
+        "pass": true
+      }
+    }
   }
 }

@@ -10,7 +10,7 @@ from pathlib import Path
 
 PINS = {
     "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
-    "gazebo": "87412bcc6975d671d465322cfe73eb12cf49bd1b",
+    "gazebo": "0e60b50c5f3069e461a5481d7ab65af372b36667",
     "mujoco": "3bb3b2360645a34744800297b6d9762818f9b862",
 }
 MUJOCO_ROS_CHART = "doc/experiments/charts/planar-cmd-vel.svg"
@@ -389,6 +389,10 @@ def render(roots):
         if item == "C-221-artic":
             results[1:] = [articulation(result, laws) for result in results[1:]]
         agreement = EXTRA_NOTES.get(item, laws.agreement_with_isaac(item, bool(results[1]), bool(results[2])))
+        if item == "C-221":
+            agreement = "partial — jointed carriage agrees. Isaac data pending (paused) for tree and spring controls."
+        if item == "D1-viz":
+            agreement = "partial — moving plate and command marker agree visually. Isaac data pending (paused) for pixel gaps."
         if item == "P0":
             agreement = "Isaac data pending (paused) — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound."
         if item == "B-220":
