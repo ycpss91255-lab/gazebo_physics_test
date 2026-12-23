@@ -18,6 +18,7 @@
 #include <gz/sim/Model.hh>
 #include <gz/sim/System.hh>
 #include <gz/sim/Util.hh>
+#include <gz/sim/config.hh>
 #include <gz/sim/components/Collision.hh>
 #include <gz/sim/components/Camera.hh>
 #include <gz/sim/components/Geometry.hh>
@@ -177,6 +178,9 @@ class Probe final : public System, public ISystemConfigure,
         data.rays.push_back({start, end});
       }
       ecm.CreateComponent(world, c::RaycastData(data));
+#if GZ_SIM_MINOR_VERSION >= 16
+      ecm.CreateComponent(world, c::NeedsRaycast(true));
+#endif
       if (!ecm.Component<c::Pose>(world))
         ecm.CreateComponent(world, c::Pose());
       if (!ecm.Component<c::WorldPose>(world))
@@ -211,6 +215,10 @@ class Probe final : public System, public ISystemConfigure,
       Resolve(ecm);
       resolved = true;
     }
+#if GZ_SIM_MINOR_VERSION >= 16
+    if (auto *request = ecm.Component<c::NeedsRaycast>(world))
+      request->Data() = true;
+#endif
     const double time = dt * info.iterations;
     const double commandTime = dt * (info.iterations - 1);
     for (auto &joint : joints) {
