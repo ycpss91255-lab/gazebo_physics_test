@@ -127,7 +127,7 @@ def main():
     del environment["ros_domain_id"], environment["gz_partition"]
     environment["lanes"] = lanes
     result = dict(asset_sha256=ASSET_SHA256, conversion_sha256=hashlib.sha256(ET.tostring(scene)).hexdigest(),
-                  run_env=environment, initial_hinge_rad=INITIAL_RAD, isaac=ISAAC,
+                  engine_version=versions, run_env=environment, initial_hinge_rad=INITIAL_RAD, isaac=ISAAC,
                   isaac_trace_cart_and_energy="Isaac data pending (paused)",
                   momentum_law=dict(slider_damping_ns_per_m=SLIDER_DAMPING,
                                     prediction="From rest before slider stops, M_total * v_cm = -b * x_cart. "

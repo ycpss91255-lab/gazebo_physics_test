@@ -41,3 +41,13 @@ def test_laws_only_excludes_replays_and_na(tmp_path, monkeypatch):
     assert total["law_flips_excluding_issue_122"] == "1"
     assert total["run_all_law_rows"] == "2"
     assert total["run_all_pass_changes"] == "1"
+
+
+def test_cartpole_trace_and_law():
+    from rebaseline import compare
+
+    old = dict(gazebo=[dict(cm_pass=False, trace=[[0, 1.]])])
+    new = dict(gazebo=[dict(cm_pass=True, trace=[[0, 2.]])])
+    rows = {path: values for path, *values in compare(old, new)}
+    assert rows["gazebo[0].cm_pass"][-1] == "verdict"
+    assert rows["gazebo[0].trace[0][1]"][2] == 1

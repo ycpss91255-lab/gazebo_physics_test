@@ -26,7 +26,7 @@ def leaves(value, path):
 
 
 def fields(data):
-    for key in ("measurements", "trials", "cases", "groups", "pass"):
+    for key in ("measurements", "trials", "cases", "groups", "gazebo", "pass"):
         if key in data:
             yield from leaves(data[key], key)
     for section in ("laws", "checks"):
@@ -54,7 +54,7 @@ def compare(old, new):
                 relative = absolute / abs(a) if a else (None if b else 0)
             if type(a) is type(b) and a == b:
                 change = ""
-            elif path == "pass" or path.endswith(".pass"):
+            elif path == "pass" or path.endswith((".pass", "_pass")):
                 change = "verdict"
             elif numeric and int in (type(a), type(b)):
                 change = "integer"
@@ -80,7 +80,9 @@ def main():
         for path in sorted(args.old.rglob("*.json")):
             name = path.relative_to(args.old)
             old = json.loads(path.read_text())
-            if not isinstance(old, dict) or not any(k in old for k in ("measurements", "cases", "groups", "trials")):
+            if not isinstance(old, dict) or not any(k in old for k in ("measurements", "cases", "groups", "trials", "gazebo")):
+                continue
+            if name == Path("d455-camera-cost.json"):
                 continue
             new = json.loads((args.new / name).read_text())
             sim = new["run_env"]["gz_sim"]
@@ -97,7 +99,8 @@ def main():
                     for row in compare(old, new):
                         key, a, b, absolute, _, change = row
                         writer.writerow(row)
-                        law = key.startswith("laws.") and key.endswith(".pass")
+                        law = (key.startswith("laws.") and key.endswith(".pass")
+                               or key.startswith("gazebo[") and key.endswith("_pass"))
                         if law and name in RUN_ALL:
                             core_rows += change != "added"
                             core_changes += bool(change)

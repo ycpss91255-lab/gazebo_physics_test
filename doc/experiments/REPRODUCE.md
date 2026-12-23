@@ -10,14 +10,15 @@ wrapper handles `libd3d12core.so` when `GALLIUM_DRIVER=d3d12`.
 No harness `LD_PRELOAD` workaround is needed.
 
 ```bash
-export PHYSICS_IMAGE=gzws/gazebo_physics_test-137:rc2
-docker buildx build --builder gazebo_ws --load --label ws=gazebo_ws --label owner=gazebo_physics_test-137 \
+export PHYSICS_OWNER=gazebo_physics_test-137
+export PHYSICS_IMAGE="gzws/$PHYSICS_OWNER:rc2"
+docker buildx build --builder gazebo_ws --load --label ws=gazebo_ws --label "owner=${PHYSICS_OWNER:?}" \
   --tag "$PHYSICS_IMAGE" - < script/ci/experiments.Dockerfile
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 in_gazebo() {
   : "${ROS_DOMAIN_ID:?Set an unused nonzero domain other than 73}"
   export GZ_PARTITION="physics-$(cat /proc/sys/kernel/random/uuid)"
-  docker run --rm --label ws=gazebo_ws --label owner=gazebo_physics_test-137 \
+  docker run --rm --label ws=gazebo_ws --label "owner=${PHYSICS_OWNER:?}" \
     -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
     -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "${PHYSICS_DOCKER_IMAGE:-$PHYSICS_IMAGE}" \
@@ -421,12 +422,9 @@ In one shell, run the block twice, once with `job=sweep` and once with
 `job=video`. The variables `sweep_dir` and `video_dir` retain the two output
 directories. Keep both directories until the report has been assembled.
 Reserve 24 consecutive domains for the sweep and a separate one for video.
-The driver generates a unique Gazebo partition per launch. The D3D12 server
-temporarily preloads libd3d12core until #137 resolves the shutdown crash
-tracked in gazebo #82. WSL2 exposed no per-client DRM VRAM counter.
+The driver generates a unique Gazebo partition per launch. The rc2 gz wrapper handles the D3D12 preload (gazebo #82). WSL2 exposed no per-client DRM VRAM counter.
 
-Start from the repository root with the Jazzy
-stream image built from Gazebo `182dadc6d` in `PHYSICS_IMAGE`. Set
+Start from the repository root with the rc2 experiment image in `PHYSICS_IMAGE`. Set
 `PERF_LOCK` to the workspace’s shared `locks/perf-measure.lock`. Choose an unused nonzero domain for each
 run. The container needs about 1 GiB of temporary storage
 for the raw desktop. The stream image needs Xvfb, Tk, Pillow with ImageTk
@@ -447,8 +445,7 @@ docker run --rm -i --label ws=gazebo_ws --label owner=gazebo_physics_test-125 --
   -e GZ_PARTITION="d455-launch-$(cat /proc/sys/kernel/random/uuid)" -e GZ_IP=127.0.0.1 \
   -e HOME=/tmp -e LP_NUM_THREADS=8 --user 0:0 -v "$PWD:/work:ro" -w /work \
   -v "$out:/out" --entrypoint bash "$PHYSICS_IMAGE" -e <<'CAPTURE'
-source /opt/ros/jazzy/setup.bash
-export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:${LD_LIBRARY_PATH:-}
 cmake -S src/plugin/d455_capture -B /tmp/d455
 cmake --build /tmp/d455 --parallel 1
 if [ "$job" = sweep ]; then
