@@ -1,0 +1,3647 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "354e37b348928f9147205d1ac5aea3f6c3850964",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "1",
+    "gz_partition": "model-a-67ff84b6e0a14725bc1fc6f18b6da6b6",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "platform": "local workstation (WSL2)",
+    "malloc_arena_max": null,
+    "trials": [
+      {
+        "ros_domain_id": "1",
+        "gz_partition": "model-a-67ff84b6e0a14725bc1fc6f18b6da6b6"
+      },
+      {
+        "ros_domain_id": "2",
+        "gz_partition": "model-a-bb6d78c1d49743b28b649dc01fa82ea5"
+      },
+      {
+        "ros_domain_id": "3",
+        "gz_partition": "model-a-db2cb9e60baf4a9cacc6229471a88fab"
+      },
+      {
+        "ros_domain_id": "4",
+        "gz_partition": "model-a-2e9438144f1b4d27a6a27c56573eaaf6"
+      },
+      {
+        "ros_domain_id": "5",
+        "gz_partition": "model-a-ce13f3300aaf463aab17a57aa5343e2a"
+      },
+      {
+        "ros_domain_id": "6",
+        "gz_partition": "model-a-31b9d311fa6048229ae60fd256cbc9ca"
+      },
+      {
+        "ros_domain_id": "7",
+        "gz_partition": "model-a-1c43ecde12dd4f0880ab60ead679a561"
+      },
+      {
+        "ros_domain_id": "8",
+        "gz_partition": "model-a-32395078ab144640995040cd5f5f68e0"
+      },
+      {
+        "ros_domain_id": "9",
+        "gz_partition": "model-a-4b94086b40164966a11752e046350eea"
+      },
+      {
+        "ros_domain_id": "10",
+        "gz_partition": "model-a-957de70bb9144fa0a8c215620e6e575d"
+      },
+      {
+        "ros_domain_id": "11",
+        "gz_partition": "model-a-935ea104deeb458da0d345d2a86865f0"
+      },
+      {
+        "ros_domain_id": "12",
+        "gz_partition": "model-a-102fdab15d0847e58eb71df98e5532e7"
+      },
+      {
+        "ros_domain_id": "13",
+        "gz_partition": "model-a-9282317d06984d92a9fe17c755fa3697"
+      },
+      {
+        "ros_domain_id": "14",
+        "gz_partition": "model-a-b1bcf47e3d3f42d1b28df9e4b53e50b8"
+      },
+      {
+        "ros_domain_id": "15",
+        "gz_partition": "model-a-deeb9133da754246af55078e99e4ddac"
+      },
+      {
+        "ros_domain_id": "16",
+        "gz_partition": "model-a-dc9d227252dd4ad39409a06e0b229ff9"
+      },
+      {
+        "ros_domain_id": "17",
+        "gz_partition": "model-a-0e16b0f683ea4a6ab2b1d7f17231c959"
+      },
+      {
+        "ros_domain_id": "18",
+        "gz_partition": "model-a-3e8d4c98da34407db7ff5a428d184fad"
+      },
+      {
+        "ros_domain_id": "19",
+        "gz_partition": "model-a-3dce6d091ec14e98a30b45c673dcabec"
+      },
+      {
+        "ros_domain_id": "20",
+        "gz_partition": "model-a-4ab6b510b4bd4d36b6697c60af037513"
+      },
+      {
+        "ros_domain_id": "21",
+        "gz_partition": "model-a-cb70977b44d34971af10d6f5575e21cb"
+      },
+      {
+        "ros_domain_id": "22",
+        "gz_partition": "model-a-229f07b2ad204ab3ba6837545f284d10"
+      },
+      {
+        "ros_domain_id": "23",
+        "gz_partition": "model-a-969f0195e7dd46dfaf5dcde32f398f6c"
+      },
+      {
+        "ros_domain_id": "24",
+        "gz_partition": "model-a-d7d661104b90430bb9949b47ab53273b"
+      },
+      {
+        "ros_domain_id": "25",
+        "gz_partition": "model-a-09d8a0953d5b46779421cb2ed604883d"
+      },
+      {
+        "ros_domain_id": "26",
+        "gz_partition": "model-a-ba81fa6ec09340cfb9b6cf2998cfbe6a"
+      },
+      {
+        "ros_domain_id": "27",
+        "gz_partition": "model-a-5a22999eb7cf4ecc964d6d3df96f8c2f"
+      },
+      {
+        "ros_domain_id": "28",
+        "gz_partition": "model-a-693ec70273a2459bb77cf4d60dde3e6f"
+      },
+      {
+        "ros_domain_id": "29",
+        "gz_partition": "model-a-ac0170acfc5743f09f041b2b70bb8376"
+      },
+      {
+        "ros_domain_id": "30",
+        "gz_partition": "model-a-d353c85ef1ea45c480c250a850ce54ce"
+      },
+      {
+        "ros_domain_id": "31",
+        "gz_partition": "model-a-4d27655419e34d049d37bae24658fa91"
+      },
+      {
+        "ros_domain_id": "32",
+        "gz_partition": "model-a-9cee6ae016fe4064b2a734cb4fec769f"
+      },
+      {
+        "ros_domain_id": "33",
+        "gz_partition": "model-a-cdfd9116844049a3abb4327d467b9080"
+      },
+      {
+        "ros_domain_id": "34",
+        "gz_partition": "model-a-83bc523a731b4a0dbf25e3be873ed12b"
+      },
+      {
+        "ros_domain_id": "35",
+        "gz_partition": "model-a-78efd56416ee47329c11856127f5b9a9"
+      },
+      {
+        "ros_domain_id": "36",
+        "gz_partition": "model-a-8869058404e540afbd93b5c021b5e75f"
+      },
+      {
+        "ros_domain_id": "37",
+        "gz_partition": "model-a-361df86449aa4f169728399da601f38b"
+      },
+      {
+        "ros_domain_id": "38",
+        "gz_partition": "model-a-88bd52ac184545759024466f83e2047c"
+      },
+      {
+        "ros_domain_id": "39",
+        "gz_partition": "model-a-faedc68d08be423f820e7f9a4c061354"
+      },
+      {
+        "ros_domain_id": "40",
+        "gz_partition": "model-a-138b8a26bb5c4b20a22eeff56d89d5d4"
+      }
+    ],
+    "cli_trials": [
+      {
+        "ros_domain_id": "41",
+        "gz_partition": "model-a-09a3c58ddacb46d987b8714c714de35f"
+      },
+      {
+        "ros_domain_id": "42",
+        "gz_partition": "model-a-c2840577b89443af93e36a531cac0273"
+      },
+      {
+        "ros_domain_id": "43",
+        "gz_partition": "model-a-adc989573b86446bb7046136283a325d"
+      },
+      {
+        "ros_domain_id": "44",
+        "gz_partition": "model-a-c5f0b2970e1248e3b6389e9c94cf35d7"
+      },
+      {
+        "ros_domain_id": "45",
+        "gz_partition": "model-a-49e562d13ac34482b3cb1c269ddfd56c"
+      },
+      {
+        "ros_domain_id": "46",
+        "gz_partition": "model-a-3eda5a37e6314e709b7e5a363dcace75"
+      },
+      {
+        "ros_domain_id": "47",
+        "gz_partition": "model-a-5cbda572d4fd49689687a4c8b49d963b"
+      },
+      {
+        "ros_domain_id": "48",
+        "gz_partition": "model-a-9b010fd7e9944a65a5ede4b051857475"
+      },
+      {
+        "ros_domain_id": "49",
+        "gz_partition": "model-a-947ff788984c46b6b3ed3781acfe5b39"
+      },
+      {
+        "ros_domain_id": "50",
+        "gz_partition": "model-a-acee855cdac54869b1d49219c44b0240"
+      },
+      {
+        "ros_domain_id": "51",
+        "gz_partition": "model-a-4fa79b991aab4e08b893b8f288deb105"
+      },
+      {
+        "ros_domain_id": "52",
+        "gz_partition": "model-a-be62de683b4644afa902e28f9ab0f9ad"
+      },
+      {
+        "ros_domain_id": "53",
+        "gz_partition": "model-a-5536751a2f3b4ae6b37922d7e9743c4c"
+      },
+      {
+        "ros_domain_id": "54",
+        "gz_partition": "model-a-53f95c53d455416aaa5a227026a12aa7"
+      },
+      {
+        "ros_domain_id": "55",
+        "gz_partition": "model-a-5ba83bcd3ac5423da4bebde59199f754"
+      },
+      {
+        "ros_domain_id": "56",
+        "gz_partition": "model-a-046c16788acd435e8603c97d40966102"
+      },
+      {
+        "ros_domain_id": "57",
+        "gz_partition": "model-a-594dd00758714fb49c259c5813a6b97b"
+      },
+      {
+        "ros_domain_id": "58",
+        "gz_partition": "model-a-5ced22054a604d82914274e674ee4b30"
+      },
+      {
+        "ros_domain_id": "59",
+        "gz_partition": "model-a-4138c65e95db48278691fa6c8b5e0108"
+      },
+      {
+        "ros_domain_id": "60",
+        "gz_partition": "model-a-f2722661377c4c7498ff528ebf8393bd"
+      },
+      {
+        "ros_domain_id": "61",
+        "gz_partition": "model-a-397fa8890cf142f2bcd0b9df9747d7ec"
+      },
+      {
+        "ros_domain_id": "62",
+        "gz_partition": "model-a-2cea7b3788124f518cb4d1a4202c9ea1"
+      },
+      {
+        "ros_domain_id": "63",
+        "gz_partition": "model-a-604f5b9455974394940e25180c85edf0"
+      },
+      {
+        "ros_domain_id": "64",
+        "gz_partition": "model-a-6e58c236d2484a168b4878d0fe0e547d"
+      },
+      {
+        "ros_domain_id": "65",
+        "gz_partition": "model-a-b7c789b791dc4624a4a629fd22dbe138"
+      },
+      {
+        "ros_domain_id": "66",
+        "gz_partition": "model-a-00619d0ce77644e18fc1e37c4a1919af"
+      },
+      {
+        "ros_domain_id": "67",
+        "gz_partition": "model-a-a9eb790783e744ce830c3ce3135665f1"
+      },
+      {
+        "ros_domain_id": "68",
+        "gz_partition": "model-a-cdc95922e8ae46ac926bdbf2580ca3f5"
+      },
+      {
+        "ros_domain_id": "69",
+        "gz_partition": "model-a-c8937498a29742b9b95fd087c4779892"
+      },
+      {
+        "ros_domain_id": "70",
+        "gz_partition": "model-a-a7c735ca8c824d348e3b8f9ce6ead8aa"
+      },
+      {
+        "ros_domain_id": "71",
+        "gz_partition": "model-a-227406cde37f42ec8020b67198109fe3"
+      },
+      {
+        "ros_domain_id": "72",
+        "gz_partition": "model-a-7467da1aed054b6aabb3514af0a45ecd"
+      },
+      {
+        "ros_domain_id": "74",
+        "gz_partition": "model-a-a4cfe2256b2f45e089a5b16d38df7549"
+      },
+      {
+        "ros_domain_id": "75",
+        "gz_partition": "model-a-e61137f7755241a8ac5138d3848fda09"
+      },
+      {
+        "ros_domain_id": "76",
+        "gz_partition": "model-a-018a1fc47f8447dc8a6d74b02d729466"
+      },
+      {
+        "ros_domain_id": "77",
+        "gz_partition": "model-a-e97c1155e0dd43e3b17a46ecf5c4b10d"
+      },
+      {
+        "ros_domain_id": "78",
+        "gz_partition": "model-a-67b7994095664dde9ba2496d38f308b8"
+      },
+      {
+        "ros_domain_id": "79",
+        "gz_partition": "model-a-669f367ac711428da673078dee6fc085"
+      },
+      {
+        "ros_domain_id": "80",
+        "gz_partition": "model-a-c10162342af64701835015404257ad3b"
+      },
+      {
+        "ros_domain_id": "81",
+        "gz_partition": "model-a-0a8737d51a4b40dc866c72117a0f9fa4"
+      }
+    ],
+    "direct_control_trials": [
+      {
+        "ros_domain_id": "82",
+        "gz_partition": "model-a-3e5825b8947b4e5cb95db738ed50bbdb"
+      },
+      {
+        "ros_domain_id": "83",
+        "gz_partition": "model-a-42e9d8a2a85b4f91bb7861f20d98fe9d"
+      },
+      {
+        "ros_domain_id": "84",
+        "gz_partition": "model-a-3471fa06a29d49e2a6e705f18bb2bacd"
+      },
+      {
+        "ros_domain_id": "85",
+        "gz_partition": "model-a-53c44f275520461d85b47aab7b8b3b56"
+      },
+      {
+        "ros_domain_id": "86",
+        "gz_partition": "model-a-f26d4bcc38fb4462b18e5e2ed7689cda"
+      },
+      {
+        "ros_domain_id": "87",
+        "gz_partition": "model-a-126f6430f97a4ab5861a674350b11ea0"
+      },
+      {
+        "ros_domain_id": "88",
+        "gz_partition": "model-a-a13a7248d9044da6b1bd92f136cc496d"
+      },
+      {
+        "ros_domain_id": "89",
+        "gz_partition": "model-a-b92433ad6d924a0d8b19f5b4b2028402"
+      },
+      {
+        "ros_domain_id": "90",
+        "gz_partition": "model-a-702271f2f9c340a38baf89c161cbed40"
+      },
+      {
+        "ros_domain_id": "91",
+        "gz_partition": "model-a-00971eb24fd74abaa202693721eef470"
+      }
+    ],
+    "converted_asset_sha256": "6d516f8d53cf7d7d61a6dcd59da10d5dbbf4e870d89c5dde17a08525a38b6390"
+  },
+  "timestamp_utc": "2026-12-23T09:19:59.303767+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 2520,
+    "warmup_s": 2,
+    "pallet_mass_kg": 25.0,
+    "mu": 0.5,
+    "velocity_recipe": "world_joint_velocity_servo",
+    "isaac_matched": true,
+    "fixture": "converted",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 3.13046815026003e-10,
+      "track_ang_max_deg": 8.753671985766767e-08,
+      "tracking_source": "DART generalized x, y and yaw",
+      "link_pose_track_ang_max_deg": 8.753671985766767e-08,
+      "z_drift_report": "< 1e-6 m (readback floor)",
+      "link_pose_track_pos_max_m": 3.13046815026003e-10,
+      "z_drift_m": 0,
+      "roll_max_deg": 0.0,
+      "pitch_max_deg": 0.0
+    },
+    "bodies": [
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 4.187468447461817,
+        "settle_speed_mps": 1.2071388173738983e-05,
+        "settled": true,
+        "start_z_m": 0.117275000218,
+        "max_speed_mps": 0.4888667776225772,
+        "final_z_m": 0.10999875276805501,
+        "solver_health": "ok"
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.9664486435538178,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.117275000218,
+        "max_speed_mps": 0.4888667776225772,
+        "final_z_m": 0.10999650517079086,
+        "solver_health": "ok"
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 1.3570637757213926e-06,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.15999998535355056,
+        "max_speed_mps": 4.079452092755845e-05,
+        "final_z_m": 0.15999879017684343,
+        "solver_health": "ok"
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.7661096898677917,
+        "settle_speed_mps": 1.8232847704001074e-07,
+        "settled": true,
+        "start_z_m": 0.29999999076435857,
+        "max_speed_mps": 0.2951774864530286,
+        "final_z_m": 0.2999989628953654,
+        "solver_health": "ok"
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 0.09216560582743442,
+        "settle_speed_mps": 9.74298437588787e-08,
+        "settled": true,
+        "start_z_m": 0.34727500021799995,
+        "max_speed_mps": 0.28253701510712365,
+        "final_z_m": 0.3499994047641337,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 0.8472778340778676,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.997275000218,
+        "max_speed_mps": 3.9281024831520033,
+        "final_z_m": 0.14999716614013234,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.10513912202208,
+        "settle_speed_mps": 0.0009983649268513473,
+        "settled": true,
+        "start_z_m": 1.247275000218,
+        "max_speed_mps": 4.526726286175821,
+        "final_z_m": 0.1421358781959198,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 0.7222781128565027,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.847275000218,
+        "max_speed_mps": 3.6257790823980227,
+        "final_z_m": 0.12499688736149729,
+        "solver_health": "ok"
+      },
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.67948988374546,
+        "settle_speed_mps": 1.7975015087863125e-05,
+        "settled": true,
+        "start_z_m": 0.072275000218,
+        "max_speed_mps": 0.4045608290112375,
+        "final_z_m": 0.07499664131717186,
+        "solver_health": "ok"
+      }
+    ],
+    "pallet_displacement_m": 4.67948988374546,
+    "max_abs_coord_m": 6.8873066958945754,
+    "stable": true,
+    "trace_sha256": "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+    "cubes": [
+      {
+        "cube": "body",
+        "max_pos_track_err_m": 3.13046815026003e-10,
+        "mean_pos_track_err_m": 1.0626946033026994e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_lower",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627518024717e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_upper",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627518024717e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "carriage",
+        "max_pos_track_err_m": 1.4117622378184602e-09,
+        "mean_pos_track_err_m": 1.0854995320082842e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "left_fork",
+        "max_pos_track_err_m": 2.3011615820926213e-09,
+        "mean_pos_track_err_m": 1.0846674310125324e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "right_fork",
+        "max_pos_track_err_m": 2.2188366437344137e-09,
+        "mean_pos_track_err_m": 1.1466859524116776e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      }
+    ],
+    "chassis_locked": true,
+    "no_explosion": true,
+    "all_cubes_track_exact": true,
+    "all_obstacles_settled": true,
+    "drop_b_contact": {
+      "rest_center_z_m": 0.15,
+      "tile_thickness_m": 0.02,
+      "minimum_z_m": 0.10068784642146873,
+      "first_drive_step": 121,
+      "first_drive_z_m": 0.10221792053729442,
+      "first_drive_penetration_m": 0.04778207946270557,
+      "minimum_z_step": 29,
+      "peak_penetration_m": 0.04931215357853126,
+      "final_penetration_m": 0.007864121804080193,
+      "final_vertical_speed_mps": 0.0009983649268513473,
+      "penetrating_at_end": true
+    },
+    "settle_definition": "Mean readback speed below 0.05 m/s over the last 30% of drive. This permits residual motion and penetration.",
+    "isaac_reference": {
+      "version": "6.2.0",
+      "bodies": {
+        "pallet": {
+          "displacement_m": 4.805448871227783,
+          "settle_mean_speed_mps": 2.95859300759683e-05,
+          "final_z_m": 0.07499994337558746,
+          "max_speed_mps": 1.028765508313602
+        },
+        "light_a": {
+          "displacement_m": 0.3649740805141951,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.10999992489814758,
+          "max_speed_mps": 0.4242818365871234
+        },
+        "light_b": {
+          "displacement_m": 0.2991756770129641,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.11000005900859833,
+          "max_speed_mps": 0.3832889548729576
+        },
+        "medium_a": {
+          "displacement_m": 1.0186336136289e-06,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.1599999964237213,
+          "max_speed_mps": 7.329190325231265e-05
+        },
+        "heavy_backstop": {
+          "displacement_m": 0.34827755066656924,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.3000001013278961,
+          "max_speed_mps": 0.7982271619767636
+        },
+        "baffle_wall": {
+          "displacement_m": 4.851710533862478e-07,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.34999775886535645,
+          "max_speed_mps": 2.8666643296375275e-05
+        },
+        "drop_a": {
+          "displacement_m": 0.833740875126508,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.1499999314546585,
+          "max_speed_mps": 3.9150094985961914
+        },
+        "drop_b": {
+          "displacement_m": 1.0837496549889014,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.15000002086162567,
+          "max_speed_mps": 4.5116351544857025
+        },
+        "drop_c": {
+          "displacement_m": 0.7087408751272672,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.12499995529651642,
+          "max_speed_mps": 3.613699972629547
+        }
+      },
+      "chassis_lock": {
+        "rest_body_z_m": 0.5,
+        "z_lock_max_dev_m": 0.0,
+        "roll_lock_max_dev_deg": 0.0,
+        "pitch_lock_max_dev_deg": 0.0,
+        "locked": true
+      },
+      "max_abs_coord_m": 6.962604522705078,
+      "peak_cube_error_m": 2.6391637620816055e-07,
+      "time_series": "Isaac data pending (paused)"
+    },
+    "repeatability": {
+      "launch": "physics_server",
+      "run_count": 40,
+      "distinct_trajectories": 1,
+      "trace_sha256": [
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44"
+      ],
+      "trace_encoding": "Python json.dumps of the full parsed probe rows, UTF-8",
+      "max_abs_coord_range_m": [
+        6.8873066958945754,
+        6.8873066958945754
+      ],
+      "bodies": {
+        "light_a": {
+          "displacement_by_trial_m": [
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817,
+            4.187468447461817
+          ],
+          "displacement_range_m": [
+            4.187468447461817,
+            4.187468447461817
+          ],
+          "settle_speed_by_trial_mps": [
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05,
+            1.2071388173738983e-05
+          ],
+          "settle_speed_range_mps": [
+            1.2071388173738983e-05,
+            1.2071388173738983e-05
+          ]
+        },
+        "light_b": {
+          "displacement_by_trial_m": [
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178,
+            0.9664486435538178
+          ],
+          "displacement_range_m": [
+            0.9664486435538178,
+            0.9664486435538178
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "medium_a": {
+          "displacement_by_trial_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "displacement_range_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "heavy_backstop": {
+          "displacement_by_trial_m": [
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917,
+            0.7661096898677917
+          ],
+          "displacement_range_m": [
+            0.7661096898677917,
+            0.7661096898677917
+          ],
+          "settle_speed_by_trial_mps": [
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07,
+            1.8232847704001074e-07
+          ],
+          "settle_speed_range_mps": [
+            1.8232847704001074e-07,
+            1.8232847704001074e-07
+          ]
+        },
+        "baffle_wall": {
+          "displacement_by_trial_m": [
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442,
+            0.09216560582743442
+          ],
+          "displacement_range_m": [
+            0.09216560582743442,
+            0.09216560582743442
+          ],
+          "settle_speed_by_trial_mps": [
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08,
+            9.74298437588787e-08
+          ],
+          "settle_speed_range_mps": [
+            9.74298437588787e-08,
+            9.74298437588787e-08
+          ]
+        },
+        "drop_a": {
+          "displacement_by_trial_m": [
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "displacement_range_m": [
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234
+          ],
+          "final_z_range_m": [
+            0.14999716614013234,
+            0.14999716614013234
+          ]
+        },
+        "drop_b": {
+          "displacement_by_trial_m": [
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "displacement_range_m": [
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "settle_speed_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_by_trial_m": [
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198
+          ],
+          "final_z_range_m": [
+            0.1421358781959198,
+            0.1421358781959198
+          ]
+        },
+        "drop_c": {
+          "displacement_by_trial_m": [
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "displacement_range_m": [
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729
+          ],
+          "final_z_range_m": [
+            0.12499688736149729,
+            0.12499688736149729
+          ]
+        },
+        "pallet": {
+          "displacement_by_trial_m": [
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546,
+            4.67948988374546
+          ],
+          "displacement_range_m": [
+            4.67948988374546,
+            4.67948988374546
+          ],
+          "settle_speed_by_trial_mps": [
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05,
+            1.7975015087863125e-05
+          ],
+          "settle_speed_range_mps": [
+            1.7975015087863125e-05,
+            1.7975015087863125e-05
+          ]
+        }
+      },
+      "stable_count": 40,
+      "timestamps_utc": [
+        "2026-12-23T09:12:02.119646+00:00",
+        "2026-12-23T09:12:07.298470+00:00",
+        "2026-12-23T09:12:12.228078+00:00",
+        "2026-12-23T09:12:17.449935+00:00",
+        "2026-12-23T09:12:22.406251+00:00",
+        "2026-12-23T09:12:27.670143+00:00",
+        "2026-12-23T09:12:32.824023+00:00",
+        "2026-12-23T09:12:37.726173+00:00",
+        "2026-12-23T09:12:42.565541+00:00",
+        "2026-12-23T09:12:47.517256+00:00",
+        "2026-12-23T09:12:52.544172+00:00",
+        "2026-12-23T09:12:57.807616+00:00",
+        "2026-12-23T09:13:02.759225+00:00",
+        "2026-12-23T09:13:07.863988+00:00",
+        "2026-12-23T09:13:12.741667+00:00",
+        "2026-12-23T09:13:17.585029+00:00",
+        "2026-12-23T09:13:22.630317+00:00",
+        "2026-12-23T09:13:27.829757+00:00",
+        "2026-12-23T09:13:33.173634+00:00",
+        "2026-12-23T09:13:38.171028+00:00",
+        "2026-12-23T09:13:43.110528+00:00",
+        "2026-12-23T09:13:48.074460+00:00",
+        "2026-12-23T09:13:53.297744+00:00",
+        "2026-12-23T09:13:59.198347+00:00",
+        "2026-12-23T09:14:05.033992+00:00",
+        "2026-12-23T09:14:10.506149+00:00",
+        "2026-12-23T09:14:15.990752+00:00",
+        "2026-12-23T09:14:21.940093+00:00",
+        "2026-12-23T09:14:27.758835+00:00",
+        "2026-12-23T09:14:33.989552+00:00",
+        "2026-12-23T09:14:39.606108+00:00",
+        "2026-12-23T09:14:45.224666+00:00",
+        "2026-12-23T09:14:50.818717+00:00",
+        "2026-12-23T09:14:55.943737+00:00",
+        "2026-12-23T09:15:01.321506+00:00",
+        "2026-12-23T09:15:06.436650+00:00",
+        "2026-12-23T09:15:11.576935+00:00",
+        "2026-12-23T09:15:16.916905+00:00",
+        "2026-12-23T09:15:22.286978+00:00",
+        "2026-12-23T09:15:27.913936+00:00"
+      ],
+      "representative_trial": 1,
+      "prediction": "The six cubes follow the rotated rest offsets. Chassis height, roll and pitch stay fixed.",
+      "trace_counts": {
+        "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44": 40
+      }
+    },
+    "artifacts": {
+      "png": [
+        "doc/experiments/charts/94-local.png",
+        "doc/experiments/charts/94-local-trials.png"
+      ]
+    },
+    "cli_repeatability": {
+      "launch": "gz sim -s -r --iterations",
+      "run_count": 40,
+      "distinct_trajectories": 3,
+      "trace_sha256": [
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643"
+      ],
+      "trace_encoding": "Python json.dumps of the full parsed probe rows, UTF-8",
+      "max_abs_coord_range_m": [
+        6.8873066958945754,
+        6.8873066958945754
+      ],
+      "bodies": {
+        "light_a": {
+          "displacement_by_trial_m": [
+            4.187406349248131,
+            4.185629354855321,
+            4.187406349248131,
+            4.187406349248131,
+            4.189002521614483,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.189002521614483,
+            4.187406349248131,
+            4.185629354855321,
+            4.185629354855321,
+            4.189002521614483,
+            4.185629354855321,
+            4.187406349248131,
+            4.185629354855321,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.189002521614483,
+            4.185629354855321,
+            4.187406349248131,
+            4.189002521614483,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.187406349248131,
+            4.185629354855321,
+            4.189002521614483,
+            4.187406349248131,
+            4.185629354855321,
+            4.185629354855321,
+            4.187406349248131
+          ],
+          "displacement_range_m": [
+            4.185629354855321,
+            4.189002521614483
+          ],
+          "settle_speed_by_trial_mps": [
+            1.2000580924055522e-05,
+            1.111418067592833e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            6.8224712629894485e-06,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            6.8224712629894485e-06,
+            1.2000580924055522e-05,
+            1.111418067592833e-05,
+            1.111418067592833e-05,
+            6.8224712629894485e-06,
+            1.111418067592833e-05,
+            1.2000580924055522e-05,
+            1.111418067592833e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            6.8224712629894485e-06,
+            1.111418067592833e-05,
+            1.2000580924055522e-05,
+            6.8224712629894485e-06,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.2000580924055522e-05,
+            1.111418067592833e-05,
+            6.8224712629894485e-06,
+            1.2000580924055522e-05,
+            1.111418067592833e-05,
+            1.111418067592833e-05,
+            1.2000580924055522e-05
+          ],
+          "settle_speed_range_mps": [
+            6.8224712629894485e-06,
+            1.2000580924055522e-05
+          ]
+        },
+        "light_b": {
+          "displacement_by_trial_m": [
+            0.9664485499432878,
+            0.966448729409033,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664484842736433,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664484842736433,
+            0.9664485499432878,
+            0.966448729409033,
+            0.966448729409033,
+            0.9664484842736433,
+            0.966448729409033,
+            0.9664485499432878,
+            0.966448729409033,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664484842736433,
+            0.966448729409033,
+            0.9664485499432878,
+            0.9664484842736433,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.9664485499432878,
+            0.966448729409033,
+            0.9664484842736433,
+            0.9664485499432878,
+            0.966448729409033,
+            0.966448729409033,
+            0.9664485499432878
+          ],
+          "displacement_range_m": [
+            0.9664484842736433,
+            0.966448729409033
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "medium_a": {
+          "displacement_by_trial_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "displacement_range_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "heavy_backstop": {
+          "displacement_by_trial_m": [
+            0.8560355430742269,
+            0.7577924168681487,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.962431640068126,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.962431640068126,
+            0.8560355430742269,
+            0.7577924168681487,
+            0.7577924168681487,
+            0.962431640068126,
+            0.7577924168681487,
+            0.8560355430742269,
+            0.7577924168681487,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.962431640068126,
+            0.7577924168681487,
+            0.8560355430742269,
+            0.962431640068126,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.8560355430742269,
+            0.7577924168681487,
+            0.962431640068126,
+            0.8560355430742269,
+            0.7577924168681487,
+            0.7577924168681487,
+            0.8560355430742269
+          ],
+          "displacement_range_m": [
+            0.7577924168681487,
+            0.962431640068126
+          ],
+          "settle_speed_by_trial_mps": [
+            1.0951497095919395e-07,
+            1.0568584233735594e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0592979027659168e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0592979027659168e-07,
+            1.0951497095919395e-07,
+            1.0568584233735594e-07,
+            1.0568584233735594e-07,
+            1.0592979027659168e-07,
+            1.0568584233735594e-07,
+            1.0951497095919395e-07,
+            1.0568584233735594e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0592979027659168e-07,
+            1.0568584233735594e-07,
+            1.0951497095919395e-07,
+            1.0592979027659168e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0951497095919395e-07,
+            1.0568584233735594e-07,
+            1.0592979027659168e-07,
+            1.0951497095919395e-07,
+            1.0568584233735594e-07,
+            1.0568584233735594e-07,
+            1.0951497095919395e-07
+          ],
+          "settle_speed_range_mps": [
+            1.0568584233735594e-07,
+            1.0951497095919395e-07
+          ]
+        },
+        "baffle_wall": {
+          "displacement_by_trial_m": [
+            0.19139289402296317,
+            0.0873451531555396,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.26858174351971226,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.26858174351971226,
+            0.19139289402296317,
+            0.0873451531555396,
+            0.0873451531555396,
+            0.26858174351971226,
+            0.0873451531555396,
+            0.19139289402296317,
+            0.0873451531555396,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.26858174351971226,
+            0.0873451531555396,
+            0.19139289402296317,
+            0.26858174351971226,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.19139289402296317,
+            0.0873451531555396,
+            0.26858174351971226,
+            0.19139289402296317,
+            0.0873451531555396,
+            0.0873451531555396,
+            0.19139289402296317
+          ],
+          "displacement_range_m": [
+            0.0873451531555396,
+            0.26858174351971226
+          ],
+          "settle_speed_by_trial_mps": [
+            1.1048788958149238e-07,
+            8.453730263193837e-08,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1164335783377221e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1164335783377221e-07,
+            1.1048788958149238e-07,
+            8.453730263193837e-08,
+            8.453730263193837e-08,
+            1.1164335783377221e-07,
+            8.453730263193837e-08,
+            1.1048788958149238e-07,
+            8.453730263193837e-08,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1164335783377221e-07,
+            8.453730263193837e-08,
+            1.1048788958149238e-07,
+            1.1164335783377221e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            1.1048788958149238e-07,
+            8.453730263193837e-08,
+            1.1164335783377221e-07,
+            1.1048788958149238e-07,
+            8.453730263193837e-08,
+            8.453730263193837e-08,
+            1.1048788958149238e-07
+          ],
+          "settle_speed_range_mps": [
+            8.453730263193837e-08,
+            1.1164335783377221e-07
+          ]
+        },
+        "drop_a": {
+          "displacement_by_trial_m": [
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "displacement_range_m": [
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234
+          ],
+          "final_z_range_m": [
+            0.14999716614013234,
+            0.14999716614013234
+          ]
+        },
+        "drop_b": {
+          "displacement_by_trial_m": [
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "displacement_range_m": [
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "settle_speed_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_by_trial_m": [
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198
+          ],
+          "final_z_range_m": [
+            0.1421358781959198,
+            0.1421358781959198
+          ]
+        },
+        "drop_c": {
+          "displacement_by_trial_m": [
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "displacement_range_m": [
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729
+          ],
+          "final_z_range_m": [
+            0.12499688736149729,
+            0.12499688736149729
+          ]
+        },
+        "pallet": {
+          "displacement_by_trial_m": [
+            4.679550097131836,
+            4.679448300401161,
+            4.679550097131836,
+            4.679550097131836,
+            4.679461171587088,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679461171587088,
+            4.679550097131836,
+            4.679448300401161,
+            4.679448300401161,
+            4.679461171587088,
+            4.679448300401161,
+            4.679550097131836,
+            4.679448300401161,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679461171587088,
+            4.679448300401161,
+            4.679550097131836,
+            4.679461171587088,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679550097131836,
+            4.679448300401161,
+            4.679461171587088,
+            4.679550097131836,
+            4.679448300401161,
+            4.679448300401161,
+            4.679550097131836
+          ],
+          "displacement_range_m": [
+            4.679448300401161,
+            4.679550097131836
+          ],
+          "settle_speed_by_trial_mps": [
+            4.000699546462458e-06,
+            3.507094231303396e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.334537570691954e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.334537570691954e-06,
+            4.000699546462458e-06,
+            3.507094231303396e-06,
+            3.507094231303396e-06,
+            4.334537570691954e-06,
+            3.507094231303396e-06,
+            4.000699546462458e-06,
+            3.507094231303396e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.334537570691954e-06,
+            3.507094231303396e-06,
+            4.000699546462458e-06,
+            4.334537570691954e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            4.000699546462458e-06,
+            3.507094231303396e-06,
+            4.334537570691954e-06,
+            4.000699546462458e-06,
+            3.507094231303396e-06,
+            3.507094231303396e-06,
+            4.000699546462458e-06
+          ],
+          "settle_speed_range_mps": [
+            3.507094231303396e-06,
+            4.334537570691954e-06
+          ]
+        }
+      },
+      "stable_count": 40,
+      "timestamps_utc": [
+        "2026-12-23T09:15:33.265862+00:00",
+        "2026-12-23T09:15:38.216699+00:00",
+        "2026-12-23T09:15:43.322369+00:00",
+        "2026-12-23T09:15:48.455405+00:00",
+        "2026-12-23T09:15:53.747427+00:00",
+        "2026-12-23T09:15:59.111043+00:00",
+        "2026-12-23T09:16:04.346408+00:00",
+        "2026-12-23T09:16:09.445138+00:00",
+        "2026-12-23T09:16:14.902222+00:00",
+        "2026-12-23T09:16:20.385679+00:00",
+        "2026-12-23T09:16:25.592316+00:00",
+        "2026-12-23T09:16:30.755530+00:00",
+        "2026-12-23T09:16:35.754893+00:00",
+        "2026-12-23T09:16:40.930057+00:00",
+        "2026-12-23T09:16:46.323358+00:00",
+        "2026-12-23T09:16:51.679357+00:00",
+        "2026-12-23T09:16:56.887597+00:00",
+        "2026-12-23T09:17:02.474716+00:00",
+        "2026-12-23T09:17:08.242689+00:00",
+        "2026-12-23T09:17:13.363039+00:00",
+        "2026-12-23T09:17:19.431729+00:00",
+        "2026-12-23T09:17:25.435689+00:00",
+        "2026-12-23T09:17:32.306376+00:00",
+        "2026-12-23T09:17:39.276885+00:00",
+        "2026-12-23T09:17:44.935086+00:00",
+        "2026-12-23T09:17:50.547406+00:00",
+        "2026-12-23T09:17:56.059523+00:00",
+        "2026-12-23T09:18:01.642719+00:00",
+        "2026-12-23T09:18:06.949586+00:00",
+        "2026-12-23T09:18:12.722185+00:00",
+        "2026-12-23T09:18:18.185626+00:00",
+        "2026-12-23T09:18:23.709915+00:00",
+        "2026-12-23T09:18:29.092894+00:00",
+        "2026-12-23T09:18:34.438195+00:00",
+        "2026-12-23T09:18:39.912384+00:00",
+        "2026-12-23T09:18:45.088657+00:00",
+        "2026-12-23T09:18:50.377896+00:00",
+        "2026-12-23T09:18:55.838214+00:00",
+        "2026-12-23T09:19:01.064559+00:00",
+        "2026-12-23T09:19:06.495627+00:00"
+      ],
+      "trace_counts": {
+        "ba923f1e3b151c14a64f163c5e1d686ce62280df0e70ebdedf6573abc2088643": 25,
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c": 9,
+        "06db9e0f52a622e1d94de81099554bec1bd0a3fb10ba58d7e1befd87fae3187c": 6
+      }
+    },
+    "isaac_per_step": "Isaac data pending (paused)"
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    {
+      "body": "light_a",
+      "settle_speed_delta_mps": 1.2071388173738983e-05,
+      "displacement_delta_m": 3.822494366947622,
+      "displacement_delta_range_m": [
+        3.822494366947622,
+        3.822494366947622
+      ],
+      "settle_speed_delta_range_mps": [
+        1.2071388173738983e-05,
+        1.2071388173738983e-05
+      ]
+    },
+    {
+      "body": "light_b",
+      "settle_speed_delta_mps": 0.0,
+      "displacement_delta_m": 0.6672729665408537,
+      "displacement_delta_range_m": [
+        0.6672729665408537,
+        0.6672729665408537
+      ],
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "body": "medium_a",
+      "settle_speed_delta_mps": 0.0,
+      "displacement_delta_m": 3.3843016209249256e-07,
+      "displacement_delta_range_m": [
+        3.3843016209249256e-07,
+        3.3843016209249256e-07
+      ],
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "body": "heavy_backstop",
+      "settle_speed_delta_mps": 1.8232847704001074e-07,
+      "displacement_delta_m": 0.4178321392012225,
+      "displacement_delta_range_m": [
+        0.4178321392012225,
+        0.4178321392012225
+      ],
+      "settle_speed_delta_range_mps": [
+        1.8232847704001074e-07,
+        1.8232847704001074e-07
+      ]
+    },
+    {
+      "body": "baffle_wall",
+      "settle_speed_delta_mps": 9.74298437588787e-08,
+      "displacement_delta_m": 0.09216512065638104,
+      "displacement_delta_range_m": [
+        0.09216512065638104,
+        0.09216512065638104
+      ],
+      "settle_speed_delta_range_mps": [
+        9.74298437588787e-08,
+        9.74298437588787e-08
+      ]
+    },
+    {
+      "body": "drop_a",
+      "settle_speed_delta_mps": 0.0,
+      "final_z_delta_m": -2.7653145261707923e-06,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ],
+      "final_z_delta_range_m": [
+        -2.7653145261707923e-06,
+        -2.7653145261707923e-06
+      ]
+    },
+    {
+      "body": "drop_b",
+      "settle_speed_delta_mps": 0.0009983649268513473,
+      "final_z_delta_m": -0.00786414266570587,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0009983649268513473,
+        0.0009983649268513473
+      ],
+      "final_z_delta_range_m": [
+        -0.00786414266570587,
+        -0.00786414266570587
+      ]
+    },
+    {
+      "body": "drop_c",
+      "settle_speed_delta_mps": 0.0,
+      "final_z_delta_m": -3.067935019127055e-06,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ],
+      "final_z_delta_range_m": [
+        -3.067935019127055e-06,
+        -3.067935019127055e-06
+      ]
+    },
+    {
+      "body": "pallet",
+      "settle_speed_delta_mps": -1.1610914988105176e-05,
+      "displacement_delta_m": -0.12595898748232326,
+      "displacement_delta_range_m": [
+        -0.12595898748232326,
+        -0.12595898748232326
+      ],
+      "settle_speed_delta_range_mps": [
+        -1.1610914988105176e-05,
+        -1.1610914988105176e-05
+      ]
+    },
+    {
+      "body": "drop_b",
+      "rest_center_z_m": 0.15,
+      "tile_thickness_m": 0.02,
+      "minimum_z_m": 0.10068784642146873,
+      "first_drive_step": 121,
+      "first_drive_z_m": 0.10221792053729442,
+      "first_drive_penetration_m": 0.04778207946270557,
+      "minimum_z_step": 29,
+      "peak_penetration_m": 0.04931215357853126,
+      "final_penetration_m": 0.007864121804080193,
+      "final_vertical_speed_mps": 0.0009983649268513473,
+      "penetrating_at_end": true,
+      "description": "DART leaves the cube penetrating the tile. Isaac ends at the surface. The 0.05 m/s threshold permits slow upward drift."
+    },
+    {
+      "evidence": "DART pointer-keyed collision registration changes ODE pair order and the coupled contact solve. See MODEL_A_LOCAL.md for permutation controls.",
+      "cli_observed_deltas": [
+        {
+          "body": "light_a",
+          "settle_speed_delta_mps": 1.2000580924055522e-05,
+          "displacement_delta_m": 3.822432268733936,
+          "displacement_delta_range_m": [
+            3.8206552743411257,
+            3.8240284411002876
+          ],
+          "settle_speed_delta_range_mps": [
+            6.8224712629894485e-06,
+            1.2000580924055522e-05
+          ]
+        },
+        {
+          "body": "light_b",
+          "settle_speed_delta_mps": 0.0,
+          "displacement_delta_m": 0.6672728729303237,
+          "displacement_delta_range_m": [
+            0.6672728072606792,
+            0.6672730523960689
+          ],
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body": "medium_a",
+          "settle_speed_delta_mps": 0.0,
+          "displacement_delta_m": 3.3843016209249256e-07,
+          "displacement_delta_range_m": [
+            3.3843016209249256e-07,
+            3.3843016209249256e-07
+          ],
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body": "heavy_backstop",
+          "settle_speed_delta_mps": 1.0951497095919395e-07,
+          "displacement_delta_m": 0.5077579924076576,
+          "displacement_delta_range_m": [
+            0.40951486620157945,
+            0.6141540894015567
+          ],
+          "settle_speed_delta_range_mps": [
+            1.0568584233735594e-07,
+            1.0951497095919395e-07
+          ]
+        },
+        {
+          "body": "baffle_wall",
+          "settle_speed_delta_mps": 1.1048788958149238e-07,
+          "displacement_delta_m": 0.19139240885190978,
+          "displacement_delta_range_m": [
+            0.08734466798448622,
+            0.26858125834865887
+          ],
+          "settle_speed_delta_range_mps": [
+            8.453730263193837e-08,
+            1.1164335783377221e-07
+          ]
+        },
+        {
+          "body": "drop_a",
+          "settle_speed_delta_mps": 0.0,
+          "final_z_delta_m": -2.7653145261707923e-06,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_delta_range_m": [
+            -2.7653145261707923e-06,
+            -2.7653145261707923e-06
+          ]
+        },
+        {
+          "body": "drop_b",
+          "settle_speed_delta_mps": 0.0009983649268513473,
+          "final_z_delta_m": -0.00786414266570587,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_delta_range_m": [
+            -0.00786414266570587,
+            -0.00786414266570587
+          ]
+        },
+        {
+          "body": "drop_c",
+          "settle_speed_delta_mps": 0.0,
+          "final_z_delta_m": -3.067935019127055e-06,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_delta_range_m": [
+            -3.067935019127055e-06,
+            -3.067935019127055e-06
+          ]
+        },
+        {
+          "body": "pallet",
+          "settle_speed_delta_mps": -2.5585230529505844e-05,
+          "displacement_delta_m": -0.12589877409594763,
+          "displacement_delta_range_m": [
+            -0.12600057082662275,
+            -0.12589877409594763
+          ],
+          "settle_speed_delta_range_mps": [
+            -2.6078835844664905e-05,
+            -2.5251392505276347e-05
+          ]
+        },
+        {
+          "body": "drop_b",
+          "rest_center_z_m": 0.15,
+          "tile_thickness_m": 0.02,
+          "minimum_z_m": 0.10068784642146873,
+          "first_drive_step": 121,
+          "first_drive_z_m": 0.10221792053729442,
+          "first_drive_penetration_m": 0.04778207946270557,
+          "minimum_z_step": 29,
+          "peak_penetration_m": 0.04931215357853126,
+          "final_penetration_m": 0.007864121804080193,
+          "final_vertical_speed_mps": 0.0009983649268513473,
+          "penetrating_at_end": true,
+          "description": "DART leaves the cube penetrating the tile. Isaac ends at the surface. The 0.05 m/s threshold permits slow upward drift."
+        }
+      ],
+      "direct_server_control_2520_steps": {
+        "launch": "physics_server",
+        "run_count": 10,
+        "distinct_trajectories": 1,
+        "trace_sha256": [
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44",
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44"
+        ],
+        "trace_encoding": "Python json.dumps of the full parsed probe rows, UTF-8",
+        "max_abs_coord_range_m": [
+          6.8873066958945754,
+          6.8873066958945754
+        ],
+        "bodies": {
+          "light_a": {
+            "displacement_by_trial_m": [
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817,
+              4.187468447461817
+            ],
+            "displacement_range_m": [
+              4.187468447461817,
+              4.187468447461817
+            ],
+            "settle_speed_by_trial_mps": [
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05,
+              1.2071388173738983e-05
+            ],
+            "settle_speed_range_mps": [
+              1.2071388173738983e-05,
+              1.2071388173738983e-05
+            ]
+          },
+          "light_b": {
+            "displacement_by_trial_m": [
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178,
+              0.9664486435538178
+            ],
+            "displacement_range_m": [
+              0.9664486435538178,
+              0.9664486435538178
+            ],
+            "settle_speed_by_trial_mps": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "settle_speed_range_mps": [
+              0.0,
+              0.0
+            ]
+          },
+          "medium_a": {
+            "displacement_by_trial_m": [
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06,
+              1.3570637757213926e-06
+            ],
+            "displacement_range_m": [
+              1.3570637757213926e-06,
+              1.3570637757213926e-06
+            ],
+            "settle_speed_by_trial_mps": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "settle_speed_range_mps": [
+              0.0,
+              0.0
+            ]
+          },
+          "heavy_backstop": {
+            "displacement_by_trial_m": [
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917,
+              0.7661096898677917
+            ],
+            "displacement_range_m": [
+              0.7661096898677917,
+              0.7661096898677917
+            ],
+            "settle_speed_by_trial_mps": [
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07,
+              1.8232847704001074e-07
+            ],
+            "settle_speed_range_mps": [
+              1.8232847704001074e-07,
+              1.8232847704001074e-07
+            ]
+          },
+          "baffle_wall": {
+            "displacement_by_trial_m": [
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442,
+              0.09216560582743442
+            ],
+            "displacement_range_m": [
+              0.09216560582743442,
+              0.09216560582743442
+            ],
+            "settle_speed_by_trial_mps": [
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08,
+              9.74298437588787e-08
+            ],
+            "settle_speed_range_mps": [
+              9.74298437588787e-08,
+              9.74298437588787e-08
+            ]
+          },
+          "drop_a": {
+            "displacement_by_trial_m": [
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676,
+              0.8472778340778676
+            ],
+            "displacement_range_m": [
+              0.8472778340778676,
+              0.8472778340778676
+            ],
+            "settle_speed_by_trial_mps": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "settle_speed_range_mps": [
+              0.0,
+              0.0
+            ],
+            "final_z_by_trial_m": [
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234,
+              0.14999716614013234
+            ],
+            "final_z_range_m": [
+              0.14999716614013234,
+              0.14999716614013234
+            ]
+          },
+          "drop_b": {
+            "displacement_by_trial_m": [
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208,
+              1.10513912202208
+            ],
+            "displacement_range_m": [
+              1.10513912202208,
+              1.10513912202208
+            ],
+            "settle_speed_by_trial_mps": [
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473,
+              0.0009983649268513473
+            ],
+            "settle_speed_range_mps": [
+              0.0009983649268513473,
+              0.0009983649268513473
+            ],
+            "final_z_by_trial_m": [
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198,
+              0.1421358781959198
+            ],
+            "final_z_range_m": [
+              0.1421358781959198,
+              0.1421358781959198
+            ]
+          },
+          "drop_c": {
+            "displacement_by_trial_m": [
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027,
+              0.7222781128565027
+            ],
+            "displacement_range_m": [
+              0.7222781128565027,
+              0.7222781128565027
+            ],
+            "settle_speed_by_trial_mps": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "settle_speed_range_mps": [
+              0.0,
+              0.0
+            ],
+            "final_z_by_trial_m": [
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729,
+              0.12499688736149729
+            ],
+            "final_z_range_m": [
+              0.12499688736149729,
+              0.12499688736149729
+            ]
+          },
+          "pallet": {
+            "displacement_by_trial_m": [
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546,
+              4.67948988374546
+            ],
+            "displacement_range_m": [
+              4.67948988374546,
+              4.67948988374546
+            ],
+            "settle_speed_by_trial_mps": [
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05,
+              1.7975015087863125e-05
+            ],
+            "settle_speed_range_mps": [
+              1.7975015087863125e-05,
+              1.7975015087863125e-05
+            ]
+          }
+        },
+        "stable_count": 10,
+        "timestamps_utc": [
+          "2026-12-23T09:19:11.906859+00:00",
+          "2026-12-23T09:19:17.430255+00:00",
+          "2026-12-23T09:19:22.796437+00:00",
+          "2026-12-23T09:19:28.096598+00:00",
+          "2026-12-23T09:19:33.473567+00:00",
+          "2026-12-23T09:19:38.449569+00:00",
+          "2026-12-23T09:19:43.496515+00:00",
+          "2026-12-23T09:19:48.531650+00:00",
+          "2026-12-23T09:19:53.856063+00:00",
+          "2026-12-23T09:19:59.245758+00:00"
+        ],
+        "trace_counts": {
+          "5911414deec05e08b939776f7e79bf10b75d9fc8f7c0dfc142512af8696edc44": 10
+        }
+      },
+      "displacement_ranges_m": {
+        "light_a": [
+          4.187468447461817,
+          4.187468447461817
+        ],
+        "light_b": [
+          0.9664486435538178,
+          0.9664486435538178
+        ],
+        "medium_a": [
+          1.3570637757213926e-06,
+          1.3570637757213926e-06
+        ],
+        "heavy_backstop": [
+          0.7661096898677917,
+          0.7661096898677917
+        ],
+        "baffle_wall": [
+          0.09216560582743442,
+          0.09216560582743442
+        ],
+        "drop_a": [
+          0.8472778340778676,
+          0.8472778340778676
+        ],
+        "drop_b": [
+          1.10513912202208,
+          1.10513912202208
+        ],
+        "drop_c": [
+          0.7222781128565027,
+          0.7222781128565027
+        ],
+        "pallet": [
+          4.67948988374546,
+          4.67948988374546
+        ]
+      },
+      "cli_displacement_ranges_m": {
+        "light_a": [
+          4.185629354855321,
+          4.189002521614483
+        ],
+        "light_b": [
+          0.9664484842736433,
+          0.966448729409033
+        ],
+        "medium_a": [
+          1.3570637757213926e-06,
+          1.3570637757213926e-06
+        ],
+        "heavy_backstop": [
+          0.7577924168681487,
+          0.962431640068126
+        ],
+        "baffle_wall": [
+          0.0873451531555396,
+          0.26858174351971226
+        ],
+        "drop_a": [
+          0.8472778340778676,
+          0.8472778340778676
+        ],
+        "drop_b": [
+          1.10513912202208,
+          1.10513912202208
+        ],
+        "drop_c": [
+          0.7222781128565027,
+          0.7222781128565027
+        ],
+        "pallet": [
+          4.679448300401161,
+          4.679550097131836
+        ]
+      },
+      "direct_control_displacement_ranges_m": {
+        "light_a": [
+          4.187468447461817,
+          4.187468447461817
+        ],
+        "light_b": [
+          0.9664486435538178,
+          0.9664486435538178
+        ],
+        "medium_a": [
+          1.3570637757213926e-06,
+          1.3570637757213926e-06
+        ],
+        "heavy_backstop": [
+          0.7661096898677917,
+          0.7661096898677917
+        ],
+        "baffle_wall": [
+          0.09216560582743442,
+          0.09216560582743442
+        ],
+        "drop_a": [
+          0.8472778340778676,
+          0.8472778340778676
+        ],
+        "drop_b": [
+          1.10513912202208,
+          1.10513912202208
+        ],
+        "drop_c": [
+          0.7222781128565027,
+          0.7222781128565027
+        ],
+        "pallet": [
+          4.67948988374546,
+          4.67948988374546
+        ]
+      },
+      "description": "Gazebo is not deterministic in this scene"
+    }
+  ],
+  "artifacts": {
+    "png": [
+      "doc/experiments/charts/94-local.png",
+      "doc/experiments/charts/94-local-trials.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}
