@@ -1,4 +1,4 @@
-"""Read engine versions from the ROS vendor package metadata."""
+"""Read engine versions from native or ROS vendor packages."""
 
 import re
 import subprocess
@@ -14,6 +14,16 @@ def vendor_version(metadata):
 
 @lru_cache
 def package_version(name):
+    major = {"sim": 8, "physics": 7, "transport": 13, "msgs": 10}[name]
+    try:
+        version = subprocess.check_output(
+            ["dpkg-query", "-W", "-f=${Version}", f"libgz-{name}{major}"],
+            text=True, stderr=subprocess.PIPE
+        )
+    except subprocess.CalledProcessError:
+        pass
+    else:
+        return version.strip().split("-")[0]
     metadata = subprocess.check_output(
         ["dpkg-query", "-s", f"ros-jazzy-gz-{name}-vendor"], text=True, stderr=subprocess.PIPE
     )

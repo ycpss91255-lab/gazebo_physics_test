@@ -109,8 +109,9 @@ def run_case(command, domain=None):
     env = dict(os.environ, ROS_DOMAIN_ID=str(domain), ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST",
                GZ_PARTITION=f"planar-{uuid4().hex}")
     world.partition = env["GZ_PARTITION"]
+    jazzy = ["bash", "-ec", 'source /opt/ros/jazzy/setup.bash && exec "$@"', "bash"]
     bridge = subprocess.Popen(
-        ["ros2", "run", "ros_gz_bridge", "parameter_bridge",
+        [*jazzy, "ros2", "run", "ros_gz_bridge", "parameter_bridge",
          "/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist", "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
          "--ros-args", "--log-level", "warn"], env=env, start_new_session=True,
     )
@@ -118,7 +119,7 @@ def run_case(command, domain=None):
         with TemporaryDirectory(prefix="planar-publisher-") as directory:
             stamps_path = Path(directory) / "stamps"
             publisher = subprocess.Popen(
-                [sys.executable, str(Path(__file__).with_name("planar_cmd_vel_publisher.py")),
+                [*jazzy, sys.executable, str(Path(__file__).with_name("planar_cmd_vel_publisher.py")),
                  str(stamps_path), str(DT), str(SETTLE), str(DURATION), str(PUBLISH_HZ), *map(str, command)],
                 env=env, start_new_session=True,
             )

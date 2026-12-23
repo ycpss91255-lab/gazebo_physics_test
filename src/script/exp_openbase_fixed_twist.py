@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from common.schema import gazebo_version, run_env
 from common.probe import World, box, link, profile
 from common.visual import camera, solid
 
@@ -97,7 +98,9 @@ def main():
             converted_model=path.name, isaac_matched=(label == "isaac_matched"),
             **run_case(model, gravity, initial_z, frames / label if frames is not None else None),
         )
+    versions = gazebo_version()
     result = dict(
+        engine_version=versions, run_env=run_env(versions),
         physics_step_s=DT, duration_s=DURATION,
         commanded_world_linear_mps=[*TWIST[:2], 0],
         commanded_world_angular_radps=[0, 0, TWIST[2]],

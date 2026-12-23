@@ -3,13 +3,26 @@
   "item": "#94",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
-  "timestamp_utc": "2026-12-08T02:12:34.513370+00:00",
+  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "25",
+    "gz_partition": "rc2-14a4e8d011ba4fec89cd9daf34c6a5bd",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0"
+  },
+  "timestamp_utc": "2026-12-23T01:20:26.202346+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -36,15 +49,15 @@
       {
         "name": "light_a",
         "role": "path",
-        "displacement_m": 4.186026808961376,
-        "settle_speed_mps": 4.1690461618781464e-05,
+        "displacement_m": 4.186026808961234,
+        "settle_speed_mps": 4.1690461621730196e-05,
         "settled": true
       },
       {
         "name": "light_b",
         "role": "path",
-        "displacement_m": 0.9574938198895708,
-        "settle_speed_mps": 0.0016356999005510801,
+        "displacement_m": 0.9574938198897566,
+        "settle_speed_mps": 0.0016356999018391546,
         "settled": true
       },
       {
@@ -57,8 +70,8 @@
       {
         "name": "heavy_backstop",
         "role": "backstop",
-        "displacement_m": 0.4720884859751637,
-        "settle_speed_mps": 0.004517256431429366,
+        "displacement_m": 0.47208848597928704,
+        "settle_speed_mps": 0.0045172564496941256,
         "settled": true
       },
       {
@@ -93,7 +106,7 @@
         "name": "pallet",
         "role": "pallet",
         "displacement_m": 4.691094144961589,
-        "settle_speed_mps": 0.0003007161373445002,
+        "settle_speed_mps": 0.00030071613734449946,
         "settled": true
       }
     ],
@@ -140,14 +153,14 @@
     {
       "id": "light_a",
       "predicted": 0.05,
-      "observed": 4.1690461618781464e-05,
+      "observed": 4.1690461621730196e-05,
       "tolerance": "strict upper bound",
       "pass": true
     },
     {
       "id": "light_b",
       "predicted": 0.05,
-      "observed": 0.0016356999005510801,
+      "observed": 0.0016356999018391546,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -161,7 +174,7 @@
     {
       "id": "heavy_backstop",
       "predicted": 0.05,
-      "observed": 0.004517256431429366,
+      "observed": 0.0045172564496941256,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -196,7 +209,7 @@
     {
       "id": "pallet",
       "predicted": 0.05,
-      "observed": 0.0003007161373445002,
+      "observed": 0.00030071613734449946,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -233,10 +246,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "image": "local/gazebo:941f33fc7cb2",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }

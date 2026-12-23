@@ -3,13 +3,36 @@
   "item": "planar-cmd-vel",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_planar_cmd_vel.py",
-  "git_sha": "b5cb34a2a341c0637523c90369a6d8b8cc1da0fd",
-  "timestamp_utc": "2026-12-22T03:29:14.598405+00:00",
+  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "31",
+    "gz_partition": "rc2-7f49bbd2e77b4efca3475859994a6e31",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "cases": {
+      "straight": {
+        "ros_domain_id": 66,
+        "gz_partition": "planar-f4a9400bc6974374a2cc3c5a70d3b337"
+      },
+      "arc": {
+        "ros_domain_id": 87,
+        "gz_partition": "planar-f0bb68c01a9b4a2b8ab6633a1e5abc2f"
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-23T01:22:27.969418+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -7969,25 +7992,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "host": "local workstation (WSL2, NUCs offline)",
-    "gpu": "NVIDIA GeForce RTX 5070 Ti",
-    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
-    "rendering": "software",
-    "image": "local/gazebo-07683713:stream",
-    "ros_automatic_discovery_range": "LOCALHOST",
-    "cases": {
-      "straight": {
-        "ros_domain_id": 94,
-        "gz_partition": "planar-5debcf58f20d458697f95504986270f2"
-      },
-      "arc": {
-        "ros_domain_id": 100,
-        "gz_partition": "planar-396a21f32eea44689f4e2918d9804fd5"
-      }
-    },
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }

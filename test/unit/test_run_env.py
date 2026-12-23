@@ -152,3 +152,20 @@ def test_cartpole_lane_environment(monkeypatch, tmp_path, cart, speed, status):
     for key in ("ros_domain_id", "gz_partition"):
         assert key not in env
         assert len({lane[key] for lane in observed.values()}) == 2
+
+
+def test_native_gazebo_versions(monkeypatch, request):
+    from common import engine_version
+
+    engine_version.package_version.cache_clear()
+    request.addfinalizer(engine_version.package_version.cache_clear)
+    packages = {"libgz-sim8": "8.16.0", "libgz-physics7": "7.9.0",
+                "libgz-transport13": "13.7.1", "libgz-msgs10": "10.4.0"}
+
+    def query(command, **kwargs):
+        return packages.get(command[-1], "8.11.0") + "-1~noble\n"
+
+    monkeypatch.setattr(engine_version.subprocess, "check_output", query)
+    assert engine_version.gazebo_version()["gz_sim"] == "8.16.0"
+    assert engine_version.gazebo_version()["gz_physics"] == "7.9.0"
+    assert engine_version.messaging_versions() == dict(gz_transport="13.7.1", gz_msgs="10.4.0")

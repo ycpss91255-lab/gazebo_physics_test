@@ -1,15 +1,27 @@
 # Reproduce Gazebo physics experiments
 
-Run from the repository root with the Jazzy Gazebo test image. The results were recorded with Gazebo Sim 8.11.0, gz-physics 7.6.0, and DART using `local/gazebo:941f33fc7cb2` for the baseline and `local/gazebo-fe914c27:stream` for A-212. The A-212 result files include the stream image's SHA-256 digest. The CPU was an AMD Ryzen 9 5950X. The Python drivers use the standard library for physics and Pillow for camera evidence. The test image used for the recordings provides Pillow. D1 visual acceptance requires FFmpeg in the container. The driver uses `PHYSICS_FFMPEG` or searches `PATH`. For PR clips, set `PHYSICS_VIDEO_IMAGE` to an image containing FFmpeg and ffprobe.
+Build the experiment image from the repository root. The base is
+`ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2`.
+It supplies Gazebo Sim 8.16.0, gz-physics 7.9.0, gz-transport 13.7.1,
+gz-msgs 10.4.0 and gz-launch 7.1.2. The experiment layer adds the probe
+build tools, Pillow, FFmpeg and the Jazzy bridge from the 2026-11-16 snapshot.
+Only the planar publisher and bridge source Jazzy. The rc2 `/usr/bin/gz`
+wrapper handles `libd3d12core.so` when `GALLIUM_DRIVER=d3d12`.
+No harness `LD_PRELOAD` workaround is needed.
 
 ```bash
-export PHYSICS_IMAGE="${PHYSICS_IMAGE:-local/gazebo:test}"
+export PHYSICS_IMAGE=gzws/gazebo_physics_test-137:rc2
+docker buildx build --builder gazebo_ws --load --label ws=gazebo_ws --label owner=gazebo_physics_test-137 \
+  --tag "$PHYSICS_IMAGE" - < script/ci/experiments.Dockerfile
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 in_gazebo() {
-  docker run --rm --label "owner=${PHYSICS_OWNER:-gazebo-physics-r3}" \
+  : "${ROS_DOMAIN_ID:?Set an unused nonzero domain other than 73}"
+  export GZ_PARTITION="physics-$(cat /proc/sys/kernel/random/uuid)"
+  docker run --rm --label ws=gazebo_ws --label owner=gazebo_physics_test-137 \
     -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
     -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE -e GZ_PARTITION \
     -e PHYSICS_IMAGE -e PHYSICS_FFMPEG -v "$PWD:/work" -w /work --entrypoint bash "${PHYSICS_DOCKER_IMAGE:-$PHYSICS_IMAGE}" \
-    -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
+    -ec 'exec "$@"' bash "$@"
 }
 in_gazebo cmake -S src/plugin/physics_probe -B build
 in_gazebo cmake --build build --parallel 2
@@ -34,9 +46,9 @@ Pass these variables into the container along with `ROS_DOMAIN_ID`,
 `ROS_AUTOMATIC_DISCOVERY_RANGE` and `GZ_PARTITION`. Use an unused nonzero
 domain, localhost discovery and a unique partition per run.
 
-The driver reads `gz_sim` and `gz_physics` from the same ROS vendor packages
+The driver reads `gz_sim` and `gz_physics` from the same native packages
 as `engine_version`. It also records `gz_transport` and `gz_msgs` when their
-package descriptions include upstream versions. Archived results retain
+installed packages expose upstream versions. Archived results retain
 their original versions. TB3 stores workstation details in
 `run_env.workstation` and mirrors the group and repeat order in
 `run_env.groups[].runs[]`.
@@ -59,12 +71,7 @@ The 2 s motion phase samples while the plate is moving. The velocity-bearing lan
 
 ## A-212
 
-Use the stream image identified in the A-212 results. Set `PHYSICS_DOCKER_IMAGE` to its local tag or image ID before building the probe and running the A-212 commands. The neutral tag and image ID are recorded as provenance.
-
 ```bash
-export PHYSICS_DOCKER_IMAGE="${PHYSICS_DOCKER_IMAGE:-local/gazebo-fe914c27:stream}"
-export PHYSICS_IMAGE="local/gazebo-fe914c27:stream@$(docker image inspect --format '{{.Id}}' "$PHYSICS_DOCKER_IMAGE")"
-export PHYSICS_OWNER=gazebo_physics_test-112
 in_gazebo cmake -S src/plugin/physics_probe -B build
 in_gazebo cmake --build build --parallel 2
 in_gazebo python3 src/script/exp_l25_sag_sweep.py --out test/results/A-212.json
@@ -176,12 +183,11 @@ G2 tracks within the ECM readback floor, moves the cube 1.216 m and peaks at 0.4
 ### Pose-only engine and timestep attempts
 
 ```bash
-export PHYSICS_IMAGE=local/gazebo:941f33fc7cb2
 in_gazebo env PYTHONPATH=src/script python3 -m common.b220_teleport \
   --out test/results/B-220-teleport.json
 ```
 
-Harmonic in this image ships Bullet Featherstone 7.6.0 and selects it with
+Harmonic in this image ships Bullet Featherstone 7.9.0 and selects it with
 `--physics-engine gz-physics-bullet-featherstone-plugin`. The CLI rejects
 `--engine-plugin`. Each configuration measures a static plate and a gravity-disabled
 10⁶ kg free plate in separate lanes of the same world. Both receive only `WorldPoseCmd`.
@@ -319,7 +325,6 @@ The job summary gives the duration for each run and lists the fixture-dependent
 counterparts as `needs local models`. The container receives no model mount.
 
 ```bash
-docker build --tag gazebo-issue-115:ci - < script/ci/experiments.Dockerfile
 bash script/ci/experiments.sh
 ```
 
@@ -329,6 +334,15 @@ observations allow the largest of 5% of the recording, 10% of the law prediction
 or bound, and an absolute floor of 1e-8. The pose-only teleport diagnostic
 compares trial displacements and checks the static Bullet lane against Isaac.
 The articulation diagnostic compares seam traces with an absolute floor of 1 µm.
+
+To compare two result directories, run
+`python3 script/ci/rebaseline.py OLD NEW OUTPUT`. The summary lists boolean
+law and check verdicts separately from inventory changes. Each compressed
+CSV contains the old and new fields, absolute difference and absolute
+difference divided by the magnitude of the old value. A change from zero
+has an undefined relative difference, shown blank. Maxima use each field's
+original units, including integer indices. Video proofs and report metadata
+belong to their original recordings and are excluded from physics comparisons.
 
 ## Verification and comparison
 
@@ -359,7 +373,7 @@ vendor_gazebo() {
     -e PHYSICS_IMAGE -e ISAAC_TEST_MODELS=/models \
     -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro" -v "$PWD:/work" \
     -w /work --entrypoint bash "$PHYSICS_IMAGE" \
-    -ec 'source /opt/ros/jazzy/setup.bash; exec "$@"' bash "$@"
+    -ec 'exec "$@"' bash "$@"
 }
 vendor_gazebo cmake -S src/plugin/physics_probe -B build
 vendor_gazebo cmake --build build --parallel 2
@@ -556,7 +570,7 @@ docker run --rm --network none --label owner=gazebo_physics_test-132 \
   -v "$PWD:/work" -w /work -v "$ISAAC_TEST_MODELS:/models:ro" \
   -e ISAAC_TEST_MODELS=/models -e ROS_DOMAIN_ID=115 \
   -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e GZ_PARTITION="tb3-132-$(cat /proc/sys/kernel/random/uuid)" \
-  --entrypoint bash "$PHYSICS_IMAGE" -ec 'source /opt/ros/jazzy/setup.bash
+  --entrypoint bash "$PHYSICS_IMAGE" -ec '
   python3 src/script/exp_tb3_open_loop.py --out test/results/132.json --gpu "$1" --renderer "$2" \
     --location "$3" --renderer-query "$4"' bash "$GPU" "$RENDERER" "$LOCATION" "$QUERY"
 ```
