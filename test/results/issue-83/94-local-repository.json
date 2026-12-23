@@ -1,0 +1,1492 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "physics_plugin": "dartsim"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "e4ad3ea86888bfec33916d6bb22b25198035287b",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "1",
+    "gz_partition": "model-a-7102b7d6486c4533a4293dd3c749cc26",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "platform": "local workstation (WSL2)",
+    "malloc_arena_max": null,
+    "trials": [
+      {
+        "ros_domain_id": "1",
+        "gz_partition": "model-a-7102b7d6486c4533a4293dd3c749cc26"
+      },
+      {
+        "ros_domain_id": "2",
+        "gz_partition": "model-a-28068bfd1b184a939644b4685fcd3fe3"
+      },
+      {
+        "ros_domain_id": "3",
+        "gz_partition": "model-a-7ed487de26c34c19849efe8bed3517d3"
+      },
+      {
+        "ros_domain_id": "4",
+        "gz_partition": "model-a-c9dca8800e2a4fafbdb75f1f4fbbdcb4"
+      },
+      {
+        "ros_domain_id": "5",
+        "gz_partition": "model-a-fb5138c26d924180b6c56311c419cd7b"
+      },
+      {
+        "ros_domain_id": "6",
+        "gz_partition": "model-a-1c7bbe9b9ad84e1c98815ea3f36965bd"
+      },
+      {
+        "ros_domain_id": "7",
+        "gz_partition": "model-a-4d23497412fb4d8895dd9ab35fad796e"
+      },
+      {
+        "ros_domain_id": "8",
+        "gz_partition": "model-a-41f1fe4c801849c39138110fb66f7afb"
+      },
+      {
+        "ros_domain_id": "9",
+        "gz_partition": "model-a-65dee69a01b94866a8cc7bfa1186866b"
+      },
+      {
+        "ros_domain_id": "10",
+        "gz_partition": "model-a-110bf3447eb94d78ac1f625caa2b6a60"
+      }
+    ],
+    "cli_trials": [
+      {
+        "ros_domain_id": "11",
+        "gz_partition": "model-a-8eba505becdf44e997a81a4dedd71c23"
+      },
+      {
+        "ros_domain_id": "12",
+        "gz_partition": "model-a-058ff5c4abd74f2fa1efd4dc022d8e42"
+      },
+      {
+        "ros_domain_id": "13",
+        "gz_partition": "model-a-666008edac724304ad5eae56b5fb6127"
+      },
+      {
+        "ros_domain_id": "14",
+        "gz_partition": "model-a-5b556567f4d04245aeb4e08286439b1f"
+      },
+      {
+        "ros_domain_id": "15",
+        "gz_partition": "model-a-1fffdecd2e0442f4a423550eed492a95"
+      },
+      {
+        "ros_domain_id": "16",
+        "gz_partition": "model-a-b65820f89e4d4135806a0e19db07740e"
+      },
+      {
+        "ros_domain_id": "17",
+        "gz_partition": "model-a-f8e4c2f278574f6fac4f9156d1b57f60"
+      },
+      {
+        "ros_domain_id": "18",
+        "gz_partition": "model-a-bc8887e8531949a1a2a31676ae4f3d96"
+      }
+    ],
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "rendering": "Headless physics only. GPU and renderer describe the local workstation configuration.",
+    "checkout": "writable /work",
+    "probe_build": "/work/build"
+  },
+  "timestamp_utc": "2026-12-23T11:12:24.569863+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.016666666666666666,
+    "steps": 2520,
+    "warmup_s": 2,
+    "pallet_mass_kg": 25.0,
+    "mu": 0.5,
+    "velocity_recipe": "world_joint_velocity_servo",
+    "isaac_matched": true,
+    "fixture": "converted",
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 3.13046815026003e-10,
+      "track_ang_max_deg": 8.753671985766767e-08,
+      "tracking_source": "DART generalized x, y and yaw",
+      "link_pose_track_ang_max_deg": 8.753671985766767e-08,
+      "z_drift_report": "< 1e-6 m (readback floor)",
+      "link_pose_track_pos_max_m": 3.13046815026003e-10,
+      "z_drift_m": 0,
+      "roll_max_deg": 0.0,
+      "pitch_max_deg": 0.0
+    },
+    "bodies": [
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 4.186392923455488,
+        "settle_speed_mps": 1.171638583778603e-05,
+        "settled": true,
+        "start_z_m": 0.117275000218,
+        "max_speed_mps": 0.4888667776225772,
+        "final_z_m": 0.10999874600521423,
+        "solver_health": "ok"
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.9664486484262429,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.117275000218,
+        "max_speed_mps": 0.4888667776225772,
+        "final_z_m": 0.10999650517263383,
+        "solver_health": "ok"
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 1.3570637757213926e-06,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.15999998535355056,
+        "max_speed_mps": 4.079452092755845e-05,
+        "final_z_m": 0.15999879017684343,
+        "solver_health": "ok"
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.7555099485672183,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.29999999076435857,
+        "max_speed_mps": 0.2759001746184922,
+        "final_z_m": 0.2999992980333089,
+        "solver_health": "ok"
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 0.08663569689217475,
+        "settle_speed_mps": 8.653614084804157e-08,
+        "settled": true,
+        "start_z_m": 0.34727500021799995,
+        "max_speed_mps": 0.24583196374115843,
+        "final_z_m": 0.3499991017372864,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 0.8472778340778676,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.997275000218,
+        "max_speed_mps": 3.9281024831520033,
+        "final_z_m": 0.14999716614013234,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.10513912202208,
+        "settle_speed_mps": 0.0009983649268513473,
+        "settled": true,
+        "start_z_m": 1.247275000218,
+        "max_speed_mps": 4.526726286175821,
+        "final_z_m": 0.1421358781959198,
+        "solver_health": "ok"
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 0.7222781128565027,
+        "settle_speed_mps": 0.0,
+        "settled": true,
+        "start_z_m": 0.847275000218,
+        "max_speed_mps": 3.6257790823980227,
+        "final_z_m": 0.12499688736149729,
+        "solver_health": "ok"
+      },
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.6795139441239195,
+        "settle_speed_mps": 2.8303140974803316e-07,
+        "settled": true,
+        "start_z_m": 0.072275000218,
+        "max_speed_mps": 0.4045608290112375,
+        "final_z_m": 0.07499763080299751,
+        "solver_health": "ok"
+      }
+    ],
+    "pallet_displacement_m": 4.6795139441239195,
+    "max_abs_coord_m": 6.8873066958945754,
+    "stable": true,
+    "trace_sha256": "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+    "cubes": [
+      {
+        "cube": "body",
+        "max_pos_track_err_m": 3.13046815026003e-10,
+        "mean_pos_track_err_m": 1.0626946064554931e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_lower",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627025332933e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "mast_upper",
+        "max_pos_track_err_m": 1.2630063909355903e-09,
+        "mean_pos_track_err_m": 1.0812627025332933e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "carriage",
+        "max_pos_track_err_m": 1.4117622378184602e-09,
+        "mean_pos_track_err_m": 1.0854994793155394e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "left_fork",
+        "max_pos_track_err_m": 2.3011615820926213e-09,
+        "mean_pos_track_err_m": 1.0846673340818636e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      },
+      {
+        "cube": "right_fork",
+        "max_pos_track_err_m": 2.2188366437344137e-09,
+        "mean_pos_track_err_m": 1.1466858652503916e-10,
+        "max_ang_track_err_deg": 8.753671985766767e-08,
+        "tracks_exact": true,
+        "solver_health": "ok"
+      }
+    ],
+    "chassis_locked": true,
+    "no_explosion": true,
+    "all_cubes_track_exact": true,
+    "all_obstacles_settled": true,
+    "drop_b_contact": {
+      "rest_center_z_m": 0.15,
+      "tile_thickness_m": 0.02,
+      "minimum_z_m": 0.10068784642146873,
+      "first_drive_step": 121,
+      "first_drive_z_m": 0.10221792053729442,
+      "first_drive_penetration_m": 0.04778207946270557,
+      "minimum_z_step": 29,
+      "peak_penetration_m": 0.04931215357853126,
+      "final_penetration_m": 0.007864121804080193,
+      "final_vertical_speed_mps": 0.0009983649268513473,
+      "penetrating_at_end": true
+    },
+    "settle_definition": "Mean readback speed below 0.05 m/s over the last 30% of drive. This permits residual motion and penetration.",
+    "isaac_reference": {
+      "version": "6.2.0",
+      "bodies": {
+        "pallet": {
+          "displacement_m": 4.805448871227783,
+          "settle_mean_speed_mps": 2.95859300759683e-05,
+          "final_z_m": 0.07499994337558746,
+          "max_speed_mps": 1.028765508313602
+        },
+        "light_a": {
+          "displacement_m": 0.3649740805141951,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.10999992489814758,
+          "max_speed_mps": 0.4242818365871234
+        },
+        "light_b": {
+          "displacement_m": 0.2991756770129641,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.11000005900859833,
+          "max_speed_mps": 0.3832889548729576
+        },
+        "medium_a": {
+          "displacement_m": 1.0186336136289e-06,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.1599999964237213,
+          "max_speed_mps": 7.329190325231265e-05
+        },
+        "heavy_backstop": {
+          "displacement_m": 0.34827755066656924,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.3000001013278961,
+          "max_speed_mps": 0.7982271619767636
+        },
+        "baffle_wall": {
+          "displacement_m": 4.851710533862478e-07,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.34999775886535645,
+          "max_speed_mps": 2.8666643296375275e-05
+        },
+        "drop_a": {
+          "displacement_m": 0.833740875126508,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.1499999314546585,
+          "max_speed_mps": 3.9150094985961914
+        },
+        "drop_b": {
+          "displacement_m": 1.0837496549889014,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.15000002086162567,
+          "max_speed_mps": 4.5116351544857025
+        },
+        "drop_c": {
+          "displacement_m": 0.7087408751272672,
+          "settle_mean_speed_mps": 0.0,
+          "final_z_m": 0.12499995529651642,
+          "max_speed_mps": 3.613699972629547
+        }
+      },
+      "chassis_lock": {
+        "rest_body_z_m": 0.5,
+        "z_lock_max_dev_m": 0.0,
+        "roll_lock_max_dev_deg": 0.0,
+        "pitch_lock_max_dev_deg": 0.0,
+        "locked": true
+      },
+      "max_abs_coord_m": 6.962604522705078,
+      "peak_cube_error_m": 2.6391637620816055e-07,
+      "time_series": "Isaac data pending (paused)"
+    },
+    "repeatability": {
+      "launch": "physics_server",
+      "run_count": 10,
+      "distinct_trajectories": 2,
+      "trace_sha256": [
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174",
+        "a8a9eaab5455fbbc604cf7731cbd5d9dde4767a7b8de3f27629845509450f312",
+        "50862ab0e8d43d5204217809b4dbe787caab22a8f5f0ecf9d3cf82d530f40174"
+      ],
+      "trace_encoding": "Python json.dumps of the full parsed probe rows, UTF-8",
+      "max_abs_coord_range_m": [
+        6.8873066958945754,
+        6.8873066958945754
+      ],
+      "bodies": {
+        "light_a": {
+          "displacement_by_trial_m": [
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.186392923455488,
+            4.187003629161475,
+            4.186392923455488
+          ],
+          "displacement_range_m": [
+            4.186392923455488,
+            4.187003629161475
+          ],
+          "settle_speed_by_trial_mps": [
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.171638583778603e-05,
+            1.1744402823907243e-05,
+            1.171638583778603e-05
+          ],
+          "settle_speed_range_mps": [
+            1.171638583778603e-05,
+            1.1744402823907243e-05
+          ]
+        },
+        "light_b": {
+          "displacement_by_trial_m": [
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486484262429,
+            0.9664486435538178,
+            0.9664486484262429
+          ],
+          "displacement_range_m": [
+            0.9664486435538178,
+            0.9664486484262429
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "medium_a": {
+          "displacement_by_trial_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "displacement_range_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "heavy_backstop": {
+          "displacement_by_trial_m": [
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.7555099485672183,
+            0.8767484196029759,
+            0.7555099485672183
+          ],
+          "displacement_range_m": [
+            0.7555099485672183,
+            0.8767484196029759
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.657448553841832e-07,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            1.657448553841832e-07
+          ]
+        },
+        "baffle_wall": {
+          "displacement_by_trial_m": [
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.08663569689217475,
+            0.20568643688826388,
+            0.08663569689217475
+          ],
+          "displacement_range_m": [
+            0.08663569689217475,
+            0.20568643688826388
+          ],
+          "settle_speed_by_trial_mps": [
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            8.653614084804157e-08,
+            1.5039617078903083e-07,
+            8.653614084804157e-08
+          ],
+          "settle_speed_range_mps": [
+            8.653614084804157e-08,
+            1.5039617078903083e-07
+          ]
+        },
+        "drop_a": {
+          "displacement_by_trial_m": [
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "displacement_range_m": [
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234
+          ],
+          "final_z_range_m": [
+            0.14999716614013234,
+            0.14999716614013234
+          ]
+        },
+        "drop_b": {
+          "displacement_by_trial_m": [
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "displacement_range_m": [
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "settle_speed_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_by_trial_m": [
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198
+          ],
+          "final_z_range_m": [
+            0.1421358781959198,
+            0.1421358781959198
+          ]
+        },
+        "drop_c": {
+          "displacement_by_trial_m": [
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "displacement_range_m": [
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729
+          ],
+          "final_z_range_m": [
+            0.12499688736149729,
+            0.12499688736149729
+          ]
+        },
+        "pallet": {
+          "displacement_by_trial_m": [
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.6795139441239195,
+            4.679359181867655,
+            4.6795139441239195
+          ],
+          "displacement_range_m": [
+            4.679359181867655,
+            4.6795139441239195
+          ],
+          "settle_speed_by_trial_mps": [
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            2.8303140974803316e-07,
+            4.193802171741769e-06,
+            2.8303140974803316e-07
+          ],
+          "settle_speed_range_mps": [
+            2.8303140974803316e-07,
+            4.193802171741769e-06
+          ]
+        }
+      },
+      "stable_count": 10,
+      "timestamps_utc": [
+        "2026-12-23T11:10:35.677393+00:00",
+        "2026-12-23T11:10:40.728781+00:00",
+        "2026-12-23T11:10:46.343680+00:00",
+        "2026-12-23T11:10:51.584803+00:00",
+        "2026-12-23T11:10:56.845931+00:00",
+        "2026-12-23T11:11:02.575411+00:00",
+        "2026-12-23T11:11:07.674561+00:00",
+        "2026-12-23T11:11:12.844516+00:00",
+        "2026-12-23T11:11:18.472039+00:00",
+        "2026-12-23T11:11:23.618429+00:00"
+      ],
+      "representative_trial": 1,
+      "prediction": "The six cubes follow the rotated rest offsets. Chassis height, roll and pitch stay fixed."
+    },
+    "artifacts": {
+      "png": [
+        "doc/experiments/charts/94-local.png",
+        "doc/experiments/charts/94-local-trials.png"
+      ]
+    },
+    "cli_repeatability": {
+      "launch": "gz sim -s -r --iterations",
+      "run_count": 8,
+      "distinct_trajectories": 4,
+      "trace_sha256": [
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "c9f7f96e31268a8f5e6c115aaef24703ef4804c6acefc58793de57b679074fb9",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "90785e55fa7d348c3c75a112d1ddfc51d24eb7cf345fd5f4a9d41a3dfd0aa394",
+        "90785e55fa7d348c3c75a112d1ddfc51d24eb7cf345fd5f4a9d41a3dfd0aa394",
+        "cc5ec71a46a4fce8dbae1a59abb3bc891bfd0ac4347d06cd42b5c034a2f3140c",
+        "c9f7f96e31268a8f5e6c115aaef24703ef4804c6acefc58793de57b679074fb9",
+        "94855698b6e18c5e28052fa1f9308d01f7df96b3640c4453999107527980a133"
+      ],
+      "trace_encoding": "Python json.dumps of the full parsed probe rows, UTF-8",
+      "max_abs_coord_range_m": [
+        6.8873066958945754,
+        6.8873066958945754
+      ],
+      "bodies": {
+        "light_a": {
+          "displacement_by_trial_m": [
+            4.185629354855321,
+            4.187432144669775,
+            4.185629354855321,
+            4.186906432668281,
+            4.186906432668281,
+            4.185629354855321,
+            4.187432144669775,
+            4.187002075010189
+          ],
+          "displacement_range_m": [
+            4.185629354855321,
+            4.187432144669775
+          ],
+          "settle_speed_by_trial_mps": [
+            1.111418067592833e-05,
+            1.2029462443234283e-05,
+            1.111418067592833e-05,
+            1.197362895438964e-05,
+            1.197362895438964e-05,
+            1.111418067592833e-05,
+            1.2029462443234283e-05,
+            1.2040858538593516e-05
+          ],
+          "settle_speed_range_mps": [
+            1.111418067592833e-05,
+            1.2040858538593516e-05
+          ]
+        },
+        "light_b": {
+          "displacement_by_trial_m": [
+            0.966448729409033,
+            0.9664485499432878,
+            0.966448729409033,
+            0.9664486484268364,
+            0.9664486484268364,
+            0.966448729409033,
+            0.9664485499432878,
+            0.9664486484262429
+          ],
+          "displacement_range_m": [
+            0.9664485499432878,
+            0.966448729409033
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "medium_a": {
+          "displacement_by_trial_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "displacement_range_m": [
+            1.3570637757213926e-06,
+            1.3570637757213926e-06
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        "heavy_backstop": {
+          "displacement_by_trial_m": [
+            0.7577924168681487,
+            0.8560353296163649,
+            0.7577924168681487,
+            0.7555555034198488,
+            0.7555555034198488,
+            0.7577924168681487,
+            0.8560353296163649,
+            0.7555555034195005
+          ],
+          "displacement_range_m": [
+            0.7555555034195005,
+            0.8560353296163649
+          ],
+          "settle_speed_by_trial_mps": [
+            1.0568584233735594e-07,
+            9.942804996917199e-08,
+            1.0568584233735594e-07,
+            0.0,
+            0.0,
+            1.0568584233735594e-07,
+            9.942804996917199e-08,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            1.0568584233735594e-07
+          ]
+        },
+        "baffle_wall": {
+          "displacement_by_trial_m": [
+            0.0873451531555396,
+            0.19139163370687545,
+            0.0873451531555396,
+            0.08664018428718964,
+            0.08664018428718964,
+            0.0873451531555396,
+            0.19139163370687545,
+            0.086640184287091
+          ],
+          "displacement_range_m": [
+            0.086640184287091,
+            0.19139163370687545
+          ],
+          "settle_speed_by_trial_mps": [
+            8.453730263193837e-08,
+            2.2812840260276475e-08,
+            8.453730263193837e-08,
+            8.657107010048871e-08,
+            8.657107010048871e-08,
+            8.453730263193837e-08,
+            2.2812840260276475e-08,
+            8.657107009555014e-08
+          ],
+          "settle_speed_range_mps": [
+            2.2812840260276475e-08,
+            8.657107010048871e-08
+          ]
+        },
+        "drop_a": {
+          "displacement_by_trial_m": [
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "displacement_range_m": [
+            0.8472778340778676,
+            0.8472778340778676
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234,
+            0.14999716614013234
+          ],
+          "final_z_range_m": [
+            0.14999716614013234,
+            0.14999716614013234
+          ]
+        },
+        "drop_b": {
+          "displacement_by_trial_m": [
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "displacement_range_m": [
+            1.10513912202208,
+            1.10513912202208
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "settle_speed_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_by_trial_m": [
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198,
+            0.1421358781959198
+          ],
+          "final_z_range_m": [
+            0.1421358781959198,
+            0.1421358781959198
+          ]
+        },
+        "drop_c": {
+          "displacement_by_trial_m": [
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "displacement_range_m": [
+            0.7222781128565027,
+            0.7222781128565027
+          ],
+          "settle_speed_by_trial_mps": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "settle_speed_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_by_trial_m": [
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729,
+            0.12499688736149729
+          ],
+          "final_z_range_m": [
+            0.12499688736149729,
+            0.12499688736149729
+          ]
+        },
+        "pallet": {
+          "displacement_by_trial_m": [
+            4.679448300401161,
+            4.679550231194244,
+            4.679448300401161,
+            4.679500876553824,
+            4.679500876553824,
+            4.679448300401161,
+            4.679550231194244,
+            4.6794946062135425
+          ],
+          "displacement_range_m": [
+            4.679448300401161,
+            4.679550231194244
+          ],
+          "settle_speed_by_trial_mps": [
+            3.507094231303396e-06,
+            4.064780390117191e-06,
+            3.507094231303396e-06,
+            1.6164929103495008e-06,
+            1.6164929103495008e-06,
+            3.507094231303396e-06,
+            4.064780390117191e-06,
+            9.301833046563564e-08
+          ],
+          "settle_speed_range_mps": [
+            9.301833046563564e-08,
+            4.064780390117191e-06
+          ]
+        }
+      },
+      "stable_count": 8,
+      "timestamps_utc": [
+        "2026-12-23T11:11:29.157307+00:00",
+        "2026-12-23T11:11:36.405886+00:00",
+        "2026-12-23T11:11:45.447648+00:00",
+        "2026-12-23T11:11:54.602051+00:00",
+        "2026-12-23T11:12:02.562160+00:00",
+        "2026-12-23T11:12:08.265190+00:00",
+        "2026-12-23T11:12:15.472784+00:00",
+        "2026-12-23T11:12:24.471955+00:00"
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    {
+      "body": "light_a",
+      "settle_speed_delta_mps": 1.171638583778603e-05,
+      "displacement_delta_m": 3.8214188429412927,
+      "displacement_delta_range_m": [
+        3.8214188429412927,
+        3.8220295486472797
+      ],
+      "settle_speed_delta_range_mps": [
+        1.171638583778603e-05,
+        1.1744402823907243e-05
+      ]
+    },
+    {
+      "body": "light_b",
+      "settle_speed_delta_mps": 0.0,
+      "displacement_delta_m": 0.6672729714132788,
+      "displacement_delta_range_m": [
+        0.6672729665408537,
+        0.6672729714132788
+      ],
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "body": "medium_a",
+      "settle_speed_delta_mps": 0.0,
+      "displacement_delta_m": 3.3843016209249256e-07,
+      "displacement_delta_range_m": [
+        3.3843016209249256e-07,
+        3.3843016209249256e-07
+      ],
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "body": "heavy_backstop",
+      "settle_speed_delta_mps": 0.0,
+      "displacement_delta_m": 0.4072323979006491,
+      "displacement_delta_range_m": [
+        0.4072323979006491,
+        0.5284708689364066
+      ],
+      "settle_speed_delta_range_mps": [
+        0.0,
+        1.657448553841832e-07
+      ]
+    },
+    {
+      "body": "baffle_wall",
+      "settle_speed_delta_mps": 8.653614084804157e-08,
+      "displacement_delta_m": 0.08663521172112136,
+      "displacement_delta_range_m": [
+        0.08663521172112136,
+        0.2056859517172105
+      ],
+      "settle_speed_delta_range_mps": [
+        8.653614084804157e-08,
+        1.5039617078903083e-07
+      ]
+    },
+    {
+      "body": "drop_a",
+      "settle_speed_delta_mps": 0.0,
+      "final_z_delta_m": -2.7653145261707923e-06,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ],
+      "final_z_delta_range_m": [
+        -2.7653145261707923e-06,
+        -2.7653145261707923e-06
+      ]
+    },
+    {
+      "body": "drop_b",
+      "settle_speed_delta_mps": 0.0009983649268513473,
+      "final_z_delta_m": -0.00786414266570587,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0009983649268513473,
+        0.0009983649268513473
+      ],
+      "final_z_delta_range_m": [
+        -0.00786414266570587,
+        -0.00786414266570587
+      ]
+    },
+    {
+      "body": "drop_c",
+      "settle_speed_delta_mps": 0.0,
+      "final_z_delta_m": -3.067935019127055e-06,
+      "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+      "settle_speed_delta_range_mps": [
+        0.0,
+        0.0
+      ],
+      "final_z_delta_range_m": [
+        -3.067935019127055e-06,
+        -3.067935019127055e-06
+      ]
+    },
+    {
+      "body": "pallet",
+      "settle_speed_delta_mps": -2.9302898666220268e-05,
+      "displacement_delta_m": -0.1259349271038639,
+      "displacement_delta_range_m": [
+        -0.12608968936012843,
+        -0.1259349271038639
+      ],
+      "settle_speed_delta_range_mps": [
+        -2.9302898666220268e-05,
+        -2.5392127904226534e-05
+      ]
+    },
+    {
+      "body": "drop_b",
+      "rest_center_z_m": 0.15,
+      "tile_thickness_m": 0.02,
+      "minimum_z_m": 0.10068784642146873,
+      "first_drive_step": 121,
+      "first_drive_z_m": 0.10221792053729442,
+      "first_drive_penetration_m": 0.04778207946270557,
+      "minimum_z_step": 29,
+      "peak_penetration_m": 0.04931215357853126,
+      "final_penetration_m": 0.007864121804080193,
+      "final_vertical_speed_mps": 0.0009983649268513473,
+      "penetrating_at_end": true,
+      "description": "DART leaves the cube penetrating the tile. Isaac ends at the surface. The 0.05 m/s threshold permits slow upward drift."
+    },
+    {
+      "evidence": "DART pointer-keyed collision registration changes ODE pair order and the coupled contact solve. See MODEL_A_LOCAL.md for permutation controls.",
+      "cli_observed_deltas": [
+        {
+          "body": "light_a",
+          "settle_speed_delta_mps": 1.111418067592833e-05,
+          "displacement_delta_m": 3.8206552743411257,
+          "displacement_delta_range_m": [
+            3.8206552743411257,
+            3.82245806415558
+          ],
+          "settle_speed_delta_range_mps": [
+            1.111418067592833e-05,
+            1.2040858538593516e-05
+          ]
+        },
+        {
+          "body": "light_b",
+          "settle_speed_delta_mps": 0.0,
+          "displacement_delta_m": 0.6672730523960689,
+          "displacement_delta_range_m": [
+            0.6672728729303237,
+            0.6672730523960689
+          ],
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body": "medium_a",
+          "settle_speed_delta_mps": 0.0,
+          "displacement_delta_m": 3.3843016209249256e-07,
+          "displacement_delta_range_m": [
+            3.3843016209249256e-07,
+            3.3843016209249256e-07
+          ],
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body": "heavy_backstop",
+          "settle_speed_delta_mps": 1.0568584233735594e-07,
+          "displacement_delta_m": 0.40951486620157945,
+          "displacement_delta_range_m": [
+            0.40727795275293127,
+            0.5077577789497956
+          ],
+          "settle_speed_delta_range_mps": [
+            0.0,
+            1.0568584233735594e-07
+          ]
+        },
+        {
+          "body": "baffle_wall",
+          "settle_speed_delta_mps": 8.453730263193837e-08,
+          "displacement_delta_m": 0.08734466798448622,
+          "displacement_delta_range_m": [
+            0.08663969911603761,
+            0.19139114853582206
+          ],
+          "settle_speed_delta_range_mps": [
+            2.2812840260276475e-08,
+            8.657107010048871e-08
+          ]
+        },
+        {
+          "body": "drop_a",
+          "settle_speed_delta_mps": 0.0,
+          "final_z_delta_m": -2.7653145261707923e-06,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_delta_range_m": [
+            -2.7653145261707923e-06,
+            -2.7653145261707923e-06
+          ]
+        },
+        {
+          "body": "drop_b",
+          "settle_speed_delta_mps": 0.0009983649268513473,
+          "final_z_delta_m": -0.00786414266570587,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0009983649268513473,
+            0.0009983649268513473
+          ],
+          "final_z_delta_range_m": [
+            -0.00786414266570587,
+            -0.00786414266570587
+          ]
+        },
+        {
+          "body": "drop_c",
+          "settle_speed_delta_mps": 0.0,
+          "final_z_delta_m": -3.067935019127055e-06,
+          "description": "Compare final height. Gazebo starts displacement after step 1, about 13.5 mm above the archived Isaac starting sample.",
+          "settle_speed_delta_range_mps": [
+            0.0,
+            0.0
+          ],
+          "final_z_delta_range_m": [
+            -3.067935019127055e-06,
+            -3.067935019127055e-06
+          ]
+        },
+        {
+          "body": "pallet",
+          "settle_speed_delta_mps": -2.6078835844664905e-05,
+          "displacement_delta_m": -0.12600057082662275,
+          "displacement_delta_range_m": [
+            -0.12600057082662275,
+            -0.12589864003353934
+          ],
+          "settle_speed_delta_range_mps": [
+            -2.9492911745502666e-05,
+            -2.552114968585111e-05
+          ]
+        },
+        {
+          "body": "drop_b",
+          "rest_center_z_m": 0.15,
+          "tile_thickness_m": 0.02,
+          "minimum_z_m": 0.10068784642146873,
+          "first_drive_step": 121,
+          "first_drive_z_m": 0.10221792053729442,
+          "first_drive_penetration_m": 0.04778207946270557,
+          "minimum_z_step": 29,
+          "peak_penetration_m": 0.04931215357853126,
+          "final_penetration_m": 0.007864121804080193,
+          "final_vertical_speed_mps": 0.0009983649268513473,
+          "penetrating_at_end": true,
+          "description": "DART leaves the cube penetrating the tile. Isaac ends at the surface. The 0.05 m/s threshold permits slow upward drift."
+        }
+      ],
+      "displacement_ranges_m": {
+        "light_a": [
+          4.186392923455488,
+          4.187003629161475
+        ],
+        "light_b": [
+          0.9664486435538178,
+          0.9664486484262429
+        ],
+        "medium_a": [
+          1.3570637757213926e-06,
+          1.3570637757213926e-06
+        ],
+        "heavy_backstop": [
+          0.7555099485672183,
+          0.8767484196029759
+        ],
+        "baffle_wall": [
+          0.08663569689217475,
+          0.20568643688826388
+        ],
+        "drop_a": [
+          0.8472778340778676,
+          0.8472778340778676
+        ],
+        "drop_b": [
+          1.10513912202208,
+          1.10513912202208
+        ],
+        "drop_c": [
+          0.7222781128565027,
+          0.7222781128565027
+        ],
+        "pallet": [
+          4.679359181867655,
+          4.6795139441239195
+        ]
+      },
+      "cli_displacement_ranges_m": {
+        "light_a": [
+          4.185629354855321,
+          4.187432144669775
+        ],
+        "light_b": [
+          0.9664485499432878,
+          0.966448729409033
+        ],
+        "medium_a": [
+          1.3570637757213926e-06,
+          1.3570637757213926e-06
+        ],
+        "heavy_backstop": [
+          0.7555555034195005,
+          0.8560353296163649
+        ],
+        "baffle_wall": [
+          0.086640184287091,
+          0.19139163370687545
+        ],
+        "drop_a": [
+          0.8472778340778676,
+          0.8472778340778676
+        ],
+        "drop_b": [
+          1.10513912202208,
+          1.10513912202208
+        ],
+        "drop_c": [
+          0.7222781128565027,
+          0.7222781128565027
+        ],
+        "pallet": [
+          4.679448300401161,
+          4.679550231194244
+        ]
+      },
+      "description": "Gazebo is not deterministic in this scene"
+    }
+  ],
+  "artifacts": {
+    "png": [
+      "doc/experiments/charts/94-local.png",
+      "doc/experiments/charts/94-local-trials.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": false
+}

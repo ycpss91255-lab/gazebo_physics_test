@@ -38,28 +38,29 @@ The scalar measurements come from the first blocking trial. `measurements.repeat
 
 Gazebo measures displacement from step 1. The archived Isaac drop starts are approximately 13.5 mm lower, inferred from displacement and final height. For drops compare final height against the archive. For other bodies compare displacement. Subtract the archived value from each endpoint for the signed difference range.
 
-### Default blocking depends on launch layout
+### Default blocking samples
 
-The commands above specify the trial design. A single observed trace applies only to the tested combination of mounts, build path and environment. The default allocator leaves DART sensitive to heap layout even with blocking steps.
+**Default blocking is non-deterministic even within one launch layout.** With the allocator limit unset, ten fresh blocking processes in the same writable checkout produced two full traces. Nine followed `50862ab0e8d4` (9/10). Trial 9 followed `a8a9eaab5455` (1/10). All ten completed 2,520 steps and met the stability checks. Counts describe these samples only.
 
-| Gazebo Sim 8.16.0 launch | Blocking trials + post-CLI controls | Trace prefix | heavy_backstop (m) | baffle_wall (m) | light_a (m) |
+The [repository-build sample](../../test/results/issue-83/94-local-repository.json) used rc2 at `e4ad3ea`, a writable checkout at `/work` and a probe built in `/work/build`. Run the first command above with `--trials 10 --cli-trials 8`, omit `--direct-control-trials` and write to a fresh output file. The table covers the blocking phase only. The JSON also includes the subsequent CLI phase.
+
+| Default blocking sample | Trace frequency | SHA-256 prefix | heavy_backstop (m) | baffle_wall (m) | light_a (m) |
 |---|---:|---|---:|---:|---:|
-| Recorded batch, separate build | 40 + 10 | `5911414deec0` | 0.7661096899 | 0.09216560583 | 4.187468447 |
-| Independent run of the documented command, repository build | 40 + 10 | `50862ab0e8d4` | 0.7555099486 | 0.0866356969 | 4.186392923 |
+| Separate build, initial and post-CLI batches | 50 observed (40 + 10) | `5911414deec0` | 0.7661096899 | 0.09216560583 | 4.187468447 |
+| Repository build, trials 1–8 and 10 | 9/10 | `50862ab0e8d4` | 0.7555099486 | 0.08663569689 | 4.186392923 |
+| Repository build, trial 9 | 1/10 | `a8a9eaab5455` | 0.8767484196 | 0.2056864369 | 4.187003629 |
 
-The independent run used a writable checkout at `/work` and `PHYSICS_PROBE_BUILD=/work/build`. To approximate the recorded layout, mount the checkout read-only at `/work`, mount a writable scratch directory at `/run83` and direct `--out` there. In the rc2 container, work from `/work` with `HOME=/tmp`, `PYTHONPATH=/work/src/script` and `PHYSICS_PROBE_BUILD=/run83/build`. Build with `cmake -S src/plugin/physics_probe -B /run83/build` and `cmake --build /run83/build`. The independent check using the separate build and a ROS-sourcing start wrapper recovered `5911414deec0` in 4/4 trials. These checks changed several launch details together and cannot identify any single setting as sufficient.
+To approximate the recorded layout, mount the checkout read-only at `/work`, mount a writable scratch directory at `/run83` and direct `--out` there. In the rc2 container, work from `/work` with `HOME=/tmp`, `PYTHONPATH=/work/src/script` and `PHYSICS_PROBE_BUILD=/run83/build`. Build with `cmake -S src/plugin/physics_probe -B /run83/build` and `cmake --build /run83/build`. The single trace observed in this sample does not guarantee repeatability.
 
 ### Comparing the archives
 
-The native batches in the 8.11.0 archive (`f7a7c5c`) and 8.16.0 results share **12 complete SHA-256 hashes** across launchers and allocator settings, excluding preload diagnostics. Examples shown as prefixes include `ba923f1e`, `c9f7f96e`, `cc5ec71a`, `35e846a5`, `94855698` and `d1499592`. An independent 8.16.0 default CLI batch also reproduced the 8.11.0 default CLI majority trace `b1135517` in 15/40 trials.
+The native batches in the 8.11.0 archive (`f7a7c5c`) and 8.16.0 results share **12 complete SHA-256 hashes** across launchers and allocator settings, excluding preload diagnostics. Examples shown as prefixes include `ba923f1e`, `c9f7f96e`, `cc5ec71a`, `35e846a5`, `94855698` and `d1499592`. The following extrema describe the two archived samples. Differences in launch conditions and sampling prevent attributing the changes to the engine version alone.
 
-Independent 8.16.0 samples reversed all three apparent trends relative to 8.11.0. These backstop travel extrema reflect launch layout and sampling. The batches cannot establish a version effect.
-
-| Backstop travel (m) | 8.11.0 archive | 8.16.0 recorded | 8.16.0 independent |
-|---|---:|---:|---:|
-| Default CLI maximum | 0.89701 | 0.96243 | 0.8815 |
-| One-arena CLI maximum | 0.88154 | 0.86489 | 0.9555 |
-| One-arena blocking minimum | 0.75556 | 0.72871 | 0.7730 |
+| Backstop travel (m) | 8.11.0 archive | 8.16.0 recorded |
+|---|---:|---:|
+| Default CLI maximum | 0.89701 | 0.96243 |
+| One-arena CLI maximum | 0.88154 | 0.86489 |
+| One-arena blocking minimum | 0.75556 | 0.72871 |
 
 The compressed CSV in `test/results/issue-83` lists changed measurement and comparison fields against the 8.11.0 archive. Indices start at zero. Empty cells indicate absent trials. The default batches used 50 processes per launcher in the archive and 40 here to reserve domains for the new controls. The one-arena sample sizes match. Differences between independent draws include sampling variation.
 
