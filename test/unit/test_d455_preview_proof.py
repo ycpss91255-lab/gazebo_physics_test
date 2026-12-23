@@ -30,30 +30,23 @@ def test_preview_proof_checks_cadence_and_counts_desktop_hashes(tmp_path):
         preview_proof(*args)
 
 
-def test_record_desktop_grabs_each_tick_even_with_unchanged_panels(tmp_path, monkeypatch):
+def test_x11_manifest_reads_each_panels_visible_frame(tmp_path):
     import hashlib
-    import time
-    from exp_d455_camera_cost import record_desktop
+    from exp_d455_camera_cost import desktop_manifest
 
-    now = [1000]
-    monkeypatch.setattr(time, "monotonic_ns", lambda: now[0])
-    monkeypatch.setattr(time, "sleep", lambda seconds: now.__setitem__(0, now[0] + round(seconds * 1e9)))
-    panels = {topic: (123, "c" * 64) for topic in ("/d455/depth_0", "/d455/rgb_0")}
-    times = []
-
-    def refresh(elapsed):
-        times.append(elapsed)
-        return panels
-
-    record_desktop(tmp_path, refresh, lambda: memoryview(bytes([len(times)])), count=3)
-    rows = [json.loads(line) for line in (tmp_path / "workstation-frames.jsonl").read_text().splitlines()]
-    assert [row["display_ns"] for row in rows] == [0, 16666666, 33333333]
-    assert (tmp_path / "desktop.rgb").read_bytes() == bytes([1, 2, 3])
-    for i, row in enumerate(rows):
-        assert row["frame"] == i
-        assert row["rgb24_sha256"] == hashlib.sha256(bytes([i + 1])).hexdigest()
-        for topic in panels:
-            assert row[topic] == {"sim_ns": 123, "sha256": "c" * 64}
+    raw = bytearray(1280 * 720 * 3)
+    raw[(160 * 1280 + 25) * 3 + 2] = 1
+    raw[(160 * 1280 + 655) * 3 + 2] = 2
+    (tmp_path / "desktop.rgb").write_bytes(raw)
+    (tmp_path / "grab.log").write_text("n: 0 pts: 0 pts_time:0 ")
+    trace = [{"topic": topic, "sim_ns": i, "sha256": "c" * 64}
+             for i, topic in enumerate(("/d455/depth_0", "/d455/rgb_0"), 1)]
+    (tmp_path / "preview-sources.jsonl").write_text("".join(json.dumps(x) + "\n" for x in trace))
+    desktop_manifest(tmp_path)
+    row = json.loads((tmp_path / "workstation-frames.jsonl").read_text())
+    assert row["rgb24_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert row["/d455/depth_0"]["sim_ns"] == 1
+    assert row["/d455/rgb_0"]["sim_ns"] == 2
 
 
 def test_workstation_proof_rejects_held_grabs(tmp_path):

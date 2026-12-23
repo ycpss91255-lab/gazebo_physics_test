@@ -19,6 +19,7 @@ SENSORS = {
     "depth": ("depth_camera", 1280, 720, 87, 58, 0.6, 6, "R_FLOAT32"),
     "rgb": ("camera", 1280, 800, 90, 65, 0.1, 20, "R8G8B8"),
 }
+PANEL_X = {"/d455/depth_0": 25, "/d455/rgb_0": 655}
 TARGET_HZ = 30
 RGB_OFFSET_M = 0.095
 RENDER_LOG = Path(".gz/rendering/ogre2.log")
@@ -339,7 +340,6 @@ def run_case(mode, count, args, directory, domain):
         next_sample = begin
         memory = []
         if args.record:
-            from PIL import ImageGrab
 
             def refresh(elapsed):
                 nonlocal clock
@@ -348,7 +348,7 @@ def run_case(mode, count, args, directory, domain):
 
             with ThreadPoolExecutor(max_workers=1) as loader:
                 display(0, clock, loader)
-                record_desktop(directory, refresh, lambda: ImageGrab.grab(xdisplay=os.environ["DISPLAY"]))
+                record_desktop(directory, refresh)
             display = None
         while clock < end_target:
             tick()
@@ -368,6 +368,7 @@ def run_case(mode, count, args, directory, domain):
         while time.monotonic() < drain_until:
             tick()
         if args.record:
+            desktop_manifest(directory)
             for line in (directory / "workstation-frames.jsonl").read_text().splitlines():
                 row = json.loads(line)
                 for topic, values in frames.items():
@@ -394,32 +395,43 @@ def run_case(mode, count, args, directory, domain):
         }
 
 
-def record_desktop(directory, refresh, grab, count=360):
-    with ((directory / "desktop.rgb").open("wb") as video,
-          (directory / "workstation-frames.jsonl").open("w") as manifest,
-          ThreadPoolExecutor(max_workers=1) as writer):
-        def save(index, timestamp, image, sources):
-            pixels = image.tobytes()
-            video.write(pixels)
-            row = {"frame": index, "display_ns": timestamp,
+def desktop_manifest(directory):
+    trace = [json.loads(line) for line in (directory / "preview-sources.jsonl").read_text().splitlines()]
+    timestamps = re.findall(r"n:\s*\d+\s+pts:\s*(-?\d+)\s+pts_time:", (directory / "grab.log").read_text())
+    with ((directory / "desktop.rgb").open("rb") as video,
+          (directory / "workstation-frames.jsonl").open("w") as manifest):
+        for index, pts in enumerate(timestamps):
+            pixels = video.read(1280 * 720 * 3)
+            if not pixels:
+                break
+            row = {"frame": index, "display_ns": (int(pts) - int(timestamps[0])) * 1000,
                    "rgb24_sha256": hashlib.sha256(pixels).hexdigest()}
-            for topic, (stamp, digest) in sources.items():
-                row[topic] = {"sim_ns": stamp, "sha256": digest}
+            for topic, x in PANEL_X.items():
+                offset = (160 * 1280 + x) * 3
+                marker = int.from_bytes(pixels[offset:offset + 3], "big")
+                if not marker or trace[marker - 1]["topic"] != topic:
+                    raise ValueError(f"Invalid panel marker at frame {index} for {topic}")
+                source = trace[marker - 1]
+                row[topic] = {key: source[key] for key in ("sim_ns", "sha256")}
             manifest.write(json.dumps(row) + "\n")
 
-        pending = []
-        start = time.monotonic_ns()
-        for i in range(count):
-            deadline = start + i * 1_000_000_000 // 60
-            time.sleep(max(0, deadline - time.monotonic_ns() - 8_000_000) / 1e9)
-            sources = refresh((time.monotonic_ns() - start) / 1e9)
-            time.sleep(max(0, deadline - time.monotonic_ns()) / 1e9)
-            timestamp = time.monotonic_ns()
-            if i == 0:
-                start = timestamp
-            pending.append(writer.submit(save, i, timestamp - start, grab(), sources.copy()))
-        for task in pending:
-            task.result()
+
+def record_desktop(directory, refresh):
+    command = ["ffmpeg", "-nostdin", "-f", "x11grab", "-framerate", "60", "-draw_mouse", "0",
+               "-video_size", "1280x720", "-i", os.environ["DISPLAY"], "-frames:v", "360",
+               "-vf", "settb=1/1000000,showinfo=checksum=0", "-fps_mode", "passthrough",
+               "-pix_fmt", "rgb24", "-threads", "2", "-f", "rawvideo", str(directory / "desktop.rgb")]
+    start = time.monotonic()
+    with (directory / "grab.log").open("w") as log, subprocess.Popen(command, stderr=log) as recorder:
+        try:
+            while recorder.poll() is None:
+                refresh(time.monotonic() - start)
+                time.sleep(0.002)
+            if recorder.returncode:
+                raise RuntimeError(f"X11 capture failed, see {log.name}")
+        finally:
+            if recorder.poll() is None:
+                recorder.terminate()
 
 
 def preview_window(directory):
@@ -464,14 +476,18 @@ def preview_window(directory):
             images[topic] = (int(stamp), digest, image)
         return images
 
+    marker = 0
     pending = None
 
     def update(elapsed, clock, loader=None):
-        nonlocal pending
+        nonlocal pending, marker
         if pending is None or pending.done():
             images = load(rendered) if pending is None else pending.result()
             for topic, (stamp, digest, image) in images.items():
                 panel = panels[topic]
+                marker += 1
+                image = image.convert("RGB")
+                image.putpixel((0, 0), tuple(marker.to_bytes(3, "big")))
                 panel.image = ImageTk.PhotoImage(image)
                 panel.configure(image=panel.image)
                 rendered[topic] = (stamp, digest)

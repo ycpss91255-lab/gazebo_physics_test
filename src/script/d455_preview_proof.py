@@ -54,8 +54,7 @@ def preview_proof(recording, run_json, ffprobe, mpdecimate, desktop_hashes, sens
         video_digest = hashlib.file_digest(video, "sha256").hexdigest()
     return {
         **timing,
-        "capture": ("Live depth and RGB X11 window captured with Pillow ImageGrab" if workstation
-                    else "Live depth and RGB X11 window captured with FFmpeg x11grab"),
+        "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
         "ros_domain_id": run["ros_domain_id"],
         "gz_partition": run["gz_partition"],
         "sha256_mp4": video_digest,

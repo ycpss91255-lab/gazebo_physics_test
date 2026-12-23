@@ -2699,19 +2699,40 @@
     "workstation_video": {
       "host": "Local workstation (WSL2)",
       "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
-      "image_digest": "sha256:08c7d00a0dca3fd8fb91ee8de818bb0406246f7d28e0c68696ed727346b8a2db",
-      "gazebo_sim": "8.11.0",
-      "gz_sensors": "8.2.2",
-      "gz_rendering": "8.2.3",
+      "image_digest": "sha256:68e8376f41042aa1d7f6c76e86d21fc101b8b6aad25de96ace9e7051890ad9b6",
+      "gazebo_sim": "8.16.0",
+      "gz_physics": "7.9.0",
+      "gz_sensors": "8.4.0",
+      "gz_rendering": "8.3.0",
       "mesa": "25.2.8",
       "gl_renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
       "render_device": null,
-      "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
-      "image_config_digest": "sha256:894d8607c587763879e50d7ea0ac22d6031f0f981f8b64da0cd8b1e32e2b8dcf",
-      "ros_domain_id": 175,
-      "gz_partition": "d455-e9ea4de0c70d465aa571dbed8e2266c2",
+      "exclusive_perf_lock": true,
+      "perf_lock": "flock perf-measure.lock",
       "ros_automatic_discovery_range": "LOCALHOST",
-      "driver_preload": "libd3d12core.so"
+      "load_avg_1m_before": 8.28,
+      "load_avg_1m_after": 6.96,
+      "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+      "driver_preload": "libd3d12core.so",
+      "ros_domain_id": 180,
+      "gz_partition": "d455-7471a8346ec54467b6a37ffc85efc1a7",
+      "host_load_average": {
+        "interval_minutes": [
+          1,
+          5,
+          15
+        ],
+        "before_launch": [
+          6.9443359375,
+          7.974609375,
+          11.9794921875
+        ],
+        "measurement_end": [
+          7.51416015625,
+          8.05859375,
+          11.9638671875
+        ]
+      }
     }
   },
   "sources": {
@@ -2719,30 +2740,40 @@
     "workstation_replay": "Local workstation (WSL2), three launches per case under exclusive flock"
   },
   "workstation_video": {
-    "capture": "Separate one-pair X11 screen capture on local WSL2 workstation. Latest displayed panels held at 60 fps, no interpolation.",
+    "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
     "motion": "Red box x = 1.1 sin(1.8 t) m via Gazebo set_pose, t in simulation seconds",
     "sensor_target_hz": 30,
-    "launch_rtf": 0.7663781671929373,
+    "launch_rtf": 1.00189245357822,
     "displayed": {
       "/d455/depth_0": {
-        "distinct_captures": 112,
-        "distinct_payloads": 104
+        "distinct_captures": 173,
+        "distinct_payloads": 173
       },
       "/d455/rgb_0": {
-        "distinct_captures": 112,
-        "distinct_payloads": 104
+        "distinct_captures": 173,
+        "distinct_payloads": 173
       }
     },
     "manifest": "artifacts/d455-proof/workstation-frames.jsonl",
-    "unique_desktop_rgb24_sha256": 111,
+    "unique_desktop_rgb24_sha256": 360,
     "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "60/1",
       "avg_frame_rate": "60/1",
       "duration": "6.000000",
       "nb_read_frames": "360"
     },
     "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
-    "mpdecimate_retained_frames": 357,
-    "sha256_mp4": "d240b550cdaac669d086ff8fcf26b0d93a0f9b206681d58991b0a940686720db"
+    "mpdecimate_retained_frames": 360,
+    "sha256_mp4": "5264365efa58b93385dd83c5dda78ecf61333379be9126ff148d5e2cd09ea2bf",
+    "desktop_source_frames": 360,
+    "desktop_grab_interval_ms": {
+      "min": 16.516,
+      "median": 16.667,
+      "max": 16.812
+    },
+    "maximum_absolute_schedule_error_ms": 0.239667
   },
   "workstation_replay": {
     "warmup_steps": 120,
