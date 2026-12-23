@@ -1,0 +1,32 @@
+{
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "6.000000",
+    "nb_read_frames": "360"
+  },
+  "mpdecimate": {
+    "filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "frames_retained": 360
+  },
+  "video_sha256": "ac71db235f2368285524e37b9954381a5658dae81f460bf66981df09b50c27a4",
+  "capture": "X11 playback of consecutive OGRE2 frames with projected LiDAR returns",
+  "step_ns": 16666666,
+  "unique_camera_frames": 360,
+  "scan_stamps": 61,
+  "run_env": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "physics_plugin": "dartsim",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "host": "local-workstation",
+    "host_gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "ros_domain_id": 108,
+    "gz_partition": "vlp16-ecb760b377c248ce975a63a1f0379c3a",
+    "ros_discovery": "LOCALHOST",
+    "exit_code": 0,
+    "load_avg_1m_before": 10.92,
+    "load_avg_1m_after": 10.31,
+    "load_avg_1m_after_capture": 9.4
+  }
+}

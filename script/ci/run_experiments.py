@@ -37,6 +37,7 @@ MODEL_DRIVERS = {
     "pallet-entry-map": "exp_pallet_entry_map",
     "pallet-insertion": "exp_pallet_insertion",
     "vendor-collision-inventory": "exp_vendor_collision",
+    "vlp16-lidar-cost": "exp_vlp16_lidar_cost",
 }
 HOST_SKIPS = {"d455-camera-cost": "needs a dedicated render host for camera performance measurements"}
 BASELINES = Path("test/results")
