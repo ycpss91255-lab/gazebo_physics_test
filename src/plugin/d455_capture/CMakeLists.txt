@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(d455_capture LANGUAGES CXX)
+find_package(gz-transport13 REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+find_package(OpenSSL REQUIRED)
+add_executable(d455_capture Capture.cc)
+target_compile_features(d455_capture PRIVATE cxx_std_17)
+target_link_libraries(d455_capture PRIVATE gz-transport13::gz-transport13 gz-msgs10::gz-msgs10 OpenSSL::Crypto)

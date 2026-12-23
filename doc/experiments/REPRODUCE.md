@@ -366,6 +366,164 @@ vendor_gazebo cmake --build build --parallel 2
 vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vendor-collision-inventory.json
 ```
 
+## Issue 125 D455 camera cost
+
+The local WSL2 workstation sweep is under `workstation_replay`. The top-level
+`runs`, `cases`, cadence and `preview` fields preserve the older AMD NUC
+archive. Each sweep lists launch identifiers under `run_env` in run order.
+The top-level Sim and Physics versions in `run_env` describe the workstation.
+
+The camera profiles and generated scene require no external models. Each launch
+lets the streams initialize, warms up for 120 physics steps, and measures 600
+steps at 60 Hz simulation time. The native subscriber hashes full pixel
+payloads and counts unique sensor timestamps. A static scene can produce
+identical payloads across fresh captures. Sensors 8.4.0 predicts 30 × RTF
+captures per wall second with full delivery. Archived Sensors 8.2.2 truncates the
+nominal 30 Hz period to 33 ms. With full delivery the wall cadence prediction
+is `(1 / 0.033 s) × RTF`. CPU covers the Gazebo server process group. VRAM is
+the peak sampled per-client DRM total for that group during the window. The
+zero-camera baselines have no render client. The sweep records host load
+averages before launch and at the end of measurement and records the Docker
+image configuration digest for each launch. Case summaries give the median,
+minimum and maximum across three launches in repeated sweeps.
+
+Gazebo derives the depth vertical FOV from horizontal FOV and image aspect
+ratio, yielding 56.19° against the 58° target. The RGB intrinsics are authored
+for 90° × 65° with a 95 mm RGB-to-depth placement offset. Gazebo applies the
+depth camera's 6 m far clip to radial range. The preview shows a circular
+`+inf` boundary on the wall. The nominal 4.8 m axial distance gives a
+geometric cutoff of about 36.9° off axis (`acos(4.8 / 6)`). The wall box is
+centered at 4.8 m and its visible face reads 4.7 m. Isaac's
+`distance_to_image_plane` uses a planar far clip, so the whole wall stays
+finite. This output difference leaves the reported camera-cost measurements
+unchanged.
+[Ogre2 radial range check](https://github.com/gazebosim/gz-rendering/blob/gz-rendering8_8.2.3/ogre2/src/media/materials/programs/GLSL/depth_camera_fs.glsl#L160)
+[Depth camera implementation](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/DepthCameraSensor.cc#L310)
+[Sensor scheduler](https://github.com/gazebosim/gz-sensors/blob/gz-sensors8_8.2.2/src/Sensor.cc#L485)
+
+### Local WSL2 sweep and video
+
+In one shell, run the block twice, once with `job=sweep` and once with
+`job=video`. The variables `sweep_dir` and `video_dir` retain the two output
+directories. Keep both directories until the report has been assembled.
+Reserve 24 consecutive domains for the sweep and a separate one for video.
+The driver generates a unique Gazebo partition per launch. The D3D12 server
+temporarily preloads libd3d12core until #137 resolves the shutdown crash
+tracked in gazebo #82. WSL2 exposed no per-client DRM VRAM counter.
+
+Start from the repository root with the Jazzy
+stream image built from Gazebo `182dadc6d` in `PHYSICS_IMAGE`. Set
+`PERF_LOCK` to the workspace’s shared `locks/perf-measure.lock`. Choose an unused nonzero domain for each
+run. The container needs about 1 GiB of temporary storage
+for the raw desktop. The stream image needs Xvfb, Tk, Pillow with ImageTk
+and XCB, NumPy, FFmpeg and FFprobe. The example installs the extra packages
+in the disposable container.
+
+```bash
+export D455_IMAGE_DIGEST=$(docker image inspect "$PHYSICS_IMAGE" --format '{{.Id}}')
+out=$(mktemp -d)
+export out PHYSICS_IMAGE job
+case "$job" in sweep) export ROS_DOMAIN_ID=101 ;; video) export ROS_DOMAIN_ID=180 ;; *) exit 1 ;; esac
+flock "${PERF_LOCK:?set the shared performance lock path}" bash -e <<'LOCKED'
+cut -d' ' -f1 /proc/loadavg > "$out/before"
+trap 'cut -d" " -f1 /proc/loadavg > "$out/after"' EXIT
+docker run --rm -i --label ws=gazebo_ws --label owner=gazebo_physics_test-125 --device /dev/dxg \
+  -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 -e D455_IMAGE_DIGEST \
+  -e job -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+  -e GZ_PARTITION="d455-launch-$(cat /proc/sys/kernel/random/uuid)" -e GZ_IP=127.0.0.1 \
+  -e HOME=/tmp -e LP_NUM_THREADS=8 --user 0:0 -v "$PWD:/work:ro" -w /work \
+  -v "$out:/out" --entrypoint bash "$PHYSICS_IMAGE" -e <<'CAPTURE'
+source /opt/ros/jazzy/setup.bash
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+cmake -S src/plugin/d455_capture -B /tmp/d455
+cmake --build /tmp/d455 --parallel 1
+if [ "$job" = sweep ]; then
+  python3 src/script/exp_d455_camera_cost.py --collector /tmp/d455/d455_capture \
+    --domain-start "$ROS_DOMAIN_ID" --steps 600 --warmup 120 --repeats 3 \
+    --measurement-host "Local workstation (WSL2)" --image-digest "$D455_IMAGE_DIGEST" \
+    --out /out/local.json --work-dir /out/runs
+  grep -h 'GL_RENDERER =' /out/runs/*/render-home/.gz/rendering/ogre2.log
+  exit
+fi
+apt-get update
+apt-get install -y --no-install-recommends xvfb python3-pil.imagetk python3-tk python3-numpy ffmpeg
+export DISPLAY=:85
+Xvfb :85 -screen 0 1280x720x24 -nolisten tcp &
+python3 src/script/exp_d455_camera_cost.py --collector /tmp/d455/d455_capture \
+  --domain-start "$ROS_DOMAIN_ID" --steps 480 --warmup 60 --record \
+  --measurement-host "Local workstation (WSL2)" --image-digest "$D455_IMAGE_DIGEST" \
+  --out /out/video.json --work-dir /tmp/live
+run=/tmp/live/run-01
+grep -F 'GL_RENDERER = D3D12 (NVIDIA GeForce RTX 5070 Ti)' "$run/render-home/.gz/rendering/ogre2.log"
+manifest=/out/artifacts/d455-proof/workstation-frames.jsonl
+mkdir -p "$(dirname "$manifest")"
+cp "$run/workstation-frames.jsonl" "$manifest"
+ffmpeg -v error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 60 \
+  -i "$run/desktop.rgb" -c:v libx264 -threads 3 -crf 0 -pix_fmt yuv420p \
+  -movflags +faststart /out/d455.mp4
+ffprobe -v error -count_frames -select_streams v:0 \
+  -show_entries stream=avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json /out/d455.mp4 >/out/probe.json
+ffmpeg -i /out/d455.mp4 -vf mpdecimate=hi=0:lo=0:frac=0 -fps_mode vfr \
+  -f null - 2>/out/decimate.log
+python3 src/script/d455_preview_proof.py --recording /out/d455.mp4 \
+  --run-json /out/video.json --ffprobe /out/probe.json --mpdecimate /out/decimate.log \
+  --manifest "$manifest" --results-dir /out --out /out/proof.json
+CAPTURE
+LOCKED
+cat "$out/before" "$out/after"
+if [ "$job" = sweep ]; then
+  sweep_dir=$out
+  python3 tools/plot_results.py test/results/artifacts/d455-workstation.png \
+    --title 'D455 camera cost on local WSL2 | D3D12 (NVIDIA GeForce RTX 5070 Ti)
+Three launches per case · Unarchived comparisons — Isaac data pending (paused)' d455 "$out/local.json"
+else
+  video_dir=$out
+  cat "$out/proof.json"
+fi
+```
+
+### Assemble the D455 result
+
+Set `HOST_GPU` to the host GPU name, driver and memory string recorded for
+both runs. Use only outputs from the locked localhost commands above. The
+report records those conditions and reads each directory’s own `before`
+and `after` files. It starts from the historical NUC-only result at
+`82c1c5f`, whose launches also used localhost discovery. Fetch that commit
+first if using a shallow clone.
+
+```bash
+git show 82c1c5f4fcbbfe7bf2187d3fb30466d12fd31802:test/results/d455-camera-cost.json > "$sweep_dir/nuc.json"
+python3 src/script/d455_report.py --archive "$sweep_dir/nuc.json" \
+  --sweep "${sweep_dir:?}" --video "${video_dir:?}" --host-gpu "${HOST_GPU:?}" \
+  --out test/results/d455-camera-cost.json
+```
+
+The command combines `local.json` with the archive, verifies `proof.json`
+against `video.json`, the MP4, probe and decimation logs and frame manifest,
+then copies the manifest beside the report under `artifacts/d455-proof/`.
+Distinct captures count timestamp and payload pairs. Distinct payloads count
+only the hashes, so identical pixels at different times count once.
+
+Only `--record` requests pose updates for the red box through
+`/world/d455/set_pose` on each simulation clock message. The position is
+(1.1 sin(1.8 t), −2, 0.5) m at simulation time t in seconds. A background
+worker reads timestamped depth and RGB files from the subscriber. Each
+panel keeps its latest image until a new one is ready. The wall and
+simulation clocks refresh independently of FFmpeg x11grab at 60 Hz.
+The upper-left pixel of each thumbnail encodes its one-based trace row
+as RGB. Reading it back identifies which payload the desktop showed even
+when a panel update overlaps a grab. The source payload hash covers the
+original message before thumbnail conversion.
+
+The [manifest](../../test/results/artifacts/d455-proof/workstation-frames.jsonl)
+indexes grabs from zero. Each row records elapsed X11 capture time in nanoseconds, the SHA-256 of the unencoded RGB24 screen, and both displayed
+topic timestamps and payload hashes. The runner checks these pairs against
+the subscriber log. The proof requires 360 different screen hashes, each
+grab within half a frame of its scheduled time, 60 fps from FFprobe and
+all 360 frames retained by mpdecimate. The 30 Hz simulation sensors can
+repeat between grabs. Live timing and hashes vary between runs.
+
 ## #132 TurtleBot3 paired open-loop engine sweep
 
 Prepare a private model directory outside the repository. Start with the staged

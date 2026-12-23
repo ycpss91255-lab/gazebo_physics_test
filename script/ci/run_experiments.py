@@ -37,6 +37,7 @@ MODEL_DRIVERS = {
     "pallet-insertion": "exp_pallet_insertion",
     "vendor-collision-inventory": "exp_vendor_collision",
 }
+HOST_SKIPS = {"d455-camera-cost": "needs a dedicated render host for camera performance measurements"}
 BASELINES = Path("test/results")
 MATCHED = {
     f"isaac-matched/{item}": ("run_all", Path(f"isaac-matched/{item}.json"), ("--isaac-matched",))
@@ -237,17 +238,19 @@ def main():
     experiments.update({item: module for item, (module, _, _) in MATCHED.items()})
     parser = argparse.ArgumentParser(description="Run and validate the Gazebo CI experiments")
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--item", action="append", choices=experiments | MODEL_DRIVERS)
+    parser.add_argument("--item", action="append", choices=experiments | MODEL_DRIVERS | HOST_SKIPS)
     args = parser.parse_args()
     if args.out_dir.resolve().is_relative_to(BASELINES.resolve()):
         parser.error("--out-dir must be outside the committed results directory")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = ["| Experiment | Outcome | Duration |", "| --- | --- | ---: |"]
     failed = False
-    for item in args.item or experiments | MODEL_DRIVERS:
+    for item in args.item or experiments | MODEL_DRIVERS | HOST_SKIPS:
         start = monotonic()
         try:
-            if item in MODEL_DRIVERS:
+            if item in HOST_SKIPS:
+                status = f"Skip — {HOST_SKIPS[item]}"
+            elif item in MODEL_DRIVERS:
                 verify_model_skip(item, MODEL_DRIVERS[item])
                 status = "Skip — needs local models (`ISAAC_TEST_MODELS`)"
             else:
