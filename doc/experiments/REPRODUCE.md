@@ -439,3 +439,81 @@ and rasterizer. Each video frame represents one 60 Hz command interval.
 python3 script/tb3_charts.py
 python3 script/tb3_replay.py ./132.mp4
 ```
+
+## Cartpole engine pair
+
+The driver requires the pinned Newton USD at
+`$ISAAC_TEST_MODELS/upstream/newton/cartpole_mjc.usda` and a local SDF conversion at
+`$ISAAC_TEST_MODELS/tmp/gazebo_physics_test-127/world.sdf`.
+`ISAAC_TEST_MODELS` defaults to `~/isaac_test_models`.
+The USD digest is verified at launch. Keep both assets outside the checkout.
+
+The conversion uses the USD box and capsule geometry with homogeneous
+1000 kg/m³ density, deriving each centre of mass and inertia from its volume.
+The cart and pole belong to a single articulation with self-collision disabled.
+The rail geometry sits on its fixed base so the guide rails, which overlap
+the authored cart box, do not interfere with the slider. The static floor is
+a separate collider. The prismatic and revolute axes, slider travel limits,
+and passive damping follow the USD. The uncommanded actuator contributes no
+effort. The SDF authors a 0.2 rad pole pitch with zero speed. The probe adds
+that offset to the reported hinge coordinate, which starts at zero in Gazebo.
+
+Use the image built from `script/ci/experiments.Dockerfile`. In the
+`in_gazebo` wrapper above, set `PHYSICS_OWNER=gazebo_physics_test-127` and add
+these Docker arguments before the image name, continuing the shell command.
+Export `PHYSICS_HOST`, `PHYSICS_GPU` and `PHYSICS_RENDERER` with the observed
+workstation, GPU and container GL renderer strings. Use the same hardware
+GL settings for the renderer check and the run.
+In this wrapper replace `-e PHYSICS_IMAGE` with
+`-e PHYSICS_IMAGE="$(docker image inspect --format '{{.Id}}' "$PHYSICS_IMAGE")"`
+to record the immutable image ID while launching by tag.
+
+```bash
+--label ws=gazebo_ws -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
+-e ISAAC_TEST_MODELS=/models -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro"
+```
+
+Build the probe as above. The driver writes the full result before returning
+status 1 for a failed law. Both archived lanes reproduce a failure of the
+horizontal momentum check. Run the evidence commands separately after
+inspecting the verdicts.
+
+```bash
+in_gazebo python3 src/script/exp_cartpole_engine_pair.py --out test/results/cartpole-engine-pair.json
+```
+
+With total moving mass M and pole mass m, the horizontal centre of mass
+is `X = x_cart + (m l / M) sin(hinge)`. From rest at cart position zero,
+the only external horizontal force before either slider stop is the
+damper. Integrating gives `M dX/dt = -b x_cart`, with b = 0.05 N s/m.
+Thus peak CM drift over T seconds is bounded by `b T max(|x_cart|) / M`
+using the sampled peak. Both traces stay inside the ±1 m stops. Their
+large cart excursions include numerical drift despite passing the energy
+bound.
+
+Generate the chart, source manifest and 10 s replay from the JSON, then
+re-render and compare each source hash with `--check`. To check the
+committed manifest alone, run only the second command. Use the same
+image (Pillow 10.2.0, DejaVu Sans, FFmpeg and ffprobe) for consistent
+font rasterization. Keep the video outside version control.
+
+```bash
+in_gazebo python3 script/cartpole_artifacts.py /work/build/cartpole.mp4
+in_gazebo python3 script/cartpole_artifacts.py /work/build/check.mp4 --check
+```
+
+Frame i uses the joint coordinates at i/60 s for i = 0 through 599,
+linearly interpolated between physics samples. Each SHA-256 covers the
+960 × 540 RGB24 bytes before encoding. Both commands check decoded frame
+count, duration, frame rates and `mpdecimate=hi=0:lo=0:frac=0` retention.
+
+The driver uses a random nonzero ROS domain and unique Gazebo partition for
+each lane, with ROS discovery restricted to localhost. DART uses the PhysX
+step rate (60 Hz), and Bullet Featherstone uses the Newton step rate (100 Hz).
+Engine and timestep both vary between lanes. The passive energy bound uses
+the rigid-body kinetic energy of both moving links, including the
+cart–pole velocity cross term, plus the pole gravitational potential
+relative to the downward position. The initial posture perturbs the unstable
+upright equilibrium. See the [result and traces](../../test/results/cartpole-engine-pair.json)
+and [charts](../../test/results/artifacts/cartpole-engine-pair.png).
+The charts show Gazebo traces only. For Isaac per-step traces, cart travel and energy, the status is **Isaac data pending (paused)**.
