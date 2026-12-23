@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(vlp16_observer LANGUAGES CXX)
+find_package(gz-transport13 REQUIRED)
+find_package(OpenSSL REQUIRED)
+add_executable(vlp16_observer Observer.cc)
+target_compile_features(vlp16_observer PRIVATE cxx_std_17)
+target_link_libraries(vlp16_observer PRIVATE gz-transport13::gz-transport13 OpenSSL::Crypto)

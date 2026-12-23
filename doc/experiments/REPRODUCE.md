@@ -318,6 +318,108 @@ For a fixed spring reference `r`, DART supplies `k(r − q) − d qdot` implicit
 
 The native pilots settle at 0.0981 mm for A-212 at 1 MN/m and 58.86 mm cumulative sag for A-227. These are +159.07% and −2.24% from the Isaac recordings, respectively. At 5 kN/m A-212 agrees within 1%. The high-gain A-212 discrepancy remains even when the drive is implicit because DART's static equilibrium follows mg/k. The native A-227 coupling peak for the middle joint is about 36.0 mm versus 45.2 mm in Isaac, so agreement on equilibrium does not imply agreement on the transient. [Comparison](../COMPARISON.md)
 
+## VLP-16 LiDAR cost and cadence
+
+Use the pinned rc2 experiments image above with Gazebo Sim 8.16.0,
+gz-physics 7.9.0, hardware GL and a private cgroup. Its `/usr/bin/gz` wrapper
+handles the D3D12 shutdown crash in [gazebo #82](https://github.com/ycpss91255-lab/gazebo/issues/82).
+The harness leaves library preloading to the wrapper.
+Set `ISAAC_TEST_MODELS` to the staged model root (default
+`~/isaac_test_models`). The driver reads the VLP-16 profile directly and
+reports `needs local models` if it is absent or unreadable.
+
+Set `PERF_LOCK` to the shared workstation lock file `gazebo_ws/locks/perf-measure.lock`.
+For WSL2 set `HOST_GPU` to the host GPU name, driver and memory. The recorded
+local workstation used `NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB`.
+Check each sensor launch in `run_env.launches` for exit code 0 and OGRE
+renderer `D3D12 (NVIDIA GeForce RTX 5070 Ti)`. The zero-sensor control
+does not require a rendering context.
+
+```bash
+PERF_LOCK="$HOME/gazebo_ws/locks/perf-measure.lock"
+export LIDAR_OWNER=gazebo_physics_test-124
+export PHYSICS_IMAGE="gzws/$LIDAR_OWNER:rc2"
+export HOST_GPU ROS_DOMAIN_ID ISAAC_TEST_MODELS
+docker buildx build --builder gazebo_ws --load \
+  --label ws=gazebo_ws --label owner="$LIDAR_OWNER" \
+  -t "$PHYSICS_IMAGE" - < script/ci/experiments.Dockerfile
+lidar_gazebo() {
+  docker run --rm --user 0:0 -e HOME=/tmp -e HOST_GPU --cgroupns=private \
+    --label ws=gazebo_ws --label owner="$LIDAR_OWNER" \
+    --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
+    -e ISAAC_TEST_MODELS=/models -e ROS_DOMAIN_ID="${ROS_DOMAIN_ID:?}" \
+    -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e GZ_PARTITION="vlp16-$(cat /proc/sys/kernel/random/uuid)" \
+    -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro" \
+    -v "$PWD:/work" -w /work --entrypoint bash "$PHYSICS_IMAGE" \
+    -ec 'export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+         exec "$@"' bash "$@"
+}
+export -f lidar_gazebo
+lidar_gazebo cmake -S src/plugin/vlp16_observer -B build/vlp16
+lidar_gazebo cmake --build build/vlp16 --parallel 2
+flock "$PERF_LOCK" bash -c 'lidar_gazebo "$@"' bash python3 src/script/exp_vlp16_lidar_cost.py \
+  --host local-workstation --host-gpu "$HOST_GPU" --observer build/vlp16/vlp16_observer \
+  --out test/results/vlp16-lidar-cost.json
+python3 tools/plot_vlp16_lidar_cost.py \
+  test/results/vlp16-lidar-cost.json test/results/artifacts/vlp16-lidar-cost.png
+```
+
+The benchmark repeats fresh launches for 0, 1, 2 and 4 sensors seven times.
+It lets the server pace 60 physics steps per simulation second at a real-time
+factor of 1. Each measurement starts after all channels have returns and
+at least 8 wall seconds and 2 simulation seconds of settling have passed.
+The world statistics bracket at least 10 simulation seconds of scans. Every
+launch has a separate ROS domain and Gazebo partition. Plot on the host with Matplotlib.
+
+Keep the exclusive lock for the entire sweep and again for the entire recording.
+Both scripts sample the first field of `/proc/loadavg` immediately before and
+after each Gazebo run. Each entry in `run_env.launches` and the recording’s
+proof JSON under `run_env` report `load_avg_1m_before` and `load_avg_1m_after`.
+The sweep also records the 1, 5 and 15 minute
+Linux load averages in `host_loadavg_before` and `host_loadavg_after`.
+The first and last one-minute readings from `/proc/loadavg` also appear in
+`run_env.load_avg_1m_before` and `run_env.load_avg_1m_after`. These readings
+include the benchmark itself and other workloads on the Linux host.
+
+Gazebo publishes a full-circle range image at each sweep time. The profile
+sets 1,810 azimuth columns, 16 beams from −15° to +15°, a 1–100 m range and a
+10 Hz sweep rate. Gazebo samples the geometry at the sweep timestamp. Isaac
+models rotary firing during the sweep. The static workload follows the LiDAR-only room in
+`bench_lidar.py`, published in [Isaac S4, issue #35, part 6](https://github.com/ycpss91255-lab/isaac_physics_test/issues/35#issuecomment-7372357646).
+It uses a 180 × 180 × 0.5 m ground slab centered at (0, 0, −0.25), east and
+west walls of 0.5 × 22 × 4 m centered at (±10, 0, 2), north and south walls
+of 20 × 0.5 × 4 m centered at (0, ±11, 2), and a 2 m cube centered at
+(4, 3, 1). Sensor `i` sits at (0, 0.4 × i, 1.5) m. The prediction is 10 sweeps per simulation second
+per sensor and 10 × RTF sweeps per wall second. The observer hashes each
+hit-bearing range image and uses sensor plus simulation stamp to count fresh
+deliveries through identical returns. CPU cores are container CPU seconds
+divided by wall seconds. NVML samples device-wide used memory on device 0 at
+each statistics callback, including other applications. Gazebo process-group
+DRM allocation counters are separate and unavailable through WSL2 dxg.
+The result reports medians and full ranges, pooling per-sensor wall rates.
+
+For the video, select a fresh ROS domain outside the sweep (for example 108).
+Only this run adds a panning camera and colored surfaces. The server targets
+quarter speed to allow rendering every physics step. The recorder requires
+360 consecutive camera timestamps at the simulator's integer step of
+16,666,666 ns. It projects every sixth azimuth column from the latest scan
+onto the camera image, displays each frame on X11 and reads back the screen.
+Playback advances one simulation step per frame at 60 fps. The JSON records
+FFprobe and mpdecimate results. The TSV includes source hashes before the
+overlay, screen hashes and sensor timestamps.
+
+```bash
+export ROS_DOMAIN_ID=108
+flock "$PERF_LOCK" bash -c 'lidar_gazebo bash -e -c "$1"' bash '
+  apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+  DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y python3-tk python3-pil.imagetk
+  xvfb-run -a -s "-screen 0 960x540x24" python3 src/script/record_vlp16_scan.py \
+    --observer build/vlp16/vlp16_observer --out build/vlp16-scan.mp4
+'
+cp build/vlp16-scan.json test/results/artifacts/vlp16-scan-proof.json
+cp build/vlp16-scan.tsv test/results/artifacts/vlp16-scan-source.tsv
+```
+
 ## Hosted experiment checks
 
 The CI experiment job builds the physics probe in a Gazebo Harmonic image and runs the
