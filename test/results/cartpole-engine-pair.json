@@ -1,6 +1,27 @@
 {
   "asset_sha256": "74036911680682c6d698cc0a46f8913403ee9a0cd2071f1379b9b50a0c980110",
   "conversion_sha256": "1be1e15e8b86641e908952a3570c134614766819066d2f37836680541dbe04ee",
+  "run_env": {
+    "image": "sha256:fafcd78369a7339150f14f9a170548b954d837e9700fe82eb4c680af3e32701b",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0",
+    "gz_transport": "13.5.0",
+    "gz_msgs": "10.3.2",
+    "lanes": {
+      "dartsim": {
+        "ros_domain_id": 42,
+        "gz_partition": "cartpole-33203141322c461881a9eeb7600a94a2"
+      },
+      "bullet-featherstone": {
+        "ros_domain_id": 90,
+        "gz_partition": "cartpole-0c75f18f74b14a38a3f70b09efcf4271"
+      }
+    }
+  },
   "initial_hinge_rad": 0.2,
   "isaac": [
     {
@@ -18,6 +39,11 @@
       "max_hinge_travel_rad": 5.521516129374504
     }
   ],
+  "isaac_trace_cart_and_energy": "Isaac data pending (paused)",
+  "momentum_law": {
+    "slider_damping_ns_per_m": 0.05,
+    "prediction": "From rest before slider stops, M_total * v_cm = -b * x_cart. Peak CM drift <= b * duration * peak cart travel / M_total."
+  },
   "energy_law": "Passive motion has E(t) <= E(0) in the continuous model, with gravity potential referenced to the downward equilibrium. Damping and impacts dissipate energy.",
   "trace_columns": [
     "time_s",
@@ -34,6 +60,14 @@
       "nonfinite_samples": 0,
       "max_hinge_travel_rad": 5.432350576825307,
       "max_cart_travel_m": 0.7995671986178666,
+      "total_mass_kg": 12.198738581522761,
+      "cm_offset_m": 0.10325834642974945,
+      "initial_cm_m": 0.020514266584202922,
+      "final_cm_m": -0.717581032361142,
+      "max_cm_drift_m": 0.738095298945345,
+      "cm_drift_bound_m": 0.03277253599929417,
+      "cm_pass": false,
+      "energy_pass": true,
       "initial_energy_j": 24.467460232838423,
       "max_energy_above_initial_j": 0.0,
       "final_energy_j": 7.470540104253159,
@@ -3654,6 +3688,14 @@
       "nonfinite_samples": 0,
       "max_hinge_travel_rad": 5.452884674072266,
       "max_cart_travel_m": 0.5182927250862122,
+      "total_mass_kg": 12.198738581522761,
+      "cm_offset_m": 0.10325834642974945,
+      "initial_cm_m": 0.020514266584202922,
+      "final_cm_m": -0.4234239868363342,
+      "max_cm_drift_m": 0.4439382534205371,
+      "cm_drift_bound_m": 0.021243701618102632,
+      "cm_pass": false,
+      "energy_pass": true,
       "initial_energy_j": 24.467460232838423,
       "max_energy_above_initial_j": 0.0,
       "final_energy_j": 8.51259045281179,
@@ -9666,25 +9708,5 @@
         ]
       ]
     }
-  ],
-  "isaac_trace_cart_and_energy": "Isaac data pending (paused)",
-  "run_env": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
-    "host": "local workstation (WSL2)",
-    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
-    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
-    "renderer_probe": "surfaceless EGL, software rendering",
-    "ros_automatic_discovery_range": "LOCALHOST",
-    "lanes": {
-      "dartsim": {
-        "ros_domain_id": 104,
-        "gz_partition": "cartpole-0893199d273543408d53e7f11e42c710"
-      },
-      "bullet-featherstone": {
-        "ros_domain_id": 77,
-        "gz_partition": "cartpole-fcb63871520a47a48627f679189b954d"
-      }
-    }
-  }
+  ]
 }

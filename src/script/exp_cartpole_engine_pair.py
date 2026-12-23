@@ -16,6 +16,7 @@ ASSET_SHA256 = "74036911680682c6d698cc0a46f8913403ee9a0cd2071f1379b9b50a0c980110
 INITIAL_RAD = 0.2
 DURATION_S = 10
 GRAVITY = 9.81
+SLIDER_DAMPING = 0.05
 LANES = (("dartsim", 600), ("bullet-featherstone", 1000))
 ISAAC = [
     dict(engine="physx", physics_steps=600, samples=900, nonfinite_samples=0,
@@ -37,6 +38,8 @@ def load_model():
     pose = scene.findtext(".//model[@name='cartpole']/link[@name='pole']/pose")
     if pose is None or tuple(map(float, pose.split())) != (0, 0, 0, 0, INITIAL_RAD, 0):
         raise ValueError("cartpole SDF must start with the pole pitched 0.2 rad about its hinge")
+    if float(scene.findtext(".//joint[@name='slider']/axis/dynamics/damping", "nan")) != SLIDER_DAMPING:
+        raise ValueError("cartpole slider damping must match the momentum prediction")
     return scene
 
 
@@ -69,12 +72,24 @@ def summarize(rows, dt, properties):
         angle += INITIAL_RAD
         trace.append([step * dt, angle, cart, energy(properties, angle, cart_speed, hinge_speed)])
     finite = [row for row in trace if row[1] is not None]
+    cart_mass, pole_mass, length, _ = properties
+    mass = cart_mass + pole_mass
+    offset = pole_mass * length / mass
+    cm = [cart + offset * math.sin(angle) for _, angle, cart, _ in finite]
+    drift = max(abs(x - cm[0]) for x in cm)
+    travel = max(abs(cart) for _, _, cart, _ in finite)
+    bound = SLIDER_DAMPING * len(rows) * dt * travel / mass
+    excess = max(value - initial_energy for _, _, _, value in finite)
     return dict(physics_steps=len(rows), simulation_seconds=len(rows) * dt, dt_s=dt,
                 nonfinite_samples=nonfinite,
                 max_hinge_travel_rad=max(abs(angle - INITIAL_RAD) for _, angle, _, _ in finite),
-                max_cart_travel_m=max(abs(cart) for _, _, cart, _ in finite),
+                max_cart_travel_m=travel, total_mass_kg=mass, cm_offset_m=offset,
+                initial_cm_m=cm[0], final_cm_m=cm[-1] if trace[-1][1] is not None else None,
+                max_cm_drift_m=drift, cm_drift_bound_m=bound,
+                cm_pass=not nonfinite and drift <= bound + 1e-12,
+                energy_pass=not nonfinite and excess <= 1e-12,
                 initial_energy_j=initial_energy,
-                max_energy_above_initial_j=max(value - initial_energy for _, _, _, value in finite),
+                max_energy_above_initial_j=excess,
                 final_energy_j=trace[-1][3], trace=trace)
 
 
@@ -102,7 +117,7 @@ def main():
         return 0
     versions = gazebo_version()
     del versions["physics_plugin"]
-    domains = SystemRandom().sample(range(1, 233), len(LANES))
+    domains = SystemRandom().sample([n for n in range(1, 102) if n != 73], len(LANES))
     trials = []
     lanes = {}
     for (engine, steps), domain in zip(LANES, domains):
@@ -113,13 +128,18 @@ def main():
     environment["lanes"] = lanes
     result = dict(asset_sha256=ASSET_SHA256, conversion_sha256=hashlib.sha256(ET.tostring(scene)).hexdigest(),
                   run_env=environment, initial_hinge_rad=INITIAL_RAD, isaac=ISAAC,
+                  isaac_trace_cart_and_energy="Isaac data pending (paused)",
+                  momentum_law=dict(slider_damping_ns_per_m=SLIDER_DAMPING,
+                                    prediction="From rest before slider stops, M_total * v_cm = -b * x_cart. "
+                                               "Peak CM drift <= b * duration * peak cart travel / M_total."),
                   energy_law="Passive motion has E(t) <= E(0) in the continuous model, with gravity "
                              "potential referenced to the downward equilibrium. Damping and impacts dissipate energy.",
                   trace_columns=["time_s", "hinge_rad", "cart_m", "mechanical_energy_j"],
                   gazebo=trials)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    return int(any(trial["nonfinite_samples"] or trial["max_hinge_travel_rad"] <= INITIAL_RAD for trial in trials))
+    return int(any(not trial["cm_pass"] or not trial["energy_pass"]
+                   or trial["max_hinge_travel_rad"] <= INITIAL_RAD for trial in trials))
 
 
 if __name__ == "__main__":

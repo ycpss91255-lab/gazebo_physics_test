@@ -458,14 +458,54 @@ and passive damping follow the USD. The uncommanded actuator contributes no
 effort. The SDF authors a 0.2 rad pole pitch with zero speed. The probe adds
 that offset to the reported hinge coordinate, which starts at zero in Gazebo.
 
-Use the `in_gazebo` container wrapper above with owner label
-`owner=gazebo_physics_test-127`, adding
-`-e ISAAC_TEST_MODELS=/models -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro"`
-before the image argument. Build the probe as above, then run:
+Use the image built from `script/ci/experiments.Dockerfile`. In the
+`in_gazebo` wrapper above, set `PHYSICS_OWNER=gazebo_physics_test-127` and add
+these Docker arguments before the image name, continuing the shell command.
+Export `PHYSICS_HOST`, `PHYSICS_GPU` and `PHYSICS_RENDERER` with the observed
+workstation, GPU and container GL renderer strings. Use the same hardware
+GL settings for the renderer check and the run.
+In this wrapper replace `-e PHYSICS_IMAGE` with
+`-e PHYSICS_IMAGE="$(docker image inspect --format '{{.Id}}' "$PHYSICS_IMAGE")"`
+to record the immutable image ID while launching by tag.
+
+```bash
+--label ws=gazebo_ws -e PHYSICS_HOST -e PHYSICS_GPU -e PHYSICS_RENDERER \
+-e ISAAC_TEST_MODELS=/models -v "${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}:/models:ro"
+```
+
+Build the probe as above. The driver writes the full result before returning
+status 1 for a failed law. Both archived lanes reproduce a failure of the
+horizontal momentum check. Run the evidence commands separately after
+inspecting the verdicts.
 
 ```bash
 in_gazebo python3 src/script/exp_cartpole_engine_pair.py --out test/results/cartpole-engine-pair.json
 ```
+
+With total moving mass M and pole mass m, the horizontal centre of mass
+is `X = x_cart + (m l / M) sin(hinge)`. From rest at cart position zero,
+the only external horizontal force before either slider stop is the
+damper. Integrating gives `M dX/dt = -b x_cart`, with b = 0.05 N s/m.
+Thus peak CM drift over T seconds is bounded by `b T max(|x_cart|) / M`
+using the sampled peak. Both traces stay inside the ±1 m stops. Their
+large cart excursions include numerical drift despite passing the energy
+bound.
+
+Generate the chart, source manifest and 10 s replay from the JSON, then
+re-render and compare each source hash with `--check`. To check the
+committed manifest alone, run only the second command. Use the same
+image (Pillow 10.2.0, DejaVu Sans, FFmpeg and ffprobe) for consistent
+font rasterization. Keep the video outside version control.
+
+```bash
+in_gazebo python3 script/cartpole_artifacts.py /work/build/cartpole.mp4
+in_gazebo python3 script/cartpole_artifacts.py /work/build/check.mp4 --check
+```
+
+Frame i uses the joint coordinates at i/60 s for i = 0 through 599,
+linearly interpolated between physics samples. Each SHA-256 covers the
+960 × 540 RGB24 bytes before encoding. Both commands check decoded frame
+count, duration, frame rates and `mpdecimate=hi=0:lo=0:frac=0` retention.
 
 The driver uses a random nonzero ROS domain and unique Gazebo partition for
 each lane, with ROS discovery restricted to localhost. DART uses the PhysX

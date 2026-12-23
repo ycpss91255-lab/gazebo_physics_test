@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -120,7 +121,8 @@ def test_video_proof_versions(monkeypatch, tmp_path):
         assert proof["run_env"][f"gz_{name}"] == version
 
 
-def test_cartpole_lane_environment(monkeypatch, tmp_path):
+@pytest.mark.parametrize("cart,speed,status", [(0, 0, 0), (0.1, 0, 1), (0, 2, 1)])
+def test_cartpole_lane_environment(monkeypatch, tmp_path, cart, speed, status):
     import exp_cartpole_engine_pair as cartpole
 
     path = tmp_path / "cartpole.json"
@@ -136,15 +138,16 @@ def test_cartpole_lane_environment(monkeypatch, tmp_path):
         engine = cartpole.LANES[len(observed)][0]
         observed[engine] = dict(ros_domain_id=int(cartpole.os.environ["ROS_DOMAIN_ID"]),
                                 gz_partition=world.partition)
-        return [(1, ((0, 0), (1, 0)), [])]
+        return [(1, ((cart, speed), (math.pi - 2 * cartpole.INITIAL_RAD, 0)), [])]
 
     monkeypatch.setattr(cartpole.World, "run", simulate)
-    assert cartpole.main() == 0
+    assert cartpole.main() == status
     result = json.loads(path.read_text())
     env = result.pop("run_env")
     assert_separate(result)
     assert VERSIONS.items() <= env.items()
     assert env["lanes"] == observed
+    assert result["isaac_trace_cart_and_energy"] == "Isaac data pending (paused)"
     assert env["ros_automatic_discovery_range"] == "LOCALHOST"
     for key in ("ros_domain_id", "gz_partition"):
         assert key not in env

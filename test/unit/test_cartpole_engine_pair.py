@@ -45,3 +45,17 @@ def test_staged_source_is_verified(tmp_path, monkeypatch):
         path.touch()
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         cartpole.load_model()
+
+
+@pytest.mark.parametrize("cart,speed,cm_ok,energy_ok", [
+    (0, 0, True, True),
+    (0.1, 0, False, True),
+    (0, 1, True, False),
+])
+def test_passive_bounds(cart, speed, cm_ok, energy_ok):
+    rows = [(1, ((cart, speed), (0, 0)), [])]
+    result = cartpole.summarize(rows, 0.01, (8, 1, 0.3, 0.05))
+    assert result["cm_pass"] is cm_ok
+    assert result["energy_pass"] is energy_ok
+    assert result["max_cm_drift_m"] == pytest.approx(cart)
+    assert result["cm_drift_bound_m"] == pytest.approx(0.05 * 0.01 * cart / 9)
