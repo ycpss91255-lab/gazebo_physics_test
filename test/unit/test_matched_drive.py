@@ -130,3 +130,44 @@ def test_sag_records_every_probe_step_in_every_case(monkeypatch):
             {"time_s": step * points[-1]["dt_s"], "position_m": 0.1 * step + 0.01 * index}
             for step in range(1, 4)]
     assert points[-1]["trace"] == controls[2]["trace"]
+
+
+def test_matched_feed_forward_scope():
+    from pathlib import Path
+    from tools.matched_report import _matched_table
+
+    for item in ("D1", "D2"):
+        record = {"item": item, "measurements": {"error_mm": 1.0},
+                  "expected_engine_differences": [
+                      "Uses post-step measurements. The PhysX velocity target was inert in the reference."]}
+        lines = []
+        _matched_table(lines, record, record, {"Gazebo": record}, item)
+        for text in ("\n".join(lines), (Path(__file__).resolve().parents[2] / "doc/COMPARISON.md").read_text()):
+            assert "inert feed-forward observed" not in text
+            assert "velocity target was inert in the reference" not in text
+            assert "1 and 10 MN/m" in text
+            assert "3.887 mm" in text and "8.0 mm" in text
+            assert "6.0.1" in text and "30e8324" in text
+
+
+def test_d1_chart_uses_control_maxima_and_stable_lanes():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    assert (root / "doc/experiments/charts/d1-feed-forward.png").is_file()
+    from tools.plot_d1_feed_forward import series
+
+    isaac = json.loads((root / "test/isaac_ref/D1-l25-push.json").read_text())
+    gazebo = json.loads((root / "test/results/isaac-matched/native-spring/D1.json").read_text())
+    peer = {"measurements": {"points": [
+        {"stiffness": k, "stable": i == 0, "drive_lane": "noFF",
+         "control": {"max_lag_mm": 2.393 if i == 0 else 1e9}}
+        for i, k in enumerate(isaac["stiffness_sweep"])
+    ]}}
+    k, prediction, observed, noff, ff, mujoco = series(isaac, gazebo, peer)
+    assert k == [1e4, 1e5, 1e6, 1e7]
+    assert [round(x, 3) for x in prediction] == [8, 2.530, .800, .253]
+    assert [round(x, 3) for x in observed] == [3.887, 2.398, .800, .253]
+    assert [round(x, 3) for x in noff] == [8, 2.530, .800, .253]
+    assert [round(x, 3) for x in ff] == [3.125, 1.787, .712, .244]
+    assert mujoco == [2.393, None, None, None]

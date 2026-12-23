@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.isaac_adapter import FILES, ROOT, adapt
 from common.schema import passes
-from tools.matched_report import _matched_table
+from tools.matched_report import _matched_table, scope_matched_notes
 from common.probe import MATCHED_DRIVES
 from common import laws
 from common.schema import validate
@@ -452,7 +452,7 @@ def render(peer=None, peer_sha=None):
         if matched_tables is None:
             lines.extend(matched_rows(item, directory, peer, isaac))
         else:
-            lines.extend(matched_tables.get(item, []))
+            lines.extend(scope_matched_notes(item, matched_tables.get(item, [])))
         rollup.append("| " + " | ".join([item, *statuses, agreement]) + " |")
     return "\n".join([*lines, "## Roll-up", "", laws.ROLLUP_HEADER,
                       "|---|---|---|---|---|", *rollup, ""])
