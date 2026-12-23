@@ -1,0 +1,26 @@
+{
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "load_avg_1m_before": 10.33,
+    "load_avg_1m_after": 10.63,
+    "ros_domain_id": 171
+  },
+  "ffprobe": {
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_read_frames": 600
+  },
+  "filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "retained": 600,
+  "distinct_source_frames": 600,
+  "verified_manifest": "cartpole-source-frame-sha256.txt"
+}
