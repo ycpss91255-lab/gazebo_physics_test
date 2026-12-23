@@ -29,6 +29,7 @@ def profile(offset, **parameters):
 
 
 def link(name, mass, *, inertia=0.1, pose="0 0 0 0 0 0", geometry="", gravity=True, mu=0.5, bits=65535):
+    ixx, iyy, izz = inertia if isinstance(inertia, tuple) else (inertia,) * 3
     shape = ""
     if geometry:
         shape = f"""
@@ -39,8 +40,8 @@ def link(name, mass, *, inertia=0.1, pose="0 0 0 0 0 0", geometry="", gravity=Tr
         </surface></collision>
         <visual name="appearance"><geometry>{geometry}</geometry></visual>"""
     return f"""<link name="{name}"><pose>{pose}</pose><gravity>{str(gravity).lower()}</gravity>
-      <inertial><mass>{mass}</mass><inertia><ixx>{inertia}</ixx><iyy>{inertia}</iyy>
-      <izz>{inertia}</izz></inertia></inertial>{shape}</link>"""
+      <inertial><mass>{mass}</mass><inertia><ixx>{ixx}</ixx><iyy>{iyy}</iyy>
+      <izz>{izz}</izz></inertia></inertial>{shape}</link>"""
 
 
 def box(size):
@@ -70,6 +71,7 @@ class World:
         self.inventory_path = None
         self.sim_options = ()
         self.partition = None
+        self.direct_server = False
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
         self.models.append(f'<model name="{name}"><static>{str(static).lower()}</static>'
@@ -134,6 +136,9 @@ class World:
             env.update(GZ_PARTITION=self.partition or f"physics-r1-{uuid4().hex}",
                        GZ_SIM_SYSTEM_PLUGIN_PATH=env.get("PHYSICS_PROBE_BUILD", str(ROOT / "build")))
             command = ["gz", "sim", "-s", "-r", "--iterations", str(self.steps), *self.sim_options]
+            if self.direct_server:
+                server = Path(env["GZ_SIM_SYSTEM_PLUGIN_PATH"]) / "physics_server"
+                command = [str(server), str(self.steps)]
             if headless_rendering:
                 command.append("--headless-rendering")
             if self.matched_drive == "explicit-pd":
