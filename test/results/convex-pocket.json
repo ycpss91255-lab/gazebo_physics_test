@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_convex_pocket.py",
-  "git_sha": "b130387dac7a9c0d54e5506e864b183796f82f37",
+  "git_sha": "94e1f97cfad7f4fbe68c395fd8d9004b6ea13714",
   "run_env": {
     "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
-    "ros_domain_id": "96",
-    "gz_partition": "pocket-140-1a92e6da-f7fc-4866-9bea-c23708025633",
+    "ros_domain_id": "99",
+    "gz_partition": "pocket-140-c5710eae-6449-4992-849d-12dc2cd9171e",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -20,9 +20,27 @@
     "gz_sim": "8.16.0",
     "gz_physics": "7.9.0",
     "gz_transport": "13.7.1",
-    "gz_msgs": "10.4.0"
+    "gz_msgs": "10.4.0",
+    "load_avg_1m_before": 5.81,
+    "load_avg_1m_after": 5.7,
+    "video": {
+      "ros_domain_id": "101",
+      "ros_automatic_discovery_range": "LOCALHOST",
+      "gz_partition": "pocket-140-13817cf9-d0dc-4c81-a006-19215fdc0186",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+      "perf_lock": "perf-measure.lock",
+      "manifest": "test/results/artifacts/convex-pocket-source-frame-hashes.json",
+      "sha256": "3aa83fca77580d4c630251d7231386f7cb8962eedf0daef6eff1be7c93e448b6",
+      "frames": 209,
+      "distinct_camera_frames": 201,
+      "distinct_annotated_frames": 209,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration_s": 3.483333,
+      "mpdecimate_retained": 209
+    }
   },
-  "timestamp_utc": "2026-12-23T07:44:58.117625+00:00",
+  "timestamp_utc": "2026-12-23T07:46:04.095055+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,

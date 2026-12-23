@@ -1,6 +1,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,6 +24,7 @@ def capture(directory):
     camera(world, raw, (8.5, 2.6, 4.5), (0, 3, .42), SIZE, .93, FPS, stamped=True)
     world.real_time_factor = .20
     world.camera_output = raw
+    world.partition = os.environ.get("GZ_PARTITION")
     return world.run(headless_rendering=True), sorted(raw.glob("*.ppm"), key=lambda path: int(path.stem))
 
 
@@ -64,8 +66,10 @@ def record(result, output):
         for index, (path, stamp, step) in enumerate(zip(images, stamps, steps, strict=True)):
             with Image.open(path) as source:
                 frame = source.convert("RGB")
-            hashes.append(dict(stamp_ns=stamp, sha256=sha256(frame.tobytes()).hexdigest()))
+            source_hash = sha256(frame.tobytes()).hexdigest()
             annotate(frame, stamp, rows[step - 1][2], font, small)
+            hashes.append(dict(frame=index, step=step, stamp_ns=stamp, sha256=source_hash,
+                               annotated_sha256=sha256(frame.tobytes()).hexdigest()))
             frame.save(frames / f"{index:04}.png")
     (output / "convex-pocket-source-frame-hashes.json").write_text(json.dumps(hashes, indent=2) + "\n")
     print(f"{len(hashes)} frames, {len({entry['sha256'] for entry in hashes})} distinct source hashes")

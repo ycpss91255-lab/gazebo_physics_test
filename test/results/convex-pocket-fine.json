@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_convex_pocket.py",
-  "git_sha": "b130387dac7a9c0d54e5506e864b183796f82f37",
+  "git_sha": "94e1f97cfad7f4fbe68c395fd8d9004b6ea13714",
   "run_env": {
     "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
-    "ros_domain_id": "97",
-    "gz_partition": "pocket-140-33865d6b-9105-4d47-a8a7-1324b3972bfe",
+    "ros_domain_id": "100",
+    "gz_partition": "pocket-140-61a15ffc-bcd4-42ad-9259-b4c677d1ecc1",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -22,7 +22,7 @@
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0"
   },
-  "timestamp_utc": "2026-12-23T07:45:04.375845+00:00",
+  "timestamp_utc": "2026-12-23T07:46:10.311287+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
