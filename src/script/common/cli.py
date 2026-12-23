@@ -30,7 +30,7 @@ def record_case_health(data):
                 row.setdefault("solver_health", laws.solver_health(row))
 
 
-def execute(item, driver, measure, out, *, matched_drive=None):
+def execute(item, driver, measure, out, *, matched_drive=None, run_env=None):
     try:
         params, measurements, checks, differences = measure()
     except UnstableDrive as failure:
@@ -51,6 +51,8 @@ def execute(item, driver, measure, out, *, matched_drive=None):
                            checks=checks, differences=differences)
     if "artifacts" in measurements:
         result["artifacts"].update(measurements["artifacts"])
+    if run_env is not None:
+        result["run_env"].update(run_env)
     write(out, result)
     print(f"{item}: {'recorded' if matched else 'PASS' if result['pass'] else 'FAIL'} ({out})")
     return result["error"] is None if matched else result["pass"]
