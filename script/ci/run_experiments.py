@@ -29,6 +29,7 @@ STANDALONE = {
     "urdf-inertial-fidelity": "exp_import_fidelity",
 }
 MODEL_DRIVERS = {
+    "issue-83/94-local": "exp_modela_stability",
     "132": "exp_tb3_open_loop",
     "cartpole-engine-pair": "exp_cartpole_engine_pair",
     "proto-sag": "exp_proto_sag",
@@ -180,11 +181,13 @@ def verify_import_fidelity(fresh, committed):
 def verify_model_skip(item, module):
     with TemporaryDirectory() as directory:
         path = Path(directory) / "result.json"
-        completed = subprocess.run([sys.executable, "-m", module, "--out", str(path)],
+        options = ["--local-model", "--isaac-matched"] if item == "issue-83/94-local" else []
+        label = "#94" if options else item
+        completed = subprocess.run([sys.executable, "-m", module, *options, "--out", str(path)],
                                    env=dict(os.environ, ISAAC_TEST_MODELS=directory),
                                    check=True, text=True, stdout=subprocess.PIPE)
         print(completed.stdout, end="", flush=True)
-        if path.exists() or not any(line.startswith(f"{item}: needs local models")
+        if path.exists() or not any(line.startswith(f"{label}: needs local models")
                                     for line in completed.stdout.splitlines()):
             raise ValueError("driver did not report the missing local models")
 

@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "63",
-    "gz_partition": "viz-0511dcc4-2689-45db-93bd-d74bd0a79f20",
+    "gz_partition": "viz-6e023dd6-62bb-453a-804c-f01c7766b8be",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -23,7 +23,7 @@
     "gz_msgs": "10.4.0",
     "video_requested": true
   },
-  "timestamp_utc": "2026-12-23T01:42:56.423012+00:00",
+  "timestamp_utc": "2026-12-23T15:40:27.351240+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": false,

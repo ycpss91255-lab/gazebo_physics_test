@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "38",
-    "gz_partition": "rc2-e58c03e8cde149b28518405f8920e3f1",
+    "gz_partition": "rc3-7011a46ab4464ebbb9192d8df0e3c43a",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -22,7 +22,7 @@
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0"
   },
-  "timestamp_utc": "2026-12-23T01:23:28.829889+00:00",
+  "timestamp_utc": "2026-12-23T15:35:24.399289+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -50,16 +50,16 @@
       {
         "name": "light_a",
         "role": "path",
-        "displacement_m": 4.183935635209543,
-        "settle_speed_mps": 1.917845322548179e-06,
+        "displacement_m": 4.1839356352099575,
+        "settle_speed_mps": 1.917845323221038e-06,
         "settled": true,
         "solver_health": "ok"
       },
       {
         "name": "light_b",
         "role": "path",
-        "displacement_m": 0.957891552671062,
-        "settle_speed_mps": 2.7621479545043776e-07,
+        "displacement_m": 0.957891552671112,
+        "settle_speed_mps": 2.7621479550533884e-07,
         "settled": true,
         "solver_health": "ok"
       },
@@ -74,8 +74,8 @@
       {
         "name": "heavy_backstop",
         "role": "backstop",
-        "displacement_m": 0.48050787265818606,
-        "settle_speed_mps": 0.009499503256131244,
+        "displacement_m": 0.48050787265828293,
+        "settle_speed_mps": 0.0094995032564653,
         "settled": true,
         "solver_health": "ok"
       },
@@ -114,14 +114,14 @@
       {
         "name": "pallet",
         "role": "pallet",
-        "displacement_m": 4.691082574420912,
-        "settle_speed_mps": 4.1808607143608956e-07,
+        "displacement_m": 4.691082574420913,
+        "settle_speed_mps": 4.180860714672734e-07,
         "settled": true,
         "solver_health": "ok"
       }
     ],
-    "pallet_displacement_m": 4.691082574420912,
-    "max_abs_coord_m": 6.751634693132133,
+    "pallet_displacement_m": 4.691082574420913,
+    "max_abs_coord_m": 6.751634693132136,
     "stable": true
   },
   "laws": [

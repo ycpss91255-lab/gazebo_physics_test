@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_planar_cmd_vel.py",
-  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
-    "ros_domain_id": "31",
-    "gz_partition": "rc2-7f49bbd2e77b4efca3475859994a6e31",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "69",
+    "gz_partition": "rc3-5c32a999-a8b0-4441-8e1f-2866929758a5",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -23,16 +23,16 @@
     "gz_msgs": "10.4.0",
     "cases": {
       "straight": {
-        "ros_domain_id": 66,
-        "gz_partition": "planar-f4a9400bc6974374a2cc3c5a70d3b337"
+        "ros_domain_id": 21,
+        "gz_partition": "planar-7ae2ebc000c245018b50945b7f1f890a"
       },
       "arc": {
-        "ros_domain_id": 87,
-        "gz_partition": "planar-f0bb68c01a9b4a2b8ab6633a1e5abc2f"
+        "ros_domain_id": 64,
+        "gz_partition": "planar-e10c1298e52b4e2e86d0b6d577223e0e"
       }
     }
   },
-  "timestamp_utc": "2026-12-23T01:22:27.969418+00:00",
+  "timestamp_utc": "2026-12-23T15:44:03.641463+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,

@@ -1,6 +1,21 @@
 {
+  "ffprobe": {
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_read_frames": "600"
+  },
+  "mpdecimate": {
+    "filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "retained_frames": 600
+  },
+  "mp4_sha256": "4669d81e95bbf12bb685f1ccb7467e61dc8ee2c9f6ea1060d5ff5e06dde20810",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "227",
+    "gz_partition": "rc3-4a8f6780-414d-4165-9b3a-e302a6f18b51",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -9,18 +24,10 @@
     "gz_physics": "7.9.0",
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0",
-    "load_avg_1m_before": 10.33,
-    "load_avg_1m_after": 10.63,
-    "ros_domain_id": 171
+    "load_avg_1m_before": 12.29,
+    "load_avg_1m_after": 11.81,
+    "perf_lock": "perf-measure.lock"
   },
-  "ffprobe": {
-    "r_frame_rate": "60/1",
-    "avg_frame_rate": "60/1",
-    "duration": "10.000000",
-    "nb_read_frames": 600
-  },
-  "filter": "mpdecimate=hi=0:lo=0:frac=0",
-  "retained": 600,
   "distinct_source_frames": 600,
   "verified_manifest": "cartpole-source-frame-sha256.txt"
 }

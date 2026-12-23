@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_urdf_mesh_collision.py",
-  "git_sha": "9daf26ec3a7ce52012150acdf9a22671e246249d",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
-    "ros_domain_id": "165",
-    "gz_partition": "mesh-a05812eb-cb95-473c-9aaf-171ea624c4d3",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "71",
+    "gz_partition": "mesh-75d95ed0-3fc6-4b5b-9ecd-96153b352687",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -38,7 +38,7 @@
       "converted/urdf-pallet/pallet.obj": "eb9f1278c619c983c804933be32179dd6fb131324c64652f56f24cdf6294ce14"
     }
   },
-  "timestamp_utc": "2026-12-23T04:47:29.295151+00:00",
+  "timestamp_utc": "2026-12-23T15:43:17.546314+00:00",
   "params": {
     "gravity": 9.81,
     "y_m": [
