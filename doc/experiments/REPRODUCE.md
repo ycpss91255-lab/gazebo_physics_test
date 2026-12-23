@@ -477,7 +477,9 @@ unchanged.
 
 ### Local WSL2 sweep and video
 
-Run the block twice, once with `job=sweep` and once with `job=video`.
+In one shell, run the block twice, once with `job=sweep` and once with
+`job=video`. The variables `sweep_dir` and `video_dir` retain the two output
+directories. Keep both directories until the report has been assembled.
 Reserve 24 consecutive domains for the sweep and a separate one for video.
 The driver generates a unique Gazebo partition per launch. The D3D12 server
 temporarily preloads libd3d12core until #137 resolves the shutdown crash
@@ -545,13 +547,37 @@ CAPTURE
 LOCKED
 cat "$out/before" "$out/after"
 if [ "$job" = sweep ]; then
+  sweep_dir=$out
   python3 tools/plot_results.py test/results/artifacts/d455-workstation.png \
     --title 'D455 camera cost on local WSL2 | D3D12 (NVIDIA GeForce RTX 5070 Ti)
 Three launches per case · Unarchived comparisons — Isaac data pending (paused)' d455 "$out/local.json"
 else
+  video_dir=$out
   cat "$out/proof.json"
 fi
 ```
+
+### Assemble the D455 result
+
+Set `HOST_GPU` to the host GPU name, driver and memory string recorded for
+both runs. Use only outputs from the locked localhost commands above. The
+report records those conditions and reads each directory’s own `before`
+and `after` files. It starts from the historical NUC-only result at
+`82c1c5f`, whose launches also used localhost discovery. Fetch that commit
+first if using a shallow clone.
+
+```bash
+git show 82c1c5f4fcbbfe7bf2187d3fb30466d12fd31802:test/results/d455-camera-cost.json > "$sweep_dir/nuc.json"
+python3 src/script/d455_report.py --archive "$sweep_dir/nuc.json" \
+  --sweep "${sweep_dir:?}" --video "${video_dir:?}" --host-gpu "${HOST_GPU:?}" \
+  --out test/results/d455-camera-cost.json
+```
+
+The command combines `local.json` with the archive, verifies `proof.json`
+against `video.json`, the MP4, probe and decimation logs and frame manifest,
+then copies the manifest beside the report under `artifacts/d455-proof/`.
+Distinct captures count timestamp and payload pairs. Distinct payloads count
+only the hashes, so identical pixels at different times count once.
 
 Only `--record` requests pose updates for the red box through
 `/world/d455/set_pose` on each simulation clock message. The position is

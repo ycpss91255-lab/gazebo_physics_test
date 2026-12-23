@@ -89,3 +89,51 @@ def test_workstation_proof_reports_grab_jitter_and_rejects_duplicate_pixels(tmp_
     manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
     with pytest.raises(ValueError, match="unique desktop hashes"):
         preview_proof(*args)
+
+
+def test_rebuild_workstation_report(tmp_path):
+    from d455_report import main
+
+    sweep, video = tmp_path / "sweep", tmp_path / "video"
+    for directory, load in ((sweep, "2.5"), (video, "4.5")):
+        directory.mkdir()
+        (directory / "before").write_text(load)
+        (directory / "after").write_text("1.5")
+    archive = tmp_path / "archive.json"
+    archive.write_text(json.dumps({"run_env": {"nuc_archive": {}}, "preview": {}, "cases": ["historic"]}))
+    env = dict(gazebo_sim="8", gz_physics="7", gl_renderer="D3D12 (GPU)", image_digest="image")
+    run = dict(ros_domain_id=101, gz_partition="sweep", image_digest="image", host_load_average={}, rtf=0.5)
+    data = dict(environment=env, renderer="EGL", warmup_steps=120, measurement_steps=600, runs=[run], cases=[])
+    (sweep / "local.json").write_text(json.dumps(data))
+    run.update(ros_domain_id=180, gz_partition="video", rtf=1.002)
+    data["target_sim_capture_hz"] = 30
+    (video / "video.json").write_text(json.dumps(data))
+    manifest = video / "artifacts/d455-proof/workstation-frames.jsonl"
+    manifest.parent.mkdir(parents=True)
+    with manifest.open("w") as output:
+        for i in range(360):
+            panels = {topic: dict(sim_ns=i // 2, sha256="c" * 64) for topic in ("/d455/depth_0", "/d455/rgb_0")}
+            print(json.dumps(dict(frame=i, display_ns=i * 10**9 // 60, rgb24_sha256=f"{i:064x}", **panels)), file=output)
+    (video / "d455.mp4").write_bytes(b"clip")
+    (video / "probe.json").write_text(json.dumps({"streams": [
+        dict(avg_frame_rate="60/1", r_frame_rate="60/1", nb_read_frames="360")]}))
+    (video / "decimate.log").write_text("frame= 360")
+    proof = preview_proof(video / "d455.mp4", video / "video.json", video / "probe.json",
+                          video / "decimate.log", manifest, None, video)
+    (video / "proof.json").write_text(json.dumps(proof))
+    result = tmp_path / "result.json"
+    args = ["--archive", str(archive), "--sweep", str(sweep), "--video", str(video),
+            "--host-gpu", "GPU", "--out", str(result)]
+    main(args)
+    report = json.loads(result.read_text())
+    assert report["cases"] == ["historic"]
+    assert report["run_env"]["workstation_replay"]["load_avg_1m_before"] == 2.5
+    assert report["run_env"]["workstation_video"]["load_avg_1m_before"] == 4.5
+    clip = report["workstation_video"]
+    assert clip["launch_rtf"] == 1.002
+    assert clip["displayed"]["/d455/depth_0"] == dict(distinct_captures=180, distinct_payloads=1)
+    assert (tmp_path / clip["manifest"]).read_bytes() == manifest.read_bytes()
+    proof["ros_domain_id"] = 101
+    (video / "proof.json").write_text(json.dumps(proof))
+    with pytest.raises(ValueError, match="proof"):
+        main(args)

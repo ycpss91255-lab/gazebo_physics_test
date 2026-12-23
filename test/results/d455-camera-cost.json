@@ -1615,7 +1615,6 @@
         {
           "ros_domain_id": 191,
           "gz_partition": "d455-52dc94638e9243868d82e9cbc02c65fc",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1632,12 +1631,12 @@
               4.30078125,
               4.09033203125
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 192,
           "gz_partition": "d455-40302c6104394ef9a19be2dc1f5a3d12",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1654,12 +1653,12 @@
               4.84521484375,
               4.27197265625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 193,
           "gz_partition": "d455-1ad1076b6b7d4e02986f514998e59b65",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1676,12 +1675,12 @@
               5.34130859375,
               4.44873046875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 194,
           "gz_partition": "d455-93c83f92fcf64236afbde5bce97c3310",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1698,12 +1697,12 @@
               6.0107421875,
               4.701171875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 195,
           "gz_partition": "d455-469fb9cdecbf4d2eaf380a147d2b7bcc",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1720,12 +1719,12 @@
               6.28759765625,
               4.8134765625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 196,
           "gz_partition": "d455-bde7234ee9bc419bada6872b14fd2038",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1742,12 +1741,12 @@
               6.56787109375,
               4.92919921875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 197,
           "gz_partition": "d455-1ef2b7387fd5422fade873c4089da21a",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1764,12 +1763,12 @@
               7.12939453125,
               5.14990234375
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 198,
           "gz_partition": "d455-dedaf35723ce4d1297035c2f19bb30ab",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1786,12 +1785,12 @@
               7.8212890625,
               5.47998046875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 199,
           "gz_partition": "d455-b5581ba886e640578d89bcd416660968",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1808,12 +1807,12 @@
               7.94873046875,
               5.55810546875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 200,
           "gz_partition": "d455-40272729f45848a7848006129209a5ec",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1830,12 +1829,12 @@
               8.27978515625,
               5.71728515625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 201,
           "gz_partition": "d455-e779872b70ea4d0594ae9d0f414179b0",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1852,12 +1851,12 @@
               8.41064453125,
               5.80224609375
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 202,
           "gz_partition": "d455-ca5a18023c444dc88a833117603bc051",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1874,12 +1873,12 @@
               8.802734375,
               6.015625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 203,
           "gz_partition": "d455-7ea93a13190144fdb813ab042e73d5dc",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1896,12 +1895,12 @@
               8.54541015625,
               5.96142578125
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 204,
           "gz_partition": "d455-b274bbfa68a3468cb6312e91f1d76606",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1918,12 +1917,12 @@
               8.642578125,
               6.0478515625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 205,
           "gz_partition": "d455-beb18a41a0cc4c6eabb2eef07caa53ed",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1940,12 +1939,12 @@
               8.94287109375,
               6.20263671875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 206,
           "gz_partition": "d455-024a0e761c6c4a21b0bd5f548323a8cc",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1962,12 +1961,12 @@
               8.9833984375,
               6.33154296875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 207,
           "gz_partition": "d455-565d19cb09394b6095eeb55ff88ae4f8",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -1984,12 +1983,12 @@
               8.8681640625,
               6.3369140625
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 208,
           "gz_partition": "d455-06b262edc31d49059a4b288fad51add8",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2006,12 +2005,12 @@
               8.40625,
               6.23828125
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 209,
           "gz_partition": "d455-d148c19f230e4b41870571b1959e39d1",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2028,12 +2027,12 @@
               8.56640625,
               6.3251953125
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 210,
           "gz_partition": "d455-7bc60ec455834ea485d5e930b75f3c89",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2050,12 +2049,12 @@
               8.7900390625,
               6.47021484375
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 211,
           "gz_partition": "d455-9d9a0cf726a84be3be899c3a32895412",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2072,12 +2071,12 @@
               8.83056640625,
               6.521484375
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 212,
           "gz_partition": "d455-3a42a24ba0d6466ba327d2d33c3a3e81",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2094,12 +2093,12 @@
               8.60693359375,
               6.48583984375
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 213,
           "gz_partition": "d455-efdc8f571658453eb453dab1325d7583",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2116,12 +2115,12 @@
               8.515625,
               6.501953125
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         },
         {
           "ros_domain_id": 214,
           "gz_partition": "d455-24c64a92b6e9420aa021b593b9f002ef",
-          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5",
           "host_load_average": {
             "interval_minutes": [
               1,
@@ -2138,7 +2137,8 @@
               8.16455078125,
               6.46875
             ]
-          }
+          },
+          "image_digest": "sha256:80e27fc59fbcd1ce6fd0b2062d285ffc105460269f1b60ce0eddae4eda8603c5"
         }
       ],
       "preview": {
@@ -2734,46 +2734,6 @@
         ]
       }
     }
-  },
-  "sources": {
-    "runs, cases, preview": "Historical NUC archive, including top-level cadence fields",
-    "workstation_replay": "Local workstation (WSL2), three launches per case under exclusive flock"
-  },
-  "workstation_video": {
-    "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
-    "motion": "Red box x = 1.1 sin(1.8 t) m via Gazebo set_pose, t in simulation seconds",
-    "sensor_target_hz": 30,
-    "launch_rtf": 1.00189245357822,
-    "displayed": {
-      "/d455/depth_0": {
-        "distinct_captures": 173,
-        "distinct_payloads": 173
-      },
-      "/d455/rgb_0": {
-        "distinct_captures": 173,
-        "distinct_payloads": 173
-      }
-    },
-    "manifest": "artifacts/d455-proof/workstation-frames.jsonl",
-    "unique_desktop_rgb24_sha256": 360,
-    "ffprobe": {
-      "width": 1280,
-      "height": 720,
-      "r_frame_rate": "60/1",
-      "avg_frame_rate": "60/1",
-      "duration": "6.000000",
-      "nb_read_frames": "360"
-    },
-    "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
-    "mpdecimate_retained_frames": 360,
-    "sha256_mp4": "5264365efa58b93385dd83c5dda78ecf61333379be9126ff148d5e2cd09ea2bf",
-    "desktop_source_frames": 360,
-    "desktop_grab_interval_ms": {
-      "min": 16.516,
-      "median": 16.667,
-      "max": 16.812
-    },
-    "maximum_absolute_schedule_error_ms": 0.239667
   },
   "workstation_replay": {
     "warmup_steps": 120,
@@ -4277,5 +4237,46 @@
     "sensor_period_s": 0.03333333333333333,
     "cadence_law": "Wall capture Hz = 30 \u00d7 RTF with full delivery",
     "cadence_observation": "Gazebo Sensors 8.4.0 schedules 30.000 Hz in simulation."
+  },
+  "sources": {
+    "runs, cases, preview": "Historical NUC archive, including top-level cadence fields",
+    "workstation_replay": "Local workstation (WSL2), three launches per case under exclusive flock",
+    "workstation_video": "Local workstation (WSL2), separate recording under exclusive flock"
+  },
+  "workstation_video": {
+    "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
+    "motion": "Red box x = 1.1 sin(1.8 t) m via Gazebo set_pose, t in simulation seconds",
+    "sensor_target_hz": 30,
+    "launch_rtf": 1.00189245357822,
+    "displayed": {
+      "/d455/depth_0": {
+        "distinct_captures": 173,
+        "distinct_payloads": 173
+      },
+      "/d455/rgb_0": {
+        "distinct_captures": 173,
+        "distinct_payloads": 173
+      }
+    },
+    "manifest": "artifacts/d455-proof/workstation-frames.jsonl",
+    "unique_desktop_rgb24_sha256": 360,
+    "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration": "6.000000",
+      "nb_read_frames": "360"
+    },
+    "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "mpdecimate_retained_frames": 360,
+    "sha256_mp4": "5264365efa58b93385dd83c5dda78ecf61333379be9126ff148d5e2cd09ea2bf",
+    "desktop_source_frames": 360,
+    "desktop_grab_interval_ms": {
+      "min": 16.516,
+      "median": 16.667,
+      "max": 16.812
+    },
+    "maximum_absolute_schedule_error_ms": 0.239667
   }
 }
