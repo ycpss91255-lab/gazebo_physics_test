@@ -25,6 +25,25 @@
     "load_avg_1m_after": 10.06,
     "converted_asset_sha256": {
       "converted/proto-sag.sdf": "1dfe5cbef0a2163e0a1c0990e792a4f3096310d2594b8926b9e7b5ebc671d067"
+    },
+    "same_asset_control": {
+      "image": "osrf/ros:jazzy-desktop-full@sha256:ae7ad3ac243da1dfd8bd402a2fa08e149ffbf7a385013bd8ef798d0800accdc8",
+      "ros_domain_id": "182",
+      "gz_partition": "rc2-43901836-996e-4d71-8dd2-10d3a53e7fe7",
+      "ros_automatic_discovery_range": "LOCALHOST",
+      "host": "local workstation (WSL2)",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+      "gz_sim": "8.11.0",
+      "gz_physics": "7.6.0",
+      "gz_transport": "13.5.0",
+      "gz_msgs": "10.3.2",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+      "converted_asset_sha256": {
+        "converted/proto-sag.sdf": "1dfe5cbef0a2163e0a1c0990e792a4f3096310d2594b8926b9e7b5ebc671d067"
+      },
+      "lum_span": 172,
+      "identical_measurements": true,
+      "visual_material_count": 0
     }
   },
   "timestamp_utc": "2026-12-23T03:21:38.375663+00:00",

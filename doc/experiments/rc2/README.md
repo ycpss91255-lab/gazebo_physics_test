@@ -14,4 +14,10 @@ The local conversion root is `$ISAAC_TEST_MODELS/tmp/gazebo_physics_test-137`. T
 
 The independent rc2 llvmpipe control recovered the archived #209 channel standard deviation (26.73141764436805) and mean luminance (161.98555555555555), plus the isaac-matched/D1-viz mean luminance (150.42657214506173). Switching to D3D12 on the NVIDIA GeForce RTX 5070 Ti gave 26.854808360619312, 162.07972764756946 and 150.44313271604938 respectively.
 
-We attribute the #209 channel shift of 0.12339 and D1-viz shading differences to the renderer switch. The maximum mean luminance changes were 0.01656 for isaac-matched/D1-viz and 0.01918 for issue-122/D1-viz-isaac-matched. The ordinary D1-viz and #122 opt-out and encoded runs also sampled different instants, up to 15 ms apart, so their pixel differences include motion. We likewise attribute the proto-sag luminance span change from 87 to 172 to rendering. Its trajectory is identical and the nonblank check still passes. The prototype attribution is inferred from the camera controls.
+We attribute the #209 channel shift of 0.12339 and D1-viz shading differences to the renderer switch. The maximum mean luminance changes were 0.01656 for isaac-matched/D1-viz and 0.01918 for issue-122/D1-viz-isaac-matched. The ordinary D1-viz and #122 opt-out and encoded runs also sampled different instants, up to 15 ms apart, so their pixel differences include motion.
+
+## Prototype lift conversion
+
+The proto-sag luminance span rose from 87 to 172 because the local conversion omitted the visual materials. The [original video in #94](https://github.com/ycpss91255-lab/gazebo_physics_test/pull/94) shows a blue carriage and a grey base. The retained SDF has no `material`, `ambient` or `diffuse` elements, so both boxes appear black.
+
+With that same SDF, the pinned OSRF 8.11.0 image and rc2 8.16.0 produced identical measurements on D3D12, including all 300 positions and a luminance span of 172. Independent llvmpipe controls also measured 172 on both versions. Neither changing the engine nor switching renderers reproduced the archived span. The trajectory matches the archive and both spans pass the nonblank check (>20). See `run_env.same_asset_control` in `test/results/proto-sag.json` for the D3D12 replay.
