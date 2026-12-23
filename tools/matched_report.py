@@ -119,6 +119,26 @@ def _matched_measurements(record, diagnostics=None):
     return dict(_quantities(data, item, {} if diagnostics is None else diagnostics))
 
 
+FEED_FORWARD = (
+    "The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
+    "The MuJoCo matched lane uses zero target velocity. Rows use stiffness and the matched command profile. "
+    "In Isaac 6.2.0 D1, maximum control-following lag with feed-forward matches the "
+    "no-feed-forward prediction to three decimal places only at 1 and 10 MN/m. "
+    "At 10 kN/m it is 3.887 mm against 8.0 mm. At 100 kN/m it is 2.398 mm against "
+    "2.530 mm, while overall back-off reaches 2.526 mm. Isaac 6.0.1 also ran without feed-forward at 30e8324."
+)
+
+
+def scope_matched_notes(item, lines):
+    if item not in ("D1", "D2"):
+        return lines
+    return [
+        FEED_FORWARD if line.startswith("The Isaac driver requested feed-forward.") else
+        line.removesuffix(" The PhysX velocity target was inert in the reference.")
+        for line in lines
+    ]
+
+
 def _matched_table(lines, reference, local, peer, item):
     if reference is None or (local is None and not peer):
         return
@@ -158,9 +178,7 @@ def _matched_table(lines, reference, local, peer, item):
                          + f"{name}: unstable evidence at {', '.join(sorted(k for k, v in notes.items() if v is None)) or 'sweep aggregate'} |")
     lines.append("")
     if item in ("D1", "D2") and peer and local:
-        lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
-                      "The MuJoCo matched lane uses zero target velocity to model the inert feed-forward "
-                      "observed in PhysX. Rows use stiffness and the matched command profile.", ""])
+        lines.extend([FEED_FORWARD, ""])
     if "Gazebo native spring" in records:
         lines.extend(["Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. "
                       "Gazebo explicit PD computes the feedback force from the prior state.", ""])
@@ -168,7 +186,7 @@ def _matched_table(lines, reference, local, peer, item):
             lines.extend(["The passive spring tests equilibrium droop without an actuator effort cap.", ""])
     for record in records.values():
         if record:
-            lines.extend(record.get("expected_engine_differences", []))
+            lines.extend(scope_matched_notes(item, record.get("expected_engine_differences", [])))
     lines.append("")
     for name, record in records.items():
         if record:

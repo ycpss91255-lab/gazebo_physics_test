@@ -1207,11 +1207,11 @@ Matched steady windows isolate cube reaction from command following.
 | — | — | — | — | — | Gazebo explicit PD: unstable evidence at points[10000,FF], points[10000,noFF], points[100000,FF], points[100000,noFF], points[1e+06,FF], points[1e+06,noFF], points[1e+07,FF], points[1e+07,noFF] |
 | — | — | — | — | — | MuJoCo: unstable evidence at points[100000,noFF], points[100000,noFF].control, points[100000,noFF].cube, points[1e+06,noFF], points[1e+06,noFF].control, points[1e+06,noFF].cube, points[1e+07,noFF], points[1e+07,noFF].control, points[1e+07,noFF].cube |
 
-The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity to model the inert feed-forward observed in PhysX. Rows use stiffness and the matched command profile.
+The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity. Rows use stiffness and the matched command profile. In Isaac 6.2.0 D1, maximum control-following lag with feed-forward matches the no-feed-forward prediction to three decimal places only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. At 100 kN/m it is 2.398 mm against 2.530 mm, while overall back-off reaches 2.526 mm. Isaac 6.0.1 also ran without feed-forward at 30e8324.
 
 Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
-Uses the post-step absolute maximum and settle-mean measurements. The PhysX velocity target was inert in the reference.
+Uses the post-step absolute maximum and settle-mean measurements.
 
 Gazebo explicit PD reported solver instability at gains 10000, 10000, 100000, 100000, 1e+06, 1e+06, 1e+07, 1e+07. Those resets leave no comparable measurement.
 
@@ -1311,7 +1311,7 @@ The carry reference uses the combined slider and payload inertia.
 | — | — | — | — | — | Gazebo explicit PD: unstable evidence at points[10000,FF], points[10000,noFF], points[100000,FF], points[100000,noFF], points[1e+06,FF], points[1e+06,noFF], points[1e+07,FF], points[1e+07,noFF] |
 | — | — | — | — | — | MuJoCo: unstable evidence at points[1e+06,noFF], points[1e+07,noFF] |
 
-The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity to model the inert feed-forward observed in PhysX. Rows use stiffness and the matched command profile.
+The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity. Rows use stiffness and the matched command profile. In Isaac 6.2.0 D1, maximum control-following lag with feed-forward matches the no-feed-forward prediction to three decimal places only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. At 100 kN/m it is 2.398 mm against 2.530 mm, while overall back-off reaches 2.526 mm. Isaac 6.0.1 also ran without feed-forward at 30e8324.
 
 Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
