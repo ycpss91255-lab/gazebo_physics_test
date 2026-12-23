@@ -10,10 +10,10 @@ Use friction coefficient 0.5 and zero restitution. Run at the archived Isaac rat
 
 ```sh
 env -u MALLOC_ARENA_MAX ROS_DOMAIN_ID=1 python3 src/script/exp_modela_stability.py --local-model --isaac-matched \
-  --trials 50 --cli-trials 50 --direct-control-trials 10 \
+  --trials 40 --cli-trials 40 --direct-control-trials 10 \
   --out test/results/issue-83/94-local-default.json
 
-MALLOC_ARENA_MAX=1 ROS_DOMAIN_ID=121 python3 src/script/exp_modela_stability.py --local-model --isaac-matched \
+MALLOC_ARENA_MAX=1 ROS_DOMAIN_ID=112 python3 src/script/exp_modela_stability.py --local-model --isaac-matched \
   --trials 30 --cli-trials 30 --direct-control-trials 10 \
   --out test/results/issue-83/94-local.json
 ```
@@ -28,9 +28,11 @@ The local comparison reads `test/isaac_ref/94-modela-stability.json` and reports
 
 The converted lane uses principal moments for all eight uniform clutter boxes. For side lengths a, b, c and mass m, the diagonal is m/12 times (b²+c², a²+c², a²+b²). The primitive lanes keep their historical scalar inertia.
 
-Rebuild the probe directory with CMake to produce both the plugin and `physics_server`. The batch starts a fresh simulator process for every trial. It runs the blocking server first, then stock `gz sim`, then a separate batch of blocking processes to check for changes over time. Both launchers use the same SDF generation and synchronous probe. Each process gets a new partition and localhost discovery. Reserve consecutive nonzero ROS domains starting at `ROS_DOMAIN_ID`. These commands use 1 through 110 and 121 through 190. The JSON records the actual identifiers in `run_env`.
+Rebuild the probe directory with CMake to produce both the plugin and `physics_server`. The batch starts a fresh simulator process for every trial. It runs the blocking server first, then stock `gz sim`, then a separate batch of blocking processes to check for changes over time. Both launchers use the same SDF generation and synchronous probe. Each process gets a new partition and localhost discovery. Allocate nonzero ROS domains starting at `ROS_DOMAIN_ID`, skipping 73. These commands use 1 through 91 excluding 73, then 112 through 181. The JSON records the actual identifiers in `run_env`.
 
-The first command leaves the glibc arena limit unset. The second limits the allocator to one arena for both launchers. This can change how allocations from different threads interleave. Compare the distributions separately. In the default batch all blocking processes happened to match. Independent verification found three traces in 19 blocking processes at the same fixture hash. The single-arena control also produced multiple blocking traces locally. The replay and time chart show the first default blocking trial. The endpoint chart shows the single-arena comparison.
+The first command leaves the glibc arena limit unset. The second limits the allocator to one arena for both launchers. This can change how allocations from different threads interleave. Compare the distributions separately. The time chart shows the first default blocking trial. The endpoint chart shows the single-arena comparison. The video is a separate live Gazebo run with a moving Ogre2 camera. Its manifest records the simulation clock after every step. Gazebo stores the step duration in integer nanoseconds.
+
+The compressed CSV in `test/results/issue-83` lists changed measurement and comparison fields against the 8.11.0 archive. Indices start at zero. Empty cells indicate absent trials. The default batches used 50 processes per launcher in the archive and 40 here to reserve domains for the new controls. The one-arena sample sizes match. Differences between independent draws include sampling variation.
 
 Omit all three counts for one blocking run. Add `--stock-cli` to that single run to launch the converted fixture with the CLI. Primitive lanes continue to use the CLI.
 
@@ -42,6 +44,16 @@ Gazebo measures displacement from step 1. The archived Isaac drop starts are app
 
 Gazebo is not deterministic in this scene. Both launchers produced multiple full traces across fresh processes. A blocking call fixes the step count and waits for completion. It leaves DART's contact registration order unconstrained.
 
-In DART 6.13.2 the first collision group update traverses a map keyed by skeleton pointers. Heap layout affects traversal order. ODE prepends geometries and enumerates collision pairs in an order that depends on their registration. At step 450 eight diagnostic processes had the same 21 colliding pairs and matching sorted contact records. Their sequence varied. The coupled Dantzig solve received different inputs and returned different impulses.
+In DART 6.13.2 the first collision group update traverses a map keyed by skeleton pointers. Heap layout affects traversal order. ODE prepends geometries and enumerates collision pairs in an order that depends on their registration. In the earlier Gazebo 8.11.0 diagnostics at step 450, eight diagnostic processes had the same 21 colliding pairs and matching sorted contact records. Their sequence varied. The coupled Dantzig solve received different inputs and returned different impulses.
 
-In a separate diagnostic, changing only the first skeleton traversal reproduced three different step-450 prefixes in three runs each. Registering pallet, light_b, light_a and forklift first gave `3472303b`. Swapping forklift and light_a gave `d6a8c3b7`. Swapping the light boxes instead gave `5677ba9b`. These interventions were confined to diagnostics. The published trials use native contact ordering.
+In a separate diagnostic, changing only the first skeleton traversal reproduced three different step-450 prefixes in three runs each. Registering pallet, light_b, light_a and forklift first gave `3472303b`. Swapping forklift and light_a gave `d6a8c3b7`. Swapping the light boxes instead gave `5677ba9b`. These interventions were confined to diagnostics. The main batches retain native contact ordering.
+
+## Full-length order controls on rc2
+
+The diagnostic uses DART 6.13.2 with one glibc arena. In this build the library calls `CollisionGroup::update` directly. A preload that only defines that symbol does not intercept the call. The scratch library therefore wraps the first `World::step`, gets the constraint solver’s collision group and explicitly updates it before forwarding to the original step. This changes the initial registration and leaves subsequent DART steps alone.
+
+The diagnostic update removes deleted frames, collects pointers to the 11 skeleton map entries and optionally sorts them by skeleton name. It calls `updateSkeletonSource` on each entry and then updates the body-node sources in their original order. Every intervention starts with zero registered shapes and ends with 56. Compare the logged orders and full trace hashes under `measurements.collision_registration` in `94-local.json`.
+
+- Ascending and descending runs each use 12 blocking and 12 CLI processes. Their starting domains are 182 and 206.
+- The unsorted control leaves the map traversal intact and uses 10 processes per launcher starting at 92.
+- The normal one-arena batches use no preload. The registration diagnostic is separate from the physics driver.

@@ -244,3 +244,43 @@ def test_model_a_preserves_schema_environment(monkeypatch, tmp_path):
     report = json.loads(path.read_text())
     assert "image" not in report
     assert schema.run_env(versions).items() <= report["run_env"].items()
+
+
+def test_registration_controls_and_camera_evidence():
+    from collections import Counter
+    import json
+
+    root = Path("test/results/issue-83")
+    result = json.loads((root / "94-local.json").read_text())
+    default = json.loads((root / "94-local-default.json").read_text())
+    env = result["run_env"]
+    controls = result["measurements"]["collision_registration"]
+    records = []
+    for batch in (env, default["run_env"]):
+        for key in ("trials", "cli_trials", "direct_control_trials"):
+            records.extend(batch[key])
+    for mode in ("asc", "rev", "native"):
+        assert env[mode]["malloc_arena_max"] == env["malloc_arena_max"] == "1"
+        for launcher, key in (("blocking", "trials"), ("cli", "cli_trials")):
+            sample = controls[mode][launcher]
+            records.extend(env[mode][key])
+            n = len(env[mode][key])
+            assert n == sample["run_count"] == len(sample["trace_sha256"])
+            assert n >= 10
+            assert Counter(sample["trace_sha256"]) == sample["trace_counts"]
+            assert len(sample["registration_order_by_trial"]) == n
+            for order in sample["registration_order_by_trial"]:
+                assert len(order) == len(set(order)) == 11
+                if mode != "native":
+                    assert order == sorted(order, reverse=mode == "rev")
+    video = env["video"]
+    records.append(video)
+    domains = {int(record["ros_domain_id"]) for record in records}
+    assert len(domains) == len(records) == len({record["gz_partition"] for record in records})
+    assert domains <= set(range(1, 233)) - {73}
+    frames = json.loads(Path(video["manifest"]).read_text())["frames"]
+    assert len(frames) == int(video["ffprobe"]["nb_read_frames"]) == result["params"]["steps"]
+    assert len({frame["sha256"] for frame in frames}) == video["distinct_rgb24_sha256"]
+    for step, frame in enumerate(frames, 1):
+        assert step == frame["frame"] == frame["step"]
+        assert abs(frame["sim_time_ns"] / 1e9 - step * result["params"]["dt_s"]) < step * 1e-9
