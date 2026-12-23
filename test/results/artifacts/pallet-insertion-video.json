@@ -13,9 +13,9 @@
   },
   "mp4_sha256": "8febb33ba851fc8a740c4e862363056d5d4a81d6258ed9724d98d8d0210f45fa",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "225",
-    "gz_partition": "rc2-ddfee1f4-32a2-4924-b1ac-6828e2d2b17f",
+    "gz_partition": "rc3-fe0155c1-ec15-48a3-ab1c-f3ab5cbc574a",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -24,8 +24,9 @@
     "gz_physics": "7.9.0",
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0",
-    "load_avg_1m_before": 13.39,
-    "load_avg_1m_after": 12.49
+    "load_avg_1m_before": 10.08,
+    "load_avg_1m_after": 15.39,
+    "perf_lock": "perf-measure.lock"
   },
   "source": "sha256 of unannotated camera RGB by lane, rgb_sha256 of encoded input"
 }

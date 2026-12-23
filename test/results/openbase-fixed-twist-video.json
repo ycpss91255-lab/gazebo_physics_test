@@ -13,9 +13,9 @@
   },
   "mp4_sha256": "f3ce7361485d16870c5b22a5468cb4e32b658018c3bf983ffc87cd31b01ea65d",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "224",
-    "gz_partition": "rc2-d375e7fd-ba3b-48b4-aa68-a4c81c98bf25",
+    "gz_partition": "rc3-df486fd9-3fdc-48f5-bb9b-e78c7217aca0",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -24,8 +24,9 @@
     "gz_physics": "7.9.0",
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0",
-    "load_avg_1m_before": 11.44,
-    "load_avg_1m_after": 12.49
+    "load_avg_1m_before": 9.95,
+    "load_avg_1m_after": 10.08,
+    "perf_lock": "perf-measure.lock"
   },
   "source_frames": [
     {

@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_pallet_insertion.py",
-  "git_sha": "42dcf34fc76907b7f64846baf4c185ef195665ef",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "225",
-    "gz_partition": "rc2-ddfee1f4-32a2-4924-b1ac-6828e2d2b17f",
+    "gz_partition": "rc3-fe0155c1-ec15-48a3-ab1c-f3ab5cbc574a",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -21,8 +21,8 @@
     "gz_physics": "7.9.0",
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0",
-    "load_avg_1m_before": 13.39,
-    "load_avg_1m_after": 12.49,
+    "load_avg_1m_before": 10.08,
+    "load_avg_1m_after": 15.39,
     "converted_asset_sha256": {
       "converted/pallet-insertion/boundingCube.sdf": "81231d3ec400be71adb03b346b1bcde1f9add83dbc15fab3cae473fc1691ec49",
       "converted/pallet-insertion/conversion.json": "1de573e1d594eb39a6bf8ebc7af005f0495583b20ef96e87d5aa9818d197979e",
@@ -97,7 +97,7 @@
       "converted/pallet-insertion/rawMesh.sdf": "a5443efb24c99f8ac131f3d73cba80c75cb988dbab82a3e62d0cac42c2eb595d"
     }
   },
-  "timestamp_utc": "2026-12-23T03:18:30.018011+00:00",
+  "timestamp_utc": "2026-12-23T16:09:19.626726+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.008333333333333333,

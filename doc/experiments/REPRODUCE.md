@@ -460,6 +460,26 @@ has an undefined relative difference, shown blank. Maxima use each field's
 original units, including integer indices. Video proofs and report metadata
 belong to their original recordings and are excluded from physics comparisons.
 
+### Recreate the rc3 tables
+
+Run the [local Model A batches](MODEL_A_LOCAL.md) in addition to the
+other local drivers. For the repository-build sample use 10 blocking
+and 8 CLI trials, without a post-CLI control. Use a separate build
+directory for the 40/40 and 30/30 batches. Count the occurrences of
+each trace SHA-256 in those two batches to reproduce `trace_counts`.
+The [rc3 notes](rc3/README.md) describe the archived controls and the
+two performance reports retained without remeasurement.
+
+From the rc3 results checkout, regenerate the tables against the rc2
+base with the following commands.
+
+```bash
+old=$(mktemp -d)
+git archive aa214d6 test/results | tar -x -C "$old"
+python3 script/ci/rebaseline.py "$old/test/results" test/results "$old/rc3"
+diff -r "$old/rc3" doc/experiments/rc3 -x '*.png' -x '*.md' -x '*.json'
+```
+
 ## Verification and comparison
 
 ```bash
