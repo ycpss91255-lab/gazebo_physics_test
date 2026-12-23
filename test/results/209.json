@@ -3,13 +3,26 @@
   "item": "#209",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_visual_metric_acceptance.py",
-  "git_sha": "baf293768111244d91d56f4fe505f01786dd9de5",
-  "timestamp_utc": "2026-12-08T02:12:08.013511+00:00",
+  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "24",
+    "gz_partition": "rc2-67b63c1e914843d09cfa72aaf6cde5b6",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0"
+  },
+  "timestamp_utc": "2026-12-23T01:19:43.157188+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -62,9 +75,9 @@
       }
     ],
     "frame": {
-      "mean_lum": 161.98555555555555,
+      "mean_lum": 162.07972764756946,
       "nonblack_frac": 1.0,
-      "channel_std": 26.73141764436805,
+      "channel_std": 26.854808360619312,
       "lum_span": 137
     },
     "png": "test/results/artifacts/209-frame.png",
@@ -196,7 +209,7 @@
         12,
         245
       ],
-      "observed": 161.98555555555555,
+      "observed": 162.07972764756946,
       "tolerance": "inclusive interval",
       "pass": true
     },
@@ -213,7 +226,7 @@
     {
       "id": "channel_std",
       "predicted": 10,
-      "observed": 26.73141764436805,
+      "observed": 26.854808360619312,
       "tolerance": "inclusive interval",
       "pass": true
     },
@@ -238,10 +251,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "image": "local/gazebo:941f33fc7cb2",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }

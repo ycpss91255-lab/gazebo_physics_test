@@ -1,7 +1,20 @@
 {
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0"
+  },
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "28",
+    "gz_partition": "rc2-e4da5d960fba4dba81a19f8907563bdf",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0"
   },
   "isaac_displacement_m": 1.193331241607666,
   "trials": [
@@ -397,10 +410,5 @@
         }
       ]
     }
-  ],
-  "run_env": {
-    "image": "local/gazebo:941f33fc7cb2",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  ]
 }

@@ -1,25 +1,32 @@
 {
   "asset_sha256": "74036911680682c6d698cc0a46f8913403ee9a0cd2071f1379b9b50a0c980110",
   "conversion_sha256": "1be1e15e8b86641e908952a3570c134614766819066d2f37836680541dbe04ee",
+  "engine_version": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0"
+  },
   "run_env": {
-    "image": "sha256:fafcd78369a7339150f14f9a170548b954d837e9700fe82eb4c680af3e32701b",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
     "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
-    "gz_transport": "13.5.0",
-    "gz_msgs": "10.3.2",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
     "lanes": {
       "dartsim": {
-        "ros_domain_id": 42,
-        "gz_partition": "cartpole-33203141322c461881a9eeb7600a94a2"
+        "ros_domain_id": 54,
+        "gz_partition": "cartpole-890632ae55a34702b64a32ed9bd2c5f3"
       },
       "bullet-featherstone": {
-        "ros_domain_id": 90,
-        "gz_partition": "cartpole-0c75f18f74b14a38a3f70b09efcf4271"
+        "ros_domain_id": 8,
+        "gz_partition": "cartpole-9a96d97a2f454f67b42b62048a1dceff"
       }
+    },
+    "converted_asset_sha256": {
+      "tmp/gazebo_physics_test-127/world.sdf": "1be1e15e8b86641e908952a3570c134614766819066d2f37836680541dbe04ee"
     }
   },
   "initial_hinge_rad": 0.2,

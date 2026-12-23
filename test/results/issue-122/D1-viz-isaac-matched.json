@@ -3,13 +3,27 @@
   "item": "D1-viz",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.15.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "2029af60a2b2b98cab58aaad0691ca4537439660",
-  "timestamp_utc": "2026-12-08T17:48:10.284897+00:00",
+  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "65",
+    "gz_partition": "viz-bee53c61-6426-4f14-a375-0163ae95636f",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "video_requested": true
+  },
+  "timestamp_utc": "2026-12-23T01:44:20.094423+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": true,
@@ -1495,450 +1509,450 @@
     ],
     "frame_checks": [
       {
-        "mean_lum": 150.4239525462963,
+        "mean_lum": 150.44313271604938,
         "nonblack_frac": 1.0,
-        "channel_std": 23.613763080961782,
+        "channel_std": 23.607901230726686,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 149.88363811728394,
+        "mean_lum": 149.9025289351852,
         "nonblack_frac": 1.0,
-        "channel_std": 24.72918935689485,
+        "channel_std": 24.72711940103254,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 149.88588927469135,
+        "mean_lum": 149.90483217592592,
         "nonblack_frac": 1.0,
-        "channel_std": 24.726185037961432,
+        "channel_std": 24.724090694696304,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 149.88424961419753,
+        "mean_lum": 149.90314043209875,
         "nonblack_frac": 1.0,
-        "channel_std": 24.7283568699449,
+        "channel_std": 24.72630765417876,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 146.93200424382715,
+        "mean_lum": 146.9491550925926,
         "nonblack_frac": 1.0,
-        "channel_std": 37.051911734678534,
+        "channel_std": 37.05665798529268,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 143.99682291666667,
+        "mean_lum": 144.01109182098764,
         "nonblack_frac": 1.0,
-        "channel_std": 46.35941699313949,
+        "channel_std": 46.368312816945924,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 141.5048649691358,
+        "mean_lum": 141.51616705246914,
         "nonblack_frac": 1.0,
-        "channel_std": 52.07086005887126,
+        "channel_std": 52.08102115535886,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 138.83577546296297,
+        "mean_lum": 138.84352816358026,
         "nonblack_frac": 1.0,
-        "channel_std": 52.096011212012755,
+        "channel_std": 52.10671913041527,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 137.6455150462963,
+        "mean_lum": 137.65031828703704,
         "nonblack_frac": 1.0,
-        "channel_std": 52.090939821978715,
+        "channel_std": 52.10208013910991,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.76355324074075,
+        "mean_lum": 139.7695910493827,
         "nonblack_frac": 1.0,
-        "channel_std": 52.09111791957779,
+        "channel_std": 52.10191156086292,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.55581211419752,
+        "mean_lum": 139.56186728395062,
         "nonblack_frac": 1.0,
-        "channel_std": 52.158814106855715,
+        "channel_std": 52.17029934326991,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.5484664351852,
+        "mean_lum": 139.55407793209878,
         "nonblack_frac": 1.0,
-        "channel_std": 52.11685905452996,
+        "channel_std": 52.12831042768153,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.53876157407407,
+        "mean_lum": 139.54430941358024,
         "nonblack_frac": 1.0,
-        "channel_std": 52.11805643393424,
+        "channel_std": 52.12943726639549,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.5241473765432,
+        "mean_lum": 139.52964313271605,
         "nonblack_frac": 1.0,
-        "channel_std": 52.11906620240954,
+        "channel_std": 52.13043523634741,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.51794945987655,
+        "mean_lum": 139.52374807098766,
         "nonblack_frac": 1.0,
-        "channel_std": 52.12381872891168,
+        "channel_std": 52.13518971670725,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.51232445987654,
+        "mean_lum": 139.51815200617284,
         "nonblack_frac": 1.0,
-        "channel_std": 52.12368498772086,
+        "channel_std": 52.135118058669875,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.5045698302469,
+        "mean_lum": 139.51038966049381,
         "nonblack_frac": 1.0,
-        "channel_std": 52.12404163119678,
+        "channel_std": 52.13544443325905,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.48167438271605,
+        "mean_lum": 139.48771604938273,
         "nonblack_frac": 1.0,
-        "channel_std": 52.115872551668645,
+        "channel_std": 52.12708961650583,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.47503858024692,
+        "mean_lum": 139.48110339506172,
         "nonblack_frac": 1.0,
-        "channel_std": 52.1162977853927,
+        "channel_std": 52.127514484870176,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.47161458333332,
+        "mean_lum": 139.47769483024692,
         "nonblack_frac": 1.0,
-        "channel_std": 52.11541266913229,
+        "channel_std": 52.12669814671575,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.46322145061728,
+        "mean_lum": 139.46923804012346,
         "nonblack_frac": 1.0,
-        "channel_std": 52.11554542720802,
+        "channel_std": 52.12681520325978,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.45089699074074,
+        "mean_lum": 139.45686728395063,
         "nonblack_frac": 1.0,
-        "channel_std": 52.115617190947,
+        "channel_std": 52.126929298537256,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.4424537037037,
+        "mean_lum": 139.44843942901235,
         "nonblack_frac": 1.0,
-        "channel_std": 52.116272340780334,
+        "channel_std": 52.12757142028852,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98041087962963,
+        "mean_lum": 139.98637152777778,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96692998199248,
+        "channel_std": 51.97694677484119,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98036458333334,
+        "mean_lum": 139.9863213734568,
         "nonblack_frac": 1.0,
-        "channel_std": 51.967012710902765,
+        "channel_std": 51.97702744683204,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98028935185187,
+        "mean_lum": 139.98624228395062,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96712695229108,
+        "channel_std": 51.97714188094615,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98021219135802,
+        "mean_lum": 139.98617091049383,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96723365706777,
+        "channel_std": 51.977245325475224,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.9801601080247,
+        "mean_lum": 139.98611304012346,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96729556123265,
+        "channel_std": 51.977309365068116,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.9801446759259,
+        "mean_lum": 139.98609953703703,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96732065028016,
+        "channel_std": 51.97733595808187,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98011959876544,
+        "mean_lum": 139.98607638888888,
         "nonblack_frac": 1.0,
-        "channel_std": 51.967370828302556,
+        "channel_std": 51.97739114939596,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98011959876544,
+        "mean_lum": 139.98607445987653,
         "nonblack_frac": 1.0,
-        "channel_std": 51.967371497360894,
+        "channel_std": 51.97738981077057,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98011188271605,
+        "mean_lum": 139.9860725308642,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96737082890532,
+        "channel_std": 51.977391818708526,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 150.4239525462963,
+        "mean_lum": 150.44313271604938,
         "nonblack_frac": 1.0,
-        "channel_std": 23.613763080961782,
+        "channel_std": 23.607901230726686,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 150.38989390432099,
+        "mean_lum": 150.40882330246913,
         "nonblack_frac": 1.0,
-        "channel_std": 23.62949637183185,
+        "channel_std": 23.6238047070923,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 150.3881172839506,
+        "mean_lum": 150.40702546296296,
         "nonblack_frac": 1.0,
-        "channel_std": 23.632165491128745,
+        "channel_std": 23.626476867906483,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 150.38458912037038,
+        "mean_lum": 150.40346064814815,
         "nonblack_frac": 1.0,
-        "channel_std": 23.63707739508542,
+        "channel_std": 23.63140449116313,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 147.43403935185185,
+        "mean_lum": 147.451143904321,
         "nonblack_frac": 1.0,
-        "channel_std": 36.42338099061129,
+        "channel_std": 36.42615009973731,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 144.5021064814815,
+        "mean_lum": 144.51638888888888,
         "nonblack_frac": 1.0,
-        "channel_std": 45.94364886563079,
+        "channel_std": 45.95129472534665,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 142.01046489197532,
+        "mean_lum": 142.02177469135802,
         "nonblack_frac": 1.0,
-        "channel_std": 51.96874694203082,
+        "channel_std": 51.97840796573108,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.33657793209878,
+        "mean_lum": 139.3443074845679,
         "nonblack_frac": 1.0,
-        "channel_std": 51.993178696127146,
+        "channel_std": 52.00338629094213,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 138.14643325617283,
+        "mean_lum": 138.15123649691358,
         "nonblack_frac": 1.0,
-        "channel_std": 51.98579530558799,
+        "channel_std": 51.99644534295719,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.96014853395062,
+        "mean_lum": 139.9661574074074,
         "nonblack_frac": 1.0,
-        "channel_std": 52.058868057523455,
+        "channel_std": 52.069663303176796,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.0813599537037,
+        "mean_lum": 140.08706211419752,
         "nonblack_frac": 1.0,
-        "channel_std": 52.02795208327219,
+        "channel_std": 52.039040067629045,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.08130979938272,
+        "mean_lum": 140.08688464506173,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00479850548648,
+        "channel_std": 52.01533243354513,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.07203703703703,
+        "mean_lum": 140.07747685185186,
         "nonblack_frac": 1.0,
-        "channel_std": 52.005565558001734,
+        "channel_std": 52.016175695156704,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.05957175925926,
+        "mean_lum": 140.06488811728394,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00584486469842,
+        "channel_std": 52.0165293223355,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.05131172839506,
+        "mean_lum": 140.05693865740741,
         "nonblack_frac": 1.0,
-        "channel_std": 52.01136998515993,
+        "channel_std": 52.022001375875085,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.0421026234568,
+        "mean_lum": 140.04774691358026,
         "nonblack_frac": 1.0,
-        "channel_std": 52.01217478902285,
+        "channel_std": 52.022908515865616,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.03591435185186,
+        "mean_lum": 140.04151813271605,
         "nonblack_frac": 1.0,
-        "channel_std": 52.011833802859066,
+        "channel_std": 52.022490197164714,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.0174749228395,
+        "mean_lum": 140.0233950617284,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00268571643976,
+        "channel_std": 52.0131525984917,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.0118325617284,
+        "mean_lum": 140.01767361111112,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00268747959606,
+        "channel_std": 52.013280018541366,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 140.00318672839506,
+        "mean_lum": 140.00904320987655,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00338788200564,
+        "channel_std": 52.01404381366047,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.99353780864197,
+        "mean_lum": 139.99934027777778,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00397634089206,
+        "channel_std": 52.01458676510239,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.98451774691358,
+        "mean_lum": 139.99031057098765,
         "nonblack_frac": 1.0,
-        "channel_std": 52.0030917922457,
+        "channel_std": 52.01366012781105,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.9770061728395,
+        "mean_lum": 139.98290702160494,
         "nonblack_frac": 1.0,
-        "channel_std": 52.00350201708606,
+        "channel_std": 52.01403859828496,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67625,
+        "mean_lum": 139.68219135802468,
         "nonblack_frac": 1.0,
-        "channel_std": 52.057471673308484,
+        "channel_std": 52.06735088517033,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67613040123456,
+        "mean_lum": 139.68206983024692,
         "nonblack_frac": 1.0,
-        "channel_std": 52.05764686178576,
+        "channel_std": 52.067523762803134,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67612847222222,
+        "mean_lum": 139.68206983024692,
         "nonblack_frac": 1.0,
-        "channel_std": 52.05764686178576,
+        "channel_std": 52.067523762803134,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.6760513117284,
+        "mean_lum": 139.68199074074073,
         "nonblack_frac": 1.0,
-        "channel_std": 52.057766027669345,
+        "channel_std": 52.067642858574274,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67601851851853,
+        "mean_lum": 139.6819598765432,
         "nonblack_frac": 1.0,
-        "channel_std": 52.05783105071818,
+        "channel_std": 52.06771001424736,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67601851851853,
+        "mean_lum": 139.6819598765432,
         "nonblack_frac": 1.0,
-        "channel_std": 52.05783105071818,
+        "channel_std": 52.06771001424736,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67599344135803,
+        "mean_lum": 139.6819347993827,
         "nonblack_frac": 1.0,
-        "channel_std": 52.057862443997955,
+        "channel_std": 52.067741390682905,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67596450617285,
+        "mean_lum": 139.68190586419752,
         "nonblack_frac": 1.0,
-        "channel_std": 52.05792197304617,
+        "channel_std": 52.06779773293015,
         "lum_span": 119,
         "solver_health": "ok"
       },
       {
-        "mean_lum": 139.67595679012345,
+        "mean_lum": 139.6818962191358,
         "nonblack_frac": 1.0,
-        "channel_std": 52.057941955320814,
+        "channel_std": 52.06781769755842,
         "lum_span": 119,
         "solver_health": "ok"
       }
@@ -1974,12 +1988,5 @@
     "trace": null
   },
   "error": null,
-  "pass": false,
-  "run_env": {
-    "image": "gazebo-issue-115:ci",
-    "ros_domain_id": "72",
-    "video_requested": true,
-    "gz_sim": "8.15.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": false
 }

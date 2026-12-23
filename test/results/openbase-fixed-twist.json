@@ -1,4 +1,28 @@
 {
+  "engine_version": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "physics_plugin": "dartsim"
+  },
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "224",
+    "gz_partition": "rc2-d375e7fd-ba3b-48b4-aa68-a4c81c98bf25",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "load_avg_1m_before": 11.44,
+    "load_avg_1m_after": 12.49,
+    "converted_asset_sha256": {
+      "tmp/openbase-fixed-twist.sdf": "d1938ee42f07b47fe90b595acb76a50d108cc0169d05a75164319d13a5c87a16",
+      "tmp/openbase-minimal-fixed-twist.sdf": "77b4b85640c16405b06d7161be35873e20fa2ff0134b79fd7a9c076e33cc83e2"
+    }
+  },
   "physics_step_s": 0.016666667,
   "duration_s": 3,
   "commanded_world_linear_mps": [

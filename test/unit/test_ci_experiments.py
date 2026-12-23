@@ -110,3 +110,19 @@ def test_ci_ignores_only_run_environment(item, tmp_path):
     fresh["params"]["unexpected"] = True
     with pytest.raises(ValueError, match="parameters"):
         verify_result(fresh, reference)
+
+
+def test_isolated_replays(monkeypatch, tmp_path):
+    import os
+
+    runs = []
+    monkeypatch.setenv("ROS_DOMAIN_ID", "72")
+    monkeypatch.setenv("GZ_PARTITION", "batch")
+    monkeypatch.setattr(run_experiments, "run", lambda *_: runs.append(
+        (os.environ["ROS_DOMAIN_ID"], os.environ["GZ_PARTITION"])))
+    monkeypatch.setattr(sys, "argv", ["run_experiments", "--out-dir", str(tmp_path),
+                                    "--item", "P0", "--item", "A-212"])
+    assert run_experiments.main() == 0
+    assert len({domain for domain, _ in runs}) == 2
+    assert all(domain not in {"73", "0"} for domain, _ in runs)
+    assert len({partition for _, partition in runs}) == 2

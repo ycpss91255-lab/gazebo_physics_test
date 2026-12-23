@@ -3,13 +3,26 @@
   "item": "A-212",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
-  "git_sha": "761eee7d07c50970f5683bc40396f0bac851bd2c",
-  "timestamp_utc": "2026-12-08T19:15:44.131930+00:00",
+  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "11",
+    "gz_partition": "rc2-9e0846d1d1b64f249bd3f4b67a189dce",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0"
+  },
+  "timestamp_utc": "2026-12-23T01:07:34.784822+00:00",
   "params": {
     "gravity": 9.81,
     "isaac_matched": false,
@@ -237,11 +250,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "image": "local/gazebo-fe914c27:stream@sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
-    "ros_domain_id": 220,
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }

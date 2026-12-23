@@ -4,7 +4,7 @@ import subprocess
 
 
 FAKE_HOME_USERS = {"alice", "bob", "user"}
-DOCKER_HUB_NAMESPACES = {"jrottenberg", "library", "local", "osrf", "ros"}
+DOCKER_HUB_NAMESPACES = {"gzws", "jrottenberg", "library", "local", "osrf", "ros"}
 PUBLIC_REGISTRIES = {"ghcr.io", "quay.io", "registry.k8s.io"}
 TEMP_PATH = re.compile(r"/tmp/" r"claude-")
 HOME_PATH = re.compile(r"/home/(?P<user>[\w.-]+)")

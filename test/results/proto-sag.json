@@ -3,13 +3,50 @@
   "item": "proto-sag",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_proto_sag.py",
-  "git_sha": "bb964b913615b1074cffc8d58d239e29b232fafa",
-  "timestamp_utc": "2026-12-08T16:59:10.684304+00:00",
+  "git_sha": "42dcf34fc76907b7f64846baf4c185ef195665ef",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "228",
+    "gz_partition": "rc2-74689123-1d20-4caf-88de-66599ab7bc1a",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "load_avg_1m_before": 10.33,
+    "load_avg_1m_after": 10.06,
+    "converted_asset_sha256": {
+      "converted/proto-sag.sdf": "1dfe5cbef0a2163e0a1c0990e792a4f3096310d2594b8926b9e7b5ebc671d067"
+    },
+    "same_asset_control": {
+      "image": "osrf/ros:jazzy-desktop-full@sha256:ae7ad3ac243da1dfd8bd402a2fa08e149ffbf7a385013bd8ef798d0800accdc8",
+      "ros_domain_id": "182",
+      "gz_partition": "rc2-43901836-996e-4d71-8dd2-10d3a53e7fe7",
+      "ros_automatic_discovery_range": "LOCALHOST",
+      "host": "local workstation (WSL2)",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+      "gz_sim": "8.11.0",
+      "gz_physics": "7.6.0",
+      "gz_transport": "13.5.0",
+      "gz_msgs": "10.3.2",
+      "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+      "converted_asset_sha256": {
+        "converted/proto-sag.sdf": "1dfe5cbef0a2163e0a1c0990e792a4f3096310d2594b8926b9e7b5ebc671d067"
+      },
+      "lum_span": 172,
+      "identical_measurements": true,
+      "visual_material_count": 0
+    }
+  },
+  "timestamp_utc": "2026-12-23T03:21:38.375663+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.016666666666666666,
@@ -328,10 +365,10 @@
     "predicted_mm": 0.981,
     "isaac_droop_mm": 0.7911503314971813,
     "frame_capture": {
-      "mean_lum": 169.93456163194443,
-      "nonblack_frac": 1.0,
-      "channel_std": 10.16935023576193,
-      "lum_span": 87,
+      "mean_lum": 166.95578125,
+      "nonblack_frac": 0.9710286458333334,
+      "channel_std": 27.8655269222614,
+      "lum_span": 172,
       "count": 299
     }
   },
@@ -347,7 +384,7 @@
   "checks": [
     {
       "id": "camera_frame_nonblank",
-      "value": 87,
+      "value": 172,
       "threshold": ">20",
       "pass": true
     }
@@ -359,10 +396,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "image": "osrf/ros:jazzy-desktop-full",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }

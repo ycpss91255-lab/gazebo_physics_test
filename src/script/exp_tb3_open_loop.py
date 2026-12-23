@@ -261,7 +261,7 @@ def main(argv=None):
     metadata.update(groups=environments, ros_discovery_range="LOCALHOST",
                     workstation=dict(location=args.location, renderer_query=args.renderer_query,
                                      gpu=args.gpu, renderer=args.renderer, simulation="headless"))
-    result = dict(issue=132, versions=version, model=str(MODEL),
+    result = dict(issue=132, versions=version, engine_version=version, model=str(MODEL),
                   straight_reflected_inertia_kg_m2=reflected_inertia(model),
                   run_env=metadata,
                   drive_interpretation="Backward Euler velocity target with equal-load rolling inertia on both routes. Engine motor resolves contact.",

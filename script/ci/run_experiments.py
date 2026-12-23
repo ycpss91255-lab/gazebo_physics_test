@@ -7,6 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
+from uuid import uuid4
 
 from common.cli import DRIVE_ITEMS
 from common.probe import MATCHED_DRIVES
@@ -245,7 +246,13 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary = ["| Experiment | Outcome | Duration |", "| --- | --- | ---: |"]
     failed = False
+    domain = int(os.environ.get("ROS_DOMAIN_ID", "1"))
     for item in args.item or experiments | MODEL_DRIVERS | HOST_SKIPS:
+        if domain == 73:
+            domain += 1
+        os.environ.update(ROS_DOMAIN_ID=str(domain), GZ_PARTITION=f"experiments-{uuid4().hex}",
+                          ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST")
+        domain = domain % 101 + 1
         start = monotonic()
         try:
             if item in HOST_SKIPS:

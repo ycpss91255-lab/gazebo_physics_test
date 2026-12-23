@@ -88,14 +88,14 @@ def test_report_separates_launch_identifiers_from_workstation_measurements():
     assert report["workstation_replay"]["runs"] == report["runs"] == [{"rtf": 0.5}]
 
 
-def test_server_preloads_d3d12_only_for_wsl_driver(monkeypatch):
+def test_server_leaves_preload_to_image_wrapper(monkeypatch):
     from exp_d455_camera_cost import server_environment
 
     monkeypatch.setenv("LD_PRELOAD", "existing.so")
     monkeypatch.setenv("GALLIUM_DRIVER", "radeonsi")
     assert server_environment(".")["LD_PRELOAD"] == "existing.so"
     monkeypatch.setenv("GALLIUM_DRIVER", "d3d12")
-    assert server_environment(".")["LD_PRELOAD"] == "/usr/lib/wsl/lib/libd3d12core.so existing.so"
+    assert server_environment(".")["LD_PRELOAD"] == "existing.so"
 
 
 def test_current_sensor_cadence():
@@ -104,3 +104,13 @@ def test_current_sensor_cadence():
     assert sensor_period("8.2.2") == 0.033
     period = sensor_period("8.4.0")
     assert summarize_stream([], 0, 1_000_000_000, 2, period)["expected_wall_hz_at_measured_rtf"] == 15
+
+
+def test_native_library_version(monkeypatch, tmp_path):
+    import exp_d455_camera_cost as camera
+
+    library = tmp_path / "libgz-sensors8.so.8.2.3"
+    library.touch()
+    (tmp_path / "libgz-sensors8.so.8").symlink_to(library)
+    monkeypatch.setenv("LD_LIBRARY_PATH", str(tmp_path))
+    assert camera.library_version("sensors", 8) == "8.2.3"

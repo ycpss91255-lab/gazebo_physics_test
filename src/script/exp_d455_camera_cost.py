@@ -8,6 +8,7 @@ import re
 import signal
 import subprocess
 from statistics import median
+import sysconfig
 import tempfile
 import time
 import uuid
@@ -181,8 +182,14 @@ def sensor_profiles():
 
 
 def library_version(vendor, major):
-    library = Path(f"/opt/ros/jazzy/opt/gz_{vendor}_vendor/lib/libgz-{vendor}{major}.so.{major}")
-    return library.resolve(strict=True).name.split(".so.")[-1]
+    name = f"libgz-{vendor}{major}.so.{major}"
+    directories = list(filter(None, os.environ.get("LD_LIBRARY_PATH", "").split(os.pathsep)))
+    directories.append(Path("/usr/lib") / sysconfig.get_config_var("MULTIARCH"))
+    for directory in directories:
+        library = Path(directory) / name
+        if library.is_file():
+            return library.resolve(strict=True).name.split(".so.")[-1]
+    raise FileNotFoundError(name)
 
 
 def environment(args, run_directory):
@@ -292,11 +299,7 @@ def combine_results(archive, replay, host_gpu):
 
 
 def server_environment(render_home):
-    env = dict(os.environ, HOME=str(render_home))
-    if env.get("GALLIUM_DRIVER") == "d3d12":
-        preload = "/usr/lib/wsl/lib/libd3d12core.so"
-        env["LD_PRELOAD"] = f"{preload} {env.get('LD_PRELOAD', '')}".strip()
-    return env
+    return dict(os.environ, HOME=str(render_home))
 
 
 def run_case(mode, count, args, directory, domain):

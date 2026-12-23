@@ -1,10 +1,11 @@
-FROM osrf/ros:jazzy-desktop-full@sha256:ae7ad3ac243da1dfd8bd402a2fa08e149ffbf7a385013bd8ef798d0800accdc8
-RUN apt-get update -o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources \
-    && apt-get install -y --no-install-recommends ffmpeg libwebsockets19t64 \
-    && rm -rf /var/lib/apt/lists/*
-ARG LAUNCH_REPO=https://packages.osrfoundation.org/gazebo/ubuntu-stable/pool/main/g/gz-launch7
-ADD --checksum=sha256:d42020e16d6f78462d88eb78f0c6cdfeb26f06c7b30f979a7d2e1ee92a798338 ${LAUNCH_REPO}/gz-launch7-cli_7.1.2-1~noble_amd64.deb /tmp/launch-cli.deb
-ADD --checksum=sha256:450df2a7c875e8bb386928aea4586a4b3364bab063e43dd9154af4a8ca01f09b ${LAUNCH_REPO}/libgz-launch7_7.1.2-1~noble_amd64.deb /tmp/launch-lib.deb
-RUN dpkg-deb -x /tmp/launch-cli.deb / && dpkg-deb -x /tmp/launch-lib.deb / \
-    && rm /tmp/launch-*.deb
-ENV GZ_CONFIG_PATH=/usr/share/gz
+FROM ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2
+USER root
+ADD --chmod=644 --checksum=sha256:bada363088184dcd7df13d13eec419bb8ef11d0ce360528719093bf7d7e98ee5 https://raw.githubusercontent.com/ycpss91255-lab/gazebo/a45291a709881a3a046bfb2dca46040e6a2fa3e1/script/ci/ros/snapshot.asc /etc/apt/keyrings/ros-snapshot.asc
+RUN rm /etc/apt/sources.list.d/gazebo-stable.list && \
+    echo 'deb [signed-by=/etc/apt/keyrings/ros-snapshot.asc] http://snapshots.ros.org/jazzy/2026-11-16/ubuntu noble main' > /etc/apt/sources.list.d/ros-snapshot.list && \
+    apt-get update --error-on=any && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        cmake make libboost-dev ffmpeg python3-pil fonts-dejavu-core mesa-utils xvfb xauth \
+        ros-jazzy-ros-gz-bridge ros-jazzy-ros2run ros-jazzy-rclpy ros-jazzy-rmw-fastrtps-cpp && \
+    rm -rf /var/lib/apt/lists/*
+USER 1000

@@ -3,13 +3,62 @@
   "item": "vendor-collision-inventory",
   "engine": "gazebo",
   "engine_version": {
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_vendor_collision.py",
-  "git_sha": "05af4b1793ce76fe84fe89ef70a3d9728af720dd",
-  "timestamp_utc": "2026-12-08T17:34:14.499809+00:00",
+  "git_sha": "9daf26ec3a7ce52012150acdf9a22671e246249d",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "ros_domain_id": "166",
+    "gz_partition": "vendor-a1d44271-2f06-4025-ab16-517d9e4f0810",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "converted_asset_sha256": {
+      "converted/vendor-collision/o3dyn_pallet/0.obj": "de5f1770b3c03fe77e4a0ccc30e967c846bd33400f13bb7477e4013c1c7d227e",
+      "converted/vendor-collision/o3dyn_pallet/1.obj": "5d5451cffb7e50e874b6ab9519fa8ffead1c6f107b29a97965485580981ce1fc",
+      "converted/vendor-collision/o3dyn_pallet/10.obj": "b762e45aa1584b911191720e2e80b2e4483022a505a305eb68b5c7cb5bf7ad3a",
+      "converted/vendor-collision/o3dyn_pallet/11.obj": "07c7f4e53a1eb3ce3227fec2eeeb8d05170fc66063055ecfb087d50d928ab180",
+      "converted/vendor-collision/o3dyn_pallet/12.obj": "62ab02d8852f3aae62171d6af2c7cb35b0166acd87e592650b19b075651ac749",
+      "converted/vendor-collision/o3dyn_pallet/13.obj": "56627ba2e67017602bd6a8b6b77be1a0f298d028ad012c17119d99ba0a49b258",
+      "converted/vendor-collision/o3dyn_pallet/14.obj": "9700df658d1af0ef0b5ee49fec834ad7068594ca3f042019265945fc0d1ee658",
+      "converted/vendor-collision/o3dyn_pallet/15.obj": "961885f77dd7a01ef851c93c67ba77f8cab06b5b6c717d1d0ea8510f32abf8f3",
+      "converted/vendor-collision/o3dyn_pallet/16.obj": "3ad767932d315ebd46b197de8b29a9c562784427b327608f3f3ecdc2eeba03df",
+      "converted/vendor-collision/o3dyn_pallet/17.obj": "c3d3762d18a68fe873616e665e584468780c9ad11097ff8408e2dd50a5854cd6",
+      "converted/vendor-collision/o3dyn_pallet/18.obj": "0602f2bfb58d33b11cee4b6ab24afb16188bc71875eac3c2355f9745bd17f811",
+      "converted/vendor-collision/o3dyn_pallet/2.obj": "ebdc3cf5f2d924a8e3e851d45b5eccf58fb36f50113a0691097a18b742289cb6",
+      "converted/vendor-collision/o3dyn_pallet/3.obj": "d89f500737c7cece823f255f2c1071b20230a5ab596448cf5ea4739c589e1ae1",
+      "converted/vendor-collision/o3dyn_pallet/4.obj": "4f326c2202133d320c9585f031df2c610b01b73be811348c46b22319078492da",
+      "converted/vendor-collision/o3dyn_pallet/5.obj": "5c8446efeb0e27f1c965e6f816fe8f41bc3c7d289cd69f0a418cdd83a2a282cd",
+      "converted/vendor-collision/o3dyn_pallet/6.obj": "0d0dc9801dec6af2264f044eec4d1993c2ae64a74b8c99227f0fc532d0d4622e",
+      "converted/vendor-collision/o3dyn_pallet/7.obj": "3e0c2a831567d6edd7c41eb5ba6378e6d689b57f024d4e683a7f586458912e41",
+      "converted/vendor-collision/o3dyn_pallet/8.obj": "e19ca0423f3f5d435ca02788bdd61c354e1e34cb09db0ed293885a3163d31059",
+      "converted/vendor-collision/o3dyn_pallet/9.obj": "0ea3c34c0ef0162c761021cdef900bae7052208a1545a9353636641e615f331d",
+      "converted/vendor-collision/o3dyn_pallet/model.sdf": "6b9c833a987a300c797b88caed937132a4e5d4bab70210ed71a4c927a64385f8",
+      "converted/vendor-collision/pallet/0.obj": "7f7ae1a25c15a3c7366408c0a21d5c612e36bea07f9b2b2a9209b311b1dffe62",
+      "converted/vendor-collision/pallet/model.sdf": "b6399144af346ca172d54d227b4f429d02a22034ce1f97a7841d0b8a9f8852ba",
+      "converted/vendor-collision/pallet_holder/0.obj": "7448e1fc4f0770fd2f62161ed1e4cdf24262def7593f145fd152e8b77ce739ba",
+      "converted/vendor-collision/pallet_holder/1.obj": "2c21ae2efc00eed4c815493605d13f82baac843a5fe2748b6f5711a9336ab8cc",
+      "converted/vendor-collision/pallet_holder/2.obj": "c82beb13b82db07dec96219ea34d2826abf972969a7617495de4d42609ae392d",
+      "converted/vendor-collision/pallet_holder/model.sdf": "9e3cc13fa96d136300079c5c7b402ea5393241b34000e9b8d113e7390e6d1927",
+      "converted/vendor-collision/small_KLT/0.obj": "1957f7d36d94939dd101a1fcf11b1a8222bf5e2712e4fb1323836066c55fc862",
+      "converted/vendor-collision/small_KLT/1.obj": "83cf5e05862bb811403a97bb68cef6ba4fbeeb54c9ca9e097cf13c6caabcc5f7",
+      "converted/vendor-collision/small_KLT/2.obj": "e6598d51a04afe886feb67742fc7e27630e489612e87bb663085da117e429bc5",
+      "converted/vendor-collision/small_KLT/model.sdf": "8fb1b985cbf7fb51c5eb31f85424940935a0aebe46d92e9f218c05e318dd563c",
+      "converted/vendor-collision/small_KLT_visual_collision/0.obj": "1957f7d36d94939dd101a1fcf11b1a8222bf5e2712e4fb1323836066c55fc862",
+      "converted/vendor-collision/small_KLT_visual_collision/1.obj": "83cf5e05862bb811403a97bb68cef6ba4fbeeb54c9ca9e097cf13c6caabcc5f7",
+      "converted/vendor-collision/small_KLT_visual_collision/2.obj": "e6598d51a04afe886feb67742fc7e27630e489612e87bb663085da117e429bc5",
+      "converted/vendor-collision/small_KLT_visual_collision/model.sdf": "d661330505925fe73b3199740fbf5dabb8b42d296d2c9686b575e46b48ff3200"
+    }
+  },
+  "timestamp_utc": "2026-12-23T04:47:44.124656+00:00",
   "params": {
     "gravity": 9.81,
     "assets": [
@@ -33,9 +82,9 @@
           "box"
         ],
         "world_size_m": [
-          1.2132349124572812,
-          0.8022984744988719,
-          0.14250568640636926
+          1.2132349124580002,
+          0.802298474499,
+          0.142505686406
         ],
         "isaac": {
           "mesh_count": 1,
@@ -77,9 +126,9 @@
           "plane"
         ],
         "world_size_m": [
-          1.2030000799223757,
-          0.8028102313844059,
-          0.5869194149914555
+          1.203000079922,
+          0.802810231385,
+          0.5869194149920001
         ],
         "isaac": {
           "mesh_count": 19,
@@ -135,9 +184,9 @@
         "collider_count": 0,
         "collider_types": [],
         "world_size_m": [
-          1.1770211147437735,
-          1.8355256242560074,
-          1.3195686045385457
+          1.177021114743,
+          1.835525624256,
+          1.319568604539
         ],
         "isaac": {
           "mesh_count": 3,
@@ -174,9 +223,9 @@
           "box"
         ],
         "world_size_m": [
-          0.197842780072242,
-          0.2966346774678409,
-          0.14635991877147864
+          0.197842780072,
+          0.296634677468,
+          0.14635991877100002
         ],
         "isaac": {
           "mesh_count": 3,
@@ -288,9 +337,9 @@
           "box"
         ],
         "world_size_m": [
-          0.197842780072242,
-          0.2966346774678409,
-          0.14635991877147864
+          0.197842780072,
+          0.296634677468,
+          0.14635991877100002
         ],
         "isaac": {
           "mesh_count": 3,
@@ -416,10 +465,5 @@
     "trace": null
   },
   "error": null,
-  "pass": true,
-  "run_env": {
-    "image": "sha256:ad45e3c4d8f4255a7fcd4719d6a788ff8baf1a3da82e2af7e50a2f8d0d4a6006",
-    "gz_sim": "8.11.0",
-    "gz_physics": "7.6.0"
-  }
+  "pass": true
 }
