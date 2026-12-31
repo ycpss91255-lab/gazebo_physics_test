@@ -8,11 +8,11 @@
     "physics_plugin": "dartsim"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "b01e93f47fef2f2e4644dd2fd0695328d33bb52c",
+  "git_sha": "aa214d692c19df298b138484b51bcc232ff30862",
   "run_env": {
-    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc2@sha256:e62f98152f842bd59d496f3e1bdf8235581f6f89eb0372ce7d9984032a4a5ae2",
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
     "ros_domain_id": "25",
-    "gz_partition": "rc2-14a4e8d011ba4fec89cd9daf34c6a5bd",
+    "gz_partition": "rc3-f5fb934a1f654c7c9388f4fcbc62e5e1",
     "ros_automatic_discovery_range": "LOCALHOST",
     "host": "local workstation (WSL2)",
     "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
@@ -22,7 +22,7 @@
     "gz_transport": "13.7.1",
     "gz_msgs": "10.4.0"
   },
-  "timestamp_utc": "2026-12-23T01:20:26.202346+00:00",
+  "timestamp_utc": "2026-12-23T15:30:46.378115+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -49,8 +49,8 @@
       {
         "name": "light_a",
         "role": "path",
-        "displacement_m": 4.186026808961234,
-        "settle_speed_mps": 4.1690461621730196e-05,
+        "displacement_m": 4.186026808961386,
+        "settle_speed_mps": 4.169046162190729e-05,
         "settled": true
       },
       {
@@ -70,8 +70,8 @@
       {
         "name": "heavy_backstop",
         "role": "backstop",
-        "displacement_m": 0.47208848597928704,
-        "settle_speed_mps": 0.0045172564496941256,
+        "displacement_m": 0.47208848598023523,
+        "settle_speed_mps": 0.004517256454092072,
         "settled": true
       },
       {
@@ -106,7 +106,7 @@
         "name": "pallet",
         "role": "pallet",
         "displacement_m": 4.691094144961589,
-        "settle_speed_mps": 0.00030071613734449946,
+        "settle_speed_mps": 0.0003007161373444989,
         "settled": true
       }
     ],
@@ -153,7 +153,7 @@
     {
       "id": "light_a",
       "predicted": 0.05,
-      "observed": 4.1690461621730196e-05,
+      "observed": 4.169046162190729e-05,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -174,7 +174,7 @@
     {
       "id": "heavy_backstop",
       "predicted": 0.05,
-      "observed": 0.0045172564496941256,
+      "observed": 0.004517256454092072,
       "tolerance": "strict upper bound",
       "pass": true
     },
@@ -209,7 +209,7 @@
     {
       "id": "pallet",
       "predicted": 0.05,
-      "observed": 0.00030071613734449946,
+      "observed": 0.0003007161373444989,
       "tolerance": "strict upper bound",
       "pass": true
     },

@@ -1,0 +1,37 @@
+{
+  "capture": "Model A, Isaac-matched local model, separate blocking run. Gazebo Rendering Ogre2 camera in PostUpdate, one frame per physics step.",
+  "isaac_time_series": "Isaac data pending (paused)",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "103",
+    "gz_partition": "rc3-24444755-bb8f-478c-88e6-c18533c9ce59",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "local workstation (WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 617.14, 16303 MiB",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "perf_lock": "perf-measure.lock",
+    "load_avg_1m_before": 4.35,
+    "load_avg_1m_after": 5.53,
+    "converted_asset_sha256": "6d516f8d53cf7d7d61a6dcd59da10d5dbbf4e870d89c5dde17a08525a38b6390"
+  },
+  "ffprobe": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "42.000000",
+    "nb_frames": "2520",
+    "nb_read_frames": "2520"
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "retained_frames": 2520,
+  "distinct_rgb24_sha256": 2520,
+  "manifest": "test/results/artifacts/rc3-model-a-ogre2-source-frame-hashes.json",
+  "manifest_sha256": "15e5fac169ccffd11f36b21ab0a69ae10298a49a2a1be2f5f0cc62faeac1c2e8",
+  "mp4_sha256": "43911e52e1af0d7b7313e2f77ee649ccea2be90e066354908bb1f6ad38c7cf84"
+}
