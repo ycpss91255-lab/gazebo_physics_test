@@ -16,6 +16,8 @@ Only the three converted Model A runs have integer or inventory changes. The inv
 
 The default and one-arena batches each include ten additional blocking control trials under `expected_engine_differences`. The comparison script uses the primary measurements. The original registration-order intervention required a diagnostic preload. Its controls and original camera manifest retain their rc2 provenance in the one-arena result. The rc3 batches use the unmodified wrapper. Trace counts are frequency tables of each batch's recorded SHA-256 values.
 
+For the [rc3 camera recording](../../../test/results/artifacts/rc3-model-a-ogre2-proof.json), the #88 Ogre2 camera captured the live Model A scene after each physics step in a separate blocking run. The [RGB24 manifest](../../../test/results/artifacts/rc3-model-a-ogre2-source-frame-hashes.json) pairs each pre-encode hash with its step and Gazebo clock reading. The [supplemental pose diagram](../../../test/results/artifacts/rc3-model-a-proof.json) follows one-arena blocking trial 1. The two runs can follow different contact trajectories.
+
 The [first planar run](planar-first.json) passed its 25 mm position bound but missed the rc2 replay comparison. Its first straight movement appeared one simulation step later, adding 8.33 mm. The isolated repeat used for the baseline matched both rc2 traces. Both runs used the Jazzy bridge.
 
 ## Scope
