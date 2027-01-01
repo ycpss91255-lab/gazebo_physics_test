@@ -519,6 +519,8 @@ vendor_gazebo python3 src/script/exp_vendor_collision.py --out test/results/vend
 
 ## Issue 125 D455 camera cost
 
+For the rc3 lab remeasurement of both sensors, see [D455 and VLP-16 on cyc-nuc-001](rc3/SENSORS.md). The following sections describe the historical reports.
+
 The local WSL2 workstation sweep is under `workstation_replay`. The top-level
 `runs`, `cases`, cadence and `preview` fields preserve the older AMD NUC
 archive. Each sweep lists launch identifiers under `run_env` in run order.
