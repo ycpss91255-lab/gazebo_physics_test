@@ -1,0 +1,3320 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "openbase-import",
+  "engine": "gazebo",
+  "engine_version": {
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0"
+  },
+  "driver": "src/script/exp_openbase_import.py",
+  "git_sha": "b6b69d27fb82b37065468d1fb8e10d1832fdc20a",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "ros_domain_id": "94",
+    "gz_partition": "openbase-827a980c-066b-401f-b3a9-82b2ec59879c",
+    "ros_automatic_discovery_range": "LOCALHOST",
+    "host": "cyc-nuc-004",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "gz_sim": "8.16.0",
+    "gz_physics": "7.9.0",
+    "gz_transport": "13.7.1",
+    "gz_msgs": "10.4.0",
+    "cases": {
+      "dart": {
+        "ros_domain_id": 94,
+        "gz_partition": "openbase-1f07eeb6fcfc46869eea5eb8cb0a0ff0",
+        "ros_automatic_discovery_range": "LOCALHOST"
+      },
+      "bullet-featherstone": {
+        "ros_domain_id": 95,
+        "gz_partition": "openbase-67bd69ad462446b8a991746be5e98099",
+        "ros_automatic_discovery_range": "LOCALHOST"
+      }
+    },
+    "load_1m_before": 0.27978515625,
+    "load_1m_after": 1.1064453125
+  },
+  "timestamp_utc": "2027-01-01T18:58:51.945910+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "steps": 2000,
+    "spawn_z_m": 0.05,
+    "tensor_order": [
+      "ixx",
+      "ixy",
+      "ixz",
+      "iyy",
+      "iyz",
+      "izz"
+    ]
+  },
+  "measurements": {
+    "imports": {
+      "minimal": {
+        "urdf": {
+          "root": "open_base",
+          "counts": [
+            1,
+            0
+          ],
+          "links": {
+            "base_link": {
+              "mass_kg": 0.07862944645,
+              "inertia_kg_m2": [
+                2.035985530754e-05,
+                0.0,
+                0.0,
+                2.035985530754e-05,
+                0.0,
+                3.94596166322e-05
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/base.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/base.stl"
+              ]
+            }
+          },
+          "joints": {}
+        },
+        "sdf": {
+          "root": "open_base",
+          "counts": [
+            1,
+            0
+          ],
+          "links": {
+            "base_link": {
+              "mass_kg": 0.07862944645,
+              "inertia_kg_m2": [
+                2.035985530754e-05,
+                0.0,
+                0.0,
+                2.035985530754e-05,
+                0.0,
+                3.94596166322e-05
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/base.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/base.stl"
+              ]
+            }
+          },
+          "joints": {}
+        },
+        "frames": {},
+        "repeat_identical": true,
+        "meshes": {
+          "model://open_base/mesh/base.stl": {
+            "vertices": 1428,
+            "indices": 1428
+          }
+        },
+        "collision_z_bounds_m": {
+          "base_link": [
+            -0.004999998956918716,
+            0.005000000353902578
+          ]
+        }
+      },
+      "full": {
+        "urdf": {
+          "root": "open_base",
+          "counts": [
+            29,
+            28
+          ],
+          "links": {
+            "origin_link": null,
+            "base_link": {
+              "mass_kg": 0.07862944645,
+              "inertia_kg_m2": [
+                2.035985530754e-05,
+                0.0,
+                0.0,
+                2.035985530754e-05,
+                0.0,
+                3.94596166322e-05
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/base.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/base.stl"
+              ]
+            },
+            "left_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/rim.stl"
+              ]
+            },
+            "left_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/rim.stl"
+              ]
+            },
+            "back_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/rim.stl"
+              ]
+            },
+            "right_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0
+              ],
+              "visual": [
+                "package://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "package://open_base/mesh/roller.stl"
+              ]
+            }
+          },
+          "joints": {
+            "origin_joint": {
+              "type": "fixed",
+              "parent": "origin_link",
+              "child": "base_link"
+            },
+            "left_rim_joint": {
+              "type": "continuous",
+              "parent": "base_link",
+              "child": "left_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_e_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_ne_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_n_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_nw_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_w_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_sw_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_s_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "left_roller_se_joint": {
+              "type": "continuous",
+              "parent": "left_rim_link",
+              "child": "left_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_rim_joint": {
+              "type": "continuous",
+              "parent": "base_link",
+              "child": "back_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_e_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_ne_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_n_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_nw_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_w_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_sw_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_s_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "back_roller_se_joint": {
+              "type": "continuous",
+              "parent": "back_rim_link",
+              "child": "back_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_rim_joint": {
+              "type": "continuous",
+              "parent": "base_link",
+              "child": "right_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_e_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_ne_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_n_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_nw_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_w_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_sw_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_s_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            },
+            "right_roller_se_joint": {
+              "type": "continuous",
+              "parent": "right_rim_link",
+              "child": "right_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {}
+            }
+          }
+        },
+        "sdf": {
+          "root": "open_base",
+          "counts": [
+            28,
+            27
+          ],
+          "links": {
+            "origin_link": {
+              "mass_kg": 0.07862944645,
+              "inertia_kg_m2": [
+                2.035985530754e-05,
+                0.0,
+                0.0,
+                2.035985530754e-05,
+                0.0,
+                3.94596166322e-05
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.01905,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/base.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/base.stl"
+              ]
+            },
+            "back_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/rim.stl"
+              ]
+            },
+            "back_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "back_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/rim.stl"
+              ]
+            },
+            "left_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "left_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_rim_link": {
+              "mass_kg": 0.00835758,
+              "inertia_kg_m2": [
+                6.63684e-07,
+                0.0,
+                0.0,
+                6.63684e-07,
+                0.0,
+                9.40333e-07
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                -0.000343,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/rim.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/rim.stl"
+              ]
+            },
+            "right_roller_e_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_n_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_ne_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_nw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_s_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_se_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_sw_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            },
+            "right_roller_w_link": {
+              "mass_kg": 0.00113845,
+              "inertia_kg_m2": [
+                2.53776e-08,
+                0.0,
+                0.0,
+                2.53776e-08,
+                0.0,
+                1.47666e-08
+              ],
+              "pose": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "visual": [
+                "model://open_base/mesh/roller.stl"
+              ],
+              "collision": [
+                "model://open_base/mesh/roller.stl"
+              ]
+            }
+          },
+          "joints": {
+            "back_rim_joint": {
+              "type": "revolute",
+              "parent": "origin_link",
+              "child": "back_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_e_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_n_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_ne_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_nw_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_s_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_se_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_sw_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "back_roller_w_joint": {
+              "type": "revolute",
+              "parent": "back_rim_link",
+              "child": "back_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_rim_joint": {
+              "type": "revolute",
+              "parent": "origin_link",
+              "child": "left_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_e_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_n_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_ne_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_nw_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_s_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_se_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_sw_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "left_roller_w_joint": {
+              "type": "revolute",
+              "parent": "left_rim_link",
+              "child": "left_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_rim_joint": {
+              "type": "revolute",
+              "parent": "origin_link",
+              "child": "right_rim_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_e_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_e_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_n_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_n_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_ne_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_ne_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_nw_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_nw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_s_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_s_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_se_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_se_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_sw_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_sw_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            },
+            "right_roller_w_joint": {
+              "type": "revolute",
+              "parent": "right_rim_link",
+              "child": "right_roller_w_link",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "limits": {
+                "lower": "-inf",
+                "upper": "inf"
+              }
+            }
+          }
+        },
+        "frames": {
+          "origin_joint": [
+            "origin_link",
+            [
+              0.0,
+              0.0,
+              0.01905,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "base_link": [
+            "origin_joint",
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "repeat_identical": true,
+        "meshes": {
+          "model://open_base/mesh/base.stl": {
+            "vertices": 1428,
+            "indices": 1428
+          },
+          "model://open_base/mesh/rim.stl": {
+            "vertices": 23814,
+            "indices": 23814
+          },
+          "model://open_base/mesh/roller.stl": {
+            "vertices": 8310,
+            "indices": 8310
+          }
+        },
+        "collision_z_bounds_m": {
+          "origin_link": [
+            0.014050001043081285,
+            0.02405000035390258
+          ],
+          "back_rim_link": [
+            0.0015499999254941915,
+            0.0365500000745058
+          ],
+          "back_roller_e_link": [
+            0.011549988060444598,
+            0.026549987259507184
+          ],
+          "back_roller_n_link": [
+            0.02710507061555982,
+            0.038100070285052065
+          ],
+          "back_roller_ne_link": [
+            0.02052937461498093,
+            0.03673582930617646
+          ],
+          "back_roller_nw_link": [
+            0.02052939206641039,
+            0.03673584675760591
+          ],
+          "back_roller_s_link": [
+            -7.028505205619595e-08,
+            0.010994929384440189
+          ],
+          "back_roller_se_link": [
+            0.0013641532423940804,
+            0.017570607933589603
+          ],
+          "back_roller_sw_link": [
+            0.00136417069382354,
+            0.017570625385019065
+          ],
+          "back_roller_w_link": [
+            0.01155001274049282,
+            0.026550011939555418
+          ],
+          "left_rim_link": [
+            0.001549999925494188,
+            0.0365500000745058
+          ],
+          "left_roller_e_link": [
+            0.011549988060444596,
+            0.026549987259507187
+          ],
+          "left_roller_n_link": [
+            0.02710507061555982,
+            0.038100070285052065
+          ],
+          "left_roller_ne_link": [
+            0.02052937461498093,
+            0.03673582930617646
+          ],
+          "left_roller_nw_link": [
+            0.02052939206641039,
+            0.03673584675760592
+          ],
+          "left_roller_s_link": [
+            -7.02850520527265e-08,
+            0.010994929384440192
+          ],
+          "left_roller_se_link": [
+            0.0013641532423940735,
+            0.017570607933589596
+          ],
+          "left_roller_sw_link": [
+            0.0013641706938235364,
+            0.017570625385019058
+          ],
+          "left_roller_w_link": [
+            0.01155001274049282,
+            0.026550011939555425
+          ],
+          "right_rim_link": [
+            0.001549999925494188,
+            0.0365500000745058
+          ],
+          "right_roller_e_link": [
+            0.0115499880604446,
+            0.02654998725950719
+          ],
+          "right_roller_n_link": [
+            0.02710507061555982,
+            0.038100070285052065
+          ],
+          "right_roller_ne_link": [
+            0.02052937461498093,
+            0.03673582930617646
+          ],
+          "right_roller_nw_link": [
+            0.02052939206641039,
+            0.03673584675760591
+          ],
+          "right_roller_s_link": [
+            -7.02850520527265e-08,
+            0.010994929384440192
+          ],
+          "right_roller_se_link": [
+            0.001364153242394077,
+            0.017570607933589596
+          ],
+          "right_roller_sw_link": [
+            0.0013641706938235347,
+            0.017570625385019058
+          ],
+          "right_roller_w_link": [
+            0.011550012740492818,
+            0.026550011939555418
+          ]
+        }
+      }
+    },
+    "settle": {
+      "dart": {
+        "minimal": {
+          "finite_steps": 2000,
+          "z_50ms_m": 0.037492250000000005,
+          "final_z_m": 0.004999985513056334,
+          "tail_span_m": 2.0396826912183474e-07,
+          "tail_rms_mps": 0.0001542766618694353,
+          "tail_rms_radps": 0.030855312003819156,
+          "z_m_60hz": [
+            0.04849907000000001,
+            0.04449659,
+            0.037492250000000005,
+            0.02765282000000001,
+            0.01580234000000002,
+            0.0037896877711802285,
+            0.004390185989211868,
+            0.004406182042615536,
+            0.0044221780960189815,
+            0.0044401736560975924,
+            0.004456169709500566,
+            0.004472165762903318,
+            0.004490161322981148,
+            0.004506157376383428,
+            0.004522153429785486,
+            0.004540148989862536,
+            0.004556145043264122,
+            0.0045721410966654856,
+            0.004590136656741755,
+            0.004606132710142647,
+            0.004622128763543317,
+            0.004640124323618805,
+            0.00465577328404218,
+            0.0046712122860183706,
+            0.004685580109407634,
+            0.004698275140274862,
+            0.004711019698342125,
+            0.004723115708000137,
+            0.004733998979147041,
+            0.004745111829763621,
+            0.004755831715350462,
+            0.0047656172383649335,
+            0.004775741141902944,
+            0.004785626698878045,
+            0.004794746417938539,
+            0.004804270248353733,
+            0.004813649291086815,
+            0.0048223645711022575,
+            0.004831523644314181,
+            0.004840594549368073,
+            0.004849063561043919,
+            0.0048580002881821426,
+            0.004866883114663373,
+            0.004875201586399843,
+            0.004884002159504106,
+            0.004892769572498655,
+            0.004900995444187667,
+            0.004909712031876451,
+            0.004918408013152787,
+            0.004926576354212662,
+            0.004935240532965019,
+            0.0049438917038836985,
+            0.004951699769819278,
+            0.004958789451189358,
+            0.004964782361460437,
+            0.00496957525241382,
+            0.004973905850224103,
+            0.004977572198403538,
+            0.004980509485894028,
+            0.004983168725477094,
+            0.0049854253571884905,
+            0.0049872379677759785,
+            0.004988883863671428,
+            0.004990285443357851,
+            0.004991415580921973,
+            0.004992446237271859,
+            0.004993328349806636,
+            0.004994043563470406,
+            0.0049946998516703575,
+            0.0049952655444961604,
+            0.004995727718340214,
+            0.004996155382320685,
+            0.004996527514404302,
+            0.004996834601234062,
+            0.004997121828311814,
+            0.004997374740090811,
+            0.004997586010235262,
+            0.004997786161970603,
+            0.004997964836534406,
+            0.004998116154351572,
+            0.0049982615198242795,
+            0.004998393181894982,
+            0.004998506279307405,
+            0.004998616452565469,
+            0.0049987176364773706,
+            0.004998805667808559,
+            0.0049988924585625955,
+            0.004998973093375588,
+            0.004999043973834692,
+            0.004999114509934231,
+            0.004999180605991815,
+            0.004999239128974364,
+            0.004999297727416951,
+            0.0049993529253346955,
+            0.004999401994731554,
+            0.004999451271254539,
+            0.004999497777431909,
+            0.004999539153633957,
+            0.004999580694504408,
+            0.004999619847610943,
+            0.0049996545993425245,
+            0.004999689368372368,
+            0.004999722014090802,
+            0.004999750974405567,
+            0.004999779902043591,
+            0.00499980694248715,
+            0.004999830678515461,
+            0.004999854087891771,
+            0.004999875643611198,
+            0.004999894248969271,
+            0.004999912242326686,
+            0.004999928421974988,
+            0.004999942009323783,
+            0.004999954696507815,
+            0.004999964540460982,
+            0.004999971345862303,
+            0.004999976681301301,
+            0.004999980596459138,
+            0.004999983336176154,
+            0.004999985513056334
+          ]
+        },
+        "full": {
+          "finite_steps": 2000,
+          "z_50ms_m": 0.037492250000000005,
+          "final_z_m": -6.514798106134836e-06,
+          "tail_span_m": 0.0,
+          "tail_rms_mps": 2.5359251671206736e-07,
+          "tail_rms_radps": 4.582423787118733e-06,
+          "z_m_60hz": [
+            0.04849907000000001,
+            0.04449659,
+            0.037492250000000005,
+            0.02765282000000001,
+            0.01580234000000002,
+            0.00045950000000003237,
+            -0.0005153230372515671,
+            -0.0004993251712976307,
+            -0.000482327958490407,
+            -0.00046533183927709274,
+            -0.0004493375869929491,
+            -0.00043234841273284474,
+            -0.0004153695858337638,
+            -0.0003994095253927148,
+            -0.00038249712656899225,
+            -0.0003656838131069921,
+            -0.0003500511721278693,
+            -0.0003338740565551311,
+            -0.0003186459508480189,
+            -0.0003028879728396601,
+            -0.0002840594919884882,
+            -0.00026621338015786104,
+            -0.00024984033240803895,
+            -0.00023266177203886443,
+            -0.00021559112654632266,
+            -0.00019957429630671828,
+            -0.00018260350062042848,
+            -0.00016570164050748863,
+            -0.00014991823571467247,
+            -0.00013343129201822602,
+            -0.00011760993305154125,
+            -0.0001033513525523619,
+            -8.7400083375065e-05,
+            -7.392017908064574e-05,
+            -6.368728877733649e-05,
+            -5.452196478387697e-05,
+            -4.677281151781807e-05,
+            -4.0713383194958296e-05,
+            -3.528332385303019e-05,
+            -3.072295636992773e-05,
+            -2.7098097542307375e-05,
+            -2.3842970993202838e-05,
+            -2.1105120096804072e-05,
+            -1.8926338884711784e-05,
+            -1.696786153057084e-05,
+            -1.5319185024504155e-05,
+            -1.4006234224725794e-05,
+            -1.2825329899120446e-05,
+            -1.183070270574428e-05,
+            -1.1038271627166907e-05,
+            -1.03639207896553e-05,
+            -9.724558643049657e-06,
+            -9.245833642561807e-06,
+            -8.815001993766286e-06,
+            -8.49150295277046e-06,
+            -8.162568575223532e-06,
+            -7.9304893929873e-06,
+            -7.718655960521913e-06,
+            -7.548756377924875e-06,
+            -7.393671219045217e-06,
+            -7.239159588600332e-06,
+            -7.136403656137003e-06,
+            -7.03722641771415e-06,
+            -6.935952770932057e-06,
+            -6.886989279914323e-06,
+            -6.840204481841566e-06,
+            -6.793298011422469e-06,
+            -6.745593380204521e-06,
+            -6.697874329738849e-06,
+            -6.697874329738849e-06,
+            -6.650576641214834e-06,
+            -6.650576641214834e-06,
+            -6.60437933606494e-06,
+            -6.60437933606494e-06,
+            -6.60437933606494e-06,
+            -6.60437933606494e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.558855866313284e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06,
+            -6.514798106134836e-06
+          ]
+        },
+        "frames": {
+          "2000000": "e25154747c421354172a40654b42e3e20e753314ec61412cd9fb243a4e12b520",
+          "17000000": "a677609f5d73e9a74e3e40a4c57d544e431bfb61cd3b8483329fde2d19d6035a",
+          "34000000": "488dde2e3ca2c73c70ac0d6414c4f33c1930f732bfddbcdebf017a5079494a75",
+          "50000000": "63455a49c26f6bfb05f82c8c7e215085b327f000c8006474b2f78e8b5ef6528d",
+          "67000000": "e3dee1e9d5bb99234b4b5f390a2b471b8fac9a6d4923e2af327c19eacc1bfb1c",
+          "84000000": "b0844cd8ef1bc66e7c0665715146dfb3d8d644d6177c19ebceec8223404c4cb3",
+          "100000000": "6076902c5ab10dcbc8cf6b50168648425ea103821385d799eb387d756d50d6f0",
+          "117000000": "8b98c52a3a8ee20f857d1739eb77b04ea0ad17e17ad3b2a3e4f13a391039404a",
+          "134000000": "20625767d3c8a8ab147a7619abe8b95438c3dc134d2f90ed19782443db8ef672",
+          "150000000": "02f27200b9825d4c04388f5e82c5a7abd591b3b0c5deda6f56058d333b26dac7",
+          "167000000": "aa270117d0bb25fe1e2ff3edb983c0c1bd5558a2a39b61901e669195b2c222f8",
+          "184000000": "a10960e6d9894b32587e267198dfdfb83e2ce02bca856d77e0a0e746ca9d1677",
+          "200000000": "7711fcfed91571aa0ea0db373468d73296a645573a03986db7041cd471b2384b",
+          "217000000": "e054ade27ad214fdbc48918250355d374ae6c8f1ee4cb8e7dfd138b58cfb2bcd",
+          "234000000": "766fd201e38d17c7233ed6d1e442b3889640d5c0805e8bed610ffcd145ae8fce",
+          "250000000": "df6a32427b6b7bc483b452c38f5f580795f2fbc6b26faece8301164ebc9642ae",
+          "267000000": "f26402ec799e54a2241988ec60d6edf1be6ade45c6298f97bcefa5442aa3bd4c",
+          "284000000": "e9feb7886cd71738e3554ebf248cfdcdd76289e5af0cc8ba00f47b0c0db5566a",
+          "300000000": "ef6dee9414bc2ab7ac24f4c5ecae716f429f4f41a9f6a635535ce01bf0c8fc2b",
+          "317000000": "84476cb51d36fba378a0300757f2acfe830f4f8af859e45ef6a5f74968dcd3f3",
+          "334000000": "1c3fd7cb80645c7592b8f6cf9d4b8d6f3c2cf1814b7c138ff51164b857c75d84",
+          "350000000": "e2b935cd884b8e7fe6378e6440347b4e902287edba017ff0109db80a56ba90b0",
+          "367000000": "376cabc8cd63058830ee7bdfcc4cc2d2de5823bb80d957c7660195d4f28f88b9",
+          "384000000": "752ca73430184429821705c5be1900da00a68af9ede9c8e8430beac4a4d37ab6",
+          "400000000": "9b3fd98c6b798758c5078781f06bc46406cb8a73d467c3784c79e3a814611c0d",
+          "417000000": "f0f3f041b32d5a6ec03a34c85b9988db4bc29345f17fd498ca131667a08b7a8b",
+          "434000000": "449a6b7bc4daa1543dd596d65a120b62e9d7172dac75d9a66966f4c81e616ffe",
+          "450000000": "93cb167ea87af91de0a16d12d345f7c17ef0f6770c83a987364933612dbaed6d",
+          "467000000": "68d6663b39e51f4db976c7995c5bf5fa94831624cc7ae1ad4f063dfa9548ca2a",
+          "484000000": "4c3752df8ea7b9e6f25aa43da0386068040eccd0dee2ce683dd60114bef3ccef",
+          "500000000": "3b26fad3e8e26590da8d6db4b34d06e41823ee12d42b324a3ddb713c7271d841",
+          "517000000": "009354f3134f6ac06132f970f85d10c5095607330a5435d9ecf42d5bffbaebf0",
+          "534000000": "9db864dbbe81843ddb90cdd447271718a1de4b398e0acb1b0d24ae0ca04c903e",
+          "550000000": "42565a2cccb0f2f0a2c6d57206559f393e83a93c23e8ea4f36206a3b3aa3c2b0",
+          "567000000": "4ba628563dab0e9ad99364df230b5dd1e269dcf0dc25215f1d8a6d10e0e009f2",
+          "584000000": "005ae7eed2380c0f8495de297b144502bed7e1f8a6b530eb996bc052cdad47c8",
+          "600000000": "98ba31acbc9915319373de9877bd009e1d908e5cacdcd7e932cd7113423d6e10",
+          "617000000": "4458606bd2f1783e83e56dbf66aa7e5bb26fa1fcc1e96bd7fe21c89d063b64e7",
+          "634000000": "967daefe467e1a002de532d7836993ec27d2511f447fdcf9db7c126fb6dfa628",
+          "650000000": "2ec0ddbb41322e3ac595a88cd8dfa33616520246911195f839c89e0034a23c17",
+          "667000000": "b8b07b1fdc077c0d06b4d54cc9051c433ba06f10d3edcee0a339b67fe30528dd",
+          "684000000": "7de354ce7f9c194613af6edce7a7d93cdd2bb8c87bc380258615d90862ffc1da",
+          "700000000": "a5f1cb5ee28e382fbf489aaa98255d5dad71b8ec674b65dd8da6ac801c0f47a2",
+          "717000000": "e553f326489df7bb831382333d95346cdceed505e92230e877a8c08eaea383b0",
+          "734000000": "fcd51b436de45664e760368db695c1f312783e33d7772173b61deede7aa2aef3",
+          "750000000": "91e1d7578fd28e08068f61d32fab02b3626d10cebfedc8f526d4ffe7e4a94919",
+          "767000000": "51b424439828bf216a4a34b7ea1b04a82a1c56d2c593e83f89a69c9bbef22e12",
+          "784000000": "0f3af16380782bb663f145429b16b0ca05eb5b4cc93e39f07ca46d0364e7eb82",
+          "800000000": "d9ef8a53ce84fada161b840c509e4619273110d4ee5ecca85904101bee76daea",
+          "817000000": "2416fd4b9bccd0cfc5381775c7ae61eddadc4f157cf06e7e7a20e5a78c038adb",
+          "834000000": "968a1fbedab747d98b89d2a98d0fcfa2c999f89b50c5b78a159ee499decccc3f",
+          "850000000": "a2e520a649d7252dfaed77946b9d465e559c0301884435bccbbd7e47606976d8",
+          "867000000": "831a7085a53abdf02a1ff5d478b536b0001f464c4aff7dc683df0b6115b7c7d9",
+          "884000000": "76a160b43ac9b8ebb40b6d680a35de2b05507d57aa2f90e3811e2c4571fc5c6d",
+          "900000000": "1458534313e55557371a4032ceea0eea74d570e1cd1db11ba82d4ffffb06d93b",
+          "917000000": "677fa31b5809071015fde8d266517ad67f7c9f881488cf397a28337335a5f95e",
+          "934000000": "8389ab18b6c09b9053e3d695293ef7a2dc556f740e173045c4e23f413b9ec733",
+          "950000000": "cb20d215f0c072748ff1833c79142c4ac991c1ee56f0e47afb340602a515a3c9",
+          "967000000": "b25e346d1525a1e5526399a2237a0ec4a747b04b6548da770d41ce746aec749d",
+          "984000000": "27fde900d1beeec244071948850c596c9ed52e10d380a90342b67f6e3dc24835",
+          "1000000000": "0a6744cbe4b6516214f7dfc0872c8e3e623f175b103030f725cfc63cf5aec77f",
+          "1017000000": "0bf7eed17b17f8bcfdde653e4ebd07b65dcec3f4d78e29653118760f9369d04e",
+          "1034000000": "bd2bf3024a1f19d9ffc05ba4465d3fb76d7e0f4a836600c41b84ae6bf043b10c",
+          "1050000000": "7cb922b892f5b33a3d2fa53e600a0b24a8dff42c0d617624fa1832876245f2b5",
+          "1067000000": "e3678ad5f35eae966c638b5853f38bffb9b016f83848cfabe5f42023f378209c",
+          "1084000000": "8fb6c48dd806e1caa0b340da8b892e9c5e8cf18d631658575f3a3c3a9c6960bf",
+          "1100000000": "08a50dbee3475d9a8c966289a5aea391f7c5f776b5a6afadec549a72cbbd7b7e",
+          "1117000000": "b2b4b2b1d0aa22b2dcfcf0f5ea725ea704d6bb272dcb2307f1d347c03d0ad891",
+          "1134000000": "24261ee7056ab82ef04f224f3cb20eca7cbe9a03ce55dc24a34ca4d63abbd81b",
+          "1150000000": "6eddcdd3771b0dde7ebb508ad1854cbffd0904da6ecc34e9ef3d37926d8741f0",
+          "1167000000": "f9f6363f743b7a246429ea766cc5ec81efd2a98efc768340e452f5d9904595b3",
+          "1184000000": "7e0a2c2268fd60edcc288eb4ea75dc433534a7323a735739faefba68e8372cd5",
+          "1200000000": "9c870b17e5623576e965c171c1074d25541a2bd044b9332e63e0b32d7f09644b",
+          "1217000000": "085a1ed0adc6e81d5f5d795312f138eeb55c0730473123c1285c21c9ec282291",
+          "1234000000": "ab8056ea840e58422426122755a0c80f3dcd251f5066b939b3fc72b17177aa39",
+          "1250000000": "e3e3f99c729e6d6ba1e0d8eab6e7ffebc2df01bd0cda26b9d08f65eae493856d",
+          "1267000000": "6f4c4ece567347a697e81063395ac04811eecbf1f370e34e53ccfb9828d5bd41",
+          "1284000000": "56c67ff0fa7b3e8768a48b7e4487ce3d1f032b5b575ef6100a974573608bbf8a",
+          "1300000000": "e0343888d06df32023b4cbd569804d69a9f4172b9a8c5c337baf9fc0397d94ba",
+          "1317000000": "443a9e32171d9da0f8fcd22f5816045d6618131868a95b2b94b3b8e8107d0e0e",
+          "1334000000": "f992bd1a16269be98dce9ddc0bed6eee801bdc705a4612a988ed804fadb65fe5",
+          "1350000000": "837aa4a6319735bde0b86ed8b99a33871e8566622e0ef0ea1217fa07be035d0e",
+          "1367000000": "429b3a83173e2e711edacf21a7c3ad0469d16c07a9fa77c359f7bedc7dde3ec6",
+          "1384000000": "61ccd71d2ecd6088684f0d6c1eef0067ef0061ba55780c571ab0854579c56aba",
+          "1400000000": "c4e9e151ae58051e1a847a516b95f2fe8664d6368bf16f8b95dd5ee5c1a2a5b9",
+          "1417000000": "aa960ed3492b72338e3cfa6e14ef786363c2dd84703d413169aa5b6327caae10",
+          "1434000000": "506a1f57c378bf33879103791a6dd67b6818323948d0bd2d90ff5902040f7cf4",
+          "1450000000": "80abcd9ed09c35eec6443039f88173208c5132fac384c7a54ca364d82395d2af",
+          "1467000000": "1b35137a0c5e029912e000fdef3a335201b33f12ac378090dc25e10e7cd0ba3a",
+          "1484000000": "b3ce446a3b4b1a9ecef14cbe3022476c8c29eacdcc06decbadeb17cfa0200f33",
+          "1500000000": "19702f224de49cca353bc3de841bc73aeb02721a815a27a96e93462cde274394",
+          "1517000000": "d84412df9e7bec5f00d572442773580296fa547a96fd7e4fbf5c3090322ccf6c",
+          "1534000000": "d1f8a34619c08753a885c83e25b8430e4dd1fe68fa58c249b0accf8dc1d1bad4",
+          "1550000000": "cf2c176df22db76867aa7cb406a0a7eaea2651591f3c8fd0972ced315cf005a7",
+          "1567000000": "91dfb915729c2aaa03220c994f4da0f6d010e3842c65c7394dc2982f2c0ed0be",
+          "1584000000": "7ec481a9845d5c63a70a52d9f8a834f069e6061829bba8eeaf991778a9745be2",
+          "1600000000": "dbea686db02cd91b811470577022397b607c92fce1e90cbf908ec63eeadb4103",
+          "1617000000": "b87871c8b7ea9a0139f666fd8b028423a82cddae7b42c134537565f0cba51150",
+          "1634000000": "fe351d5be548fa7dd8cc8c574db2ecd638ede571cfb4c287ccd96296537c6f94",
+          "1650000000": "12296238706678512bfbbdbbd9ffd4e3b93898f5f7505efc09e31b6ccc8d15f7",
+          "1667000000": "f89819239379a79c00d6d739cb61ef7b263acb85f79f25ee8b31e8cd0470114a",
+          "1684000000": "f622fafc270c614235f83aa22999c6e22af73474b94dbe8373463341b9b3cdbb",
+          "1700000000": "b30c4db8b3870aed3b2f2ad7ba5f8af2df36fdb77bebd71698de1ae0032746b5",
+          "1717000000": "b0115483dbdd7fdf635958644fc0609a6a5c879ad766544818ed94ba34eb5759",
+          "1734000000": "53fbfb58c8b83e53ad0d2c0d4c964d56bae58f610b26c7f5aa23ee6861b69214",
+          "1750000000": "1baea8d73db1ed3d93d887e07539fc3f14cc43c5a34052c79902c3360ffd805e",
+          "1767000000": "83c8ad4f098244cd7bad8267aafa5c8add16652fa91afc11ca13e3cfb9ce6203",
+          "1784000000": "dee246384bc3d5ceeb7a70cda6d3cf30d95c8e5b9ee662e44734da902d3f3ce3",
+          "1800000000": "422193070117bf844848a32227b15bfed3f8151c1245c67cc27fc2bd233b4ef1",
+          "1817000000": "c8ef6350b29bc4c7893e4c283918364803e42efb0779bfac221ead867646ee51",
+          "1834000000": "7a0da5e20b832c53aabb4fc47d76614dc8b2a48f1ec29c9918b41d9fb7b4c2f3",
+          "1850000000": "05981dbf0f0eb82db37eab010241354329edd76539b64503e28ef60036df57cf",
+          "1867000000": "9e513f8bfd1e2e658762735949a70e13d3da9788f654857e1cdd72e0efec2b9a",
+          "1884000000": "a674367e0fd93a0263b51c153a6cdb300ce7fbb01d48694dc9f909b8228b7fa4",
+          "1900000000": "4d8ff9dd2e6ed0ab783b258bcf2bb80dd951a0d35c555862d3098129c79db44f",
+          "1917000000": "a7f2d479aff593461f76d5af00d5c7f0a1d0382aa4e4c6e6bcc1f4208e48c85d",
+          "1934000000": "eb6cf962bfa55e56d173c6c1fc8a05f81500c7abb93db9910b30a86501117c93",
+          "1950000000": "a5f8ac8c0311462955a82cf77a1578a045c22e818508b9f7a44cc49901fcdfbb",
+          "1967000000": "66d118035056e578447f14270b54ea6375f395101154324c54f1a5ff6206571e",
+          "1984000000": "1d3c462168f90a9a90f6a5afb82204627c4d668d58b50fa587f2fef2b6f5b2e6"
+        }
+      },
+      "bullet-featherstone": {
+        "minimal": {
+          "finite_steps": 2000,
+          "z_50ms_m": 0.03749224916100502,
+          "final_z_m": 0.01499995682388544,
+          "tail_span_m": 0.0,
+          "tail_rms_mps": 4.892886785694016e-07,
+          "tail_rms_radps": 1.4943073031033187e-05,
+          "z_m_60hz": [
+            0.04849907010793686,
+            0.04449658840894699,
+            0.03749224916100502,
+            0.02765282243490219,
+            0.015802351757884026,
+            0.01513884961605072,
+            0.014978176914155483,
+            0.014979996718466282,
+            0.014983079396188259,
+            0.014985702000558376,
+            0.014987778849899769,
+            0.014989679679274559,
+            0.014991281554102898,
+            0.014992563053965569,
+            0.014993656426668167,
+            0.014994696713984013,
+            0.014995478093624115,
+            0.01499614305794239,
+            0.014996710233390331,
+            0.014997249469161034,
+            0.014997629448771477,
+            0.01499799732118845,
+            0.014998291619122028,
+            0.014998584985733032,
+            0.014998805709183216,
+            0.014998950064182281,
+            0.014999086037278175,
+            0.014999228529632092,
+            0.014999360777437687,
+            0.014999426901340485,
+            0.014999558217823505,
+            0.01499962154775858,
+            0.01499962154775858,
+            0.0149996904656291,
+            0.014999760314822197,
+            0.014999760314822197,
+            0.014999818056821823,
+            0.014999818056821823,
+            0.014999818056821823,
+            0.014999883249402046,
+            0.014999883249402046,
+            0.014999883249402046,
+            0.014999883249402046,
+            0.014999883249402046,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544,
+            0.01499995682388544
+          ]
+        },
+        "full": {
+          "finite_steps": 2000,
+          "z_50ms_m": 0.03749224753379822,
+          "final_z_m": 0.009883548867702482,
+          "tail_span_m": 1.2398543953896085e-05,
+          "tail_rms_mps": 0.001960970845285572,
+          "tail_rms_radps": 0.05948153105385288,
+          "z_m_60hz": [
+            0.048499079656600955,
+            0.04449659050703049,
+            0.03749224753379822,
+            0.02765281335711479,
+            0.015802322190999984,
+            0.009833067163825034,
+            0.0098458669424057,
+            0.009845075815916062,
+            0.009853318110108374,
+            0.009852715927362442,
+            0.009861277052760124,
+            0.00986316368281841,
+            0.009869315680861471,
+            0.00986780897974968,
+            0.00987032695710659,
+            0.009879012790322304,
+            0.009877374887466428,
+            0.00987875292599201,
+            0.009880699798464773,
+            0.009880481550097464,
+            0.009876705011725426,
+            0.009875806170701981,
+            0.009876929345726967,
+            0.00987628641426563,
+            0.009881947630643845,
+            0.00988292924463749,
+            0.009876818084716795,
+            0.009876188918948172,
+            0.00987844303846359,
+            0.00988022145628929,
+            0.009881429177522657,
+            0.009880386504530905,
+            0.009881326004862783,
+            0.009881407234072683,
+            0.009881498503684995,
+            0.009882598918676374,
+            0.0098805601388216,
+            0.009882061022520063,
+            0.009882797494530676,
+            0.00988159277141094,
+            0.009882400023937223,
+            0.009881386017799376,
+            0.009882366496324537,
+            0.0098910931289196,
+            0.009879927247762679,
+            0.009881602084636686,
+            0.009876028501987457,
+            0.009876995533704757,
+            0.009881484737992285,
+            0.009883895319700239,
+            0.009884356120228765,
+            0.0098798750936985,
+            0.009880373147130011,
+            0.009883179336786268,
+            0.00987935282588005,
+            0.009881529441475866,
+            0.009883011698722837,
+            0.009879638537764548,
+            0.009883348110318182,
+            0.00988356117904186,
+            0.009884176579117773,
+            0.00988207705914974,
+            0.0098845125824213,
+            0.009883463186025617,
+            0.0098865767121315,
+            0.009887760946154595,
+            0.009887106430530548,
+            0.009882718536257742,
+            0.009878611901402472,
+            0.009881508952379225,
+            0.009875322559475899,
+            0.009877491724491119,
+            0.009881077954173086,
+            0.009881178537011145,
+            0.009881064915657042,
+            0.009881888931989668,
+            0.009880981096625326,
+            0.009881444895267485,
+            0.009881754821538923,
+            0.00988002224266529,
+            0.009884235048294065,
+            0.009885512414574624,
+            0.009884557285904882,
+            0.009884700709581373,
+            0.009881514540314672,
+            0.009886000427603722,
+            0.009880882376432417,
+            0.00988145793378353,
+            0.009881452345848082,
+            0.009881454208493231,
+            0.009881446757912634,
+            0.009879194501042365,
+            0.009882666382193563,
+            0.0098819317728281,
+            0.00988300424814224,
+            0.009883231490850446,
+            0.009878362306952475,
+            0.009879725354909896,
+            0.009881387153267859,
+            0.00988207705914974,
+            0.00987767985165119,
+            0.009885929647088051,
+            0.009881377840042112,
+            0.009883705329895017,
+            0.009881420680880545,
+            0.009878194668889045,
+            0.0098814076423645,
+            0.009881527578830717,
+            0.009881394603848456,
+            0.00988136107623577,
+            0.00987978009879589,
+            0.009884855309128759,
+            0.009884330043196676,
+            0.009888462027907371,
+            0.009882377672195432,
+            0.009885314247012139,
+            0.0098861773788929,
+            0.009882095685601232,
+            0.009887768396735191,
+            0.009883548867702482
+          ]
+        },
+        "frames": {
+          "2000000": "989b936487802e66f81562dffa8fe134bddb5afc6c79057ef97f793a73ce44aa",
+          "17000000": "7793830bd06773bb0955d1b759c852306c0727b4072b0d62d35d1862a6ed71d6",
+          "34000000": "d5af1d25cdd247a2719f0868c1a0c8cf0a6707fe57813a980ca8832233ad69c9",
+          "50000000": "cc1255b1d761afb810c5165109255e82c7a6f12d2a0e5fdf75401d9455ca92e4",
+          "67000000": "7ac028d034f024c56a7f1a6f4b9af92fb73f03715a5c50bf0add8311c30d4689",
+          "84000000": "2f9c5a0a249f9e61e4ca96ee91d61e47f674a1c8db44a30d087065e6791baae4",
+          "100000000": "8211673274ec895447ab5a3340ab1baf99a9a9d00b8b0504610ea484e3f93fcf",
+          "117000000": "7cc41a6ea20f1723425c1c82488325450b8471ead2a701e7db386f794568cfa4",
+          "134000000": "e3155e844b16465253a41c9dbc25b150e5b82c9996631c6bfa9081302705d3e7",
+          "150000000": "f34abcb3c46b290951d9ea2c909f46fd04704040fc0927133ce71b9c9d6b9f93",
+          "167000000": "2b0883576262d191f87a3018bcd4b2c8178bf0c56954d4077d8d4cb709c976d1",
+          "184000000": "15e3a4fef1614b74a654904a7329dc7de62ff7bb0091c93ee1c225172d9e9ebe",
+          "200000000": "aadb8b2ec770eb0a9e7b45a89dfe1c7cded12996c7ead0a1df3f0cc6a2ba52e9",
+          "217000000": "7d33f0e122651841f420c0eb9a00e0a9fa5c4b27c4951906308c603f764c893b",
+          "234000000": "6474e780943ec4243c96166bf016744018ced429e31c8c21c1874181d676f6f5",
+          "250000000": "6a6fcacefe66c4d694950675a6dddc02538bb33fe328798cf2c43da1ee665ff0",
+          "267000000": "e76a4ae7e79e39164c658a91e2fa7dbc25f66521045a47bff0eb86912f2de805",
+          "284000000": "bdee5b1706a63be98de6fd9841223272341c9059af6adf780eb01e73b4c6247d",
+          "300000000": "2bf8ead0617765695cc1ac9f8a75b45ca29701636856365ac1c57c220a4886c8",
+          "317000000": "a37cac603537d16942b1a2613b7eb9031c898ddcc7b05069987ff269f75b296e",
+          "334000000": "ccb04fde3e2091dc0aa347440d284ad2de219ded8377f320c0b461a42577973c",
+          "350000000": "24262badefc16003ae1bfaf2c618f7ed0a5bd20047075c8257a8e0872a9aa5e5",
+          "367000000": "f7b29f5147b2fa9dcd34d2bab31b1b9811f4613a960259aa8c7e1c37b244e482",
+          "384000000": "60a1b4b737fc20c29f23f6aee9863e307df506a8d4517c49d41cca9b5b7ebabc",
+          "400000000": "1e033dd2711d3931f18caa3969d1d44cc5de9c1288242f4bc76e0e682aac706b",
+          "417000000": "0d080b43e1ece26c26993aa738383c8bdf5ef0d4f06a31ff66a51bf3cf29b52a",
+          "434000000": "a3bb1f5d9f270be1ecb0fa656554ffa7d5a7c43c1009747c37b34078a736ee92",
+          "450000000": "e6dbbf3fb832257cfd29f12c32fe371c23b40bd755a5ac9c97c4bf95cf7cca75",
+          "467000000": "aad53b3f082a6ca3df4edaa3766d7024537c1fca9834a3d98092e1c9af95bf8b",
+          "484000000": "49744ed9689fcd9853bd9c8f1324c1615d9767ef7c20f2b820259576b41580d0",
+          "500000000": "b28eb9d8d6e1e57ca3914188d39742b4ab384e7c25da7fa8ea07be2eb843692c",
+          "517000000": "eb4e97bbf20eb3bdd090eba852ba3a89d52de24e947ab5ce5a8530d3a42133c8",
+          "534000000": "9bcf5b3b1a33398bb7352bbb03da0451453d00bdda8da6fede71b984ce405ab8",
+          "550000000": "a55bd59dd57357f255e0a7f11c7d5c8bdf2d9d6be0534015601def216952a609",
+          "567000000": "1227fae62d1db1c8d7519c563a1575ce7d0c70e6c13a97cab8c8d9f407941a26",
+          "584000000": "cb529c974be96fd56966b7426de08600a80380cbf39f2467d004cdf4d255fbea",
+          "600000000": "f7d6776033cf9a37a3ce7fb70b30b9ccf3f18e9eb746c99aed04cb90cef1037b",
+          "617000000": "55aa8ca94a20cd513ff096000c94b67d3811dbebe75f40e4f6ea3bd77992cd7c",
+          "634000000": "a4dc1f97f3004e1cbe60926ba64e916c1b6483d93dc5d209dbe6c1008dd83f8c",
+          "650000000": "a3881046867f3c36038e2610334ed6105d5833bc53ddd6b4ba4dca57cb7845b9",
+          "667000000": "65febb1f79535b9db87f4551799d472a0b9c7a1170f4e636d649694b6856b415",
+          "684000000": "1ca29703ccedbc84875c1b8d3e9c54d776e4d487b2e1764564dea03735e27493",
+          "700000000": "287ce5bcaa9f2819ac69c964322fcb737dcde619ebf79e98bb4b1333801a81c5",
+          "717000000": "430851cad5f899fe97323363c51b7636113697f535f7fe153290e75bfc5a1a59",
+          "734000000": "86776fc6aaa5b1ae458bdc00f5182d4de2a8d5603f29369b87ea27e2fd4ba755",
+          "750000000": "6a8ece7b34c673a40f89dbd9aa6fc0cc5e5c58f64593a645c28ce917af2c0556",
+          "767000000": "be5bef5108d287d5e94006315aa4a206edce4b2357f74817bdadc99b4b86d4ed",
+          "784000000": "a7c026005dcaab99c897e07ef7bea80a3d30e2934defeb1bb768db26755d1180",
+          "800000000": "f623a1bd2d8c76caf17d64f128e556485a145aa3f3ef388a55b70efdb0735d5f",
+          "817000000": "41e5205ded0e78b23f128a151f03e02e3bac729d0900bb3992604714bec7711c",
+          "834000000": "b46a81e68cacc401a1d40691ee32a787ddb857271ad8a4911f80be5bf544114f",
+          "850000000": "41fb03f739a99c4fbe8327d8173314dae14f8bd27ab0c69307d66d026b7a4497",
+          "867000000": "974f1f90834747a34f3a009ac8f6eca0f931ade4ee4d39a5358caaeec6984b8f",
+          "884000000": "b0268a4f348fe315854f7318b0956d619a3280c98c7b525e4643eb7c211ed490",
+          "900000000": "841cb7955946ba8f5874486cfd9969fdcf1239ed9272699ced6ab9474e7a4a42",
+          "917000000": "c32d60674d4eba35aa7295192228f8d846222d192ad02f8846687aa4d3950864",
+          "934000000": "5d97f2b81ca9f446087140ebc9ab672918aeba147126643620819d76236515bb",
+          "950000000": "7817a66dbb425db4bbdc6af80b2c6e224a834ae780a4779310e226d71e2d2b8d",
+          "967000000": "2537ae5b3719723947eff5d81a8d157dbc8043e0b009e905a574fe37cc5c1790",
+          "984000000": "2f8f73fa4285eeccedafe2c2edc48c4e4546376818249fc0eae4ea839f1ba48a",
+          "1000000000": "aec202ed18a552e5ab2b7bcd5afb1c29ccc30e1883679763fce02dac30c10260",
+          "1017000000": "e055e990db9baaf880aa5efff82d60ec99889098ccc6a02317039160c627691e",
+          "1034000000": "a38d3bb20da27eb4b3d74c500a420cff26e81428f77e24dca2f3670d248f6ee6",
+          "1050000000": "e6282612c6b064939248209ae79c426e4c2bc06cba0cc77bf608afb3b972f78f",
+          "1067000000": "aa6035df81e350d8784e3fd9851b1e65f76a602163d4d7ac7f26178e2d7e2971",
+          "1084000000": "6a486d7d67641eeaae02b1fd854c154d9110a6e9ca0bf30f73e904c454fc921a",
+          "1100000000": "070746068508877b74fbeb22f2dee35aeb5e19e05ef31293f67e4d5ac783ce0e",
+          "1117000000": "ad862ca7211bc1b0ae1cb3db9cccf25791dbcd4fbb5fcfcc1e576d72a0296db1",
+          "1134000000": "e11872f9285c35b38129298596dc2f7372f2459457a51ce22f2083bd669e0734",
+          "1150000000": "7dd132de3ba3cbcadf9552dd7fa05981b09b74436255c256e0fd7362045109b8",
+          "1167000000": "c4f36e71e080068605e99f9e4f83c3807e61abdb32c151379ed3cd295f83c6bf",
+          "1184000000": "bf0547f67bdf8e75cfd34f6512e1f1a374788468d9292c004a675f333e54de2f",
+          "1200000000": "5a2348020e6f21def458af0226ac24aabbb1e3b8d19f705f79430a7ff8f64b11",
+          "1217000000": "79243b2467e097edc9c94375647a13dcd9cd828d30fb073c9dfa167de164cfb8",
+          "1234000000": "49b25c2b2bd0eccdf9a71a2649c184f432dcc47957e934b70766b5dc1dcf6ff3",
+          "1250000000": "77421381412b9d9ca1302296d417d64f9d4456e05ee29e04c49fc9f58645062e",
+          "1267000000": "36987cac24372f4ad177513cd846285a68c14380194d3f6f00f9ad44edfe3002",
+          "1284000000": "aa64ebbb266d80d72f106d50e9aa10650b528182ebeec620fb0b4100e3c8fc37",
+          "1300000000": "b46ae388b0f1fe3a83259b5eca417039054d4f81f143e5a9618c30b63c8452ec",
+          "1317000000": "28223f2c8874a3f67f943f32346bc31bab9436802fa06fcde079d6157b6e89d5",
+          "1334000000": "bd66eca898690001cf182f8d90e35655acccb142def2c04b72e4f10634bc8743",
+          "1350000000": "84d33b044f6f32d4ad55c7be89ad1d808eb5ae92a6e9ccf321b711a88a3c2781",
+          "1367000000": "dfb45b921a0c6367e7b07d35ba885e35962898d632fef9ec203fd173cefb9ebc",
+          "1384000000": "caad4f5c2952ccb642c342219166f1887930e1dad83b67835f13c15f25a85c35",
+          "1400000000": "9599832d0fa3c9a4ad22dd64a6bc21cd4843803129b63026623850ae27198555",
+          "1417000000": "b9599544c7d2d2fa2322c08e45e8f66c4d07c89bea89c6dbf043daf7d8dadc2c",
+          "1434000000": "dfc5fad37eb2b185ce6d2fb4c5057ee8735357229320b4a06a97109933bfeb8b",
+          "1450000000": "794ffb0349fdc5bcc945b8ae1ffd047b536527d6a99821045f4a83a1b2475511",
+          "1467000000": "2f012a0fc0b25adfd0a451ae2e5ec29eb63c62bf3148cf6f849f4636572d25e6",
+          "1484000000": "e74919e71f8ac66d57279677b3513fdc326b20896a1a72a2d5ef78528187c422",
+          "1500000000": "2afc24527aabc8de37bc5673b88fb7a1d2a7bfb831e875b2239a45e0d5f1d265",
+          "1517000000": "035055e92c542ed6a776a533ca30fdca312df2541407e720c2637926aa798f22",
+          "1534000000": "e694ae7d25922852e2557c06ad549095ff92ed15dd2f10298bd4e60278a3049b",
+          "1550000000": "0e5fbab141bf026c1d2cd4eedeae8d38357e8d8eddc4da6f487a16fe90c11e1d",
+          "1567000000": "1172f8e736883feef1f1ab292b85d046aec9ac41198d4b201a49b7a641c3c594",
+          "1584000000": "a49aa94089e8627b8bcdddbfc8981715dc5ccedc738d46d634175868faa888b8",
+          "1600000000": "0c6f0d4516cdf55e39925ef3d96a4954a41dc6be477de640bee8f71bbbdfdf33",
+          "1617000000": "a298b55cf8612888d3e9c64dc3fcf698c2e621c41f7267e39513fa83de3bdd9b",
+          "1634000000": "102e58f147dd168badfe1492e45f57e70f6f0b79226a6cf315aefcdc05f56363",
+          "1650000000": "c2eb530f0059e67a9b50948236418fc1f0696e04a031451361bd3e670a5ed7f7",
+          "1667000000": "90ffa032b69c097ae21906360a2dc8050c2940a981fab4fcb557481d8666de2a",
+          "1684000000": "4b5fff43c06e99bb1b22f19c15fc4b2f333a90e714719e513b385747b538948c",
+          "1700000000": "cd6a4f653e2c177abe1415fa950593b5a485f688062d02d1f6681ca3c377e288",
+          "1717000000": "62b01e3c80507ecedae188a5f5375e9091c044645f65c179da585523521eb32b",
+          "1734000000": "74c23f9dd10b9348f1e9eb95160aba9102c719344b00c9e04eec67705ec2e3f0",
+          "1750000000": "11e6869a398eba3201c553def3d1853374ae1c0da6a9cb3d7cd6d05e50458f13",
+          "1767000000": "34702f4246d1f20131efb1eccb1c294d2b18da63fd3681b5b7f1487f7c81b54f",
+          "1784000000": "b09c81be6f63f9ce8837879f777da11d6aa2dfe4ac849c2377ed231261f5444e",
+          "1800000000": "9c44725b4d18512e8a07a1a2b3b4caa13e5719bd9a1116965187221a51122d47",
+          "1817000000": "f30a6cd41437ba6650382b53411db7fad7a754667acda263045986798be77979",
+          "1834000000": "d62a01d174a930a1068fe4c81a326e2e27b269be531884c53122f9dda107957d",
+          "1850000000": "8a23006925c0d11d942476e470329fbfd13155ceb17820a74504d6e78c7847cf",
+          "1867000000": "192db380e4282d1a22d3a0c45c4c00e9fefff6b26e5ef553cebd2c3e007a2e75",
+          "1884000000": "8edadd34cb518ee76f75de81c289f856fdbfbc1553d92f00beff63f7b96844e2",
+          "1900000000": "f8bee65737bffee50e6b7913be26817f10dd7fc1a57b45587ceb28add03f30a2",
+          "1917000000": "ce01849853adf4ebdca449662374452035684c56852d22fd1f4a37341f05a8fd",
+          "1934000000": "bc622110d11c5177364d19233e7288470ce962a080bbd23849d202c072945337",
+          "1950000000": "5ab8b9ebf44a055eb51a960a1427ed1984e1ca8ab1cf33bad27098b14d63ee84",
+          "1967000000": "a3fda6266787dae7586f2a08a287a47b1d7b5335f00004d56cf088b90a1d8f23",
+          "1984000000": "549799787268994184b6e0f8ead4b990392e6073f8e75d4d906a2e6b225636e2"
+        }
+      }
+    }
+  },
+  "laws": [
+    {
+      "id": "dart.minimal.fall",
+      "predicted_m": 0.0377375,
+      "observed_m": 0.037492250000000005,
+      "deviation_m": -0.00024524999999999547,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "dart.minimal.rest",
+      "predicted_m": 0.004999998956918716,
+      "observed_m": 0.004999985513056334,
+      "deviation_m": -1.3443862382708782e-08,
+      "matches_geometry": true,
+      "expected_collision_offset_m": 0.0,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.minimal.fall",
+      "predicted_m": 0.0377375,
+      "observed_m": 0.03749224916100502,
+      "deviation_m": -0.00024525083899498007,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.minimal.rest",
+      "predicted_m": 0.004999998956918716,
+      "observed_m": 0.01499995682388544,
+      "deviation_m": 0.009999957866966724,
+      "matches_geometry": false,
+      "expected_collision_offset_m": 0.01,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "dart.full.fall",
+      "predicted_m": 0.0377375,
+      "observed_m": 0.037492250000000005,
+      "deviation_m": -0.00024524999999999547,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "dart.full.rest",
+      "predicted_m": 7.028505205619595e-08,
+      "observed_m": -6.514798106134836e-06,
+      "deviation_m": -6.585083158191032e-06,
+      "matches_geometry": true,
+      "expected_collision_offset_m": 0.0,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.full.fall",
+      "predicted_m": 0.0377375,
+      "observed_m": 0.03749224753379822,
+      "deviation_m": -0.00024525246620177993,
+      "tolerance_m": 0.0005,
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.full.rest",
+      "predicted_m": 7.028505205619595e-08,
+      "observed_m": 0.009883548867702482,
+      "deviation_m": 0.009883478582650426,
+      "matches_geometry": false,
+      "expected_collision_offset_m": 0.01,
+      "tolerance_m": 0.0005,
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "minimal.hierarchy",
+      "pass": true
+    },
+    {
+      "id": "minimal.joints",
+      "pass": true
+    },
+    {
+      "id": "minimal.geometry",
+      "pass": true
+    },
+    {
+      "id": "minimal.inertials",
+      "pass": true
+    },
+    {
+      "id": "dart.minimal.finite",
+      "pass": true
+    },
+    {
+      "id": "dart.minimal.settled",
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.minimal.finite",
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.minimal.settled",
+      "pass": true
+    },
+    {
+      "id": "full.hierarchy",
+      "pass": true
+    },
+    {
+      "id": "full.joints",
+      "pass": true
+    },
+    {
+      "id": "full.geometry",
+      "pass": true
+    },
+    {
+      "id": "full.inertials",
+      "pass": true
+    },
+    {
+      "id": "dart.full.finite",
+      "pass": true
+    },
+    {
+      "id": "dart.full.settled",
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.full.finite",
+      "pass": true
+    },
+    {
+      "id": "bullet-featherstone.full.settled",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [
+    "Bullet Featherstone shows a +10 mm collision offset from mesh support."
+  ],
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null,
+  "pass": true
+}

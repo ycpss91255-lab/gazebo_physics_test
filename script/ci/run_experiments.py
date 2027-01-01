@@ -36,6 +36,7 @@ MODEL_DRIVERS = {
     "cartpole-engine-pair": "exp_cartpole_engine_pair",
     "proto-sag": "exp_proto_sag",
     "openbase-fixed-twist": "exp_openbase_fixed_twist",
+    "openbase-import": "exp_openbase_import",
     "urdf-mesh-collision": "exp_urdf_mesh_collision",
     "pallet-entry-map": "exp_pallet_entry_map",
     "pallet-insertion": "exp_pallet_insertion",
