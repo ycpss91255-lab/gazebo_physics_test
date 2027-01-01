@@ -38,6 +38,7 @@ MODEL_DRIVERS = {
     "proto-sag": "exp_proto_sag",
     "openbase-fixed-twist": "exp_openbase_fixed_twist",
     "openbase-import": "exp_openbase_import",
+    "openbase-wheel-speed": "exp_openbase_wheel_speed",
     "urdf-mesh-collision": "exp_urdf_mesh_collision",
     "pallet-entry-map": "exp_pallet_entry_map",
     "pallet-insertion": "exp_pallet_insertion",

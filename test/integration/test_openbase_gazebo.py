@@ -1,10 +1,12 @@
 import json
+import os
 import subprocess
 import sys
 
 import pytest
 
 import exp_openbase_fixed_twist as experiment
+import exp_openbase_wheel_speed as wheel
 
 
 @pytest.fixture(scope="module")
@@ -45,3 +47,12 @@ def test_openbase_velocity_overwrite_with_passive_wheels(cases):
     assert gravity_off["max_yaw_error_rad"] < 0.5
     assert gravity_on["trace"][0]["linear_velocity_mps"][2] == pytest.approx(-9.81 / experiment.FPS)
     assert gravity_off["max_abs_vertical_velocity_mps"] < gravity_on["max_abs_vertical_velocity_mps"]
+
+
+def test_openbase_wheel_readback():
+    if not wheel.model_path().is_file():
+        pytest.skip("needs local models: converted wheeled OpenBase under ISAAC_TEST_MODELS")
+
+    domain = int(os.environ["ROS_DOMAIN_ID"])
+    rows, _ = wheel.simulate("dart", "fixed_combined", 20, domain)
+    assert [j[1] for j in rows[0][1]] == pytest.approx([5]*3, abs=wheel.BAND)
