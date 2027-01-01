@@ -97,8 +97,11 @@ struct Joint {
   std::string mode;
   bool feedForward;
   double stiffness, damping, targetVelocity, load, effort, implicitMass, springReference;
+  double kp, ki, lag;
+  unsigned int substeps;
   double requested = 0;
   double applied = 0;
+  double integral = 0;
 };
 
 struct Body {
@@ -170,7 +173,8 @@ class Probe final : public System, public ISystemConfigure,
                         data.get<std::string>("mode"), data.get("feed_forward", false), data.get("k", 0.0),
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
                         data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0),
-                        data.get("spring_reference", 0.0)});
+                        data.get("spring_reference", 0.0), data.get("kp", 0.0),
+                        data.get("ki", 0.0), data.get("lag", 0.0), data.get("substeps", 1u)});
     }
     if (const auto raySpecs = spec.get_child_optional("rays")) {
       c::RaycastDataInfo data;
@@ -228,7 +232,19 @@ class Probe final : public System, public ISystemConfigure,
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
       if (joint.mode == "observe") continue;
-      if (joint.mode == "implicit_velocity") {
+      if (joint.mode == "velocity_pi") {
+        if (!joint.substeps || joint.lag <= 0) throw std::runtime_error("invalid PI timing");
+        if ((info.iterations - 1) % joint.substeps == 0 && commandTime >= joint.target.start) {
+          const double period = dt * joint.substeps;
+          const double error = joint.targetVelocity - Read<c::JointVelocity>(ecm, joint.entity);
+          const double candidate = joint.integral + period * error;
+          joint.requested = joint.kp * error + joint.ki * candidate;
+          const double limited = std::clamp(joint.requested, -joint.effort, joint.effort);
+          if ((joint.requested - limited) * error <= 0) joint.integral = candidate;
+          joint.applied += -std::expm1(-period / joint.lag) * (limited - joint.applied);
+        }
+        Set<c::JointForceCmd>(ecm, joint.entity, std::vector<double>{joint.applied});
+      } else if (joint.mode == "implicit_velocity") {
         const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
         const double gain = joint.damping / (1 + dt * joint.damping / joint.implicitMass);
         joint.requested = gain * (joint.target.Rate(commandTime) - velocity);
@@ -308,7 +324,7 @@ class Probe final : public System, public ISystemConfigure,
     const char *separator = "";
     for (const auto &joint : joints) {
       out << separator << '[';
-      if (joint.mode == "observe") {
+      if (joint.mode == "observe" || joint.mode == "velocity_pi") {
         WriteObserved<c::JointPosition>(out, ecm, joint.entity);
         out << ',';
         WriteObserved<c::JointVelocity>(out, ecm, joint.entity);
