@@ -82,7 +82,7 @@ def write(path, result):
     with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
         temporary = Path(stream.name)
         try:
-            encoded = (_format_traces(result) if result["item"] == "A-212"
+            encoded = (_format_traces(result) if result["item"] in {"A-212", "driver-motion"}
                        else json.dumps(result, allow_nan=False, indent=2))
             stream.write(encoded + "\n")
             stream.close()
