@@ -192,6 +192,13 @@ def library_version(vendor, major):
     raise FileNotFoundError(name)
 
 
+def verify_render_device(log):
+    driver = os.environ.get("GALLIUM_DRIVER")
+    expected = {"radeonsi": "AMD Radeon", "llvmpipe": "llvmpipe"}.get(driver)
+    if expected and (not log.is_file() or f"GL_RENDERER = {expected}" not in log.read_text()):
+        raise RuntimeError(f"Unexpected Ogre2 renderer for {driver}")
+
+
 def environment(args, run_directory):
     versions = {"gazebo_sim": library_version("sim", 8), "gz_physics": library_version("physics", 7),
                 "gz_sensors": library_version("sensors", 8), "gz_rendering": library_version("rendering", 8)}
@@ -241,7 +248,7 @@ def summarize_cases(runs, cases):
     return results
 
 
-def read_captures(records, frames, clock):
+def read_captures(records, frames, clock, single_step=False):
     while True:
         offset = records.tell()
         line = records.readline()
@@ -253,6 +260,8 @@ def read_captures(records, frames, clock):
             continue
         if fields[0] == "clock":
             clock = int(fields[1])
+            if single_step:
+                break
         elif fields[0] in frames:
             frames[fields[0]].append((int(fields[1]), fields[2]))
         elif fields[0] == "invalid":
@@ -302,6 +311,17 @@ def server_environment(render_home):
     return dict(os.environ, HOME=str(render_home))
 
 
+def next_step(records, frames, clock, timeout):
+    while time.monotonic() < timeout:
+        current = read_captures(records, frames, clock, single_step=True)
+        if current != clock:
+            if current - clock != SIM_STEP_NS:
+                raise RuntimeError("Missing simulation clock tick")
+            return current
+        time.sleep(0.0005)
+    raise RuntimeError("Timed out waiting for simulation clock")
+
+
 def run_case(mode, count, args, directory, domain):
     partition = f"d455-{uuid.uuid4().hex}"
     os.environ.update(ROS_DOMAIN_ID=str(domain), ROS_AUTOMATIC_DISCOVERY_RANGE="LOCALHOST",
@@ -313,7 +333,7 @@ def run_case(mode, count, args, directory, domain):
     capture_log = directory / f"{world.stem}-capture.log"
     server_log = directory / f"{world.stem}-server.log"
     action = "record" if args.record else "preview" if args.preview else "measure"
-    collector = [str(args.collector.resolve()), action, *frames]
+    collector = [str(args.collector.resolve()), "stepped" if args.stepped else action, *frames]
     server = ["gz", "sim", "-s", "-r", "-v", "3", "--headless-rendering", str(world)]
     render_home = directory / "render-home"
     render_home.mkdir()
@@ -336,13 +356,33 @@ def run_case(mode, count, args, directory, domain):
         while clock < warmup_until:
             tick()
         display = preview_window(directory) if args.preview else None
+        if args.stepped:
+            clock = read_captures(records, frames, clock)
+            if clock // SIM_STEP_NS % 2 == 0:
+                clock = next_step(records, frames, clock, timeout)
         start = clock
         end_target = start + args.steps * SIM_STEP_NS
         cpu_start, _ = group_telemetry(sim.pid)
         begin = time.monotonic()
         next_sample = begin
         memory = []
-        if args.record:
+        grabs = []
+        diagnostics = {}
+        if args.stepped:
+            from PIL import ImageGrab
+
+            subscriber_start, _ = group_telemetry(subscriber.pid)
+            preview_start = time.process_time()
+            with (directory / "desktop.rgb").open("wb") as video:
+                for index in range(360):
+                    clock = next_step(records, frames, clock, timeout)
+                    stamp = clock - index % 2 * SIM_STEP_NS
+                    display(time.monotonic() - begin, clock, stamp_ns=stamp)
+                    screen = ImageGrab.grab(xdisplay=os.environ["DISPLAY"])
+                    grabs.append((clock, time.monotonic_ns()))
+                    video.write(screen.tobytes())
+            display = None
+        elif args.record:
 
             def refresh(elapsed):
                 nonlocal clock
@@ -366,12 +406,20 @@ def run_case(mode, count, args, directory, domain):
         wall_seconds = time.monotonic() - begin
         end = clock
         cpu_end, _ = group_telemetry(sim.pid)
+        if args.stepped:
+            subscriber_end, _ = group_telemetry(subscriber.pid)
+            diagnostics = {
+                "subscriber_mean_cpu_cores": (subscriber_end - subscriber_start) / wall_seconds,
+                "preview_mean_cpu_cores": (time.process_time() - preview_start) / wall_seconds,
+            }
         load_end = os.getloadavg()
         drain_until = time.monotonic() + 0.35
         while time.monotonic() < drain_until:
             tick()
         if args.record:
-            desktop_manifest(directory)
+            arrivals = {int(fields[1]): int(fields[2]) for line in capture_log.read_text().splitlines()
+                        if (fields := line.split()) and fields[0] == "clock" and len(fields) == 3}
+            desktop_manifest(directory, [(sim, wall, arrivals[sim]) for sim, wall in grabs])
             for line in (directory / "workstation-frames.jsonl").read_text().splitlines():
                 row = json.loads(line)
                 for topic, values in frames.items():
@@ -394,21 +442,26 @@ def run_case(mode, count, args, directory, domain):
             "render_vram_samples": len(memory),
             "render_vram_na_reason": None if memory else (
                 "No render client in the simulator" if count == 0 else "No per-client DRM VRAM counter exposed"),
+            **diagnostics,
             "streams": captures,
         }
 
 
-def desktop_manifest(directory):
+def desktop_manifest(directory, grabs=None):
     trace = [json.loads(line) for line in (directory / "preview-sources.jsonl").read_text().splitlines()]
-    timestamps = re.findall(r"n:\s*\d+\s+pts:\s*(-?\d+)\s+pts_time:", (directory / "grab.log").read_text())
+    timestamps = grabs or re.findall(r"n:\s*\d+\s+pts:\s*(-?\d+)\s+pts_time:", (directory / "grab.log").read_text())
     with ((directory / "desktop.rgb").open("rb") as video,
           (directory / "workstation-frames.jsonl").open("w") as manifest):
         for index, pts in enumerate(timestamps):
             pixels = video.read(1280 * 720 * 3)
             if not pixels:
                 break
-            row = {"frame": index, "display_ns": (int(pts) - int(timestamps[0])) * 1000,
-                   "rgb24_sha256": hashlib.sha256(pixels).hexdigest()}
+            row = {"frame": index, "rgb24_sha256": hashlib.sha256(pixels).hexdigest()}
+            if grabs:
+                row.update(sim_ns=pts[0], display_ns=pts[1] - grabs[0][1],
+                           clock_arrival_ns=pts[2] - grabs[0][1])
+            else:
+                row["display_ns"] = (int(pts) - int(timestamps[0])) * 1000
             for topic, x in PANEL_X.items():
                 offset = (160 * 1280 + x) * 3
                 marker = int.from_bytes(pixels[offset:offset + 3], "big")
@@ -460,11 +513,19 @@ def preview_window(directory):
     rendered = {}
     trace = (directory / "preview-sources.jsonl").open("w", buffering=1)
 
-    def load(previous):
+    def load(previous, stamp_ns=None):
         images = {}
         for topic in panels:
             filename = topic.rsplit("/", 1)[-1] + ".frame"
-            with (directory / filename).open("rb") as source:
+            path = directory / filename
+            if stamp_ns is not None:
+                path = directory / f"{filename}.{stamp_ns}"
+                deadline = time.monotonic() + 5
+                while not path.is_file():
+                    if time.monotonic() > deadline:
+                        raise RuntimeError(f"Missing sensor capture {path.name}")
+                    time.sleep(0.001)
+            with path.open("rb") as source:
                 stamp, digest = source.readline().decode().split()
                 if previous.get(topic) == (int(stamp), digest):
                     continue
@@ -482,10 +543,10 @@ def preview_window(directory):
     marker = 0
     pending = None
 
-    def update(elapsed, clock, loader=None):
+    def update(elapsed, clock, loader=None, stamp_ns=None):
         nonlocal pending, marker
         if pending is None or pending.done():
-            images = load(rendered) if pending is None else pending.result()
+            images = load(rendered, stamp_ns) if pending is None else pending.result()
             for topic, (stamp, digest, image) in images.items():
                 panel = panels[topic]
                 marker += 1
@@ -514,19 +575,22 @@ def main():
     parser.add_argument("--warmup", type=int, default=120)
     parser.add_argument("--timeout", type=float, default=240)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--stepped", action="store_true", help="Grab the X11 preview on 360 simulation ticks")
     parser.add_argument("--record", action="store_true", help="Record six seconds of moving X11 preview")
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--image-digest", required=True)
     parser.add_argument("--measurement-host", required=True)
     parser.add_argument("--preview-proof", type=Path)
     args = parser.parse_args()
+    args.record = args.record or args.stepped
     args.preview = args.preview or args.record
     cases = [("depth-rgb", 1)] if args.preview else [
         (mode, count) for mode in ("depth", "depth-rgb") for count in (0, 1, 2, 4)]
     repeats = 1 if args.preview else args.repeats
     if (not 1 <= args.domain_start <= 233 - len(cases) * repeats
-            or args.steps < 2 or args.warmup < 0 or repeats < 1):
-        parser.error("reserve nonzero ROS domains through 232 and use a positive measurement window")
+            or 73 in range(args.domain_start, args.domain_start + len(cases) * repeats)
+            or args.steps < (360 if args.stepped else 2) or args.warmup < 0 or repeats < 1):
+        parser.error("reserve nonzero ROS domains through 232 excluding 73 and use at least 360 steps for --stepped")
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", args.image_digest):
         parser.error("--image-digest must be the full Docker image SHA-256")
     version = library_version("sensors", 8)
@@ -558,6 +622,8 @@ def main():
         run = run_case(mode, count, args, case_dir, args.domain_start + index)
         run["repetition"] = index // len(cases) + 1
         result["runs"].append(run)
+        if count:
+            verify_render_device(case_dir / "render-home" / RENDER_LOG)
         if count and "environment" not in result:
             result["environment"] = environment(args, case_dir / "render-home")
         result["cases"] = summarize_cases(result["runs"], cases)

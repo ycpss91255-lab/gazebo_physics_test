@@ -114,3 +114,50 @@ def test_native_library_version(monkeypatch, tmp_path):
     (tmp_path / "libgz-sensors8.so.8").symlink_to(library)
     monkeypatch.setenv("LD_LIBRARY_PATH", str(tmp_path))
     assert camera.library_version("sensors", 8) == "8.2.3"
+
+
+def test_radeonsi_requires_ogre_hardware_log(tmp_path, monkeypatch):
+    import pytest
+
+    from exp_d455_camera_cost import verify_render_device
+
+    monkeypatch.setenv("GALLIUM_DRIVER", "radeonsi")
+    log = tmp_path / "ogre2.log"
+    for text in ("", "GL_RENDERER = llvmpipe (LLVM 20)"):
+        log.write_text(text)
+        with pytest.raises(RuntimeError, match="radeonsi"):
+            verify_render_device(log)
+    log.write_text("GL_RENDERER = AMD Radeon RX Vega M GH Graphics (radeonsi, vegam)")
+    verify_render_device(log)
+
+
+def test_requested_software_renderer_is_verified(tmp_path, monkeypatch):
+    import pytest
+
+    from exp_d455_camera_cost import verify_render_device
+
+    monkeypatch.setenv("GALLIUM_DRIVER", "llvmpipe")
+    log = tmp_path / "ogre2.log"
+    log.write_text("GL_RENDERER = AMD Radeon")
+    with pytest.raises(RuntimeError, match="llvmpipe"):
+        verify_render_device(log)
+    log.write_text("GL_RENDERER = llvmpipe (LLVM 20)")
+    verify_render_device(log)
+
+
+def test_next_step_stops_at_each_clock_and_rejects_gaps():
+    import io
+    import time
+
+    import pytest
+
+    from exp_d455_camera_cost import next_step, SIM_STEP_NS
+
+    frames = {"sensor": []}
+    records = io.StringIO(f"clock {SIM_STEP_NS} 10\nsensor 42 abc\nclock {3 * SIM_STEP_NS} 30\n")
+    deadline = time.monotonic() + 1
+    assert next_step(records, frames, 0, deadline) == SIM_STEP_NS
+    assert not frames["sensor"]
+    with pytest.raises(RuntimeError, match="Missing simulation"):
+        next_step(records, frames, SIM_STEP_NS, deadline)
+    assert frames["sensor"] == [(42, "abc")]

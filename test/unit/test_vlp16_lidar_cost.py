@@ -47,7 +47,7 @@ def test_world_uses_single_return_snapshot_profile():
         assert span / 1809 == pytest.approx(2 * math.pi / 1810)
 
 
-@pytest.mark.parametrize("host", ["core.cyc-nuc-003", "local-workstation", "invalid-host", None])
+@pytest.mark.parametrize("host", ["cyc-nuc-001", "core.cyc-nuc-003", "local-workstation", "invalid-host", None])
 def test_benchmark_records_validated_host(tmp_path, monkeypatch, host):
     import json
     import sys
@@ -74,7 +74,7 @@ def test_benchmark_records_validated_host(tmp_path, monkeypatch, host):
     monkeypatch.setattr(benchmark, "run_arm", lambda *args: {"launch": {"exit_code": 0}})
     monkeypatch.setattr(benchmark, "aggregate", lambda runs: [{"count": 0}])
 
-    if host in ("core.cyc-nuc-003", "local-workstation"):
+    if host in ("cyc-nuc-001", "core.cyc-nuc-003", "local-workstation"):
         benchmark.main()
         result = json.loads(output.read_text())
         env = result["run_env"]

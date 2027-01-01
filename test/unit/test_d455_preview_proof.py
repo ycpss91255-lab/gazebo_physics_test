@@ -137,3 +137,45 @@ def test_rebuild_workstation_report(tmp_path):
     (video / "proof.json").write_text(json.dumps(proof))
     with pytest.raises(ValueError, match="proof"):
         main(args)
+
+
+def stepped_rows():
+    return [dict(frame=i, sim_ns=i * 16666667, clock_arrival_ns=i * 21000000 - 400000000,
+                 display_ns=i * 20000000, rgb24_sha256=f"{i:064x}",
+                 **{topic: dict(sim_ns=(i // 2) * 33333334, sha256=f"{i // 2:064x}")
+                    for topic in ("/d455/depth_0", "/d455/rgb_0")}) for i in range(360)]
+
+
+def test_simulation_grabs_measure_window_instead_of_playback(tmp_path):
+    from d455_preview_proof import stepped_sources
+
+    manifest = tmp_path / "frames.jsonl"
+    rows = stepped_rows()
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    hashes, counts, timing = stepped_sources(manifest)
+    assert len(hashes) == 360
+    assert len(counts["/d455/depth_0"]) == 180
+    assert timing["window_rtf"] == pytest.approx(5 / 6)
+    assert timing["wall_grab_hz"] == pytest.approx(50)
+    assert timing["clock_rtf"] == pytest.approx(16666667 / 21000000)
+    rows[3]["sim_ns"] += 16666667
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    with pytest.raises(ValueError, match="consecutive"):
+        stepped_sources(manifest)
+
+
+@pytest.mark.parametrize("field", ["missing_pair", "future_clock", "changed_payload"])
+def test_stepped_proof_rejects_inconsistent_frames(tmp_path, field):
+    from d455_preview_proof import stepped_sources
+
+    manifest = tmp_path / "frames.jsonl"
+    rows = stepped_rows()
+    if field == "missing_pair":
+        rows[2]["/d455/rgb_0"] = rows[1]["/d455/rgb_0"]
+    if field == "future_clock":
+        rows[2]["clock_arrival_ns"] = rows[2]["display_ns"] + 1
+    if field == "changed_payload":
+        rows[3]["/d455/rgb_0"]["sha256"] = "f" * 64
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    with pytest.raises(ValueError):
+        stepped_sources(manifest)
