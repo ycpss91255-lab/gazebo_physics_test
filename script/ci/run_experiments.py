@@ -32,6 +32,7 @@ STANDALONE = {
 MODEL_DRIVERS = {
     "issue-83/94-local": "exp_modela_stability",
     "132": "exp_tb3_open_loop",
+    "180-franka-effort-pd": "exp_franka_effort_pd",
     "tb3-wheel-colliders": "exp_tb3_wheel_colliders",
     "jetbot-240hz": "exp_jetbot_240hz",
     "cartpole-engine-pair": "exp_cartpole_engine_pair",

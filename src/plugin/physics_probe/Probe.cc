@@ -99,6 +99,7 @@ struct Joint {
   double stiffness, damping, targetVelocity, load, effort, implicitMass, springReference;
   double kp, ki, lag;
   unsigned int substeps;
+  unsigned int holdSteps;
   double requested = 0;
   double applied = 0;
   double integral = 0;
@@ -124,10 +125,12 @@ double Read(const EntityComponentManager &ecm, Entity entity) {
 }
 
 template<class Component>
-void WriteObserved(std::ostream &out, const EntityComponentManager &ecm, Entity entity) {
+void WriteObserved(std::ostream &out, const EntityComponentManager &ecm, Entity entity, bool classify = false) {
   const auto *component = ecm.Component<Component>(entity);
   if (component && !component->Data().empty() && std::isfinite(component->Data()[0])) {
     out << component->Data()[0];
+  } else if (classify && component && !component->Data().empty()) {
+    out << (std::isnan(component->Data()[0]) ? "\"NaN\"" : "\"Inf\"");
   } else {
     out << "null";
   }
@@ -174,7 +177,9 @@ class Probe final : public System, public ISystemConfigure,
                         data.get("d", 0.0), data.get("target_velocity", 0.0),
                         data.get("load", 0.0), data.get("effort", 1e9), data.get("implicit_mass", 0.0),
                         data.get("spring_reference", 0.0), data.get("kp", 0.0),
-                        data.get("ki", 0.0), data.get("lag", 0.0), data.get("substeps", 1u)});
+                        data.get("ki", 0.0), data.get("lag", 0.0), data.get("substeps", 1u),
+                        data.get("hold_steps", 1u)});
+      if (!joints.back().holdSteps) throw std::runtime_error("zero hold_steps");
     }
     if (const auto raySpecs = spec.get_child_optional("rays")) {
       c::RaycastDataInfo data;
@@ -232,6 +237,15 @@ class Probe final : public System, public ISystemConfigure,
     for (auto &joint : joints) {
       const double position = Read<c::JointPosition>(ecm, joint.entity);
       if (joint.mode == "observe") continue;
+      if (joint.mode == "held_pd") {
+        if ((info.iterations - 1) % joint.holdSteps == 0) {
+          const double velocity = Read<c::JointVelocity>(ecm, joint.entity);
+          joint.requested = joint.stiffness * (joint.target.At(commandTime) - position)
+                            - joint.damping * velocity;
+        }
+        Set<c::JointForceCmd>(ecm, joint.entity, std::vector<double>{joint.requested});
+        continue;
+      }
       if (joint.mode == "velocity_pi") {
         if (!joint.substeps || joint.lag <= 0) throw std::runtime_error("invalid PI timing");
         if ((info.iterations - 1) % joint.substeps == 0 && commandTime >= joint.target.start) {
@@ -324,6 +338,15 @@ class Probe final : public System, public ISystemConfigure,
     const char *separator = "";
     for (const auto &joint : joints) {
       out << separator << '[';
+      if (joint.mode == "held_pd") {
+        WriteObserved<c::JointPosition>(out, ecm, joint.entity, true);
+        out << ',';
+        WriteObserved<c::JointVelocity>(out, ecm, joint.entity, true);
+        if (std::isfinite(joint.requested)) out << ',' << joint.requested << ']';
+        else out << ",null]";
+        separator = ",";
+        continue;
+      }
       if (joint.mode == "observe" || joint.mode == "velocity_pi") {
         WriteObserved<c::JointPosition>(out, ecm, joint.entity);
         out << ',';
@@ -395,7 +418,8 @@ class Probe final : public System, public ISystemConfigure,
       out << "," << std::chrono::duration<double>(info.simTime).count()
           << "," << std::chrono::duration<double>(info.realTime).count();
     out << "]\n";
-    if (spec.get_optional<std::string>("camera_output")) out.flush();
+    if ((!joints.empty() && joints.front().mode == "held_pd") ||
+        spec.get_optional<std::string>("camera_output")) out.flush();
   }
 
  private:
