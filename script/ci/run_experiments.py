@@ -15,6 +15,7 @@ from common.schema import validate
 from run_all import EXPERIMENTS
 
 STANDALONE = {
+    "driver-motion": "exp_driver_motion",
     "analytic-collision-import": "exp_collision_import",
     "A-212-load": "exp_drive_precision_load",
     "B-220": "exp_l2_push_dynamic",
