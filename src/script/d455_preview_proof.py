@@ -53,7 +53,12 @@ def stepped_sources(manifest):
     gaps = [(b["display_ns"] - a["display_ns"]) / 1e6 for a, b in zip(rows, rows[1:])]
     clock_wall = (rows[-1]["clock_arrival_ns"] - rows[0]["clock_arrival_ns"]) / 1e9
     latency = [(row["display_ns"] - row["clock_arrival_ns"]) / 1e6 for row in rows]
-    timing = {"window_sim_s": sim, "window_wall_s": wall, "window_rtf": sim / wall,
+    windows = {}
+    for row in rows:
+        second = (row["display_ns"] - rows[0]["display_ns"]) // 10**9
+        windows.setdefault(second, set()).add(row["rgb24_sha256"])
+    timing = {"distinct_screen_frames_per_wall_second": [len(windows.get(i, ())) for i in range(max(windows) + 1)],
+              "window_sim_s": sim, "window_wall_s": wall, "window_rtf": sim / wall,
               "clock_wall_s": clock_wall, "clock_rtf": sim / clock_wall,
               "clock_to_grab_ms": {"min": min(latency), "median": median(latency), "max": max(latency)},
               "wall_grab_hz": (len(rows) - 1) / wall,

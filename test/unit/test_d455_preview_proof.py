@@ -157,6 +157,7 @@ def test_simulation_grabs_measure_window_instead_of_playback(tmp_path):
     assert len(counts["/d455/depth_0"]) == 180
     assert timing["window_rtf"] == pytest.approx(5 / 6)
     assert timing["wall_grab_hz"] == pytest.approx(50)
+    assert timing["distinct_screen_frames_per_wall_second"] == [50] * 7 + [10]
     assert timing["clock_rtf"] == pytest.approx(16666667 / 21000000)
     rows[3]["sim_ns"] += 16666667
     manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))

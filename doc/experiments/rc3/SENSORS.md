@@ -124,3 +124,68 @@ timestamps and screen reads use the same monotonic clock on Linux. Their
 separate spans distinguish the simulation rate from the grab rate. The
 launch CPU averages cover the whole measurement. The driver requests 480 steps and stops at the first poll that reaches the target. This run covered 481 steps, including
 121 steps after recording. Playback duration is six seconds at 60 fps.
+
+## D455 screen timing on cr-server-004
+
+For #151 use a fresh job directory on cr-server-004 with the checkout
+in `repo` and empty `models` and `out` directories. Set
+`PERF_LOCK=~/gazebo_ws_jobs/perf.lock`. Run the first block above from
+`set -e` through the definition of `lab_run`, changing only the owner to
+`gazebo_physics_test-151` and running `docker pull "$base"` immediately
+before the build. Skip the sweeps. Use separate unused ROS domains for
+each invocation below. The container has no CPU quota or affinity limit.
+Check that its `nproc` matches the host. Keep the raw data through verification.
+
+```bash
+lab_run 214 <<'BUILD'
+cmake -S src/plugin/d455_capture -B /out/d455_capture
+cmake --build /out/d455_capture --parallel 2
+BUILD
+lab_run 215 <<'VIDEO'
+export DISPLAY=:85
+Xvfb :85 -screen 0 1280x720x24 -nolisten tcp &
+python3 src/script/d455_lab_capture.py --collector /out/d455_capture/d455_capture \
+  --host cr-server-004 --out /out/video
+grep 'GL_RENDERER =' /out/video/live/run-01/render-home/.gz/rendering/ogre2.log
+VIDEO
+lab_run 216 <<'PROOF'
+cd /out/video
+cat /proc/loadavg >encode-before
+ffmpeg -nostdin -v error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 60 \
+  -i live/run-01/desktop.rgb -c:v libx264 -threads 3 -crf 0 -pix_fmt yuv420p -movflags +faststart d455.mp4
+ffprobe -v error -count_frames -select_streams v:0 \
+  -show_entries stream=avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json d455.mp4 >probe.json
+ffmpeg -nostdin -i d455.mp4 -vf mpdecimate=hi=0:lo=0:frac=0 -fps_mode vfr -f null - 2>decimate.log
+ffmpeg -nostdin -v error -i d455.mp4 -f framehash -hash sha256 decoded.txt
+cat /proc/loadavg >encode-after
+cd /work
+out=/out/cr-server-004
+python3 src/script/d455_lab_report.py /out/video "$out"
+python3 tools/plot_d455_timing.py "$out" "$out/d455-timing.png"
+PROOF
+```
+
+The sampler reads the one-minute load before launch and at one-second
+intervals until the recorder exits. The maximum includes the initial
+sample. The final reading is separate. Divide each load by `nproc` for
+load per core. The first screen read is the first displayed tick's
+subscriber callback time minus the signed callback offset in the manifest.
+This puts screen reads and load samples on the same monotonic clock.
+Discard captures with sharp load changes and repeat in a fresh output
+directory with new domains. Other jobs can affect timing even under the
+shared lock. A single capture cannot establish the renderer's throughput
+limit.
+
+Only copy `out/cr-server-004` into `test/results/rc3-sensors`. Attach
+`out/video/d455.mp4` separately. To redraw the chart from the checkout
+alone in the same image, run the following inside `lab_run`.
+
+```bash
+python3 tools/plot_d455_timing.py test/results/rc3-sensors/cr-server-004 /out/d455-timing.png
+cmp /out/d455-timing.png test/results/rc3-sensors/cr-server-004/d455-timing.png
+```
+
+Each elapsed curve starts at its own first event. Screen counts use
+half-open seconds from the first grab. The JSON includes the last
+partial second, which the cadence chart omits.

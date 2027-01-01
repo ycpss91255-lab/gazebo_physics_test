@@ -28,6 +28,37 @@ def camera_report(directory, filename):
     return result
 
 
+def video_report(directory, manifest):
+    video = camera_report(directory, "video.json")
+    proof = preview_proof(directory / "d455.mp4", directory / "video.json",
+                          directory / "probe.json", directory / "decimate.log",
+                          directory / manifest, None, directory)
+    launch, = video["run_env"]["launches"]
+    for key in ("ros_domain_id", "gz_partition"):
+        if launch[key] != proof.pop(key):
+            raise ValueError(f"Recording mismatch on {key}")
+    video["preview"] = proof
+    video["run_env"]["encoding"] = loads(directory, "encode-")
+    return video
+
+
+def capture_environment(directory):
+    env = json.loads((directory / "capture.json").read_text())
+    samples = env["load_samples_1s"]
+    rows = (directory / "frames.jsonl").read_text().splitlines()
+    first, last = json.loads(rows[0]), json.loads(rows[-1])
+    log = directory / "live/run-01/depth-rgb-1-capture.log"
+    arrivals = {int(fields[1]): int(fields[2]) for line in log.read_text().splitlines()
+                if (fields := line.split()) and fields[0] == "clock"}
+    start = arrivals[first["sim_ns"]] - first["clock_arrival_ns"]
+    if not (samples[0]["monotonic_ns"] <= start and
+            start + last["display_ns"] <= samples[-1]["monotonic_ns"]):
+        raise ValueError("Incomplete load sample coverage of screen reads")
+    env.update(first_screen_read_monotonic_ns=start,
+               load_avg_1m_max_during=max(row["load"] for row in samples))
+    return env
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("sweep", "video", "lidar", "out"):
@@ -35,20 +66,11 @@ def main():
     parser.add_argument("--image", required=True)
     args = parser.parse_args()
     sweep = camera_report(args.sweep, "camera.json")
-    video = camera_report(args.video, "video.json")
+    video = video_report(args.video, MANIFEST)
     lidar = json.loads(args.lidar.read_text())
     reference = sweep["run_env"]
     for key in ("image_digest", "gz_sensors", "gz_rendering"):
         lidar["run_env"][key] = reference[key]
-    proof = preview_proof(args.video / "d455.mp4", args.video / "video.json",
-                          args.video / "probe.json", args.video / "decimate.log",
-                          args.video / MANIFEST, None, args.video)
-    launch, = video["run_env"]["launches"]
-    for key in ("ros_domain_id", "gz_partition"):
-        if launch[key] != proof.pop(key):
-            raise ValueError(f"Recording mismatch on {key}")
-    video["preview"] = proof
-    video["run_env"]["encoding"] = loads(args.video, "encode-")
     for name, report in (("d455-camera-cost", sweep), ("d455-video", video), ("vlp16-lidar-cost", lidar)):
         env = report["run_env"]
         for key in ("host", "renderer", "image_digest", "gz_sim", "gz_physics", "gz_sensors", "gz_rendering"):
