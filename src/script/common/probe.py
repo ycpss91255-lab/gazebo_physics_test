@@ -72,6 +72,7 @@ class World:
         self.sim_options = ()
         self.partition = None
         self.direct_server = False
+        self.record_clock = False
 
     def model(self, name, content, pose="0 0 0 0 0 0", static=False):
         self.models.append(f'<model name="{name}"><static>{str(static).lower()}</static>'
@@ -110,6 +111,8 @@ class World:
         models, joints = self.drive_scene()
         settings = {"joints": joints, "bodies": self.bodies,
                     "out": str(directory / "samples"), "dt": self.dt}
+        if self.record_clock:
+            settings["record_clock"] = True
         if self.camera_topic:
             settings["camera_topic"] = self.camera_topic
         if self.camera_output:

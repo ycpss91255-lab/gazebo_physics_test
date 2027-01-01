@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <fstream>
 #include <functional>
@@ -233,6 +234,8 @@ class Probe final : public System, public ISystemConfigure,
         joint.requested = gain * (joint.target.Rate(commandTime) - velocity);
         const double speed = velocity + dt * joint.requested / joint.implicitMass;
         Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
+      } else if (joint.mode == "velocity") {
+        Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{joint.target.Rate(commandTime)});
       } else if (joint.mode == "servo") {
         const double speed = (joint.target.At(time) - position) / dt;
         Set<c::JointVelocityCmd>(ecm, joint.entity, std::vector<double>{speed});
@@ -372,6 +375,9 @@ class Probe final : public System, public ISystemConfigure,
       }
       out << ']';
     }
+    if (spec.get("record_clock", false))
+      out << "," << std::chrono::duration<double>(info.simTime).count()
+          << "," << std::chrono::duration<double>(info.realTime).count();
     out << "]\n";
     if (spec.get_optional<std::string>("camera_output")) out.flush();
   }

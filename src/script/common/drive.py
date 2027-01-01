@@ -178,6 +178,12 @@ def a189(isaac_matched=False):
             data, [], ["Gazebo's drive spec stores angular gains per radian."])
 
 
+def tracking_fixture(world, name, k, d, implicit_mass=0):
+    fixture(world, name, k, d, profile(0, step=0.5, end=3), angular=True, mass=1,
+            lower=-math.pi, upper=math.pi, implicit_mass=implicit_mass)
+    world.joints[-1]["target"]["next"] = profile(0, start=3.5, amplitude=0.5, omega=math.pi)
+
+
 def tracking_run(stored, isaac_matched=False, matched_drive=None):
     dt, inertia = (1/60 if isaac_matched else 0.0001), 0.1
     k = laws.engine_gain(stored, "hinge") if isaac_matched else stored
@@ -185,10 +191,7 @@ def tracking_run(stored, isaac_matched=False, matched_drive=None):
     if isaac_matched:
         d = laws.engine_gain(d, "hinge")
     world = World(dt, 7.5, matched_drive=matched_drive)
-    fixture(world, "step", k, d, profile(0, step=0.5, end=3), angular=True, mass=1,
-            lower=-math.pi, upper=math.pi, implicit_mass=inertia if isaac_matched else 0)
-    # Keep the same joint and simulated re-seat phase by composing target segments.
-    world.joints[0]["target"]["next"] = profile(0, start=3.5, amplitude=0.5, omega=math.pi)
+    tracking_fixture(world, "step", k, d, inertia if isaac_matched else 0)
     sample = [row[0] for row in columns(world.run())[0]]
     step_end, sine_start = round(3/dt), round(3.5/dt)
     step = sample[:step_end]
