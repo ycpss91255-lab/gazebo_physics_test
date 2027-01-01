@@ -1,0 +1,244 @@
+{
+  "experiment": "D455 depth and RGB cost",
+  "isaac_reference": {
+    "issues": [
+      "https://github.com/ycpss91255-lab/isaac_physics_test/issues/31",
+      "https://github.com/ycpss91255-lab/isaac_physics_test/issues/35"
+    ],
+    "unarchived": "Isaac data pending (paused)",
+    "configuration": "S1, RTX 5090, four depth+RGB pairs",
+    "peak_vram_mib": 4738,
+    "first_pair_increment_mib": 2145.2,
+    "app_wall_hz": 59.77,
+    "distinct_wall_captures_hz_per_stream": 29.99,
+    "unarchived_configurations_and_metrics": "Isaac data pending (paused)"
+  },
+  "target_sim_capture_hz": 30,
+  "sensor_period_s": 0.03333333333333333,
+  "cadence_law": "Wall capture Hz = 30 \u00d7 RTF with full delivery",
+  "cadence_observation": "Gazebo Sensors 8.4.0 schedules 30.000 Hz in simulation.",
+  "sensor_profiles": {
+    "depth": {
+      "resolution": [
+        1280,
+        720
+      ],
+      "fov_deg": [
+        87,
+        58
+      ],
+      "clip_m": [
+        0.6,
+        6
+      ],
+      "effective_fov_deg": [
+        87,
+        56.185936694665564
+      ]
+    },
+    "rgb": {
+      "resolution": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        65
+      ],
+      "clip_m": [
+        0.1,
+        20
+      ],
+      "offset_from_depth_x_m": 0.095
+    }
+  },
+  "physics_step_ns": 16666667,
+  "warmup_steps": 60,
+  "measurement_steps": 480,
+  "runs": [
+    {
+      "mode": "depth-rgb",
+      "pairs": 1,
+      "wall_s": 14.295005535997916,
+      "sim_s": 8.016666827,
+      "rtf": 0.5608019393075644,
+      "physics_wall_hz": 33.64811568549155,
+      "gazebo_mean_cpu_cores": 4.707938015870231,
+      "render_vram_peak_sample_mib": null,
+      "render_vram_samples": 0,
+      "render_vram_na_reason": "No per-client DRM VRAM counter exposed",
+      "subscriber_mean_cpu_cores": 0.47988788690742623,
+      "preview_mean_cpu_cores": 0.6825446075854826,
+      "streams": {
+        "/d455/depth_0": {
+          "distinct_captures": 240,
+          "distinct_payloads": 240,
+          "wall_capture_hz": 16.789080591513454,
+          "sim_capture_hz": 29.93762933887735,
+          "target_wall_captures": 428.8501660799375,
+          "target_sim_captures": 240.50000481,
+          "expected_wall_hz_at_measured_rtf": 16.82405817922693
+        },
+        "/d455/rgb_0": {
+          "distinct_captures": 240,
+          "distinct_payloads": 240,
+          "wall_capture_hz": 16.789080591513454,
+          "sim_capture_hz": 29.93762933887735,
+          "target_wall_captures": 428.8501660799375,
+          "target_sim_captures": 240.50000481,
+          "expected_wall_hz_at_measured_rtf": 16.82405817922693
+        }
+      },
+      "repetition": 1
+    }
+  ],
+  "cases": [
+    {
+      "mode": "depth-rgb",
+      "pairs": 1,
+      "repetitions": 1,
+      "rtf": {
+        "median": 0.5608019393075644,
+        "min": 0.5608019393075644,
+        "max": 0.5608019393075644
+      },
+      "physics_wall_hz": {
+        "median": 33.64811568549155,
+        "min": 33.64811568549155,
+        "max": 33.64811568549155
+      },
+      "gazebo_mean_cpu_cores": {
+        "median": 4.707938015870231,
+        "min": 4.707938015870231,
+        "max": 4.707938015870231
+      },
+      "render_vram_peak_sample_mib": null,
+      "slowest_stream_wall_hz": {
+        "median": 16.789080591513454,
+        "min": 16.789080591513454,
+        "max": 16.789080591513454
+      },
+      "streams": {
+        "/d455/depth_0": {
+          "wall_capture_hz": {
+            "median": 16.789080591513454,
+            "min": 16.789080591513454,
+            "max": 16.789080591513454
+          },
+          "sim_capture_hz": {
+            "median": 29.93762933887735,
+            "min": 29.93762933887735,
+            "max": 29.93762933887735
+          },
+          "expected_wall_hz_at_measured_rtf": {
+            "median": 16.82405817922693,
+            "min": 16.82405817922693,
+            "max": 16.82405817922693
+          }
+        },
+        "/d455/rgb_0": {
+          "wall_capture_hz": {
+            "median": 16.789080591513454,
+            "min": 16.789080591513454,
+            "max": 16.789080591513454
+          },
+          "sim_capture_hz": {
+            "median": 29.93762933887735,
+            "min": 29.93762933887735,
+            "max": 29.93762933887735
+          },
+          "expected_wall_hz_at_measured_rtf": {
+            "median": 16.82405817922693,
+            "min": 16.82405817922693,
+            "max": 16.82405817922693
+          }
+        }
+      }
+    }
+  ],
+  "run_env": {
+    "host": "cyc-nuc-001",
+    "cpu": "Intel(R) Core(TM) i7-8809G CPU @ 3.10GHz",
+    "image_digest": "sha256:e98c6beed471a4fe1b1c4ccc254009e3e0a26a95b56f5c653adc8b656bcb4a36",
+    "gz_physics": "7.9.0",
+    "gz_sensors": "8.4.0",
+    "gz_rendering": "8.3.0",
+    "mesa": "25.2.8",
+    "render_device": null,
+    "gz_sim": "8.16.0",
+    "rendering": "ogre2 EGL",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "load_avg_1m_before": 2.56,
+    "load_avg_1m_after": 3.51,
+    "launches": [
+      {
+        "ros_domain_id": 154,
+        "gz_partition": "d455-dce3e34b7fb1442693abd70a9e8def5b",
+        "image_digest": "sha256:e98c6beed471a4fe1b1c4ccc254009e3e0a26a95b56f5c653adc8b656bcb4a36",
+        "host_load_average": {
+          "interval_minutes": [
+            1,
+            5,
+            15
+          ],
+          "before_launch": [
+            2.5634765625,
+            2.763671875,
+            3.35986328125
+          ],
+          "measurement_end": [
+            3.03076171875,
+            2.85986328125,
+            3.37890625
+          ]
+        }
+      }
+    ],
+    "encoding": {
+      "load_avg_1m_before": 3.51,
+      "load_avg_1m_after": 3.31
+    },
+    "image": "ghcr.io/ycpss91255-lab/gazebo-sim:v0.1.0-rc3@sha256:2141c97a6a50c054ae38cdd73dc0445cbd80288840f27332f0e9fa8d47899646",
+    "host_gpu": "AMD Radeon RX Vega M GH (device inaccessible)",
+    "exclusive_perf_lock": true,
+    "ros_automatic_discovery_range": "LOCALHOST"
+  },
+  "preview": {
+    "window_sim_s": 5.983333453,
+    "window_wall_s": 11.446274808,
+    "window_rtf": 0.5227319414713112,
+    "clock_wall_s": 10.932527751,
+    "clock_rtf": 0.5472964340248488,
+    "clock_to_grab_ms": {
+      "min": 105.48853,
+      "median": 378.7160015,
+      "max": 728.626068
+    },
+    "wall_grab_hz": 31.363915861000354,
+    "desktop_grab_interval_ms": {
+      "min": 5.979772,
+      "median": 30.526215,
+      "max": 68.050419
+    },
+    "capture": "Live depth and RGB X11 window read back once per simulation step",
+    "sha256_mp4": "1d5eaaa90f5ca9e7f5e98f07026f08932c1fa864d3881764af75d44e7a48c932",
+    "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "duration": "6.000000",
+      "nb_read_frames": "360"
+    },
+    "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+    "mpdecimate_retained_frames": 360,
+    "desktop_source_frames": 360,
+    "unique_desktop_source_sha256": 360,
+    "desktop_source_hashes": "artifacts/d455-proof/rc3-frames.jsonl",
+    "preview_sensor_source_hashes": "artifacts/d455-proof/rc3-frames.jsonl",
+    "displayed_sensor_captures": {
+      "/d455/depth_0": 180,
+      "/d455/rgb_0": 180
+    }
+  }
+}

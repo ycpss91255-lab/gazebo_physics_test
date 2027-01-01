@@ -28,14 +28,52 @@ def workstation_sources(manifest):
     return hashes, sources, timing
 
 
+def stepped_sources(manifest):
+    from exp_d455_camera_cost import PANEL_X, SIM_STEP_NS
+
+    rows = [json.loads(line) for line in manifest.read_text().splitlines()]
+    sources = {topic: set() for topic in PANEL_X}
+    if len(rows) != 360:
+        raise ValueError("expected six seconds of simulation")
+    for i, row in enumerate(rows):
+        if (row["frame"] != i or row["sim_ns"] != rows[0]["sim_ns"] + i * SIM_STEP_NS
+                or row["display_ns"] < row["clock_arrival_ns"]
+                or i and (row["display_ns"] <= rows[i - 1]["display_ns"]
+                          or row["clock_arrival_ns"] <= rows[i - 1]["clock_arrival_ns"])):
+            raise ValueError("expected consecutive simulation steps and increasing grab times")
+        for topic in sources:
+            source = row[topic]
+            if (not re.fullmatch(r"[a-f0-9]{64}", source["sha256"])
+                    or source["sim_ns"] != rows[i - i % 2]["sim_ns"]
+                    or i % 2 and source != rows[i - 1][topic]):
+                raise ValueError("invalid sensor source")
+            sources[topic].add((source["sim_ns"], source["sha256"]))
+    wall = (rows[-1]["display_ns"] - rows[0]["display_ns"]) / 1e9
+    sim = (rows[-1]["sim_ns"] - rows[0]["sim_ns"]) / 1e9
+    gaps = [(b["display_ns"] - a["display_ns"]) / 1e6 for a, b in zip(rows, rows[1:])]
+    clock_wall = (rows[-1]["clock_arrival_ns"] - rows[0]["clock_arrival_ns"]) / 1e9
+    latency = [(row["display_ns"] - row["clock_arrival_ns"]) / 1e6 for row in rows]
+    timing = {"window_sim_s": sim, "window_wall_s": wall, "window_rtf": sim / wall,
+              "clock_wall_s": clock_wall, "clock_rtf": sim / clock_wall,
+              "clock_to_grab_ms": {"min": min(latency), "median": median(latency), "max": max(latency)},
+              "wall_grab_hz": (len(rows) - 1) / wall,
+              "desktop_grab_interval_ms": {"min": min(gaps), "median": median(gaps), "max": max(gaps)}}
+    return [row["rgb24_sha256"] for row in rows], sources, timing
+
+
 def preview_proof(recording, run_json, ffprobe, mpdecimate, desktop_hashes, sensor_trace, results_dir):
     run, = json.loads(run_json.read_text())["runs"]
     stream, = json.loads(ffprobe.read_text())["streams"]
     retained = int(re.findall(r"frame=\s*(\d+)", mpdecimate.read_text())[-1])
     workstation = sensor_trace is None
+    capture = "Live depth and RGB X11 window captured with FFmpeg x11grab"
     if workstation:
         sensor_trace = desktop_hashes
-        hashes, source_counts, timing = workstation_sources(desktop_hashes)
+        if "sim_ns" in json.loads(desktop_hashes.read_text().splitlines()[0]):
+            hashes, source_counts, timing = stepped_sources(desktop_hashes)
+            capture = "Live depth and RGB X11 window read back once per simulation step"
+        else:
+            hashes, source_counts, timing = workstation_sources(desktop_hashes)
     else:
         timing = {}
         hashes = [line.rsplit(",", 1)[1].strip() for line in desktop_hashes.read_text().splitlines()
@@ -54,7 +92,7 @@ def preview_proof(recording, run_json, ffprobe, mpdecimate, desktop_hashes, sens
         video_digest = hashlib.file_digest(video, "sha256").hexdigest()
     return {
         **timing,
-        "capture": "Live depth and RGB X11 window captured with FFmpeg x11grab",
+        "capture": capture,
         "ros_domain_id": run["ros_domain_id"],
         "gz_partition": run["gz_partition"],
         "sha256_mp4": video_digest,

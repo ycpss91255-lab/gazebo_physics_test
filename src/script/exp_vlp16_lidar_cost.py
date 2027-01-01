@@ -22,7 +22,7 @@ from common.engine_version import gazebo_version
 
 PROFILE = Path("local/isaac_physics_test_ws/data/lidar-vlp16-bench/scripts/vlp16.usda")
 COUNTS = (0, 1, 2, 4)
-HOSTS = ("local-workstation",) + tuple(f"core.cyc-nuc-{number:03d}" for number in range(1, 5))
+HOSTS = ("local-workstation", "cyc-nuc-001") + tuple(f"core.cyc-nuc-{number:03d}" for number in range(1, 5))
 SCENE_GEOMETRY_M = {
     "fixtures": {
         "ground": {"center": (0, 0, -0.25), "size": (180, 180, 0.5)},
@@ -420,7 +420,6 @@ def main():
             "renderer": "ogre2 headless EGL",
             "software_requested": args.software,
             "ros_discovery": "LOCALHOST",
-            "gz_ip": "127.0.0.1",
             "launches": [],
         },
         "device_memory_metric": "peak NVML used MiB on device 0 across all processes at stats callbacks",

@@ -5,6 +5,7 @@
 #include <gz/transport/Node.hh>
 #include <openssl/sha.h>
 
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <functional>
@@ -22,10 +23,12 @@ int main(int argc, char **argv)
 
   gz::transport::Node node;
   std::mutex output;
-  const bool moving = std::string(argv[1]) == "record";
+  const bool stepped = std::string(argv[1]) == "stepped";
+  const bool moving = stepped || std::string(argv[1]) == "record";
   const bool preview = moving || std::string(argv[1]) == "preview";
   if (!node.Subscribe<gz::msgs::Clock>("/world/d455/clock", [&](const auto &message)
       {
+        const auto arrival = std::chrono::steady_clock::now().time_since_epoch();
         const auto &stamp = message.sim();
         if (moving)
         {
@@ -39,7 +42,10 @@ int main(int argc, char **argv)
           node.Request("/world/d455/set_pose", pose, done);
         }
         std::lock_guard lock(output);
-        std::cout << "clock " << stamp.sec() * 1000000000LL + stamp.nsec() << std::endl;
+        std::cout << "clock " << stamp.sec() * 1000000000LL + stamp.nsec();
+        if (moving)
+          std::cout << " " << std::chrono::duration_cast<std::chrono::nanoseconds>(arrival).count();
+        std::cout << std::endl;
       }))
     return 1;
 
@@ -71,7 +77,9 @@ int main(int argc, char **argv)
           std::lock_guard lock(output);
           if (preview)
           {
-            const std::string filename = topic.substr(topic.rfind('/') + 1) + ".frame";
+            std::string filename = topic.substr(topic.rfind('/') + 1) + ".frame";
+            if (stepped)
+              filename += "." + std::to_string(stamp.sec() * 1000000000LL + stamp.nsec());
             std::ofstream file(filename + ".tmp", std::ios::binary);
             file << stamp.sec() * 1000000000LL + stamp.nsec() << " " << hash.str() << "\n" << pixels;
             file.close();
